@@ -1,14 +1,33 @@
 {
-  "name": "77eggs-pricing-packs",
+  "name": "@77eggs/pricing-packs",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tetradex-llc/77eggs-pricing-packs.git"
+  },
+  "homepage": "https://77eggs.com/packs",
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "77eggs-pricing-packs": "./bin/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "files": ["bin/", "src/", "packs/", "stacks/", "manifest.json", "PACK_SPEC.md", "README.md", "LICENSE"],
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "test": "node scripts/validate.mjs",
-    "validate": "node scripts/validate.mjs"
+    "build:docs": "node scripts/build_docs.mjs",
+    "test": "node scripts/validate.mjs && node --test tests/*.test.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test:sdk": "node --test tests/*.test.mjs"
   }
 }

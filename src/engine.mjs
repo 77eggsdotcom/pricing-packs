@@ -1,0 +1,193 @@
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { catalogRoot, getPack, readCatalogJson, readManifest, readManifestPack, readStackPresets } from './catalog.mjs';
+import { canonicalJson, hashPack } from './json.mjs';
+import { add, aggregate, compare, divide, formatDecimal, integerRound, multiply, negate, parseDecimal, zero } from './decimal.mjs';
+import { boundedText, inputBounds, integer, member, record, shape, slugPattern, validatePack, values } from './schema.mjs';
+
+export { canonicalJson, hashPack, validatePack };
+
+const fromBase = (value, scale) => scale.coefficient === 1n && scale.scale === 0 ? value : divide(value, scale);
+
+function evaluateCharge(expression, evaluate, scale) {
+  const { quantity, included, base, minimum, bands, mode } = expression;
+  const net = add(evaluate(quantity), negate(evaluate(included)));
+  const baseCharge = evaluate(base);
+  const minimumCharge = evaluate(minimum);
+  const billable = fromBase(aggregate('max', [zero, net]), scale);
+  let variableCharge = zero;
+  let lower = zero;
+  for (const { up_to, rate } of bands) {
+    const upper = up_to === null ? null : parseDecimal(up_to, 'charge band upper bound');
+    const price = evaluate(rate);
+    if (mode === 'volume') {
+      if (upper !== null && compare(billable, upper) > 0) continue;
+      variableCharge = multiply(multiply(billable, scale), price);
+      break;
+    }
+    const end = upper === null ? billable : aggregate('min', [upper, billable]);
+    const width = aggregate('max', [zero, add(end, negate(lower))]);
+    variableCharge = add(variableCharge, multiply(multiply(width, scale), price));
+    if (upper !== null) lower = upper;
+  }
+  return aggregate('max', [minimumCharge, add(baseCharge, variableCharge)]);
+}
+
+export function evaluatePeriods(pack, inputsById, months, path) {
+  integer(months, path + '.months', 1, 366);
+  record(inputsById, path + '.inputs');
+  const { units, inputs, nodes, output_ports } = pack.fragment;
+  const scales = Object.fromEntries(Object.entries(units).map(([id, unit]) => [id, parseDecimal(unit.scale, path + '.units.' + id)]));
+  const history = [];
+  const outputs = [];
+  const scaled = (value, unit) => multiply(value, scales[unit]);
+
+  const overrides = Object.create(null);
+  for (const [id, value] of Object.entries(inputsById)) {
+    const field = path + '.inputs.' + id;
+    const contract = member(inputs, id, field);
+    const checked = (raw, slot) => {
+      const number = parseDecimal(raw, slot);
+      inputBounds(contract, number, slot);
+      assert(!contract.locked || raw === contract.default?.value, slot + ' cannot override a locked input');
+      return scaled(number, contract.unit);
+    };
+    if (Array.isArray(value)) {
+      assert(value.length === months, field + ' must contain exactly ' + months + ' monthly values');
+      overrides[id] = Array.from(value, (item, index) => checked(item, field + '[' + index + ']'));
+    } else overrides[id] = checked(value, field);
+  }
+
+  for (let index = 0; index < months; index += 1) {
+    const cache = new Map();
+    const evaluateNode = id => {
+      if (!cache.has(id)) cache.set(id, evaluate(nodes[id].expression));
+      return cache.get(id);
+    };
+    const evaluate = expression => {
+      const { op } = expression;
+      switch (op) {
+        case 'literal': return scaled(parseDecimal(expression.value, path + '.literal'), expression.unit);
+        case 'boolean': return expression.value;
+        case 'input': {
+          const id = expression.input_id;
+          const override = overrides[id];
+          if (override !== undefined) return Array.isArray(override) ? override[index] : override;
+          const input = inputs[id];
+          assert(input.default !== null, `${path}.inputs.${id} is required because it has no default`);
+          return scaled(parseDecimal(input.default.value, path + '.inputs.' + id + '.default'), input.unit);
+        }
+        case 'ref': return evaluateNode(expression.node_id);
+        case 'if': return evaluate(evaluate(expression.condition) ? expression.then : expression.else);
+        case 'and': return expression.args.every(evaluate);
+        case 'or': return expression.args.some(evaluate);
+        case 'not': return !evaluate(expression.arg);
+        case 'add': return expression.args.map(evaluate).reduce(add);
+        case 'multiply': return expression.args.map(evaluate).reduce(multiply);
+        case 'min':
+        case 'max': return aggregate(op, expression.args.map(evaluate));
+        case 'negate': return negate(evaluate(expression.arg));
+        case 'abs': {
+          const value = evaluate(expression.arg);
+          return value.coefficient < 0n ? negate(value) : value;
+        }
+        case 'ceil': return integerRound(evaluate(expression.arg), true);
+        case 'floor': return integerRound(evaluate(expression.arg), false);
+        case 'subtract': return add(evaluate(expression.left), negate(evaluate(expression.right)));
+        case 'divide': return divide(evaluate(expression.left), evaluate(expression.right));
+        case 'eq': {
+          const left = evaluate(expression.left), right = evaluate(expression.right);
+          return typeof left === 'boolean' ? left === right : compare(left, right) === 0;
+        }
+        case 'gt': return compare(evaluate(expression.left), evaluate(expression.right)) > 0;
+        case 'gte': return compare(evaluate(expression.left), evaluate(expression.right)) >= 0;
+        case 'lt': return compare(evaluate(expression.left), evaluate(expression.right)) < 0;
+        case 'lte': return compare(evaluate(expression.left), evaluate(expression.right)) <= 0;
+        case 'charge': return evaluateCharge(expression, evaluate, scales[expression.quantity_unit]);
+        case 'window_aggregate': {
+          const { node_id, kind, window } = expression;
+          const start = window === undefined ? 0 : Math.max(0, index - window + 1);
+          const terms = history.slice(start).map(period => period.get(node_id));
+          return aggregate(kind, [...terms, evaluateNode(node_id)]);
+        }
+        default: throw new Error(path + ' has an unsupported operator ' + op);
+      }
+    };
+    for (const id of Object.keys(nodes)) {
+      try {
+        evaluateNode(id);
+      } catch (cause) {
+        throw new Error(`${path} month ${index + 1}, node ${id}. ${cause.message}`, { cause });
+      }
+    }
+    outputs.push(Object.fromEntries(Object.entries(output_ports).map(([port, id]) => {
+      const value = cache.get(id);
+      const scale = scales[nodes[id].unit];
+      return [port, typeof value === 'boolean' ? value : formatDecimal(fromBase(value, scale))];
+    })));
+    history.push(cache);
+  }
+  return outputs;
+}
+
+export function evaluatePack(packOrSlug, inputs = {}, options = {}) {
+  shape(options, 'evaluation options', [], ['months']);
+  const months = options.months === undefined ? 1 : options.months;
+  const pack = typeof packOrSlug === 'string' ? getPack(packOrSlug) : validatePack(packOrSlug);
+  assert(pack, `Unknown pricing pack ${JSON.stringify(packOrSlug)}`);
+  const outputs = evaluatePeriods(pack, inputs, months, pack.name);
+  return {
+    pack: pack.name,
+    version: pack.version,
+    package_hash: hashPack(pack),
+    months,
+    outputs,
+    monthly_cost: months === 1 ? outputs[0].monthly_cost : outputs.map(period => period.monthly_cost),
+  };
+}
+
+export function validateConformance(pack, fixtures, file = 'conformance.json') {
+  shape(fixtures, file, ['schema_version', 'pack', 'version', 'cases']);
+  assert(fixtures.schema_version === '1.0.0' && fixtures.pack === pack.name && fixtures.version === pack.version,
+    file + ' must identify the corresponding package name and version');
+  const seen = new Set();
+  let periods = 0;
+  values(fixtures.cases, file + '.cases', (sample, path) => {
+    shape(sample, path, ['id', 'description', 'periods', 'inputs', 'expected']);
+    assert(typeof sample.id === 'string' && slugPattern.test(sample.id) && !seen.has(sample.id), path + '.id must be unique and use lowercase letters, numbers and hyphens');
+    seen.add(sample.id);
+    boundedText(sample.description, path + '.description');
+    integer(sample.periods, path + '.periods', 1, 366);
+    values(sample.expected, path + '.expected', record, sample.periods, sample.periods);
+    const actual = evaluatePeriods(pack, sample.inputs, sample.periods, path + ' (' + sample.id + ')');
+    for (const [index, output] of actual.entries()) {
+      const expected = sample.expected[index];
+      assert(canonicalJson(output) === canonicalJson(expected),
+        path + ' (' + sample.id + ') month ' + (index + 1) + ' expected ' + canonicalJson(expected) + ' but evaluated ' + canonicalJson(output));
+    }
+    periods += sample.periods;
+  }, 1);
+  return { cases: fixtures.cases, periods };
+}
+
+export function validateCatalog() {
+  const { packs } = readManifest();
+  const directories = readdirSync(new URL('packs/', catalogRoot)).sort();
+  assert.deepEqual(directories, packs.map(entry => entry.slug).sort(), 'packs/ directories must exactly match manifest.json');
+  let cases = 0;
+  let periods = 0;
+  for (const entry of packs) {
+    const pack = readManifestPack(entry);
+    const file = `packs/${entry.slug}/conformance.json`;
+    const result = validateConformance(pack, readCatalogJson(file), file);
+    cases += result.cases.length;
+    periods += result.periods;
+  }
+  const stacks = readStackPresets(new Set(packs.map(pack => pack.name)));
+  return { packs: packs.length, stacks: stacks.length, cases, periods };
+}
+
+export function formatValidationSummary({ packs, stacks, cases, periods }) {
+  return `Validated ${packs} pricing packs, ${stacks} stack presets, ${cases} conformance cases, and ${periods} evaluated months.`;
+}
+
