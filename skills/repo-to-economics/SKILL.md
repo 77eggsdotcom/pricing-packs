@@ -22,7 +22,7 @@ description: Build a 77eggs cost, pricing, or margin model from a local reposito
 | External inference and GPU calls | `@77eggs/openai-api`, `@77eggs/anthropic-claude`, `@77eggs/google-gemini`, `@77eggs/modal-gpu` |
 | Stripe Payments, Resend, or Clerk | `@77eggs/stripe-payments`, `@77eggs/resend-email`, `@77eggs/clerk-auth` |
 
-Use `pack_search` with `arguments.scope` set to `"official"` and `pack_inspect` with the exact `arguments.package_hash`. Check the version, sources, rate effective dates, region, billing meters, and input and output port units. Look up additional providers through the catalog. Docker and ORM manifests can narrow the possibilities. Ask which hosting or database service actually bills the deployment.
+Use `pack_search` with `arguments.scope` set to `"official"` and `pack_inspect` with the exact `arguments.package_hash`. Check the version, sources, rate effective dates, region, billing meters, and input and output port units. For credential-free discovery, the official JSON manifest lists packs, hashes, and stack presets. Docker and ORM manifests can narrow the possibilities. Ask which hosting or database service actually bills the deployment. [Official JSON manifest](https://77eggs.com/packs/manifest.json)
 
 Use a stack only when all its components fit the workload. The following presets are available from `GET /v1/packs/stacks`.
 
@@ -34,6 +34,8 @@ Use a stack only when all its components fit the workload. The following presets
 | `mobile-app-monetization` | App Store, Google Play, RevenueCat, Workers, D1 |
 | `ai-agent-saas` | Claude, OpenAI, Workers, R2, Stripe, Resend |
 | `indie-fly-neon-stripe` | Fly.io, Neon, Upstash Redis, Resend, Stripe |
+| `mobile-paywall-monetization` | Superwall, App Store, Google Play, Workers, D1 |
+| `ai-usage-billing-stack` | Lago, Stripe, OpenAI, Workers, D1 |
 
 Use individual packs for uncovered services. Bind a shared plan input where a subscription spans multiple products. Budget shared base fees and included allowances once per billing pool.
 
