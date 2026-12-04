@@ -3,7 +3,7 @@ import { readdirSync } from 'node:fs';
 import { catalogRoot, getPack, readCatalogJson, readManifest, readManifestPack, readStackPresets } from './catalog.mjs';
 import { canonicalJson, hashPack } from './json.mjs';
 import { add, aggregate, compare, divide, formatDecimal, integerRound, multiply, negate, parseDecimal, zero } from './decimal.mjs';
-import { boundedText, inputBounds, integer, member, record, shape, slugPattern, validatePack, values } from './schema.mjs';
+import { boundedText, inputBounds, integer, integerSelectorIds, member, record, shape, slugPattern, validatePack, values } from './schema.mjs';
 
 export { canonicalJson, hashPack, validatePack };
 
@@ -37,6 +37,7 @@ export function evaluatePeriods(pack, inputsById, months, path) {
   integer(months, path + '.months', 1, 366);
   record(inputsById, path + '.inputs');
   const { units, inputs, nodes, output_ports } = pack.fragment;
+  const selectors = integerSelectorIds(pack.fragment);
   const scales = Object.fromEntries(Object.entries(units).map(([id, unit]) => [id, parseDecimal(unit.scale, path + '.units.' + id)]));
   const history = [];
   const outputs = [];
@@ -48,7 +49,7 @@ export function evaluatePeriods(pack, inputsById, months, path) {
     const contract = member(inputs, id, field);
     const checked = (raw, slot) => {
       const number = parseDecimal(raw, slot);
-      inputBounds(contract, number, slot);
+      inputBounds(contract, number, slot, selectors.has(id));
       assert(!contract.locked || raw === contract.default?.value, slot + ' cannot override a locked input');
       return scaled(number, contract.unit);
     };

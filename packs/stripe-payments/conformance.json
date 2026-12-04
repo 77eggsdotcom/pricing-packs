@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/stripe-payments",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -16,7 +16,8 @@
           "international_fx_cost": "0",
           "tax_cost": "0",
           "ach_cost": "0",
-          "dispute_cost": "0"
+          "dispute_cost": "0",
+          "invoicing_cost": "0"
         }
       ]
     },
@@ -43,7 +44,274 @@
           "international_fx_cost": "4",
           "tax_cost": "2",
           "ach_cost": "10",
-          "dispute_cost": "15"
+          "dispute_cost": "15",
+          "invoicing_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "invoicing-starter",
+      "description": "Starter charges 0.4% of paid one-time Invoicing volume.",
+      "periods": 1,
+      "inputs": {
+        "invoicing_revenue": "1000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4",
+          "invoicing_cost": "4",
+          "processing_cost": "0",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "0",
+          "dispute_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "invoicing-plus",
+      "description": "Plus charges 0.5% of paid one-time Invoicing volume.",
+      "periods": 1,
+      "inputs": {
+        "invoicing_revenue": "1000",
+        "invoicing_plus_enabled": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5",
+          "invoicing_cost": "5",
+          "processing_cost": "0",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "0",
+          "dispute_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "post-payment-invoice-cap",
+      "description": "The pooled fee for four post-payment invoices follows the percentage below and at the cap and stays at $8 above it.",
+      "periods": 3,
+      "inputs": {
+        "post_payment_invoice_revenue": [
+          "1999",
+          "2000",
+          "2001"
+        ],
+        "post_payment_invoice_count": "4"
+      },
+      "expected": [
+        {
+          "monthly_cost": "7.996",
+          "invoicing_cost": "7.996",
+          "processing_cost": "0",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "0",
+          "dispute_cost": "0"
+        },
+        {
+          "monthly_cost": "8",
+          "invoicing_cost": "8",
+          "processing_cost": "0",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "0",
+          "dispute_cost": "0"
+        },
+        {
+          "monthly_cost": "8",
+          "invoicing_cost": "8",
+          "processing_cost": "0",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "0",
+          "dispute_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "processing-and-both-invoicing-fees",
+      "description": "Starter or Plus pricing applies to one-time Invoicing independently of post-payment invoice and card processing fees.",
+      "periods": 1,
+      "inputs": {
+        "gross_revenue": "1000",
+        "transaction_count": "10",
+        "invoicing_revenue": "10000",
+        "invoicing_plus_enabled": "1",
+        "post_payment_invoice_revenue": "2001",
+        "post_payment_invoice_count": "4"
+      },
+      "expected": [
+        {
+          "monthly_cost": "90",
+          "invoicing_cost": "58",
+          "processing_cost": "32",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "0",
+          "dispute_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "billing-revenue-with-no-cards",
+      "description": "Ten thousand USD of eligible noncard Billing volume incurs 70 USD with zero card processing.",
+      "periods": 1,
+      "inputs": {
+        "billing_revenue": "10000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "70",
+          "processing_cost": "0",
+          "billing_cost": "70",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "0",
+          "dispute_cost": "0",
+          "invoicing_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "tax-basic-on-ach-invoicing",
+      "description": "A 1,000 USD taxable one-time invoice paid by ACH incurs the no-code Tax Basic fee, Starter Invoicing fee, and ACH processing cap.",
+      "periods": 1,
+      "inputs": {
+        "tax_revenue": "1000",
+        "invoicing_revenue": "1000",
+        "ach_capped_transactions": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "14",
+          "processing_cost": "0",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "5",
+          "ach_cost": "5",
+          "dispute_cost": "0",
+          "invoicing_cost": "4"
+        }
+      ]
+    },
+    {
+      "id": "ach-precise-mixed-amounts",
+      "description": "ACH Direct Debit fees for a 100 USD payment and a 1,000 USD payment are 0.80 USD and 5 USD.",
+      "periods": 1,
+      "inputs": {
+        "ach_uncapped_revenue": "100",
+        "ach_capped_transactions": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.8",
+          "processing_cost": "0",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "5.8",
+          "dispute_cost": "0",
+          "invoicing_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "post-payment-precise-mixed-amounts",
+      "description": "Post-payment invoice fees for a 100 USD purchase and a 1,000 USD purchase are 0.40 USD and 2 USD.",
+      "periods": 1,
+      "inputs": {
+        "post_payment_uncapped_revenue": "100",
+        "post_payment_capped_invoices": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.4",
+          "processing_cost": "0",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "0",
+          "dispute_cost": "0",
+          "invoicing_cost": "2.4"
+        }
+      ]
+    },
+    {
+      "id": "ach-and-post-payment-exact-cap-thresholds",
+      "description": "The percentages on 625 USD of ACH and a 500 USD post-payment invoice equal their per-item caps.",
+      "periods": 1,
+      "inputs": {
+        "ach_uncapped_revenue": "625",
+        "post_payment_uncapped_revenue": "500"
+      },
+      "expected": [
+        {
+          "monthly_cost": "7",
+          "processing_cost": "0",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "5",
+          "dispute_cost": "0",
+          "invoicing_cost": "2"
+        }
+      ]
+    },
+    {
+      "id": "precise-cohorts-with-separate-aggregate-pools",
+      "description": "Distinct additional ACH and post-payment transactions can stay in each aggregate pool when only some amounts are known.",
+      "periods": 1,
+      "inputs": {
+        "ach_uncapped_revenue": "100",
+        "ach_capped_transactions": "1",
+        "ach_revenue": "200",
+        "ach_transactions": "1",
+        "post_payment_uncapped_revenue": "100",
+        "post_payment_capped_invoices": "1",
+        "post_payment_invoice_revenue": "250",
+        "post_payment_invoice_count": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "10.8",
+          "processing_cost": "0",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "7.4",
+          "dispute_cost": "0",
+          "invoicing_cost": "3.4"
+        }
+      ]
+    },
+    {
+      "id": "cross-border-surcharges-stay-card-capped",
+      "description": "Independent Billing and Tax Basic volumes leave the card gross caps on international and conversion surcharges intact.",
+      "periods": 1,
+      "inputs": {
+        "gross_revenue": "1000",
+        "transaction_count": "10",
+        "international_revenue": "1200",
+        "fx_conversion_revenue": "1400"
+      },
+      "expected": [
+        {
+          "monthly_cost": "57",
+          "processing_cost": "32",
+          "billing_cost": "0",
+          "international_fx_cost": "25",
+          "tax_cost": "0",
+          "ach_cost": "0",
+          "dispute_cost": "0",
+          "invoicing_cost": "0"
         }
       ]
     }

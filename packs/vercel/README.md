@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval vercel
 ```
 
-Monthly USD estimate for one Vercel Hobby or Pro team at the catalog rates. Pro applies its modeled $20 usage credit per deploying seat to overages only. Hobby reports whether usage exceeds its modeled limits and has no usage charges. Fast origin transfer, other product meters, regional premiums, add-ons, and taxes are excluded.
+Monthly USD estimate for one Vercel Hobby or Pro team at base rates. Pro has a $20 platform fee with one deploying seat and one shared $20 credit for eligible usage. Flat Rate CDN charges the tier active in the modeled billing cycle and flags usage above its capacity. Select on-demand CDN to bill raw transfer and requests. Hobby flags modeled usage above its allowances. Origin transfer, regional premiums, add-ons, and taxes are outside scope.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/vercel.json) · [3 executable fixtures](conformance.json) · `sha256:facb34074f05f4e6594fd157cca00e07bcf7fce47b897008a7a40f62d8ca5f97`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/vercel.json) · [10 executable fixtures](conformance.json) · `sha256:6075185301ff440f9061e3c3efbf9189c050886d66911ac585e1cf384cedd3ba`
 
 ## Pricing & Allowance Summary
 
@@ -24,13 +24,15 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `edge_requests` | Edge requests | `request` | `0` | 0 | — | Monthly metered requests reaching the edge network. |
-| `fast_data_transfer_gb` | Fast Data Transfer | `gb` | `0` | 0 | — | Monthly data transfer to end users in GB. |
+| `cdn_pricing_mode` | Pro CDN pricing | `one` | `0` | 0 | 1 | Select 0 to charge the active Flat Rate CDN tier fee. Select 1 for on-demand CDN from the first unit at base rates. |
+| `edge_requests` | CDN requests | `request` | `0` | 0 | — | Monthly requests metered by Vercel CDN. |
+| `fast_data_transfer_gb` | Fast Data Transfer | `gb` | `0` | 0 | — | Total monthly Fast Data Transfer in GB for metered HTTP requests and responses, including both transfer directions. |
+| `flat_rate_cdn_tier` | Active Flat Rate CDN tier | `one` | `0` | 0 | 3 | Select 0 for the included tier with 1 million requests and 1 TB, 1 for $20 with 10 million requests and 50 TB, 2 for $100 with 50 million requests and 50 TB, or 3 for $300 with 150 million requests and 50 TB. This pack uses 1,000 GB per TB. |
 | `fluid_active_cpu_hours` | Fluid active CPU | `cpu_hour` | `0` | 0 | — | Monthly active CPU hours used by Fluid compute functions. |
 | `fluid_memory_gb_hours` | Fluid provisioned memory | `gb_hour` | `0` | 0 | — | Monthly provisioned function memory in GB-hours. |
 | `function_invocations` | Function invocations | `request` | `0` | 0 | — | Monthly metered function invocations. |
 | `plan_tier` | Vercel plan | `one` | `1` | 0 | 1 | Select 0 for Hobby or 1 for Pro. |
-| `team_seats` | Pro deploying seats | `seat` | `1` | 0 | — | Number of seats charged monthly and earning modeled usage credit on Pro. |
+| `team_seats` | Pro deploying seats | `seat` | `1` | 0 | — | Total Pro deploying seats, including the first seat covered by the platform fee. Viewer seats are free. A Pro team has a $20 minimum platform fee and one shared $20 usage credit. |
 
 ### Published rates, allowances, and thresholds
 
@@ -38,44 +40,65 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
+| `exceeds_flat_rate_cdn_tier` | Exceeds active Flat Rate CDN tier capacity | `1 [one]`, `2 [one]`, `150000000 [request]`, `50000000 [request]`, `10000000 [request]`, `1000000 [request]`, `50000 [gb]`, `1000 [gb]` |
 | `exceeds_hobby_tier` | Exceeds Vercel Hobby usage limits | `100 [gb]`, `1000000 [request]`, `4 [cpu_hour]`, `360 [gb_hour]` |
-| `seat_cost` | Vercel Pro seat cost | `1 [one]`, `1 [seat]`, `20 [usd]` |
-| `usage_overage_cost` | Vercel usage overages after credit | `1 [one]`, `1000 [gb]`, `1 [gb]`, `0.15 [usd]`, `10000000 [request]`, `1000000 [request]`, `2 [usd]`, `4 [cpu_hour]`, `1 [cpu_hour]`, `0.128 [usd]`, `360 [gb_hour]`, `1 [gb_hour]`, `0.0106 [usd]`, `0.6 [usd]` |
+| `flat_rate_cdn_cost` | Vercel Flat Rate CDN tier fee | `1 [one]`, `2 [one]`, `300 [usd]`, `100 [usd]`, `20 [usd]` |
+| `is_pro` | Pro team selected | `1 [one]` |
+| `on_demand_cdn_cost` | Vercel on-demand CDN before shared credit | `1 [gb]`, `0.15 [usd]`, `1000000 [request]`, `2 [usd]` |
+| `seat_cost` | Vercel Pro platform and deploying seats | `1 [seat]`, `20 [usd]` |
+| `usage_overage_cost` | Vercel metered usage after shared credit | `1 [cpu_hour]`, `0.128 [usd]`, `1 [gb_hour]`, `0.0106 [usd]`, `1000000 [request]`, `0.6 [usd]`, `20 [usd]` |
+| `uses_on_demand_cdn` | Pro forecast uses on-demand CDN | `1 [one]` |
 
 ### Output ports
 
 | Port | Title | Unit | Type | Formula node |
 | --- | --- | --- | --- | --- |
+| `exceeds_flat_rate_cdn_tier` | Exceeds active Flat Rate CDN tier capacity | `one` | boolean | `exceeds_flat_rate_cdn_tier` |
 | `exceeds_hobby_tier` | Exceeds Vercel Hobby usage limits | `one` | boolean | `exceeds_hobby_tier` |
+| `flat_rate_cdn_cost` | Vercel Flat Rate CDN tier fee | `usd` | quantity | `flat_rate_cdn_cost` |
 | `monthly_cost` | Vercel monthly cost | `usd` | quantity | `monthly_cost` |
-| `seat_cost` | Vercel Pro seat cost | `usd` | quantity | `seat_cost` |
-| `usage_overage_cost` | Vercel usage overages after credit | `usd` | quantity | `usage_overage_cost` |
+| `seat_cost` | Vercel Pro platform and deploying seats | `usd` | quantity | `seat_cost` |
+| `usage_overage_cost` | Vercel metered usage after shared credit | `usd` | quantity | `usage_overage_cost` |
 
 ## Formulas
 
 | Node | Infix formula |
 | --- | --- |
+| `exceeds_flat_rate_cdn_tier` | `(ref(is_pro) AND input(cdn_pricing_mode) = 0 [one]) AND (input(edge_requests) > if(input(flat_rate_cdn_tier) = 0 [one], 1000000 [request], if(input(flat_rate_cdn_tier) = 1 [one], 10000000 [request], if(input(flat_rate_cdn_tier) = 2 [one], 50000000 [request], 150000000 [request]))) OR input(fast_data_transfer_gb) > if(input(flat_rate_cdn_tier) = 0 [one], 1000 [gb], 50000 [gb]))` |
 | `exceeds_hobby_tier` | `input(fast_data_transfer_gb) > 100 [gb] OR input(edge_requests) > 1000000 [request] OR input(fluid_active_cpu_hours) > 4 [cpu_hour] OR input(fluid_memory_gb_hours) > 360 [gb_hour] OR input(function_invocations) > 1000000 [request]` |
-| `monthly_cost` | `ref(seat_cost) + ref(usage_overage_cost)` |
-| `seat_cost` | `if(input(plan_tier) = 1 [one], input(team_seats) / 1 [seat] * 20 [usd], 0 [usd])` |
-| `usage_overage_cost` | `if(input(plan_tier) = 1 [one], max(0 [usd], max(0 [gb], input(fast_data_transfer_gb) - 1000 [gb]) / 1 [gb] * 0.15 [usd] + max(0 [request], input(edge_requests) - 10000000 [request]) / 1000000 [request] * 2 [usd] + max(0 [cpu_hour], input(fluid_active_cpu_hours) - 4 [cpu_hour]) / 1 [cpu_hour] * 0.128 [usd] + max(0 [gb_hour], input(fluid_memory_gb_hours) - 360 [gb_hour]) / 1 [gb_hour] * 0.0106 [usd] + max(0 [request], input(function_invocations) - 1000000 [request]) / 1000000 [request] * 0.6 [usd] - ref(seat_cost)), 0 [usd])` |
+| `flat_rate_cdn_cost` | `if(ref(is_pro) AND input(cdn_pricing_mode) = 0 [one], if(input(flat_rate_cdn_tier) = 0 [one], 0 [usd], if(input(flat_rate_cdn_tier) = 1 [one], 20 [usd], if(input(flat_rate_cdn_tier) = 2 [one], 100 [usd], 300 [usd]))), 0 [usd])` |
+| `is_pro` | `input(plan_tier) = 1 [one]` |
+| `monthly_cost` | `ref(seat_cost) + ref(flat_rate_cdn_cost) + ref(usage_overage_cost)` |
+| `on_demand_cdn_cost` | `if(ref(uses_on_demand_cdn), input(fast_data_transfer_gb) / 1 [gb] * 0.15 [usd] + input(edge_requests) / 1000000 [request] * 2 [usd], 0 [usd])` |
+| `seat_cost` | `if(ref(is_pro), max(1 [seat], input(team_seats)) / 1 [seat] * 20 [usd], 0 [usd])` |
+| `usage_overage_cost` | `if(ref(is_pro), max(0 [usd], ref(on_demand_cdn_cost) + input(fluid_active_cpu_hours) / 1 [cpu_hour] * 0.128 [usd] + input(fluid_memory_gb_hours) / 1 [gb_hour] * 0.0106 [usd] + input(function_invocations) / 1000000 [request] * 0.6 [usd] - 20 [usd]), 0 [usd])` |
+| `uses_on_demand_cdn` | `ref(is_pro) AND input(cdn_pricing_mode) = 1 [one]` |
 
 ## Conformance cases in the package
 
-- Two Pro seats cost $40 and cover up to $40 of modeled usage overages each month.
-- Once the credit is exhausted, only excess usage charges are added to the seat bill.
-- Hobby has no modeled charge and flags usage above its transfer, request, and function limits.
+- Two Pro deploying seats cost $40 and share one $20 usage credit. With 50 million invocations the total is $50.
+- Flat Rate CDN charges the active tier fee. Exceeding its requests or transfer capacity flags a possible change in a later cycle.
+- On-demand CDN bills all requests and transfer from the first unit. Hobby keeps its own usage allowances.
 
 ## Executable conformance fixtures
 
 | Case | Months | Description |
 | --- | ---: | --- |
-| `defaults` | 1 | One month at the published default inputs. |
-| `hobby-cliff` | 1 | One extra edge request flags the Hobby limits. |
-| `pro-credit` | 1 | One usage credit applies per billed Pro seat. |
+| `defaults` | 1 | One month at the default Pro assumptions. |
+| `pro-platform-minimum` | 1 | A Pro team pays the minimum platform fee with zero entered deploying seats. |
+| `hobby-cliff` | 2 | All modeled Hobby allowances are inclusive. The first excess CDN request raises the flag. |
+| `pro-credit` | 1 | Two deploying seats share a single $20 credit against $30 of invocations. |
+| `pro-fluid-meters` | 1 | CPU, memory, and invocations all start metering from the first unit on Pro. |
+| `on-demand-cdn` | 2 | On-demand CDN bills gross transfer and requests with the shared credit applied to their total. |
+| `flat-rate-request-boundaries` | 7 | Requests at the active tier limit fit. The next request flags capacity and leaves the selected tier fee in place. |
+| `flat-rate-transfer-boundaries` | 4 | Transfer alone can exceed the active tier limit. The current-cycle CDN charge stays at the selected tier fee. |
+| `flat-rate-top-tier-current-cycle` | 1 | One request above the highest Flat Rate tier flags the next cycle and retains the $300 CDN fee for this cycle. |
+| `flat-rate-selected-tier-without-usage` | 4 | Each active Flat Rate CDN tier charges its fixed price with zero usage. |
 
 ## Provider sources
 
 - <https://vercel.com/docs/plans/hobby>
 - <https://vercel.com/docs/plans/pro-plan>
 - <https://vercel.com/docs/functions/usage-and-pricing>
+- <https://vercel.com/docs/pricing/flat-rate-cdn>
+- <https://vercel.com/docs/manage-cdn-usage>

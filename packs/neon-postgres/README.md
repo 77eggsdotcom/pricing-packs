@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval neon-postgres
 ```
 
-Monthly USD estimate for one Neon Postgres project on Free or Launch. Launch meters compute, database and retained history storage, additional branches, and egress above its included transfer. Free flags excess compute, database storage, egress, and branches above the included branch count. Restore-window eligibility, other plans, and custom pricing are excluded.
+Monthly USD accrued-cost estimate for one Neon Postgres project on Free or Launch. Launch meters compute, retained history, database storage, additional branches, and egress over its allowance. Free checks monthly compute and egress alongside peak project storage and branch count. Restore-window eligibility, account-wide limits, other plans, and custom pricing are outside scope.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/neon-postgres.json) · [2 executable fixtures](conformance.json) · `sha256:6275040c0f1f875e5971099bb325f4cbbd1b42a447be6fc91b628e8113fd7fa6`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/neon-postgres.json) · [6 executable fixtures](conformance.json) · `sha256:1557939108e03b9c332454c31f8afcc23e2003cb03d9dd05ba7a2dc65a23172f`
 
 ## Pricing & Allowance Summary
 
@@ -25,11 +25,13 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
 | `cu_hours` | Compute unit hours | `cu_hour` | `0` | 0 | — | Monthly billed CU-hours summed across the project. |
-| `egress_gb` | Data transfer | `gb` | `0` | 0 | — | Monthly billed public network egress in GB. |
-| `extra_branches` | Additional branches | `branch` | `0` | 0 | — | Monthly billable branch equivalents beyond the included branch allowance. |
+| `egress_gb` | Data transfer | `gb` | `0` | 0 | — | Gross monthly metered public network egress before the project allowance, including all products sharing that allowance. |
+| `extra_branches` | Additional branches | `branch` | `0` | 0 | — | Monthly billable branch equivalents beyond the included allowance for Launch, prorated hourly. The Free eligibility flag also checks whether this legacy input is positive. |
+| `free_peak_storage_gb` | Free peak Postgres storage | `gb` | `0` | 0 | — | Peak Postgres storage for the Free project in GB. Its continuous project cap is 1 GB. |
 | `history_gb` | History storage | `gb_month` | `0` | 0 | — | Monthly retained change history in GB-month. |
+| `peak_concurrent_branches` | Free peak concurrent branches | `branch` | `0` | 0 | — | Peak concurrent branches in the Free project including the root. Free allows 10. |
 | `plan_tier` | Neon plan | `one` | `1` | 0 | 1 | Select 0 for Free or 1 for usage-based Launch. |
-| `storage_gb` | Database storage | `gb_month` | `0` | 0 | — | Monthly database storage in GB-month. |
+| `storage_gb` | Database storage | `gb_month` | `0` | 0 | — | Hour-weighted database storage in GB-month for Launch. The legacy meter also feeds the Free eligibility check. Use the Free peak input to check a temporary rise in storage. |
 
 ### Published rates, allowances, and thresholds
 
@@ -38,7 +40,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Formula node | Title | Values and units |
 | --- | --- | --- |
 | `compute_cost` | Neon compute cost | `1 [one]`, `1 [cu_hour]`, `0.106 [usd]` |
-| `exceeds_free_tier` | Exceeds Neon Free usage limits | `100 [cu_hour]`, `0.5 [gb_month]`, `5 [gb]` |
+| `exceeds_free_tier` | Exceeds Neon Free usage limits | `100 [cu_hour]`, `1 [gb_month]`, `1 [gb]`, `5 [gb]`, `10 [branch]` |
 | `monthly_cost` | Neon monthly cost | `1 [one]`, `1 [branch]`, `1.5 [usd]`, `500 [gb]`, `1 [gb]`, `0.09 [usd]` |
 | `storage_cost` | Neon database and history storage cost | `1 [one]`, `1 [gb_month]`, `0.35 [usd]`, `0.2 [usd]` |
 
@@ -56,23 +58,29 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Node | Infix formula |
 | --- | --- |
 | `compute_cost` | `if(input(plan_tier) = 1 [one], input(cu_hours) / 1 [cu_hour] * 0.106 [usd], 0 [usd])` |
-| `exceeds_free_tier` | `input(cu_hours) > 100 [cu_hour] OR input(storage_gb) > 0.5 [gb_month] OR input(egress_gb) > 5 [gb] OR input(extra_branches) > 0 [branch]` |
+| `exceeds_free_tier` | `input(cu_hours) > 100 [cu_hour] OR input(storage_gb) > 1 [gb_month] OR input(free_peak_storage_gb) > 1 [gb] OR input(egress_gb) > 5 [gb] OR input(extra_branches) > 0 [branch] OR input(peak_concurrent_branches) > 10 [branch]` |
 | `monthly_cost` | `ref(compute_cost) + ref(storage_cost) + if(input(plan_tier) = 1 [one], input(extra_branches) / 1 [branch] * 1.5 [usd], 0 [usd]) + if(input(plan_tier) = 1 [one], max(0 [gb], input(egress_gb) - 500 [gb]) / 1 [gb] * 0.09 [usd], 0 [usd])` |
 | `storage_cost` | `if(input(plan_tier) = 1 [one], input(storage_gb) / 1 [gb_month] * 0.35 [usd] + input(history_gb) / 1 [gb_month] * 0.2 [usd], 0 [usd])` |
 
 ## Conformance cases in the package
 
-- Launch has no modeled charge at zero usage.
+- Launch accrues zero cost at zero usage and has no monthly minimum.
 - The first 500 GB of Launch egress is included. Each additional GB costs $0.09.
-- Free reports an exceeded quota above 100 CU-hours, 0.5 GB of storage, 5 GB of egress, or with extra branches.
+- Free caps a project at 100 CU-hours, 1 GB of Postgres storage, 5 GB of monthly egress, and 10 concurrent branches.
 
 ## Executable conformance fixtures
 
 | Case | Months | Description |
 | --- | ---: | --- |
-| `defaults` | 1 | One month at the published default inputs. |
-| `first-launch-egress-overage` | 1 | Launch egress starts billing after 500 GB. |
+| `defaults` | 1 | A Launch project incurs zero cost at zero usage. |
+| `first-launch-egress-overage` | 1 | Launch combines compute, database and history, extra branches, and one GB of excess egress. |
+| `launch-egress-boundary` | 2 | Launch starts billing after 500 GB of gross public egress. |
+| `free-peak-storage` | 2 | Free permits 1 GB at peak and flags 1.01 GB even with a lower monthly average. |
+| `free-peak-branches` | 2 | Free permits 10 concurrent branches including the root and flags 11. |
+| `free-legacy-allowances` | 3 | Legacy storage and extra branches still feed the Free flag, along with the monthly allowances. |
 
 ## Provider sources
 
 - <https://neon.com/pricing>
+- <https://neon.com/docs/introduction/plans>
+- <https://neon.com/blog/neon-free-plan-1-gb-per-project>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { canonicalJson } from './json.mjs';
-import { compare, parseDecimal, zero } from './decimal.mjs';
+import { compare, formatDecimal, parseDecimal, zero } from './decimal.mjs';
 
 export const localId = /^[a-z][a-z0-9_.-]{0,95}$/;
 export const slugPattern = /^[a-z0-9][a-z0-9-]{0,95}$/;
@@ -195,9 +195,44 @@ function validateGraph(fragment, path) {
   for (const id of Object.keys(nodes)) verifyNode(id);
 }
 
-export function inputBounds(contract, number, path) {
+export function integerSelectorIds({ inputs, nodes }) {
+  const unsignedInteger = /^(0|[1-9]\d*)$/;
+  const candidates = new Map();
+  for (const [id, input] of Object.entries(inputs)) {
+    if (input.unit === 'one' && input.minimum === '0' && input.maximum && unsignedInteger.test(input.maximum)) {
+      candidates.set(id, { maximum: BigInt(input.maximum), choices: new Set() });
+    }
+  }
+  if (candidates.size === 0) return new Set();
+
+  function inspect(expression) {
+    if (expression === null || typeof expression !== 'object') return;
+    if (expression.op === 'eq') {
+      const [input, literal] = expression.left.op === 'input'
+        ? [expression.left, expression.right]
+        : [expression.right, expression.left];
+      const candidate = input.op === 'input' && candidates.get(input.input_id);
+      if (candidate && literal.op === 'literal' && literal.unit === 'one' && unsignedInteger.test(literal.value)) {
+        if (BigInt(literal.value) <= candidate.maximum) candidate.choices.add(literal.value);
+        return;
+      }
+    }
+    if (expression.op === 'input') candidates.delete(expression.input_id);
+    for (const child of Object.values(expression)) inspect(child);
+  }
+
+  for (const node of Object.values(nodes)) inspect(node.expression);
+  // An equality chain may use its else branch for the final choice.
+  return new Set([...candidates]
+    .filter(([, { maximum, choices }]) => choices.size > 0 && BigInt(choices.size) >= maximum)
+    .map(([id]) => id));
+}
+
+export function inputBounds(contract, number, path, integerSelector = false) {
   if (contract.minimum !== undefined) assert(compare(number, parseDecimal(contract.minimum, path + '.minimum')) >= 0, path + ' is below minimum ' + contract.minimum);
   if (contract.maximum !== undefined) assert(compare(number, parseDecimal(contract.maximum, path + '.maximum')) <= 0, path + ' is above maximum ' + contract.maximum);
+  if (integerSelector) assert(number.scale <= 0,
+    `${path} must be a whole-number selector from ${contract.minimum} to ${contract.maximum}. Received ${formatDecimal(number)}.`);
 }
 
 export function validateSharedInput(input, field) {
@@ -294,5 +329,10 @@ export function validatePack(pack, path = 'pack') {
   for (const [port, id] of Object.entries(fragment.output_ports)) member(fragment.nodes, id, fragmentPath + '.output_ports.' + port);
   assert(fragment.nodes[fragment.output_ports.monthly_cost].value_type === 'quantity', fragmentPath + '.output_ports.monthly_cost must be a quantity');
   validateGraph(fragment, fragmentPath);
+  for (const id of integerSelectorIds(fragment)) {
+    const input = fragment.inputs[id];
+    const field = fragmentPath + '.inputs.' + id + '.default.value';
+    if (input.default !== null) inputBounds(input, parseDecimal(input.default.value, field), field, true);
+  }
   return pack;
 }

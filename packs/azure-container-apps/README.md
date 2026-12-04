@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval azure-container-apps
 ```
 
-Monthly USD rates for Azure Container Apps Consumption workloads in East US, including idle minimum replicas. Model subscription-wide usage to apply one free grant of 180,000 vCPU-seconds and 360,000 GiB-seconds to active usage first, then idle usage, plus 2 million included HTTP requests. Dedicated, GPU, networking, and ancillary services are outside this estimate.
+Monthly USD estimate for Azure Container Apps using East US retail rates. Model subscription-wide Consumption usage with the monthly compute and request grants. The estimate applies compute grants to active usage first, then idle usage. Dedicated plan management, private endpoints, and planned maintenance each accrue separate environment hours. The Dedicated GPU price uses the same retail rate as West US 3, where Microsoft lists Dedicated A100 profiles. Dedicated GPU usage covers the node. Serverless GPU usage adds to active Consumption compute. Other networking and ancillary costs are separate.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/azure-container-apps.json) · [2 executable fixtures](conformance.json) · `sha256:8324c2b0f7527142edb2249633ab1bc0127fd65a5e1b27f5ad1fcd18536f0585`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/azure-container-apps.json) · [12 executable fixtures](conformance.json) · `sha256:cf746971c86f92cf15ee068fab39fc7d6e7a6fb9ac699ea0059f89061cf4b545`
 
 ## Pricing & Allowance Summary
 
@@ -24,10 +24,18 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
+| `dedicated_environment_hours` | Dedicated Plan Management | `hour` | `0` | 0 | — | Sum of monthly environment hours for the Dedicated plan management charge. Count each Dedicated environment once, and report its private endpoint and planned maintenance hours separately. |
+| `dedicated_gib_hours` | Dedicated Memory Usage | `gib_hour` | `0` | 0 | — | Monthly memory allocation in GiB multiplied by running hours across Dedicated CPU profile instances. Dedicated GPU profiles use the Dedicated GPU Usage meter for the node. |
+| `dedicated_gpu_hours` | Dedicated GPU Usage | `gpu_hour` | `0` | 0 | — | Monthly billable GPU-hours across Dedicated GPU profile instances. This meter covers the node, including its CPU and memory. |
+| `dedicated_vcpu_hours` | Dedicated vCPU Usage | `vcpu_hour` | `0` | 0 | — | Monthly vCPU allocation multiplied by running hours across Dedicated CPU profile instances. Dedicated GPU profiles use the Dedicated GPU Usage meter for the node. |
 | `gib_seconds` | Active GiB-seconds | `gib_second` | `0` | 0 | — | Monthly billable active memory allocation in GiB multiplied by active seconds across Consumption replicas. |
 | `idle_gib_seconds` | Idle GiB-seconds | `gib_second` | `0` | 0 | — | Monthly billable idle memory allocation in GiB multiplied by idle seconds across minimum Consumption replicas. |
 | `idle_vcpu_seconds` | Idle vCPU-seconds | `vcpu_second` | `0` | 0 | — | Monthly billable idle vCPU allocation multiplied by idle seconds across minimum Consumption replicas. |
-| `monthly_requests` | Monthly HTTP requests | `request` | `0` | 0 | — | Monthly Container Apps HTTP requests included in request metering. |
+| `monthly_requests` | Monthly billable requests | `request` | `0` | 0 | — | Monthly metered external HTTP requests plus billable TCP connections for TCP-enabled apps before the free grant. Exclude health probes, requests from inside the same Container Apps environment, and jobs. |
+| `planned_maintenance_hours` | Planned maintenance hours | `hour` | `0` | 0 | — | Sum of monthly hours billed for enabled planned maintenance. These hours are separate from Dedicated plan management and private endpoints, including on Consumption. |
+| `private_endpoint_hours` | Private endpoint hours | `hour` | `0` | 0 | — | Sum of monthly hours billed for enabled private endpoints. These hours are separate from Dedicated plan management and planned maintenance, including on Consumption. |
+| `serverless_a100_gpu_seconds` | Standard NC A100 v4 GPU Usage | `gpu_second` | `0` | 0 | — | Monthly allocated A100 GPU-seconds across active Consumption replicas. Include their billable vCPU-seconds and GiB-seconds in active Consumption usage. |
+| `serverless_t4_gpu_seconds` | Standard NC T4 v3 GPU Usage | `gpu_second` | `0` | 0 | — | Monthly allocated T4 GPU-seconds across active Consumption replicas. Include their billable vCPU-seconds and GiB-seconds in active Consumption usage. |
 | `vcpu_seconds` | Active vCPU-seconds | `vcpu_second` | `0` | 0 | — | Monthly billable active vCPU allocation multiplied by active seconds across Consumption replicas. |
 
 ### Published rates, allowances, and thresholds
@@ -36,14 +44,18 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
-| `active_cost` | Azure active compute and HTTP request cost | `180000 [vcpu_second]`, `1 [vcpu_second]`, `0.000024 [usd]`, `360000 [gib_second]`, `1 [gib_second]`, `0.000003 [usd]`, `2000000 [request]`, `1000000 [request]`, `0.4 [usd]` |
+| `active_cost` | Azure active compute and request cost | `180000 [vcpu_second]`, `1 [vcpu_second]`, `0.000024 [usd]`, `360000 [gib_second]`, `1 [gib_second]`, `0.000003 [usd]`, `2000000 [request]`, `1000000 [request]`, `0.4 [usd]` |
+| `dedicated_cost` | Azure environment management and Dedicated CPU and memory cost | `1 [hour]`, `0.1 [usd]`, `1 [vcpu_hour]`, `0.057077 [usd]`, `1 [gib_hour]`, `0.004978 [usd]` |
+| `gpu_cost` | Azure Dedicated and serverless GPU cost | `1 [gpu_hour]`, `4.4076 [usd]`, `1 [gpu_second]`, `0.000073 [usd]`, `0.000529 [usd]` |
 | `idle_cost` | Azure minimum-replica idle cost | `180000 [vcpu_second]`, `1 [vcpu_second]`, `0.000003 [usd]`, `360000 [gib_second]`, `1 [gib_second]` |
 
 ### Output ports
 
 | Port | Title | Unit | Type | Formula node |
 | --- | --- | --- | --- | --- |
-| `active_cost` | Azure active compute and HTTP request cost | `usd` | quantity | `active_cost` |
+| `active_cost` | Azure active compute and request cost | `usd` | quantity | `active_cost` |
+| `dedicated_cost` | Azure environment management and Dedicated CPU and memory cost | `usd` | quantity | `dedicated_cost` |
+| `gpu_cost` | Azure Dedicated and serverless GPU cost | `usd` | quantity | `gpu_cost` |
 | `idle_cost` | Azure minimum-replica idle cost | `usd` | quantity | `idle_cost` |
 | `monthly_cost` | Azure Container Apps monthly cost | `usd` | quantity | `monthly_cost` |
 
@@ -52,14 +64,19 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Node | Infix formula |
 | --- | --- |
 | `active_cost` | `max(0 [vcpu_second], input(vcpu_seconds) - 180000 [vcpu_second]) / 1 [vcpu_second] * 0.000024 [usd] + max(0 [gib_second], input(gib_seconds) - 360000 [gib_second]) / 1 [gib_second] * 0.000003 [usd] + max(0 [request], input(monthly_requests) - 2000000 [request]) / 1000000 [request] * 0.4 [usd]` |
+| `dedicated_cost` | `(input(dedicated_environment_hours) + input(private_endpoint_hours) + input(planned_maintenance_hours)) / 1 [hour] * 0.1 [usd] + input(dedicated_vcpu_hours) / 1 [vcpu_hour] * 0.057077 [usd] + input(dedicated_gib_hours) / 1 [gib_hour] * 0.004978 [usd]` |
+| `gpu_cost` | `input(dedicated_gpu_hours) / 1 [gpu_hour] * 4.4076 [usd] + input(serverless_t4_gpu_seconds) / 1 [gpu_second] * 0.000073 [usd] + input(serverless_a100_gpu_seconds) / 1 [gpu_second] * 0.000529 [usd]` |
 | `idle_cost` | `max(0 [vcpu_second], input(idle_vcpu_seconds) - max(0 [vcpu_second], 180000 [vcpu_second] - input(vcpu_seconds))) / 1 [vcpu_second] * 0.000003 [usd] + max(0 [gib_second], input(idle_gib_seconds) - max(0 [gib_second], 360000 [gib_second] - input(gib_seconds))) / 1 [gib_second] * 0.000003 [usd]` |
-| `monthly_cost` | `ref(active_cost) + ref(idle_cost)` |
+| `monthly_cost` | `ref(active_cost) + ref(idle_cost) + ref(dedicated_cost) + ref(gpu_cost)` |
 
 ## Conformance cases in the package
 
 - All three meters are free at their monthly grant boundaries.
-- Only usage beyond each grant is charged, and active compute and HTTP requests are prorated.
-- Idle minimum replicas use the grant remaining after active compute, then incur reduced CPU and memory rates.
+- Only usage beyond each grant is charged. Active compute and requests, including billable TCP connections, are prorated.
+- In this estimate, idle minimum replicas use the grant remaining after active compute. Both idle meters charge their retail rate above the remaining grant.
+- Dedicated general-purpose and memory-optimized profile costs use management hours plus allocated vCPU-hours and GiB-hours.
+- Dedicated GPU profiles use the Dedicated GPU meter and management hours. Serverless GPU usage adds a second-based GPU charge to active compute.
+- Dedicated management, private endpoints, and planned maintenance are charged separately.
 
 ## Executable conformance fixtures
 
@@ -67,9 +84,23 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
 | `one-unit-over-grants` | 1 | A single unit above each grant is prorated. |
+| `at-consumption-grants` | 1 | Exact monthly active CPU, memory, and request grants incur no charges. |
+| `idle-at-and-above-remaining-grants` | 2 | Idle compute uses only the grant remaining after active usage. The next second of each meter incurs the idle rate. |
+| `dedicated-d4-730-hours` | 1 | One D4 node allocates 4 vCPUs and 16 GiB for 730 hours in a Dedicated environment. |
+| `dedicated-e4-730-hours` | 1 | One E4 node allocates 4 vCPUs and 32 GiB for 730 hours in a Dedicated environment. |
+| `dedicated-gpu-730-hours` | 1 | One NC24-A100 node in West US 3 uses 730 GPU hours and 730 management hours at the public retail rates. The GPU meter covers the node. |
+| `serverless-t4-gpu-seconds` | 2 | The GPU charge starts at the first allocated T4 GPU-second. Associated CPU and memory use stay within the monthly grants. |
+| `serverless-a100-and-active-compute` | 1 | The A100 GPU charge for one hour adds to billable active vCPU and memory usage above the Consumption grants. |
+| `environment-management-feature-hours` | 3 | Dedicated management alone costs 73 USD for 730 hours. Adding a private endpoint and planned maintenance for the same 730 hours adds 146 USD. The two premium features also incur charges on Consumption. |
+| `tcp-connection-above-request-grant` | 2 | With two million metered HTTP requests, one additional billable TCP connection incurs the request rate. |
+| `idle-billing-after-active-grants-exhausted` | 1 | One idle GiB-second and vCPU-second are fully billable when active usage exhausts both compute grants. |
 
 ## Provider sources
 
 - <https://azure.microsoft.com/en-us/pricing/details/container-apps/>
 - <https://learn.microsoft.com/en-us/azure/container-apps/billing>
 - <https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices>
+- <https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&%24filter=serviceName%20eq%20%27Azure%20Container%20Apps%27%20and%20armRegionName%20eq%20%27eastus%27%20and%20priceType%20eq%20%27Consumption%27>
+- <https://learn.microsoft.com/en-us/azure/container-apps/workload-profiles-overview>
+- <https://learn.microsoft.com/en-us/azure/container-apps/planned-maintenance>
+- <https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&%24filter=serviceName%20eq%20%27Azure%20Container%20Apps%27%20and%20armRegionName%20eq%20%27westus3%27%20and%20priceType%20eq%20%27Consumption%27>

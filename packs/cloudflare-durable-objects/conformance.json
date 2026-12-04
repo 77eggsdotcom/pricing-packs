@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/cloudflare-durable-objects",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -13,7 +13,9 @@
           "monthly_cost": "0",
           "compute_cost": "0",
           "storage_cost": "0",
-          "exceeds_free_tier": false
+          "exceeds_free_tier": false,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "0"
         }
       ]
     },
@@ -33,7 +35,465 @@
           "monthly_cost": "13.751",
           "compute_cost": "12.65",
           "storage_cost": "1.101",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": true,
+          "effective_requests": "1000001",
+          "effective_duration_gb_s": "400000.01"
+        }
+      ]
+    },
+    {
+      "id": "paid-included-boundaries",
+      "description": "Paid charges zero at the included allowances. The SQLite activity exceeds what is possible within the Free daily caps.",
+      "periods": 1,
+      "inputs": {
+        "do_requests": "1000000",
+        "do_duration_gb_s": "400000",
+        "do_rows_read": "25000000000",
+        "do_rows_written": "50000000",
+        "do_storage_gb": "5"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "1000000",
+          "effective_duration_gb_s": "400000"
+        }
+      ]
+    },
+    {
+      "id": "websocket-ratio-and-request-cliffs",
+      "description": "The model adds exact WebSocket request equivalents before rounding Paid overages to whole-million blocks.",
+      "periods": 4,
+      "inputs": {
+        "do_requests": [
+          "999999",
+          "999999",
+          "1999999",
+          "1999999"
+        ],
+        "websocket_incoming_messages": [
+          "20",
+          "21",
+          "20",
+          "21"
+        ]
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "effective_requests": "1000000",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0.15",
+          "storage_cost": "0",
+          "monthly_cost": "0.15",
+          "exceeds_free_tier": false,
+          "effective_requests": "1000000.05",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0.15",
+          "storage_cost": "0",
+          "monthly_cost": "0.15",
+          "exceeds_free_tier": false,
+          "effective_requests": "2000000",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0.3",
+          "storage_cost": "0",
+          "monthly_cost": "0.3",
+          "exceeds_free_tier": false,
+          "effective_requests": "2000000.05",
+          "effective_duration_gb_s": "0"
+        }
+      ]
+    },
+    {
+      "id": "wall-clock-paid-blocks",
+      "description": "Wall-clock seconds convert at 0.128 GB-seconds per second before testing the included quota and overage block boundary.",
+      "periods": 4,
+      "inputs": {
+        "active_wall_clock_seconds": [
+          "3125000",
+          "3125001",
+          "10937500",
+          "10937501"
+        ]
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "400000"
+        },
+        {
+          "compute_cost": "12.5",
+          "storage_cost": "0",
+          "monthly_cost": "12.5",
+          "exceeds_free_tier": false,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "400000.128"
+        },
+        {
+          "compute_cost": "12.5",
+          "storage_cost": "0",
+          "monthly_cost": "12.5",
+          "exceeds_free_tier": true,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "1400000"
+        },
+        {
+          "compute_cost": "25",
+          "storage_cost": "0",
+          "monthly_cost": "25",
+          "exceeds_free_tier": true,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "1400000.128"
+        }
+      ]
+    },
+    {
+      "id": "free-sqlite-daily-boundaries-and-cliffs",
+      "description": "Free accepts exact daily row quotas and flags one extra read or write independently.",
+      "periods": 3,
+      "inputs": {
+        "workers_paid_plan": "0",
+        "peak_daily_requests": "100000",
+        "peak_daily_duration_gb_s": "13000",
+        "do_storage_gb": "5",
+        "peak_daily_rows_read": [
+          "5000000",
+          "5000001",
+          "5000000"
+        ],
+        "peak_daily_rows_written": [
+          "100000",
+          "100000",
+          "100001"
+        ]
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "0"
+        }
+      ]
+    },
+    {
+      "id": "free-legacy-limit-cliffs",
+      "description": "Independent request, duration, and stored-data overages still flag the Free limit at zero charge.",
+      "periods": 3,
+      "inputs": {
+        "workers_paid_plan": "0",
+        "peak_daily_requests": [
+          "100001",
+          "100000",
+          "100000"
+        ],
+        "peak_daily_duration_gb_s": [
+          "13000",
+          "13001",
+          "13000"
+        ],
+        "do_storage_gb": [
+          "5",
+          "5",
+          "5.01"
+        ]
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "0"
+        }
+      ]
+    },
+    {
+      "id": "published-compute-example-three",
+      "description": "Cloudflare example 3 yields 33,177,600 GB-seconds, $412.50 for duration, and $1.80 for requests before the Workers subscription.",
+      "periods": 1,
+      "inputs": {
+        "do_requests": "100",
+        "websocket_incoming_messages": "259200000",
+        "active_wall_clock_seconds": "259200000"
+      },
+      "expected": [
+        {
+          "compute_cost": "414.3",
+          "storage_cost": "0",
+          "monthly_cost": "414.3",
+          "exceeds_free_tier": true,
+          "effective_requests": "12960100",
+          "effective_duration_gb_s": "33177600"
+        }
+      ]
+    },
+    {
+      "id": "websocket-fractional-meter-and-allowance",
+      "description": "One, 19, 20, and 21 messages contribute exact fractions. With 999,999.95 requests already metered, the first extra message fits and the second starts a block.",
+      "periods": 6,
+      "inputs": {
+        "do_requests": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "999999.95",
+          "999999.95"
+        ],
+        "websocket_incoming_messages": [
+          "1",
+          "19",
+          "20",
+          "21",
+          "1",
+          "2"
+        ]
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "effective_requests": "0.05",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "effective_requests": "0.95",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "effective_requests": "1",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "effective_requests": "1.05",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "effective_requests": "1000000",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0.15",
+          "storage_cost": "0",
+          "monthly_cost": "0.15",
+          "exceeds_free_tier": false,
+          "effective_requests": "1000000.05",
+          "effective_duration_gb_s": "0"
+        }
+      ]
+    },
+    {
+      "id": "paid-sqlite-fractional-overages",
+      "description": "Half a million excess reads, half a million excess writes, and half an excess GB-month cost $0.6005.",
+      "periods": 1,
+      "inputs": {
+        "do_rows_read": "25000500000",
+        "do_rows_written": "50500000",
+        "do_storage_gb": "5.5"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "storage_cost": "0.6005",
+          "monthly_cost": "0.6005",
+          "exceeds_free_tier": true,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "0"
+        }
+      ]
+    },
+    {
+      "id": "free-storage-peak-boundaries-and-cliffs",
+      "description": "Peak account storage and peak per-object storage independently flag one byte above the Free limits even when billed GB-months are below five.",
+      "periods": 3,
+      "inputs": {
+        "workers_paid_plan": "0",
+        "do_storage_gb": "3",
+        "peak_account_storage_gb": [
+          "5",
+          "5.000000001",
+          "5"
+        ],
+        "peak_single_object_storage_gb": [
+          "1",
+          "1",
+          "1.000000001"
+        ]
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "0"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "0",
+          "effective_duration_gb_s": "0"
+        }
+      ]
+    },
+    {
+      "id": "free-impossible-monthly-totals",
+      "description": "Each usage meter can independently prove a daily Free-limit breach once its monthly total exceeds 31 times the daily cap.",
+      "periods": 5,
+      "inputs": {
+        "workers_paid_plan": "0",
+        "do_requests": "3100000",
+        "do_duration_gb_s": "403000",
+        "websocket_incoming_messages": [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "active_wall_clock_seconds": [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        "do_rows_read": [
+          "155000000",
+          "155000000",
+          "155000000",
+          "155000001",
+          "155000000"
+        ],
+        "do_rows_written": [
+          "3100000",
+          "3100000",
+          "3100000",
+          "3100000",
+          "3100001"
+        ]
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "effective_requests": "3100000",
+          "effective_duration_gb_s": "403000"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "3100000.05",
+          "effective_duration_gb_s": "403000"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "3100000",
+          "effective_duration_gb_s": "403000.128"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "3100000",
+          "effective_duration_gb_s": "403000"
+        },
+        {
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "effective_requests": "3100000",
+          "effective_duration_gb_s": "403000"
         }
       ]
     }

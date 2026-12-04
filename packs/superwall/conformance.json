@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/superwall",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Indie with zero attributed revenue costs zero.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "base_cost": "0",
+          "revenue_share_cost": "0",
+          "exceeds_indie_free_cap": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "indie-at-10k-free-cap",
+      "description": "Indie is free at exactly 10,000 USD of attributed revenue.",
+      "periods": 1,
+      "inputs": {
+        "monthly_attributed_revenue": "10000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "revenue_share_cost": "0",
+          "exceeds_indie_free_cap": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "indie-over-10k-cliff",
+      "description": "One dollar above the Indie cap activates the 1% charge on total attributed revenue.",
+      "periods": 1,
+      "inputs": {
+        "monthly_attributed_revenue": "10001"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "revenue_share_cost": "100.01",
+          "exceeds_indie_free_cap": true,
+          "monthly_cost": "100.01"
+        }
+      ]
+    },
+    {
+      "id": "startup-plan",
+      "description": "Startup charges its fixed plan fee and shares attributed revenue both below and above the Indie cap.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "1",
+        "monthly_attributed_revenue": [
+          "0",
+          "5000",
+          "10001"
+        ]
+      },
+      "expected": [
+        {
+          "base_cost": "49",
+          "revenue_share_cost": "0",
+          "exceeds_indie_free_cap": false,
+          "monthly_cost": "49"
+        },
+        {
+          "base_cost": "49",
+          "revenue_share_cost": "50",
+          "exceeds_indie_free_cap": false,
+          "monthly_cost": "99"
+        },
+        {
+          "base_cost": "49",
+          "revenue_share_cost": "100.01",
+          "exceeds_indie_free_cap": true,
+          "monthly_cost": "149.01"
+        }
+      ]
+    },
+    {
+      "id": "scale-plan",
+      "description": "Scale charges its fixed plan fee plus 1% of all attributed revenue.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "2",
+        "monthly_attributed_revenue": [
+          "0",
+          "10000",
+          "10001"
+        ]
+      },
+      "expected": [
+        {
+          "base_cost": "199",
+          "revenue_share_cost": "0",
+          "exceeds_indie_free_cap": false,
+          "monthly_cost": "199"
+        },
+        {
+          "base_cost": "199",
+          "revenue_share_cost": "100",
+          "exceeds_indie_free_cap": false,
+          "monthly_cost": "299"
+        },
+        {
+          "base_cost": "199",
+          "revenue_share_cost": "100.01",
+          "exceeds_indie_free_cap": true,
+          "monthly_cost": "299.01"
+        }
+      ]
+    }
+  ]
+}

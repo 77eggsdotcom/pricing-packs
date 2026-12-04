@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/modal-gpu",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
-      "description": "One month at the published default inputs.",
+      "description": "The included compute credit does not generate a negative charge.",
       "periods": 1,
       "inputs": {},
       "expected": [
@@ -19,7 +19,7 @@
     },
     {
       "id": "floor-after-credit",
-      "description": "Starter credit floors a positive gross GPU charge at zero.",
+      "description": "The Starter credit covers 1,000 L4 seconds at $0.206 gross.",
       "periods": 1,
       "inputs": {
         "gpu_seconds": "1000"
@@ -27,29 +27,131 @@
       "expected": [
         {
           "monthly_cost": "0",
-          "gpu_cost": "0.222",
+          "gpu_cost": "0.206",
           "compute_cost": "0",
-          "gross_cost": "0.222"
+          "gross_cost": "0.206"
+        }
+      ]
+    },
+    {
+      "id": "gpu-hour-by-tier",
+      "description": "Each of the six modeled GPU presets uses its own published rate.",
+      "periods": 6,
+      "inputs": {
+        "gpu_seconds": "3600",
+        "free_monthly_credit": "0",
+        "gpu_tier": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.54",
+          "gpu_cost": "0.54",
+          "compute_cost": "0",
+          "gross_cost": "0.54"
+        },
+        {
+          "monthly_cost": "0.7416",
+          "gpu_cost": "0.7416",
+          "compute_cost": "0",
+          "gross_cost": "0.7416"
+        },
+        {
+          "monthly_cost": "0.99",
+          "gpu_cost": "0.99",
+          "compute_cost": "0",
+          "gross_cost": "0.99"
+        },
+        {
+          "monthly_cost": "2.6892",
+          "gpu_cost": "2.6892",
+          "compute_cost": "0",
+          "gross_cost": "2.6892"
+        },
+        {
+          "monthly_cost": "4.2912",
+          "gpu_cost": "4.2912",
+          "compute_cost": "0",
+          "gross_cost": "4.2912"
+        },
+        {
+          "monthly_cost": "7.4916",
+          "gpu_cost": "7.4916",
+          "compute_cost": "0",
+          "gross_cost": "7.4916"
+        }
+      ]
+    },
+    {
+      "id": "vcpu-unit-and-sandbox",
+      "description": "Two vCPUs for one hour correspond to one physical-core hour in both rate modes.",
+      "periods": 2,
+      "inputs": {
+        "cpu_core_seconds": "7200",
+        "free_monthly_credit": "0",
+        "use_sandbox_rates": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.04716",
+          "gpu_cost": "0",
+          "compute_cost": "0.04716",
+          "gross_cost": "0.04716"
+        },
+        {
+          "monthly_cost": "0.141912",
+          "gpu_cost": "0",
+          "compute_cost": "0.141912",
+          "gross_cost": "0.141912"
+        }
+      ]
+    },
+    {
+      "id": "sandbox-memory-and-gpu",
+      "description": "The Sandbox memory rate changes while the A10 GPU rate holds.",
+      "periods": 1,
+      "inputs": {
+        "memory_gib_seconds": "3600",
+        "gpu_tier": "2",
+        "gpu_seconds": "3600",
+        "free_monthly_credit": "0",
+        "use_sandbox_rates": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.014012",
+          "gpu_cost": "0.99",
+          "compute_cost": "0.024012",
+          "gross_cost": "1.014012"
         }
       ]
     },
     {
       "id": "regional-h100",
-      "description": "The regional multiplier applies before the monthly credit.",
+      "description": "The Broad region factor applies to every compute meter before the Starter credit.",
       "periods": 1,
       "inputs": {
         "gpu_tier": "4",
         "gpu_seconds": "36000",
         "cpu_core_seconds": "72000",
         "memory_gib_seconds": "144000",
-        "region_multiplier": "1.1"
+        "region_multiplier": "1.15"
       },
       "expected": [
         {
-          "monthly_cost": "14.830368",
-          "gpu_cost": "43.4412",
-          "compute_cost": "1.389168",
-          "gross_cost": "44.830368"
+          "monthly_cost": "20.258772",
+          "gpu_cost": "49.3488",
+          "compute_cost": "0.909972",
+          "gross_cost": "50.258772"
         }
       ]
     }

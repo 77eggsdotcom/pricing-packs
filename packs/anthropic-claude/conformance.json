@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/anthropic-claude",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
-      "description": "One month at the published default inputs.",
+      "description": "Default no-usage estimate reports zero for all token meters.",
       "periods": 1,
       "inputs": {},
       "expected": [
@@ -13,13 +13,52 @@
           "monthly_cost": "0",
           "input_cost": "0",
           "cache_cost": "0",
-          "output_cost": "0"
+          "output_cost": "0",
+          "us_inference_ineligible": false
+        }
+      ]
+    },
+    {
+      "id": "named-models",
+      "description": "One million ordinary input, cache hits, and output tokens test the separate preset rates.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": [
+          "0",
+          "1",
+          "2"
+        ],
+        "input_tokens": "1000000",
+        "cache_read_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.61",
+          "input_cost": "0.1",
+          "cache_cost": "0.01",
+          "output_cost": "0.5",
+          "us_inference_ineligible": false
+        },
+        {
+          "monthly_cost": "12.1",
+          "input_cost": "2",
+          "cache_cost": "0.1",
+          "output_cost": "10",
+          "us_inference_ineligible": false
+        },
+        {
+          "monthly_cost": "24.2",
+          "input_cost": "4",
+          "cache_cost": "0.2",
+          "output_cost": "20",
+          "us_inference_ineligible": false
         }
       ]
     },
     {
       "id": "batch-us-cache",
-      "description": "Batch and US inference apply to the cache and token charges.",
+      "description": "Eligible Batch and US-only processing apply to all Sonnet 5.5 token categories.",
       "periods": 1,
       "inputs": {
         "input_tokens": "1000000",
@@ -31,10 +70,185 @@
       },
       "expected": [
         {
-          "monthly_cost": "2.97",
-          "input_cost": "1.65",
-          "cache_cost": "0.495",
-          "output_cost": "0.825"
+          "monthly_cost": "1.9525",
+          "input_cost": "1.1",
+          "cache_cost": "0.3025",
+          "output_cost": "0.55",
+          "us_inference_ineligible": false
+        }
+      ]
+    },
+    {
+      "id": "haiku-prompt-boundary",
+      "description": "Haiku charges the higher tariff across the full 100,001-token request, including cache and output.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "0",
+        "input_tokens": [
+          "80000",
+          "0"
+        ],
+        "cache_write_tokens": [
+          "10000",
+          "0"
+        ],
+        "cache_read_tokens": [
+          "10000",
+          "0"
+        ],
+        "output_tokens": [
+          "1000",
+          "0"
+        ],
+        "long_prompt_input_tokens": [
+          "0",
+          "80001"
+        ],
+        "long_prompt_cache_write_tokens": [
+          "0",
+          "10000"
+        ],
+        "long_prompt_cache_read_tokens": [
+          "0",
+          "10000"
+        ],
+        "long_prompt_output_tokens": [
+          "0",
+          "1000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00985",
+          "input_cost": "0.008",
+          "cache_cost": "0.00135",
+          "output_cost": "0.0005",
+          "us_inference_ineligible": false
+        },
+        {
+          "monthly_cost": "0.0492505",
+          "input_cost": "0.0400005",
+          "cache_cost": "0.00675",
+          "output_cost": "0.0025",
+          "us_inference_ineligible": false
+        }
+      ]
+    },
+    {
+      "id": "sonnet-and-opus-long-prompts",
+      "description": "Sonnet and Opus charge their standard rates for long-prompt input, writes, reads, and output.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": [
+          "1",
+          "2"
+        ],
+        "long_prompt_input_tokens": "1000000",
+        "long_prompt_cache_write_tokens": "1000000",
+        "long_prompt_cache_read_tokens": "1000000",
+        "long_prompt_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "14.6",
+          "input_cost": "2",
+          "cache_cost": "2.6",
+          "output_cost": "10",
+          "us_inference_ineligible": false
+        },
+        {
+          "monthly_cost": "29.2",
+          "input_cost": "4",
+          "cache_cost": "5.2",
+          "output_cost": "20",
+          "us_inference_ineligible": false
+        }
+      ]
+    },
+    {
+      "id": "custom-cache-hit-pricing",
+      "description": "Custom supports legacy derivation, a positive explicit rate, and a zero explicit rate.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "3",
+        "input_rate_per_m": "5",
+        "cache_read_tokens": "1000000",
+        "custom_cache_read_rate": [
+          "0",
+          "0.42",
+          "0"
+        ],
+        "use_custom_cache_read_rate": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.5",
+          "input_cost": "0",
+          "cache_cost": "0.5",
+          "output_cost": "0",
+          "us_inference_ineligible": false
+        },
+        {
+          "monthly_cost": "0.42",
+          "input_cost": "0",
+          "cache_cost": "0.42",
+          "output_cost": "0",
+          "us_inference_ineligible": false
+        },
+        {
+          "monthly_cost": "0",
+          "input_cost": "0",
+          "cache_cost": "0",
+          "output_cost": "0",
+          "us_inference_ineligible": false
+        }
+      ]
+    },
+    {
+      "id": "custom-us-inference-eligibility",
+      "description": "Custom pricing at the $1 Haiku 4.5 input rate requires confirmation to apply the US-only multiplier.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "3",
+        "input_rate_per_m": "1",
+        "output_rate_per_m": "5",
+        "input_tokens": "1000000",
+        "us_inference_only": [
+          "1",
+          "1",
+          "0"
+        ],
+        "custom_us_inference_eligible": [
+          "0",
+          "1",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1",
+          "input_cost": "1",
+          "cache_cost": "0",
+          "output_cost": "0",
+          "us_inference_ineligible": true
+        },
+        {
+          "monthly_cost": "1.1",
+          "input_cost": "1.1",
+          "cache_cost": "0",
+          "output_cost": "0",
+          "us_inference_ineligible": false
+        },
+        {
+          "monthly_cost": "1",
+          "input_cost": "1",
+          "cache_cost": "0",
+          "output_cost": "0",
+          "us_inference_ineligible": false
         }
       ]
     }

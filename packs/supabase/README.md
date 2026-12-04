@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval supabase
 ```
 
-Monthly USD estimate for Supabase Free or Pro covering compute, authentication users, database and file storage, and egress. Pro applies one $10 monthly compute credit to the supplied compute cost. Enter cached and uncached egress separately. Free usage beyond its allowances is flagged. Backups, Edge Functions, realtime traffic, optional add-ons, and spend caps are excluded.
+Monthly USD estimate for one Supabase Free or Pro organization. Pro applies one $10 monthly compute credit and an 8 GB disk allowance per default gp3 primary project. Supply combined disk for equal-size projects or enter the individually calculated billable gp3 disk. Enter cached and uncached egress separately. Free flags usage above the modeled allowances. Backups, Edge Functions, Realtime, other disk types, read replicas, optional add-ons, and Spend Cap behavior are outside scope.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/supabase.json) · [2 executable fixtures](conformance.json) · `sha256:f39a1d9486cf3c5ba48bba7a559b7c9e9524c7ed838975d32415287b02faf87f`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/supabase.json) · [10 executable fixtures](conformance.json) · `sha256:156610ad95817d8fe3c6f2791162376776621b0585490582da9c401880c8ab16`
 
 ## Pricing & Allowance Summary
 
@@ -24,13 +24,17 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
+| `billable_gp3_storage_gb` | Billable gp3 disk | `gb_month` | `0` | 0 | — | Sum of provisioned gp3 primary disk above each project’s individual 8 GB-month allowance. Used when itemized gp3 pricing is selected. Enter zero when all projects remain within their allowances. |
 | `cached_egress_gb` | Cached egress | `gb` | `0` | 0 | — | Monthly outgoing traffic metered at the cached egress rate in GB. |
 | `compute_addon_cost` | Monthly compute before credit | `usd` | `10` | 0 | — | USD cost of all modeled compute instances before the Pro compute credit. The default is one Micro instance. |
-| `db_storage_gb` | Database disk usage | `gb_month` | `0` | 0 | — | Monthly database disk usage in GB-month. |
+| `db_storage_gb` | Database disk usage | `gb_month` | `0` | 0 | — | Aggregate provisioned gp3 primary disk in GB-month for the equal-size Pro project estimate. For Free, supply combined logical database size only as the fallback when the per-project peak input is zero. |
 | `egress_gb` | Uncached egress | `gb` | `0` | 0 | — | Monthly outgoing traffic excluding cached egress in GB. |
 | `file_storage_gb` | File storage usage | `gb_month` | `0` | 0 | — | Monthly object storage in GB-month. |
+| `free_peak_db_size_gb` | Free peak logical database size | `gb` | `0` | 0 | — | Highest peak logical database size of any project in GB. A positive value is checked against the 500 MB per-project allowance. Zero selects the legacy combined-size check. |
 | `mau` | Monthly active users | `mau` | `0` | 0 | — | Monthly users counted by Supabase Auth. |
 | `plan_tier` | Supabase plan | `one` | `1` | 0 | 1 | Select 0 for Free or 1 for Pro. |
+| `project_count` | Primary projects | `one` | `1` | 1 | — | Number of primary projects. The aggregate Pro estimate includes 8 GB-month per project. The Free combined-size fallback includes 500 MB per project. |
+| `use_itemized_gp3_overage` | Itemized gp3 disk overage | `one` | `0` | 0 | 1 | Select 1 to use the supplied combined billable gp3 disk for Pro. Select 0 to deduct 8 GB-month per project from the aggregate provisioned disk. |
 
 ### Published rates, allowances, and thresholds
 
@@ -39,8 +43,9 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Formula node | Title | Values and units |
 | --- | --- | --- |
 | `base_and_compute_cost` | Supabase Pro subscription and compute | `1 [one]`, `25 [usd]`, `10 [usd]` |
-| `exceeds_free_tier` | Exceeds Supabase Free usage limits | `50000 [mau]`, `0.5 [gb_month]`, `1 [gb_month]`, `5 [gb]` |
-| `overage_cost` | Supabase usage overages | `1 [one]`, `100000 [mau]`, `1 [mau]`, `0.00325 [usd]`, `8 [gb_month]`, `1 [gb_month]`, `0.125 [usd]`, `100 [gb_month]`, `0.021 [usd]`, `250 [gb]`, `1 [gb]`, `0.09 [usd]`, `0.03 [usd]` |
+| `billable_db_disk` | Pro billable gp3 primary disk | `1 [one]`, `8 [gb_month]` |
+| `exceeds_free_tier` | Exceeds Supabase Free usage limits | `50000 [mau]`, `0.5 [gb_month]`, `0.5 [gb]`, `1 [gb_month]`, `5 [gb]` |
+| `overage_cost` | Supabase usage overages | `1 [one]`, `100000 [mau]`, `1 [mau]`, `0.00325 [usd]`, `1 [gb_month]`, `0.125 [usd]`, `100 [gb_month]`, `0.0213 [usd]`, `250 [gb]`, `1 [gb]`, `0.09 [usd]`, `0.03 [usd]` |
 
 ### Output ports
 
@@ -56,23 +61,37 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Node | Infix formula |
 | --- | --- |
 | `base_and_compute_cost` | `if(input(plan_tier) = 1 [one], 25 [usd] + max(0 [usd], input(compute_addon_cost) - 10 [usd]), 0 [usd])` |
-| `exceeds_free_tier` | `input(mau) > 50000 [mau] OR input(db_storage_gb) > 0.5 [gb_month] OR input(file_storage_gb) > 1 [gb_month] OR input(egress_gb) > 5 [gb] OR input(cached_egress_gb) > 5 [gb]` |
+| `billable_db_disk` | `if(input(use_itemized_gp3_overage) = 1 [one], input(billable_gp3_storage_gb), max(0 [gb_month], input(db_storage_gb) - input(project_count) * 8 [gb_month]))` |
+| `exceeds_free_tier` | `input(mau) > 50000 [mau] OR if(input(free_peak_db_size_gb) > 0 [gb], input(free_peak_db_size_gb) > 0.5 [gb], input(db_storage_gb) > 0.5 [gb_month] * input(project_count)) OR input(file_storage_gb) > 1 [gb_month] OR input(egress_gb) > 5 [gb] OR input(cached_egress_gb) > 5 [gb]` |
 | `monthly_cost` | `ref(base_and_compute_cost) + ref(overage_cost)` |
-| `overage_cost` | `if(input(plan_tier) = 1 [one], max(0 [mau], input(mau) - 100000 [mau]) / 1 [mau] * 0.00325 [usd] + max(0 [gb_month], input(db_storage_gb) - 8 [gb_month]) / 1 [gb_month] * 0.125 [usd] + max(0 [gb_month], input(file_storage_gb) - 100 [gb_month]) / 1 [gb_month] * 0.021 [usd] + max(0 [gb], input(egress_gb) - 250 [gb]) / 1 [gb] * 0.09 [usd] + max(0 [gb], input(cached_egress_gb) - 250 [gb]) / 1 [gb] * 0.03 [usd], 0 [usd])` |
+| `overage_cost` | `if(input(plan_tier) = 1 [one], max(0 [mau], input(mau) - 100000 [mau]) / 1 [mau] * 0.00325 [usd] + ref(billable_db_disk) / 1 [gb_month] * 0.125 [usd] + max(0 [gb_month], input(file_storage_gb) - 100 [gb_month]) / 1 [gb_month] * 0.0213 [usd] + max(0 [gb], input(egress_gb) - 250 [gb]) / 1 [gb] * 0.09 [usd] + max(0 [gb], input(cached_egress_gb) - 250 [gb]) / 1 [gb] * 0.03 [usd], 0 [usd])` |
 
 ## Conformance cases in the package
 
-- Pro costs $25 with one $10 Micro instance or with smaller modeled compute charges.
-- A $15 instance adds $5 above the $25 Pro subscription.
-- Cached and uncached egress each have a separate allowance and rate.
+- Pro costs $25 with one $10 Micro project. A $15 compute subtotal increases the bill to $30.
+- Two 8 GB Micro projects cost $35 with a single organization compute credit and zero gp3 overage.
+- Mixed disk sizes can be entered as the sum of their separately deducted billable gp3 GB-months.
+- Cached and uncached egress have separate allowances. File storage overage is $0.0213 per GB-month.
+- Free uses the highest per-project peak when supplied. With a zero peak, the legacy threshold scales with project count.
 
 ## Executable conformance fixtures
 
 | Case | Months | Description |
 | --- | ---: | --- |
-| `defaults` | 1 | One month at the published default inputs. |
-| `separate-paid-grants` | 1 | Paid usage applies separate cached and uncached grants. |
+| `defaults` | 1 | One $10 Micro project uses the whole compute credit. |
+| `compute-credit-boundary` | 3 | Pro applies one $10 credit to all eligible compute. |
+| `separate-paid-grants` | 1 | Paid usage applies separate cached and uncached grants and the published file storage rate. |
+| `two-micro-projects` | 1 | Two 8 GB primary disks each use their own grant and share one compute credit. |
+| `uneven-itemized-disk` | 1 | Itemized disk preserves an individual project’s excess when other projects have unused capacity. |
+| `itemized-zero` | 1 | An explicit zero billable disk value takes precedence over the aggregate estimate. |
+| `free-peak-db-size` | 2 | Free accepts 500 MB and flags a higher peak logical size. |
+| `free-legacy-db-size` | 1 | Free keeps the logical size check for existing callers. |
+| `free-two-projects-peak-db-size` | 2 | Two Free projects have a combined size of 0.8 GB. A 0.4 GB per-project peak fits and a 0.51 GB per-project peak flags the limit. |
+| `free-two-projects-legacy-db-size` | 3 | With a zero per-project peak, two projects use a 1 GB combined legacy threshold. |
 
 ## Provider sources
 
 - <https://supabase.com/pricing>
+- <https://supabase.com/docs/guides/platform/manage-your-usage/disk-size>
+- <https://supabase.com/docs/guides/platform/manage-your-usage/storage-size>
+- <https://supabase.com/docs/guides/platform/database-size>

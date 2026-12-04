@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval resend-email
 ```
 
-Monthly USD estimate for Resend transactional email. The model selects Pro above the Free monthly or supplied peak daily quota. Enable Scale to select it directly. Paid overages use the catalog rate for each started block of 1,000 emails and assume pay-as-you-go is enabled. Enter add-ons that the account is eligible to purchase. Marketing subscriptions, add-on eligibility checks, and custom contracts are excluded.
+Monthly USD estimate for Resend transactional email and independent Marketing and Broadcasts pricing by contact count. Automatic mode estimates Free or Pro 50k from monthly usage and the supplied daily peak. Select a published paid tier to estimate its base and overage charges. Paid overages use started 1,000-email buckets and assume transactional pay-as-you-go is enabled. The 650 USD Marketing figure above 150,000 contacts is a comparison from the last public tier. Use an Enterprise quote for that scenario.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/resend-email.json) · [3 executable fixtures](conformance.json) · `sha256:19dfd80057933fc580596c4127c58fbf166c1fa737299b91a0562f085d997cc7`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/resend-email.json) · [27 executable fixtures](conformance.json) · `sha256:626f450a8cd6b19ccc7234ee9f15d0324cfa2d4047f44c02b895e485d8d659a9`
 
 ## Pricing & Allowance Summary
 
@@ -24,15 +24,18 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
+| `daily_outbound_emails` | Outbound emails per day for dedicated IP eligibility | `email` | `0` | 0 | — | Daily outbound sending volume for dedicated IP eligibility. The Scale add-on requires more than 3,000 outbound emails per day. Enter zero if eligibility is unconfirmed. |
 | `dedicated_ip_count` | Dedicated IP count | `ip` | `0` | 0 | — | Number of eligible dedicated IP add-ons billed monthly. |
-| `extra_domain_packs` | Extra domain packs | `domain_pack` | `0` | 0 | — | Number of eligible additional domain packs billed monthly. |
+| `extra_domain_packs` | Extra domain packs | `domain_pack` | `0` | 0 | — | Number of 100-domain add-ons to estimate. One self-serve pack is available on Pro and Scale. Counts above one require contacting Resend support and raise the add-on eligibility flag. |
 | `free_tier_limit` | Free monthly email limit | `email` | `3000` | 0 | — | Monthly quota for the $0 plan, which also has a 100-email daily cap. |
+| `marketing_contacts` | Marketing contacts | `contact` | `0` | 0 | — | Total billable contacts for the Marketing and Broadcasts subscription, including unsubscribed contacts that remain in the account. |
 | `monthly_emails` | Monthly transactional emails | `email` | `0` | 0 | — | Monthly quota usage counting each outbound recipient, including bounced sends, and each inbound email. |
-| `overage_per_1k_emails` | Overage per 1,000 emails | `usd` | `0.9` | 0 | — | USD charged for each started block of 1,000 emails above the paid quota. |
-| `peak_daily_emails` | Peak daily emails | `email` | `0` | 0 | — | Largest daily send volume in the month. Set to zero when a daily peak is unavailable. |
-| `pro_base_fee` | Paid plan base fee | `usd` | `20` | 0 | — | Monthly subscription fee above the Free quota. Defaults to Pro. |
-| `pro_included_emails` | Paid plan included emails | `email` | `50000` | 0 | — | Monthly email quota included in the paid plan base fee. Defaults to Pro. |
-| `scale_tier_enabled` | Select Scale | `one` | `0` | 0 | 1 | Set to 1 to select Scale with its own base price, quota, and overage rate. |
+| `overage_per_1k_emails` | Overage per 1,000 emails | `usd` | `0.9` | 0 | — | USD per started 1,000-email bucket on the automatically selected Pro estimate. Manual catalog selections use their published rates. |
+| `peak_daily_emails` | Peak daily transactional quota usage | `email` | `0` | 0 | — | Highest daily transactional quota usage in the month. Count sent and received emails. Enter zero when the peak is unavailable. |
+| `pro_base_fee` | Paid plan base fee | `usd` | `20` | 0 | — | Subscription fee when automatic mode selects the Pro estimate. Defaults to the published 50,000-email Pro base price. |
+| `pro_included_emails` | Paid plan included emails | `email` | `50000` | 0 | — | Included email volume for the automatically selected Pro estimate. Defaults to 50,000 emails. |
+| `scale_tier_enabled` | Select Scale | `one` | `0` | 0 | 1 | In automatic mode, set to 1 to select the 100,000-email Scale tier. A manual transactional plan tier takes precedence. |
+| `transactional_plan_tier` | Transactional plan tier | `one` | `0` | 0 | 8 | Use 0 for automatic or legacy selection, 1 for Pro 50k, 2 for Pro 100k, 3 for Scale 100k, 4 for Scale 200k, 5 for Scale 500k, 6 for Scale 1M, 7 for Scale 1.5M, or 8 for Scale 2.5M. |
 
 ### Published rates, allowances, and thresholds
 
@@ -40,18 +43,25 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
-| `base_cost` | Resend base subscription cost | `1 [one]`, `90 [usd]` |
+| `base_cost` | Resend base subscription cost | `1 [one]`, `2 [one]`, `3 [one]`, `4 [one]`, `5 [one]`, `6 [one]`, `7 [one]`, `8 [one]`, `1150 [usd]`, `825 [usd]`, `650 [usd]`, `350 [usd]`, `160 [usd]`, `90 [usd]`, `35 [usd]`, `20 [usd]` |
+| `exceeds_addon_eligibility` | Transactional add-on eligibility needs review | `3 [one]`, `3000 [email]`, `1 [domain_pack]` |
 | `exceeds_free_tier` | Exceeds Resend Free usage limits | `100 [email]` |
+| `exceeds_marketing_catalog` | Exceeds the published Marketing contact limit | `150000 [contact]` |
+| `marketing_cost` | Resend Marketing subscription cost | `1000 [contact]`, `5000 [contact]`, `10000 [contact]`, `15000 [contact]`, `25000 [contact]`, `50000 [contact]`, `100000 [contact]`, `650 [usd]`, `450 [usd]`, `250 [usd]`, `180 [usd]`, `120 [usd]`, `80 [usd]`, `40 [usd]` |
 | `monthly_cost` | Resend monthly cost | `1 [ip]`, `30 [usd]`, `1 [domain_pack]`, `20 [usd]` |
-| `overage_cost` | Resend overage cost | `1000 [email]`, `1 [one]`, `0.6 [usd]` |
-| `overage_emails` | Emails above the paid quota | `1 [one]`, `100000 [email]` |
+| `overage_cost` | Resend overage cost | `1000 [email]`, `1 [one]`, `2 [one]`, `3 [one]`, `4 [one]`, `5 [one]`, `6 [one]`, `7 [one]`, `8 [one]`, `0.46 [usd]`, `0.52 [usd]`, `0.65 [usd]`, `0.7 [usd]`, `0.8 [usd]`, `0.9 [usd]` |
+| `overage_emails` | Emails above the paid quota | `1 [one]`, `2 [one]`, `3 [one]`, `4 [one]`, `5 [one]`, `6 [one]`, `7 [one]`, `8 [one]`, `2500000 [email]`, `1500000 [email]`, `1000000 [email]`, `500000 [email]`, `200000 [email]`, `100000 [email]`, `50000 [email]` |
+| `selected_transactional_plan` | Selected transactional plan tier | `1 [one]`, `2 [one]`, `3 [one]`, `4 [one]`, `5 [one]`, `6 [one]`, `7 [one]`, `8 [one]` |
 
 ### Output ports
 
 | Port | Title | Unit | Type | Formula node |
 | --- | --- | --- | --- | --- |
 | `base_cost` | Resend base subscription cost | `usd` | quantity | `base_cost` |
+| `exceeds_addon_eligibility` | Transactional add-on eligibility needs review | `one` | boolean | `exceeds_addon_eligibility` |
 | `exceeds_free_tier` | Exceeds Resend Free usage limits | `one` | boolean | `exceeds_free_tier` |
+| `exceeds_marketing_catalog` | Exceeds the published Marketing contact limit | `one` | boolean | `exceeds_marketing_catalog` |
+| `marketing_cost` | Resend Marketing subscription cost | `usd` | quantity | `marketing_cost` |
 | `monthly_cost` | Resend monthly cost | `usd` | quantity | `monthly_cost` |
 | `overage_cost` | Resend overage cost | `usd` | quantity | `overage_cost` |
 
@@ -59,29 +69,60 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Node | Infix formula |
 | --- | --- |
-| `base_cost` | `if(input(scale_tier_enabled) = 1 [one], 90 [usd], if(ref(exceeds_free_tier), input(pro_base_fee), 0 [usd]))` |
+| `base_cost` | `if(ref(selected_transactional_plan) = 1 [one], if(input(transactional_plan_tier) = 0 [one], input(pro_base_fee), 20 [usd]), if(ref(selected_transactional_plan) = 2 [one], 35 [usd], if(ref(selected_transactional_plan) = 3 [one], 90 [usd], if(ref(selected_transactional_plan) = 4 [one], 160 [usd], if(ref(selected_transactional_plan) = 5 [one], 350 [usd], if(ref(selected_transactional_plan) = 6 [one], 650 [usd], if(ref(selected_transactional_plan) = 7 [one], 825 [usd], if(ref(selected_transactional_plan) = 8 [one], 1150 [usd], 0 [usd]))))))))` |
+| `exceeds_addon_eligibility` | `input(extra_domain_packs) > 0 [domain_pack] AND NOT ref(selected_transactional_plan) > 0 [one] OR input(dedicated_ip_count) > 0 [ip] AND (ref(selected_transactional_plan) < 3 [one] OR input(daily_outbound_emails) <= 3000 [email]) OR input(extra_domain_packs) > 1 [domain_pack]` |
 | `exceeds_free_tier` | `input(monthly_emails) > input(free_tier_limit) OR input(peak_daily_emails) > 100 [email]` |
-| `monthly_cost` | `ref(base_cost) + ref(overage_cost) + input(dedicated_ip_count) / 1 [ip] * 30 [usd] + input(extra_domain_packs) / 1 [domain_pack] * 20 [usd]` |
-| `overage_cost` | `ceil(ref(overage_emails) / 1000 [email]) * if(input(scale_tier_enabled) = 1 [one], 0.6 [usd], input(overage_per_1k_emails))` |
-| `overage_emails` | `max(0 [email], input(monthly_emails) - if(input(scale_tier_enabled) = 1 [one], 100000 [email], input(pro_included_emails)))` |
+| `exceeds_marketing_catalog` | `input(marketing_contacts) > 150000 [contact]` |
+| `marketing_cost` | `if(input(marketing_contacts) <= 1000 [contact], 0 [usd], if(input(marketing_contacts) <= 5000 [contact], 40 [usd], if(input(marketing_contacts) <= 10000 [contact], 80 [usd], if(input(marketing_contacts) <= 15000 [contact], 120 [usd], if(input(marketing_contacts) <= 25000 [contact], 180 [usd], if(input(marketing_contacts) <= 50000 [contact], 250 [usd], if(input(marketing_contacts) <= 100000 [contact], 450 [usd], 650 [usd])))))))` |
+| `monthly_cost` | `ref(base_cost) + ref(overage_cost) + input(dedicated_ip_count) / 1 [ip] * 30 [usd] + input(extra_domain_packs) / 1 [domain_pack] * 20 [usd] + ref(marketing_cost)` |
+| `overage_cost` | `ceil(ref(overage_emails) / 1000 [email]) * if(ref(selected_transactional_plan) = 1 [one], if(input(transactional_plan_tier) = 0 [one], input(overage_per_1k_emails), 0.9 [usd]), if(ref(selected_transactional_plan) = 2 [one], 0.9 [usd], if(ref(selected_transactional_plan) = 3 [one], 0.9 [usd], if(ref(selected_transactional_plan) = 4 [one], 0.8 [usd], if(ref(selected_transactional_plan) = 5 [one], 0.7 [usd], if(ref(selected_transactional_plan) = 6 [one], 0.65 [usd], if(ref(selected_transactional_plan) = 7 [one], 0.52 [usd], if(ref(selected_transactional_plan) = 8 [one], 0.46 [usd], 0 [usd]))))))))` |
+| `overage_emails` | `if(ref(selected_transactional_plan) > 0 [one], max(0 [email], input(monthly_emails) - if(ref(selected_transactional_plan) = 1 [one], if(input(transactional_plan_tier) = 0 [one], input(pro_included_emails), 50000 [email]), if(ref(selected_transactional_plan) = 2 [one], 100000 [email], if(ref(selected_transactional_plan) = 3 [one], 100000 [email], if(ref(selected_transactional_plan) = 4 [one], 200000 [email], if(ref(selected_transactional_plan) = 5 [one], 500000 [email], if(ref(selected_transactional_plan) = 6 [one], 1000000 [email], if(ref(selected_transactional_plan) = 7 [one], 1500000 [email], if(ref(selected_transactional_plan) = 8 [one], 2500000 [email], 0 [email]))))))))), 0 [email])` |
+| `selected_transactional_plan` | `if(input(transactional_plan_tier) = 1 [one], 1 [one], if(input(transactional_plan_tier) = 2 [one], 2 [one], if(input(transactional_plan_tier) = 3 [one], 3 [one], if(input(transactional_plan_tier) = 4 [one], 4 [one], if(input(transactional_plan_tier) = 5 [one], 5 [one], if(input(transactional_plan_tier) = 6 [one], 6 [one], if(input(transactional_plan_tier) = 7 [one], 7 [one], if(input(transactional_plan_tier) = 8 [one], 8 [one], if(input(scale_tier_enabled) = 1 [one], 3 [one], if(ref(exceeds_free_tier), 1 [one], 0 [one]))))))))))` |
 
 ## Conformance cases in the package
 
-- The Free tier costs $0 through 3,000 emails, and Pro costs $20 from 3,001 through 50,000 emails.
-- At 50,001 emails the first overage block costs $0.90, making the total $20.90.
-- At 75,000 emails the 25 overage blocks cost $22.50, making the total $42.50.
-- A supplied peak above 100 emails per day exceeds Free and selects Pro even below the monthly quota.
-- Scale costs $90 through 100,000 emails and adds $0.60 for each started block of 1,000 additional emails.
-- Each dedicated IP adds $30 per month and each extra domain pack adds $20 per month.
+- The Free tier costs 0 USD through 3,000 emails when the supplied daily count stays within 100 sent and received emails.
+- Transactional Pro and Scale tiers use the published base, allowance, and rate. Any overage starts a 1,000-email bucket.
+- The existing Scale toggle and the editable automatic Pro pricing inputs still work in automatic mode.
+- Dedicated IPs add 30 USD. Pro and Scale can add one self-serve pack of 100 extra domains for 20 USD. The add-on eligibility flag marks counts above one and other ineligible combinations.
+- Marketing and transactional usage are independently priced. Above 150,000 Marketing contacts, the last public tier is shown as a comparison and a custom quote is needed.
 
 ## Executable conformance fixtures
 
 | Case | Months | Description |
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
-| `daily-limit-cliff` | 1 | Daily email overage alone activates Pro. |
+| `daily-limit-cliff` | 1 | A peak daily quota count of 101, for example 100 outbound emails and one received email, requires a paid plan even below the monthly Free quota. |
 | `first-pro-block` | 1 | One email above the Pro allowance activates one whole overage block. |
+| `marketing-at-and-above-1000` | 2 | The Marketing tier covers 1000 contacts. One more contact selects the next tier. |
+| `marketing-at-and-above-5000` | 2 | The Marketing tier covers 5000 contacts. One more contact selects the next tier. |
+| `marketing-at-and-above-10000` | 2 | The Marketing tier covers 10000 contacts. One more contact selects the next tier. |
+| `marketing-at-and-above-15000` | 2 | The Marketing tier covers 15000 contacts. One more contact selects the next tier. |
+| `marketing-at-and-above-25000` | 2 | The Marketing tier covers 25000 contacts. One more contact selects the next tier. |
+| `marketing-at-and-above-50000` | 2 | The Marketing tier covers 50000 contacts. One more contact selects the next tier. |
+| `marketing-at-and-above-100000` | 2 | The Marketing tier covers 100000 contacts. One more contact selects the next tier. |
+| `marketing-at-and-above-150000` | 2 | The last public tier covers 150,000 contacts. One more contact requires a custom quote and retains 650 USD as a comparison. |
+| `transactional-free-monthly-boundary` | 2 | The monthly Free cap includes 3,000 emails. The next email selects Pro. |
+| `transactional-and-marketing` | 1 | Transactional Pro and its first overage block are billed independently of the Marketing tier. |
+| `scale-quota-and-addons` | 2 | Scale applies the first 0.90 USD overage bucket. Two domain packs raise the eligibility flag at both volumes. |
+| `pro-50k-quota-and-first-overage` | 2 | Pro 50k charges its published base fee at the quota and one bucket at its own overage rate above the quota. |
+| `pro-100k-quota-and-first-overage` | 2 | Pro 100k charges its published base fee at the quota and one bucket at its own overage rate above the quota. |
+| `scale-100k-quota-and-first-overage` | 2 | Scale 100k charges its published base fee at the quota and one bucket at its own overage rate above the quota. |
+| `scale-200k-quota-and-first-overage` | 2 | Scale 200k charges its published base fee at the quota and one bucket at its own overage rate above the quota. |
+| `scale-500k-quota-and-first-overage` | 2 | Scale 500k charges its published base fee at the quota and one bucket at its own overage rate above the quota. |
+| `scale-1m-quota-and-first-overage` | 2 | Scale 1M charges its published base fee at the quota and one bucket at its own overage rate above the quota. |
+| `scale-1-5m-quota-and-first-overage` | 2 | Scale 1.5M charges its published base fee at the quota and one bucket at its own overage rate above the quota. |
+| `scale-2-5m-quota-and-first-overage` | 2 | Scale 2.5M charges its published base fee at the quota and one bucket at its own overage rate above the quota. |
+| `pro-overage-worked-example-and-second-bucket` | 4 | The first Pro bucket extends through 51,000 emails. The next email begins the second bucket, and the Resend worked example also uses two buckets. |
+| `automatic-pro-cost-overrides` | 1 | Automatic selection continues to honor editable base, allowance, and overage inputs for the legacy Pro estimate. |
+| `manual-plan-overrides-legacy-scale-toggle` | 1 | An explicit Pro 100k selection is used even when the legacy Scale toggle is enabled. |
+| `transactional-addon-eligibility` | 5 | The flag detects a Free domain add-on, a Pro IP, and a Scale IP at the outbound threshold. It clears for Scale just above the threshold and for a Pro domain add-on. |
+| `scale-domain-addon-self-serve-limit` | 2 | Scale 100k with 100,001 emails accepts one self-serve domain pack. Two packs trigger add-on eligibility review. |
 
 ## Provider sources
 
 - <https://resend.com/pricing>
+- <https://resend.com/pricing.md>
+- <https://resend.com/changelog/pay-as-you-go-pricing>
+- <https://resend.com/changelog/account-usage-api>
+- <https://resend.com/docs/knowledge-base/how-to-add-more-domains>

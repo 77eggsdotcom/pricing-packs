@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval modal-gpu
 ```
 
-Monthly USD estimate for Modal GPU, vCPU, and memory usage billed per second. Use metered allocation-seconds including any warm capacity that incurs charges. The regional multiplier applies to all compute and the Starter credit offsets the resulting gross cost. Excludes storage, transfer, plan fees, and enterprise discounts.
+Monthly USD compute estimate for Modal GPU, vCPU, and memory billed per second. Choose regular or non-preemptible Sandbox CPU and memory pricing. The regional factor scales eligible compute and the Starter credit offsets the resulting gross cost. Enter billable metered usage including startup and warm capacity. Storage, transfer, model APIs, plan fees, and enterprise discounts are outside scope.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/modal-gpu.json) · [3 executable fixtures](conformance.json) · `sha256:95bf00061551904c824c61a70873dde3a795915cb2b0d64d781c2dcc9a755508`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/modal-gpu.json) · [6 executable fixtures](conformance.json) · `sha256:8558eabd684e6f2e49880de12f1eee4a7874828e19bba431da97b42815e2e8b7`
 
 ## Pricing & Allowance Summary
 
@@ -24,12 +24,13 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `cpu_core_seconds` | vCPU core-seconds | `cpu_core_second` | `0` | 0 | — | Monthly vCPU cores allocated multiplied by billable seconds. |
+| `cpu_core_seconds` | vCPU core-seconds | `cpu_core_second` | `0` | 0 | — | Billable vCPU equivalents multiplied by seconds. Count two vCPUs per Modal physical core and use the greater of requested or actual CPU, with the 0.125 physical core per-container minimum. |
 | `free_monthly_credit` | Monthly compute credit | `usd` | `30` | 0 | — | USD of credits available to offset this account’s monthly compute. |
 | `gpu_seconds` | GPU-seconds | `gpu_second` | `0` | 0 | — | Monthly allocation in GPU count multiplied by billable seconds. |
-| `gpu_tier` | GPU tier | `one` | `1` | 0 | 5 | Select 0 for T4, 1 for L4, 2 for A10G, 3 for A100-80GB, 4 for H100, or 5 for B200. |
-| `memory_gib_seconds` | Memory GiB-seconds | `gib_second` | `0` | 0 | — | Monthly memory allocation in GiB multiplied by billable seconds. |
-| `region_multiplier` | Regional price multiplier | `one` | `1` | 0 | — | Factor applied to GPU, vCPU, and memory rates for the modeled region. |
+| `gpu_tier` | GPU tier | `one` | `1` | 0 | 5 | Select 0 for T4, 1 for L4, 2 for A10, 3 for A100 80 GB, 4 for H100, or 5 for B200. |
+| `memory_gib_seconds` | Memory GiB-seconds | `gib_second` | `0` | 0 | — | Billable GiB multiplied by seconds. Use the greater of requested or actual RAM, with the 128 MiB per-container minimum. |
+| `region_multiplier` | Regional price multiplier | `one` | `1` | 0 | — | Factor on all three compute meters. Use 1 for unpinned, 1.15 for Broad, or 1.75 for Narrow region selection. |
+| `use_sandbox_rates` | Sandbox CPU and memory rates | `one` | `0` | 0 | 1 | Select 0 for regular Functions CPU and RAM. Select 1 for published non-preemptible Sandbox CPU and RAM. GPU pricing uses the same rate in both modes. |
 
 ### Published rates, allowances, and thresholds
 
@@ -37,8 +38,8 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
-| `compute_cost` | vCPU and memory cost | `1 [cpu_core_second]`, `0.0000131 [usd]`, `1 [gib_second]`, `0.00000222 [usd]` |
-| `gpu_cost` | GPU cost | `1 [gpu_second]`, `1 [one]`, `2 [one]`, `3 [one]`, `4 [one]`, `5 [one]`, `0.000222 [usd]`, `0.001736 [usd]`, `0.001097 [usd]`, `0.000694 [usd]`, `0.000306 [usd]`, `0.000164 [usd]` |
+| `compute_cost` | vCPU and memory cost | `1 [cpu_core_second]`, `1 [one]`, `0.00000655 [usd]`, `0.00001971 [usd]`, `1 [gib_second]`, `0.00000222 [usd]`, `0.00000667 [usd]` |
+| `gpu_cost` | GPU cost | `1 [gpu_second]`, `1 [one]`, `2 [one]`, `3 [one]`, `4 [one]`, `5 [one]`, `0.000206 [usd]`, `0.002081 [usd]`, `0.001192 [usd]`, `0.000747 [usd]`, `0.000275 [usd]`, `0.00015 [usd]` |
 
 ### Output ports
 
@@ -53,25 +54,31 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Node | Infix formula |
 | --- | --- |
-| `compute_cost` | `(input(cpu_core_seconds) / 1 [cpu_core_second] * 0.0000131 [usd] + input(memory_gib_seconds) / 1 [gib_second] * 0.00000222 [usd]) * input(region_multiplier)` |
-| `gpu_cost` | `(input(gpu_seconds) / 1 [gpu_second] * if(input(gpu_tier) = 0 [one], 0.000164 [usd], if(input(gpu_tier) = 1 [one], 0.000222 [usd], if(input(gpu_tier) = 2 [one], 0.000306 [usd], if(input(gpu_tier) = 3 [one], 0.000694 [usd], if(input(gpu_tier) = 4 [one], 0.001097 [usd], if(input(gpu_tier) = 5 [one], 0.001736 [usd], 0.000222 [usd]))))))) * input(region_multiplier)` |
+| `compute_cost` | `(input(cpu_core_seconds) / 1 [cpu_core_second] * if(input(use_sandbox_rates) = 1 [one], 0.00001971 [usd], 0.00000655 [usd]) + input(memory_gib_seconds) / 1 [gib_second] * if(input(use_sandbox_rates) = 1 [one], 0.00000667 [usd], 0.00000222 [usd])) * input(region_multiplier)` |
+| `gpu_cost` | `input(gpu_seconds) / 1 [gpu_second] * if(input(gpu_tier) = 0 [one], 0.00015 [usd], if(input(gpu_tier) = 1 [one], 0.000206 [usd], if(input(gpu_tier) = 2 [one], 0.000275 [usd], if(input(gpu_tier) = 3 [one], 0.000747 [usd], if(input(gpu_tier) = 4 [one], 0.001192 [usd], if(input(gpu_tier) = 5 [one], 0.002081 [usd], 0.000206 [usd])))))) * input(region_multiplier)` |
 | `gross_cost` | `ref(gpu_cost) + ref(compute_cost)` |
 | `monthly_cost` | `max(0 [usd], ref(gross_cost) - input(free_monthly_credit))` |
 
 ## Conformance cases in the package
 
-- H100 GPU usage costs $0.001097 per GPU-second before adjustments.
-- CPU and memory charges add to GPU charges before the monthly credit applies.
-- The credit can reduce the bill to zero. Unspent credit never creates a negative charge.
+- One B200 GPU-hour costs $7.4916 before credits at the base rate.
+- Two vCPUs for one hour cost $0.04716 under regular pricing and $0.141912 at the Sandbox CPU rate.
+- The regional multiplier scales GPU, CPU and RAM before the compute credit. The credit cannot make the bill negative.
 
 ## Executable conformance fixtures
 
 | Case | Months | Description |
 | --- | ---: | --- |
-| `defaults` | 1 | One month at the published default inputs. |
-| `floor-after-credit` | 1 | Starter credit floors a positive gross GPU charge at zero. |
-| `regional-h100` | 1 | The regional multiplier applies before the monthly credit. |
+| `defaults` | 1 | The included compute credit does not generate a negative charge. |
+| `floor-after-credit` | 1 | The Starter credit covers 1,000 L4 seconds at $0.206 gross. |
+| `gpu-hour-by-tier` | 6 | Each of the six modeled GPU presets uses its own published rate. |
+| `vcpu-unit-and-sandbox` | 2 | Two vCPUs for one hour correspond to one physical-core hour in both rate modes. |
+| `sandbox-memory-and-gpu` | 1 | The Sandbox memory rate changes while the A10 GPU rate holds. |
+| `regional-h100` | 1 | The Broad region factor applies to every compute meter before the Starter credit. |
 
 ## Provider sources
 
 - <https://modal.com/pricing>
+- <https://modal.com/docs/guide/resources>
+- <https://modal.com/docs/guide/region-selection>
+- <https://modal.com/docs/guide/billing>

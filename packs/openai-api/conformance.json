@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/openai-api",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
-      "description": "One month at the published default inputs.",
+      "description": "Default no-usage estimate reports zero for all token meters.",
       "periods": 1,
       "inputs": {},
       "expected": [
@@ -13,13 +13,56 @@
           "monthly_cost": "0",
           "input_cost": "0",
           "cached_input_cost": "0",
-          "output_cost": "0"
+          "output_cost": "0",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
+        }
+      ]
+    },
+    {
+      "id": "named-models",
+      "description": "One million ordinary input, cache-hit input, and output tokens test all three rates per named preset.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": [
+          "0",
+          "1",
+          "2"
+        ],
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.61",
+          "input_cost": "0.1",
+          "cached_input_cost": "0.01",
+          "output_cost": "0.5",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
+        },
+        {
+          "monthly_cost": "12.1",
+          "input_cost": "2",
+          "cached_input_cost": "0.1",
+          "output_cost": "10",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
+        },
+        {
+          "monthly_cost": "48.4",
+          "input_cost": "8",
+          "cached_input_cost": "0.4",
+          "output_cost": "40",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
         }
       ]
     },
     {
       "id": "batch-and-residency",
-      "description": "Batch and residency adjustments combine for each token meter.",
+      "description": "Eligible Batch and regional processing multiply regular input, cache hits, and output at current Sol rates.",
       "periods": 1,
       "inputs": {
         "input_tokens": "2000000",
@@ -30,10 +73,232 @@
       },
       "expected": [
         {
-          "monthly_cost": "3.4375",
+          "monthly_cost": "3.6025",
           "input_cost": "2.2",
-          "cached_input_cost": "0.1375",
-          "output_cost": "1.1"
+          "cached_input_cost": "0.0275",
+          "output_cost": "1.375",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
+        }
+      ]
+    },
+    {
+      "id": "cache-write-ttls",
+      "description": "One million short-context cache writes use each TTL tariff separately.",
+      "periods": 2,
+      "inputs": {
+        "cache_write_30m_tokens": [
+          "1000000",
+          "0"
+        ],
+        "cache_write_12h_tokens": [
+          "0",
+          "1000000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.5",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "cache_write_cost": "2.5",
+          "regional_residency_ineligible": false
+        },
+        {
+          "monthly_cost": "5",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "cache_write_cost": "5",
+          "regional_residency_ineligible": false
+        }
+      ]
+    },
+    {
+      "id": "context-boundary",
+      "description": "A 272,000-input request uses short rates. A 272,001-input request bills all input and output at long rates.",
+      "periods": 2,
+      "inputs": {
+        "input_tokens": [
+          "272000",
+          "0"
+        ],
+        "long_context_input_tokens": [
+          "0",
+          "272001"
+        ],
+        "output_tokens": [
+          "1000",
+          "0"
+        ],
+        "long_context_output_tokens": [
+          "0",
+          "1000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.554",
+          "input_cost": "0.544",
+          "cached_input_cost": "0",
+          "output_cost": "0.01",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
+        },
+        {
+          "monthly_cost": "1.103004",
+          "input_cost": "1.088004",
+          "cached_input_cost": "0",
+          "output_cost": "0.015",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
+        }
+      ]
+    },
+    {
+      "id": "long-context-cache-ttls",
+      "description": "Long-context pricing doubles all input and cache costs and multiplies output by 1.5.",
+      "periods": 1,
+      "inputs": {
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000",
+        "long_context_cache_write_30m_tokens": "1000000",
+        "long_context_cache_write_12h_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "34.2",
+          "input_cost": "4",
+          "cached_input_cost": "0.2",
+          "output_cost": "15",
+          "cache_write_cost": "15",
+          "regional_residency_ineligible": false
+        }
+      ]
+    },
+    {
+      "id": "custom-rate-aliases",
+      "description": "Legacy Custom rates, individual positive aliases, and the explicit alias set all remain selectable.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "input_rate_per_m": "3.25",
+        "cached_rate_per_m": "0.42",
+        "output_rate_per_m": "7",
+        "custom_input_rate": [
+          "0",
+          "5",
+          "0"
+        ],
+        "custom_cached_input_rate": [
+          "0",
+          "0",
+          "0.5"
+        ],
+        "custom_output_rate": [
+          "0",
+          "11",
+          "4"
+        ],
+        "use_custom_rate_aliases": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "10.67",
+          "input_cost": "3.25",
+          "cached_input_cost": "0.42",
+          "output_cost": "7",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
+        },
+        {
+          "monthly_cost": "16.42",
+          "input_cost": "5",
+          "cached_input_cost": "0.42",
+          "output_cost": "11",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
+        },
+        {
+          "monthly_cost": "4.5",
+          "input_cost": "0",
+          "cached_input_cost": "0.5",
+          "output_cost": "4",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
+        }
+      ]
+    },
+    {
+      "id": "custom-regional-eligibility",
+      "description": "Custom pricing at the $2 GPT-4.1 input rate requires confirmation to apply the regional uplift. The legacy alias follows the same rule.",
+      "periods": 4,
+      "inputs": {
+        "model_tier": "3",
+        "input_rate_per_m": "2",
+        "cached_rate_per_m": "0.5",
+        "output_rate_per_m": "8",
+        "input_tokens": "1000000",
+        "regional_residency": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "custom_regional_eligible": [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        "data_residency_uplift": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "2",
+          "input_cost": "2",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": true
+        },
+        {
+          "monthly_cost": "2.2",
+          "input_cost": "2.2",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
+        },
+        {
+          "monthly_cost": "2",
+          "input_cost": "2",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": false
+        },
+        {
+          "monthly_cost": "2",
+          "input_cost": "2",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "cache_write_cost": "0",
+          "regional_residency_ineligible": true
         }
       ]
     }

@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-zone-plans",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One Free zone with Argo disabled costs zero.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "plan_cost": "0",
+          "argo_cost": "0",
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "plan-selectors",
+      "description": "Free, Pro, and Business use their monthly price or annual monthly equivalent as selected.",
+      "periods": 6,
+      "inputs": {
+        "zone_plan_tier": [
+          "0",
+          "0",
+          "1",
+          "1",
+          "2",
+          "2"
+        ],
+        "annual_billing": [
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "plan_cost": "0",
+          "argo_cost": "0",
+          "monthly_cost": "0"
+        },
+        {
+          "plan_cost": "0",
+          "argo_cost": "0",
+          "monthly_cost": "0"
+        },
+        {
+          "plan_cost": "25",
+          "argo_cost": "0",
+          "monthly_cost": "25"
+        },
+        {
+          "plan_cost": "20",
+          "argo_cost": "0",
+          "monthly_cost": "20"
+        },
+        {
+          "plan_cost": "250",
+          "argo_cost": "0",
+          "monthly_cost": "250"
+        },
+        {
+          "plan_cost": "200",
+          "argo_cost": "0",
+          "monthly_cost": "200"
+        }
+      ]
+    },
+    {
+      "id": "multiple-zones",
+      "description": "Three annual Pro zones cost three times the per-zone rate.",
+      "periods": 1,
+      "inputs": {
+        "zone_plan_tier": "1",
+        "zone_count": "3"
+      },
+      "expected": [
+        {
+          "plan_cost": "60",
+          "argo_cost": "0",
+          "monthly_cost": "60"
+        }
+      ]
+    },
+    {
+      "id": "argo-included-and-overage",
+      "description": "The compatible aggregate estimate treats two enabled zones as a 2 GB pool and gives a lower bound when zones are entitled separately.",
+      "periods": 3,
+      "inputs": {
+        "zone_plan_tier": "2",
+        "zone_count": "2",
+        "argo_enabled": "1",
+        "argo_traffic_gb": [
+          "1.99",
+          "2",
+          "3"
+        ]
+      },
+      "expected": [
+        {
+          "plan_cost": "400",
+          "argo_cost": "10",
+          "monthly_cost": "410"
+        },
+        {
+          "plan_cost": "400",
+          "argo_cost": "10",
+          "monthly_cost": "410"
+        },
+        {
+          "plan_cost": "400",
+          "argo_cost": "10.1",
+          "monthly_cost": "410.1"
+        }
+      ]
+    },
+    {
+      "id": "argo-disabled",
+      "description": "Disabled Argo ignores entered traffic and leaves the Business zone fees.",
+      "periods": 1,
+      "inputs": {
+        "zone_plan_tier": "2",
+        "annual_billing": "0",
+        "zone_count": "2",
+        "argo_enabled": "0",
+        "argo_traffic_gb": "1000",
+        "billable_argo_overage_gb": "999"
+      },
+      "expected": [
+        {
+          "plan_cost": "500",
+          "argo_cost": "0",
+          "monthly_cost": "500"
+        }
+      ]
+    },
+    {
+      "id": "argo-on-free-zone",
+      "description": "The Argo add-on adds its monthly fee and traffic overage on a Free zone.",
+      "periods": 1,
+      "inputs": {
+        "argo_enabled": "1",
+        "argo_traffic_gb": "2.5"
+      },
+      "expected": [
+        {
+          "plan_cost": "0",
+          "argo_cost": "5.15",
+          "monthly_cost": "5.15"
+        }
+      ]
+    },
+    {
+      "id": "zero-zones",
+      "description": "Zero zones incur zero cost even with Argo enabled and stale usage in either Argo traffic input.",
+      "periods": 3,
+      "inputs": {
+        "zone_plan_tier": "2",
+        "argo_enabled": "1",
+        "zone_count": "0",
+        "argo_traffic_gb": [
+          "0",
+          "5",
+          "5"
+        ],
+        "billable_argo_overage_gb": [
+          "0",
+          "0",
+          "4"
+        ]
+      },
+      "expected": [
+        {
+          "plan_cost": "0",
+          "argo_cost": "0",
+          "monthly_cost": "0"
+        },
+        {
+          "plan_cost": "0",
+          "argo_cost": "0",
+          "monthly_cost": "0"
+        },
+        {
+          "plan_cost": "0",
+          "argo_cost": "0",
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "argo-per-zone-overage",
+      "description": "Three GB on one of two zones leaves two billable GB. Splitting the same usage evenly leaves one billable GB.",
+      "periods": 2,
+      "inputs": {
+        "zone_count": "2",
+        "argo_enabled": "1",
+        "argo_traffic_gb": "3",
+        "billable_argo_overage_gb": [
+          "2",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "plan_cost": "0",
+          "argo_cost": "10.2",
+          "monthly_cost": "10.2"
+        },
+        {
+          "plan_cost": "0",
+          "argo_cost": "10.1",
+          "monthly_cost": "10.1"
+        }
+      ]
+    },
+    {
+      "id": "argo-explicit-zero-overage",
+      "description": "An explicit zero in the already-billable meter overrides stale positive aggregate traffic.",
+      "periods": 1,
+      "inputs": {
+        "zone_count": "2",
+        "argo_enabled": "1",
+        "argo_traffic_gb": "5",
+        "use_billable_argo_overage": "1"
+      },
+      "expected": [
+        {
+          "plan_cost": "0",
+          "argo_cost": "10",
+          "monthly_cost": "10"
+        }
+      ]
+    }
+  ]
+}

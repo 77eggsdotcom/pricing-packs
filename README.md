@@ -45,11 +45,11 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (41)
+## Official packs (49)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
-| [@77eggs/anthropic-claude](packs/anthropic-claude/README.md) | 1.0.0 | [Pack](packs/anthropic-claude/pack.json) | [Fixtures](packs/anthropic-claude/conformance.json) |
+| [@77eggs/anthropic-claude](packs/anthropic-claude/README.md) | 1.1.0 | [Pack](packs/anthropic-claude/pack.json) | [Fixtures](packs/anthropic-claude/conformance.json) |
 | [@77eggs/apple-app-store](packs/apple-app-store/README.md) | 1.0.0 | [Pack](packs/apple-app-store/pack.json) | [Fixtures](packs/apple-app-store/conformance.json) |
 | [@77eggs/appstore-google-play](packs/appstore-google-play/README.md) | 1.0.0 | [Pack](packs/appstore-google-play/pack.json) | [Fixtures](packs/appstore-google-play/conformance.json) |
 | [@77eggs/aws-cloudfront](packs/aws-cloudfront/README.md) | 1.0.0 | [Pack](packs/aws-cloudfront/pack.json) | [Fixtures](packs/aws-cloudfront/conformance.json) |
@@ -59,39 +59,47 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/aws-rds](packs/aws-rds/README.md) | 1.0.0 | [Pack](packs/aws-rds/pack.json) | [Fixtures](packs/aws-rds/conformance.json) |
 | [@77eggs/aws-s3](packs/aws-s3/README.md) | 1.0.0 | [Pack](packs/aws-s3/pack.json) | [Fixtures](packs/aws-s3/conformance.json) |
 | [@77eggs/aws-ses](packs/aws-ses/README.md) | 1.0.0 | [Pack](packs/aws-ses/pack.json) | [Fixtures](packs/aws-ses/conformance.json) |
-| [@77eggs/azure-container-apps](packs/azure-container-apps/README.md) | 1.0.0 | [Pack](packs/azure-container-apps/pack.json) | [Fixtures](packs/azure-container-apps/conformance.json) |
-| [@77eggs/clerk-auth](packs/clerk-auth/README.md) | 1.0.0 | [Pack](packs/clerk-auth/pack.json) | [Fixtures](packs/clerk-auth/conformance.json) |
+| [@77eggs/azure-container-apps](packs/azure-container-apps/README.md) | 1.1.0 | [Pack](packs/azure-container-apps/pack.json) | [Fixtures](packs/azure-container-apps/conformance.json) |
+| [@77eggs/clerk-auth](packs/clerk-auth/README.md) | 1.1.0 | [Pack](packs/clerk-auth/pack.json) | [Fixtures](packs/clerk-auth/conformance.json) |
 | [@77eggs/cloudflare-d1](packs/cloudflare-d1/README.md) | 1.0.0 | [Pack](packs/cloudflare-d1/pack.json) | [Fixtures](packs/cloudflare-d1/conformance.json) |
-| [@77eggs/cloudflare-durable-objects](packs/cloudflare-durable-objects/README.md) | 1.0.0 | [Pack](packs/cloudflare-durable-objects/pack.json) | [Fixtures](packs/cloudflare-durable-objects/conformance.json) |
+| [@77eggs/cloudflare-durable-objects](packs/cloudflare-durable-objects/README.md) | 1.1.0 | [Pack](packs/cloudflare-durable-objects/pack.json) | [Fixtures](packs/cloudflare-durable-objects/conformance.json) |
+| [@77eggs/cloudflare-images](packs/cloudflare-images/README.md) | 1.0.0 | [Pack](packs/cloudflare-images/pack.json) | [Fixtures](packs/cloudflare-images/conformance.json) |
 | [@77eggs/cloudflare-kv](packs/cloudflare-kv/README.md) | 1.0.0 | [Pack](packs/cloudflare-kv/pack.json) | [Fixtures](packs/cloudflare-kv/conformance.json) |
 | [@77eggs/cloudflare-observability](packs/cloudflare-observability/README.md) | 1.0.0 | [Pack](packs/cloudflare-observability/pack.json) | [Fixtures](packs/cloudflare-observability/conformance.json) |
 | [@77eggs/cloudflare-queues](packs/cloudflare-queues/README.md) | 1.0.0 | [Pack](packs/cloudflare-queues/pack.json) | [Fixtures](packs/cloudflare-queues/conformance.json) |
 | [@77eggs/cloudflare-r2](packs/cloudflare-r2/README.md) | 1.0.0 | [Pack](packs/cloudflare-r2/pack.json) | [Fixtures](packs/cloudflare-r2/conformance.json) |
+| [@77eggs/cloudflare-stream](packs/cloudflare-stream/README.md) | 1.0.0 | [Pack](packs/cloudflare-stream/pack.json) | [Fixtures](packs/cloudflare-stream/conformance.json) |
+| [@77eggs/cloudflare-vectorize](packs/cloudflare-vectorize/README.md) | 1.0.0 | [Pack](packs/cloudflare-vectorize/pack.json) | [Fixtures](packs/cloudflare-vectorize/conformance.json) |
 | [@77eggs/cloudflare-workers](packs/cloudflare-workers/README.md) | 1.0.0 | [Pack](packs/cloudflare-workers/pack.json) | [Fixtures](packs/cloudflare-workers/conformance.json) |
 | [@77eggs/cloudflare-workers-ai](packs/cloudflare-workers-ai/README.md) | 1.0.0 | [Pack](packs/cloudflare-workers-ai/pack.json) | [Fixtures](packs/cloudflare-workers-ai/conformance.json) |
 | [@77eggs/cloudflare-workers-d1-r2](packs/cloudflare-workers-d1-r2/README.md) | 1.0.0 | [Pack](packs/cloudflare-workers-d1-r2/pack.json) | [Fixtures](packs/cloudflare-workers-d1-r2/conformance.json) |
+| [@77eggs/cloudflare-zone-plans](packs/cloudflare-zone-plans/README.md) | 1.0.0 | [Pack](packs/cloudflare-zone-plans/pack.json) | [Fixtures](packs/cloudflare-zone-plans/conformance.json) |
 | [@77eggs/deepgram-speech](packs/deepgram-speech/README.md) | 1.0.0 | [Pack](packs/deepgram-speech/pack.json) | [Fixtures](packs/deepgram-speech/conformance.json) |
 | [@77eggs/fly-io](packs/fly-io/README.md) | 1.0.0 | [Pack](packs/fly-io/pack.json) | [Fixtures](packs/fly-io/conformance.json) |
 | [@77eggs/gcp-cloud-run](packs/gcp-cloud-run/README.md) | 1.0.0 | [Pack](packs/gcp-cloud-run/pack.json) | [Fixtures](packs/gcp-cloud-run/conformance.json) |
 | [@77eggs/google-gemini](packs/google-gemini/README.md) | 1.0.0 | [Pack](packs/google-gemini/pack.json) | [Fixtures](packs/google-gemini/conformance.json) |
 | [@77eggs/google-play](packs/google-play/README.md) | 1.0.0 | [Pack](packs/google-play/pack.json) | [Fixtures](packs/google-play/conformance.json) |
-| [@77eggs/modal-gpu](packs/modal-gpu/README.md) | 1.0.0 | [Pack](packs/modal-gpu/pack.json) | [Fixtures](packs/modal-gpu/conformance.json) |
+| [@77eggs/lago-billing](packs/lago-billing/README.md) | 1.0.0 | [Pack](packs/lago-billing/pack.json) | [Fixtures](packs/lago-billing/conformance.json) |
+| [@77eggs/metronome-billing](packs/metronome-billing/README.md) | 1.0.0 | [Pack](packs/metronome-billing/pack.json) | [Fixtures](packs/metronome-billing/conformance.json) |
+| [@77eggs/modal-gpu](packs/modal-gpu/README.md) | 1.1.0 | [Pack](packs/modal-gpu/pack.json) | [Fixtures](packs/modal-gpu/conformance.json) |
 | [@77eggs/namecheap-domains](packs/namecheap-domains/README.md) | 1.0.0 | [Pack](packs/namecheap-domains/pack.json) | [Fixtures](packs/namecheap-domains/conformance.json) |
-| [@77eggs/neon-postgres](packs/neon-postgres/README.md) | 1.0.0 | [Pack](packs/neon-postgres/pack.json) | [Fixtures](packs/neon-postgres/conformance.json) |
-| [@77eggs/openai-api](packs/openai-api/README.md) | 1.0.0 | [Pack](packs/openai-api/pack.json) | [Fixtures](packs/openai-api/conformance.json) |
+| [@77eggs/neon-postgres](packs/neon-postgres/README.md) | 1.1.0 | [Pack](packs/neon-postgres/pack.json) | [Fixtures](packs/neon-postgres/conformance.json) |
+| [@77eggs/openai-api](packs/openai-api/README.md) | 1.1.0 | [Pack](packs/openai-api/pack.json) | [Fixtures](packs/openai-api/conformance.json) |
 | [@77eggs/openrouter](packs/openrouter/README.md) | 1.0.0 | [Pack](packs/openrouter/pack.json) | [Fixtures](packs/openrouter/conformance.json) |
+| [@77eggs/orb-billing](packs/orb-billing/README.md) | 1.0.0 | [Pack](packs/orb-billing/pack.json) | [Fixtures](packs/orb-billing/conformance.json) |
 | [@77eggs/paddle-mor](packs/paddle-mor/README.md) | 1.0.0 | [Pack](packs/paddle-mor/pack.json) | [Fixtures](packs/paddle-mor/conformance.json) |
 | [@77eggs/polar-payments](packs/polar-payments/README.md) | 1.0.0 | [Pack](packs/polar-payments/pack.json) | [Fixtures](packs/polar-payments/conformance.json) |
-| [@77eggs/resend-email](packs/resend-email/README.md) | 1.0.0 | [Pack](packs/resend-email/pack.json) | [Fixtures](packs/resend-email/conformance.json) |
+| [@77eggs/resend-email](packs/resend-email/README.md) | 1.1.0 | [Pack](packs/resend-email/pack.json) | [Fixtures](packs/resend-email/conformance.json) |
 | [@77eggs/revenuecat](packs/revenuecat/README.md) | 1.0.0 | [Pack](packs/revenuecat/pack.json) | [Fixtures](packs/revenuecat/conformance.json) |
-| [@77eggs/stripe-payments](packs/stripe-payments/README.md) | 1.0.0 | [Pack](packs/stripe-payments/pack.json) | [Fixtures](packs/stripe-payments/conformance.json) |
-| [@77eggs/supabase](packs/supabase/README.md) | 1.0.0 | [Pack](packs/supabase/pack.json) | [Fixtures](packs/supabase/conformance.json) |
+| [@77eggs/stripe-payments](packs/stripe-payments/README.md) | 1.1.0 | [Pack](packs/stripe-payments/pack.json) | [Fixtures](packs/stripe-payments/conformance.json) |
+| [@77eggs/supabase](packs/supabase/README.md) | 1.1.0 | [Pack](packs/supabase/pack.json) | [Fixtures](packs/supabase/conformance.json) |
+| [@77eggs/superwall](packs/superwall/README.md) | 1.0.0 | [Pack](packs/superwall/pack.json) | [Fixtures](packs/superwall/conformance.json) |
 | [@77eggs/turso-sqlite](packs/turso-sqlite/README.md) | 1.0.0 | [Pack](packs/turso-sqlite/pack.json) | [Fixtures](packs/turso-sqlite/conformance.json) |
 | [@77eggs/twilio-sms](packs/twilio-sms/README.md) | 1.0.0 | [Pack](packs/twilio-sms/pack.json) | [Fixtures](packs/twilio-sms/conformance.json) |
 | [@77eggs/upstash-redis](packs/upstash-redis/README.md) | 1.0.0 | [Pack](packs/upstash-redis/pack.json) | [Fixtures](packs/upstash-redis/conformance.json) |
-| [@77eggs/vercel](packs/vercel/README.md) | 1.0.0 | [Pack](packs/vercel/pack.json) | [Fixtures](packs/vercel/conformance.json) |
+| [@77eggs/vercel](packs/vercel/README.md) | 1.1.0 | [Pack](packs/vercel/pack.json) | [Fixtures](packs/vercel/conformance.json) |
 
-## Stack presets (6)
+## Stack presets (8)
 
 Browse the component packs and shared inputs. [Stack guide](stacks/README.md) · [Stack definitions](stacks/presets.json)
 
@@ -130,6 +138,18 @@ Budget Claude and OpenAI inference, Cloudflare Workers and R2, Stripe fees, and 
 Model Fly.io hosting, Neon Postgres, Upstash Redis, Resend email, and Stripe fees.
 
 [@77eggs/fly-io](packs/fly-io/README.md) · [@77eggs/neon-postgres](packs/neon-postgres/README.md) · [@77eggs/upstash-redis](packs/upstash-redis/README.md) · [@77eggs/resend-email](packs/resend-email/README.md) · [@77eggs/stripe-payments](packs/stripe-payments/README.md)
+
+### Mobile Paywall Monetization
+
+Model Superwall paywall fees, App Store and Google Play commissions, and a Workers and D1 backend on one Cloudflare account plan.
+
+[@77eggs/superwall](packs/superwall/README.md) · [@77eggs/apple-app-store](packs/apple-app-store/README.md) · [@77eggs/google-play](packs/google-play/README.md) · [@77eggs/cloudflare-workers](packs/cloudflare-workers/README.md) · [@77eggs/cloudflare-d1](packs/cloudflare-d1/README.md)
+
+### AI Usage Billing Stack
+
+Model Lago usage billing, Stripe payment fees, OpenAI inference, and a Workers and D1 backend on one Cloudflare account plan.
+
+[@77eggs/lago-billing](packs/lago-billing/README.md) · [@77eggs/stripe-payments](packs/stripe-payments/README.md) · [@77eggs/openai-api](packs/openai-api/README.md) · [@77eggs/cloudflare-workers](packs/cloudflare-workers/README.md) · [@77eggs/cloudflare-d1](packs/cloudflare-d1/README.md)
 
 ## Publish at .well-known/pricing-pack.json
 

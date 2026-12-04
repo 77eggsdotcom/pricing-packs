@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval stripe-payments
 ```
 
-US Stripe card processing in USD with optional pay-as-you-go Billing, international card and currency conversion surcharges, no-code Stripe Tax, ACH Direct Debit, and received card disputes. Supply separate ACH volume and enter each card surcharge volume as a subset of gross card revenue. The model applies the ACH fee cap to pooled monthly volume. Excludes refund, payout, dispute response, and tax remittance amounts.
+US Stripe card processing in USD with pay-as-you-go Billing, card surcharges for international cards and currency conversion, no-code Tax Basic, ACH Direct Debit, received card disputes, one-time Invoicing, and post-payment invoices for one-time Checkout and Payment Links purchases. Supply Billing and Tax volumes independently of gross card revenue. Each ACH payment or post-payment invoice belongs to either a precise cap cohort or the corresponding aggregate pool. A pooled cap can overstate fees for unequal amounts. The estimate excludes manually entered card surcharges, bank-transfer processing, refunds, payouts, dispute responses, and tax remittance.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/stripe-payments.json) · [2 executable fixtures](conformance.json) · `sha256:1f2bcf583e6ef9c98e665b1640cac10f4ba20049b3ada453e82a2c5c78df2291`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/stripe-payments.json) · [13 executable fixtures](conformance.json) · `sha256:c2d019e93157bdeb6c5e7e2ab13b930e7a862428e404f704f26ebbfb0117380a`
 
 ## Pricing & Allowance Summary
 
@@ -24,17 +24,25 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ach_revenue` | ACH revenue | `usd` | `0` | 0 | — | USD ACH Direct Debit volume. Exclude this volume from gross card revenue. |
-| `ach_transactions` | ACH transactions | `transaction` | `0` | 0 | — | Monthly count of ACH Direct Debit payments used to calculate the pooled fee cap. |
+| `ach_capped_transactions` | ACH payments above the cap threshold | `transaction` | `0` | 0 | — | Count of ACH Direct Debit payments greater than 625 USD. Omit these payments from the aggregate ACH revenue and count. |
+| `ach_revenue` | ACH revenue | `usd` | `0` | 0 | — | USD of ACH Direct Debit payments for which only an aggregate fee estimate is needed. Enter the matching payment count and omit payments already included in the precise ACH cohorts and gross card revenue. |
+| `ach_transactions` | ACH transactions | `transaction` | `0` | 0 | — | Count of ACH Direct Debit payments included in the aggregate ACH revenue input. Omit payments already included in the precise ACH cohorts. |
+| `ach_uncapped_revenue` | ACH volume at or below the cap threshold | `usd` | `0` | 0 | — | USD summed across ACH Direct Debit payments of 625 USD or less. Omit these payments from the aggregate ACH revenue and count. |
 | `billing_rate` | Stripe Billing percentage fee | `one` | `0.007` | 0 | 1 | Fraction of eligible volume charged for Stripe Billing on the pay-as-you-go plan. |
-| `billing_revenue` | Stripe Billing revenue | `usd` | `0` | 0 | — | USD card revenue that also incurs Stripe Billing fees. Leave at zero if Billing is unused. Amounts are capped at gross card revenue. |
+| `billing_revenue` | Stripe Billing revenue | `usd` | `0` | 0 | — | USD of eligible pay-as-you-go Stripe Billing volume processed on or off Stripe. Include eligible noncard payments and exclude paid one-time invoices. |
 | `card_rate` | Card percentage fee | `one` | `0.029` | 0 | 1 | Fraction of gross card revenue charged as a processing fee. |
 | `dispute_count` | Received card disputes | `transaction` | `0` | 0 | — | Count of new card disputes received in the modeled month. |
 | `fixed_transaction_fee` | Card transaction fee | `usd_per_transaction` | `0.3` | 0 | — | USD processing fee per card transaction. |
 | `fx_conversion_revenue` | Currency conversion revenue | `usd` | `0` | 0 | — | USD gross card volume requiring currency conversion. Amounts are capped at gross card revenue. |
 | `gross_revenue` | Gross card revenue | `usd` | `0` | 0 | — | USD card payment volume before Stripe fees for the modeled month. |
 | `international_revenue` | International card revenue | `usd` | `0` | 0 | — | USD gross card volume from international cards. Amounts are capped at gross card revenue. |
-| `tax_revenue` | Stripe Tax revenue | `usd` | `0` | 0 | — | USD gross card volume eligible for Stripe Tax transaction fees. Amounts are capped at gross card revenue. |
+| `invoicing_plus_enabled` | Select Invoicing Plus | `one` | `0` | 0 | 1 | Set to 0 for Invoicing Starter or 1 for Invoicing Plus. |
+| `invoicing_revenue` | Paid one-time Invoicing volume | `usd` | `0` | 0 | — | USD of paid one-time Stripe Invoicing invoices, including invoices paid by card, ACH or bank transfer. Track one-time Checkout and Payment Links post-payment invoice volume separately. |
+| `post_payment_capped_invoices` | Post-payment invoices above the cap threshold | `transaction` | `0` | 0 | — | Count of one-time post-payment invoices greater than 500 USD. Omit these invoices from the aggregate post-payment invoice revenue and count. |
+| `post_payment_invoice_count` | Post-payment invoice count | `transaction` | `0` | 0 | — | Count of post-payment invoices included in the aggregate post-payment invoice revenue input. Omit invoices already included in the precise invoice cohorts. |
+| `post_payment_invoice_revenue` | Post-payment invoice volume | `usd` | `0` | 0 | — | USD of one-time Checkout and Payment Links purchases with a post-payment invoice for which only an aggregate fee estimate is needed. Omit transactions already included in the precise invoice cohorts. |
+| `post_payment_uncapped_revenue` | Post-payment invoice volume at or below the cap threshold | `usd` | `0` | 0 | — | USD summed across one-time post-payment invoices of 500 USD or less. Omit these invoices from the aggregate post-payment invoice revenue and count. |
+| `tax_revenue` | Stripe Tax revenue | `usd` | `0` | 0 | — | USD of transactions subject to the Tax Basic no-code fee in jurisdictions where you are registered to collect tax. Include eligible noncard transactions. Use the volume the Tax Basic fee applies to. |
 | `transaction_count` | Card transactions | `transaction` | `0` | 0 | — | Monthly number of successfully charged card transactions. |
 
 ### Published rates, allowances, and thresholds
@@ -46,6 +54,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `ach_cost` | ACH processing fees | `0.008 [one]`, `5 [usd_per_transaction]` |
 | `dispute_cost` | Received card dispute fees | `15 [usd_per_transaction]` |
 | `international_fx_cost` | International card and currency conversion fees | `0.015 [one]`, `0.01 [one]` |
+| `invoicing_cost` | Stripe Invoicing and post-payment invoice fees | `1 [one]`, `0.004 [one]`, `0.005 [one]`, `2 [usd_per_transaction]` |
 | `tax_cost` | Stripe Tax fees | `0.005 [one]` |
 
 ### Output ports
@@ -56,6 +65,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `billing_cost` | Stripe Billing fees | `usd` | quantity | `billing_cost` |
 | `dispute_cost` | Received card dispute fees | `usd` | quantity | `dispute_cost` |
 | `international_fx_cost` | International card and currency conversion fees | `usd` | quantity | `international_fx_cost` |
+| `invoicing_cost` | Stripe Invoicing and post-payment invoice fees | `usd` | quantity | `invoicing_cost` |
 | `monthly_cost` | Stripe monthly fees | `usd` | quantity | `monthly_cost` |
 | `processing_cost` | Stripe card processing fees | `usd` | quantity | `processing_cost` |
 | `tax_cost` | Stripe Tax fees | `usd` | quantity | `tax_cost` |
@@ -64,21 +74,24 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Node | Infix formula |
 | --- | --- |
-| `ach_cost` | `min(input(ach_revenue) * 0.008 [one], input(ach_transactions) * 5 [usd_per_transaction])` |
-| `billing_cost` | `min(input(gross_revenue), input(billing_revenue)) * input(billing_rate)` |
+| `ach_cost` | `min(input(ach_revenue) * 0.008 [one], input(ach_transactions) * 5 [usd_per_transaction]) + input(ach_uncapped_revenue) * 0.008 [one] + input(ach_capped_transactions) * 5 [usd_per_transaction]` |
+| `billing_cost` | `input(billing_revenue) * input(billing_rate)` |
 | `dispute_cost` | `input(dispute_count) * 15 [usd_per_transaction]` |
 | `international_fx_cost` | `min(input(gross_revenue), input(international_revenue)) * 0.015 [one] + min(input(gross_revenue), input(fx_conversion_revenue)) * 0.01 [one]` |
-| `monthly_cost` | `ref(processing_cost) + ref(billing_cost) + ref(international_fx_cost) + ref(tax_cost) + ref(ach_cost) + ref(dispute_cost)` |
+| `invoicing_cost` | `input(invoicing_revenue) * if(input(invoicing_plus_enabled) = 1 [one], 0.005 [one], 0.004 [one]) + min(input(post_payment_invoice_revenue) * 0.004 [one], input(post_payment_invoice_count) * 2 [usd_per_transaction]) + input(post_payment_uncapped_revenue) * 0.004 [one] + input(post_payment_capped_invoices) * 2 [usd_per_transaction]` |
+| `monthly_cost` | `ref(processing_cost) + ref(billing_cost) + ref(international_fx_cost) + ref(tax_cost) + ref(ach_cost) + ref(dispute_cost) + ref(invoicing_cost)` |
 | `processing_cost` | `input(gross_revenue) * input(card_rate) + input(transaction_count) * input(fixed_transaction_fee)` |
-| `tax_cost` | `min(input(gross_revenue), input(tax_revenue)) * 0.005 [one]` |
+| `tax_cost` | `input(tax_revenue) * 0.005 [one]` |
 
 ## Conformance cases in the package
 
 - Zero processing and zero Billing volume produce zero fees.
 - Domestic card fees include both 2.9% of gross processed revenue and $0.30 per transaction.
-- Stripe Billing adds 0.7% only to the designated Billing volume.
-- International card and conversion surcharges add 1.5% and 1% on their respective card volumes. Stripe Tax adds 0.5% on eligible card volume.
-- ACH fees are the lesser of 0.8% of ACH volume and $5 per ACH payment. Each received card dispute adds $15.
+- Stripe Billing adds 0.7% to designated Billing volume, including eligible noncard payments.
+- International card and conversion surcharges are each capped by gross card volume. No-code Tax Basic adds 0.5% on independent eligible volume.
+- ACH applies 0.8% at or below 625 USD and 5 USD above it when amounts are known. Each received card dispute adds 15 USD.
+- Paid one-time invoices use the Starter rate of 0.4% or the Plus rate of 0.5%.
+- One-time post-payment invoice fees apply 0.4% at or below 500 USD and 2 USD above it when amounts are known. Other invoices can be priced in a separate aggregate pool.
 
 ## Executable conformance fixtures
 
@@ -86,6 +99,17 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
 | `cross-border-tax-ach-disputes` | 1 | Cross-border charges, tax, capped ACH, and disputes add to the Stripe bill. |
+| `invoicing-starter` | 1 | Starter charges 0.4% of paid one-time Invoicing volume. |
+| `invoicing-plus` | 1 | Plus charges 0.5% of paid one-time Invoicing volume. |
+| `post-payment-invoice-cap` | 3 | The pooled fee for four post-payment invoices follows the percentage below and at the cap and stays at $8 above it. |
+| `processing-and-both-invoicing-fees` | 1 | Starter or Plus pricing applies to one-time Invoicing independently of post-payment invoice and card processing fees. |
+| `billing-revenue-with-no-cards` | 1 | Ten thousand USD of eligible noncard Billing volume incurs 70 USD with zero card processing. |
+| `tax-basic-on-ach-invoicing` | 1 | A 1,000 USD taxable one-time invoice paid by ACH incurs the no-code Tax Basic fee, Starter Invoicing fee, and ACH processing cap. |
+| `ach-precise-mixed-amounts` | 1 | ACH Direct Debit fees for a 100 USD payment and a 1,000 USD payment are 0.80 USD and 5 USD. |
+| `post-payment-precise-mixed-amounts` | 1 | Post-payment invoice fees for a 100 USD purchase and a 1,000 USD purchase are 0.40 USD and 2 USD. |
+| `ach-and-post-payment-exact-cap-thresholds` | 1 | The percentages on 625 USD of ACH and a 500 USD post-payment invoice equal their per-item caps. |
+| `precise-cohorts-with-separate-aggregate-pools` | 1 | Distinct additional ACH and post-payment transactions can stay in each aggregate pool when only some amounts are known. |
+| `cross-border-surcharges-stay-card-capped` | 1 | Independent Billing and Tax Basic volumes leave the card gross caps on international and conversion surcharges intact. |
 
 ## Provider sources
 
@@ -93,3 +117,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 - <https://stripe.com/billing/pricing>
 - <https://stripe.com/tax/pricing>
 - <https://stripe.com/pricing/local-payment-methods>
+- <https://stripe.com/invoicing/pricing>
+- <https://stripe.com/payments/payment-links>
+- <https://support.stripe.com/questions/pricing-for-post-payment-invoices-for-one-time-purchases-via-checkout-and-payment-links>
+- <https://docs.stripe.com/invoicing/payment-methods>

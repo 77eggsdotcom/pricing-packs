@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/metronome-billing",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Starter with no usage costs zero.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "starter-exact-and-partial-event-block",
+      "description": "Starter uses its listed rates and prorates the extra event beyond a complete block.",
+      "periods": 2,
+      "inputs": {
+        "monthly_billed_volume": "10000",
+        "monthly_events": [
+          "1000",
+          "1001"
+        ],
+        "custom_billing_rate": "0.005",
+        "custom_event_rate_per_1k": "0.05",
+        "custom_minimum_commit": "100"
+      },
+      "expected": [
+        {
+          "volume_cost": "80",
+          "event_cost": "0.04",
+          "monthly_cost": "80.04"
+        },
+        {
+          "volume_cost": "80",
+          "event_cost": "0.04004",
+          "monthly_cost": "80.04004"
+        }
+      ]
+    },
+    {
+      "id": "custom-reference-rates",
+      "description": "Custom starts with the reference rates and a zero commitment.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "monthly_billed_volume": "10000",
+        "monthly_events": "500"
+      },
+      "expected": [
+        {
+          "volume_cost": "80",
+          "event_cost": "0.02",
+          "monthly_cost": "80.02"
+        }
+      ]
+    },
+    {
+      "id": "custom-contract-rates-and-floor",
+      "description": "Custom applies the negotiated rates and floors the combined cost when the commitment is higher.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "1",
+        "monthly_billed_volume": "100000",
+        "monthly_events": "1500",
+        "custom_billing_rate": "0.003",
+        "custom_event_rate_per_1k": "0.019",
+        "custom_minimum_commit": [
+          "300",
+          "300.0285",
+          "350"
+        ]
+      },
+      "expected": [
+        {
+          "volume_cost": "300",
+          "event_cost": "0.0285",
+          "monthly_cost": "300.0285"
+        },
+        {
+          "volume_cost": "300",
+          "event_cost": "0.0285",
+          "monthly_cost": "300.0285"
+        },
+        {
+          "volume_cost": "300",
+          "event_cost": "0.0285",
+          "monthly_cost": "350"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-vectorize",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "The default Paid plan with zero usage costs zero.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "query_cost": "0",
+          "storage_cost": "0",
+          "index_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "free-boundary-and-cliff",
+      "description": "Free costs zero at all limits and each separate one-unit overage triggers the eligibility flag.",
+      "periods": 4,
+      "inputs": {
+        "workers_paid_plan": "0",
+        "queried_vector_dimensions": [
+          "30000000",
+          "30000001",
+          "30000000",
+          "30000000"
+        ],
+        "stored_vector_dimensions": [
+          "5000000",
+          "5000000",
+          "5000001",
+          "5000000"
+        ],
+        "index_count": [
+          "100",
+          "100",
+          "100",
+          "101"
+        ]
+      },
+      "expected": [
+        {
+          "query_cost": "0",
+          "storage_cost": "0",
+          "index_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "query_cost": "0",
+          "storage_cost": "0",
+          "index_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "query_cost": "0",
+          "storage_cost": "0",
+          "index_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "query_cost": "0",
+          "storage_cost": "0",
+          "index_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "paid-included-zero",
+      "description": "Paid costs zero at all three included amounts and the workload exceeds Free limits.",
+      "periods": 1,
+      "inputs": {
+        "queried_vector_dimensions": "50000000",
+        "stored_vector_dimensions": "10000000",
+        "index_count": "50000"
+      },
+      "expected": [
+        {
+          "query_cost": "0",
+          "storage_cost": "0",
+          "index_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "paid-overage-first-unit",
+      "description": "One unit above each Paid inclusion incurs a proportional charge and one index charge.",
+      "periods": 1,
+      "inputs": {
+        "queried_vector_dimensions": "50000001",
+        "stored_vector_dimensions": "10000001",
+        "index_count": "50001"
+      },
+      "expected": [
+        {
+          "query_cost": "0.00000001",
+          "storage_cost": "0.0000000005",
+          "index_cost": "0.1",
+          "monthly_cost": "0.1000000105",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "paid-overage-all-meters",
+      "description": "Paid charges only overage on each of the three meters.",
+      "periods": 1,
+      "inputs": {
+        "queried_vector_dimensions": "51500000",
+        "stored_vector_dimensions": "60000000",
+        "index_count": "50002"
+      },
+      "expected": [
+        {
+          "query_cost": "0.015",
+          "storage_cost": "0.025",
+          "index_cost": "0.2",
+          "monthly_cost": "0.24",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "published-query-metric-and-idle-storage",
+      "description": "The published 384-dimension workload is included. An idle index can contribute paid storage or index usage even with zero queried dimensions.",
+      "periods": 2,
+      "inputs": {
+        "queried_vector_dimensions": [
+          "3878400",
+          "0"
+        ],
+        "stored_vector_dimensions": [
+          "3840000",
+          "60000000"
+        ],
+        "index_count": [
+          "1",
+          "50001"
+        ]
+      },
+      "expected": [
+        {
+          "query_cost": "0",
+          "storage_cost": "0",
+          "index_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "query_cost": "0",
+          "storage_cost": "0.025",
+          "index_cost": "0.1",
+          "monthly_cost": "0.125",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

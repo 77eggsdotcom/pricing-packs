@@ -34,10 +34,10 @@ function temporaryDirectory(context) {
   return directory;
 }
 
-test('lists all packs and reproduces the canonical bytes and the 41 pinned hashes', () => {
+test('lists all 49 packs and reproduces their canonical bytes and manifest hashes', () => {
   const manifest = JSON.parse(read('manifest.json'));
   const entries = listPacks();
-  assert.equal(entries.length, 41);
+  assert.equal(entries.length, 49);
   assert.deepEqual(entries.map(({ slug, name, version, package_hash }) => ({ slug, name, version, package_hash })), manifest.packs);
   for (const { slug, name, package_hash, description, output_ports } of entries) {
     const pack = getPack(name);
@@ -164,6 +164,27 @@ test('identifies invalid contracts, inputs, and charge bands', () => {
   assert.throws(() => validatePack(pack), /bands\[1\]\.rate.*dimensions/);
 });
 
+test('rejects fractional selector defaults and overrides while accepting decimal rates', () => {
+  const rules = [
+    [workers, 'workers_paid_plan', '0.5', '1'],
+    ['cloudflare-d1', 'workers_paid_plan', '0.5', '1'],
+    ['cloudflare-images', 'images_paid_plan', '0.5', '1'],
+    ['clerk-auth', 'plan_tier', '1.5', '2'],
+    ['modal-gpu', 'gpu_tier', '2.5', '5'],
+    ['resend-email', 'transactional_plan_tier', '1.5', '8'],
+  ];
+  for (const [slug, input, value, maximum] of rules) {
+    const pack = getPack(slug);
+    const error = new RegExp(`inputs\\.${input}.*whole-number selector from 0 to ${maximum}`);
+    assert.throws(() => evaluatePack(pack, { [input]: value }), error);
+    pack.fragment.inputs[input].default.value = value;
+    assert.throws(() => validatePack(pack), error);
+  }
+  assert.throws(() => evaluatePack('vercel', { cdn_pricing_mode: ['0', '0.5'] }, { months: 2 }),
+    /inputs\.cdn_pricing_mode\[1\].*whole-number selector.*Received 0\.5/);
+  assert.equal(evaluatePack('stripe-payments', { billing_revenue: '1000', billing_rate: '0.0065' }).monthly_cost, '6.5');
+});
+
 test('diffs rate and contract changes and compares exact per-month sample outputs', () => {
   const before = getPack(workers);
   const after = structuredClone(before);
@@ -191,12 +212,24 @@ test('diffs rate and contract changes and compares exact per-month sample output
   assert.match(breaking.samples[0].after.error, /maximum 0/);
 });
 
-test('reads all six stack presets with their package membership and shared input contracts', () => {
+test('reads all eight stack presets with their package membership and shared input contracts', () => {
   assert.deepEqual(listStacks(), JSON.parse(read('stacks/presets.json')));
-  assert.equal(listStacks().length, 6);
+  assert.equal(listStacks().length, 8);
   const stack = getStack('cloudflare-full-stack');
   assert.equal(stack.packs[0].name, '@77eggs/cloudflare-workers');
   assert.equal(stack.shared_inputs.workers_paid_plan.default.value, '1');
+  const added = [
+    ['mobile-paywall-monetization', ['superwall', 'apple-app-store', 'google-play']],
+    ['ai-usage-billing-stack', ['lago-billing', 'stripe-payments', 'openai-api']],
+  ];
+  for (const [id, slugs] of added) {
+    const preset = getStack(id);
+    assert.deepEqual(preset.packs.map(pack => pack.name), [...slugs, workers, 'cloudflare-d1'].map(slug => '@77eggs/' + slug));
+    assert.deepEqual(preset.shared_inputs, stack.shared_inputs);
+    for (const pack of preset.packs.slice(-2)) {
+      assert.deepEqual(pack.shared_input_bindings, { workers_paid_plan: 'workers_paid_plan' });
+    }
+  }
   assert.equal(getStack('unknown'), undefined);
 });
 
@@ -230,7 +263,14 @@ test('CLI diffs package files, describes a stack, and validates every fixture', 
   assert.equal(stack.stacks_url, 'https://77eggs.com/packs?tab=stacks');
   assert.equal(stack.packs[0].calculator_url, 'https://77eggs.com/packs/@77eggs/cloudflare-workers');
   assert.match(succeed(cli('stack', 'cloudflare-full-stack')), /Shared inputs[\s\S]+workers_paid_plan/);
-  assert.match(succeed(cli('validate')), /41 pricing packs, 6 stack presets, 98 conformance cases, and 122 evaluated months/);
+  const totals = { cases: 0, months: 0 };
+  for (const { slug } of listPacks()) {
+    const { cases } = JSON.parse(read(`packs/${slug}/conformance.json`));
+    totals.cases += cases.length;
+    totals.months += cases.reduce((months, sample) => months + sample.periods, 0);
+  }
+  assert.equal(succeed(cli('validate')).trim(),
+    `Validated 49 pricing packs, 8 stack presets, ${totals.cases} conformance cases, and ${totals.months} evaluated months.`);
 });
 
 test('documentation generation is idempotent and --check reports missing or stale files without writing', context => {

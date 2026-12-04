@@ -14,17 +14,25 @@ Open the authoritative pricing page and any referenced billing or plan documenta
 - Specify one billable population per input. Define units with dimensions and scales. A price per request has dimension `{ "currency": 1, "request": -1 }` when request counts use `{ "request": 1 }`. Declare the billed currency and make any exchange-rate assumption explicit. Keep decimal quantities and rates as canonical strings.
 - Use `charge(...)` for included quantity, base, minimum, and bands. Select graduated or volume mode according to the rate schedule and encode any block rounding at the billed meter. Give shared plan fees one billing pool. Use separate meters when the vendor bills cache hits and misses, or ingress and egress, at different rates.
 - Use the `op: "window_aggregate"` expression for rolling ceilings or trailing totals, such as the result of `rolling_sum(eligible_revenue, 12)` in a monthly study. Specify whether the cliff applies at equality, in the crossing period, or from the next period. Use `previous(...)` when prior-period state matters. Expose a boolean node and port such as `output_ports.exceeds_free_tier` for violations. Supply quantity ports for costs and other billable measurements.
-- Choose an owned package namespace and a new version for changed content. Common integration fields include `author.units`, `author.inputs`, `author.node_ports`, `author.nodes` with infix `formula`, and `author.output_ports` mapping output IDs to nodes. Use `kind: "pricing_pack"` and `license: "MIT"` for a contributed rate card. Read `thonglo://reference/packs` and `thonglo://reference/formulas-and-rollups` over MCP for live examples and operator syntax.
+- Choose an owned package namespace and a new version for changed content. Common integration fields include `author.units`, `author.inputs`, `author.node_ports`, `author.nodes` with infix `formula`, and `author.output_ports` mapping output IDs to nodes. Use `kind: "pricing_pack"` and `license: "MIT"` for a contributed rate card. Use MCP resource discovery to find the pricing packs and formulas and rollups references for live examples and operator syntax.
 
 ## Verify with the engine
 
 1. Connect to `https://77eggs.com/mcp` and call `workspace_whoami` to choose an organization with `models:write`. Call `pack_author` with `arguments.org_id` and `arguments.author`. Include executable fixtures as objects in `author.conformance_cases`. Each has a `description` and `fixture.expected_outputs` keyed by output port, with `fixture.inputs` and `fixture.node_ports` as applicable. Check values just below, at, and just above each threshold, zero usage, minimum charges, billed-block rounding, and the first overage. Expected quantities are exact decimal strings in the output unit. Expected flags are booleans.
-2. Each authoring fixture evaluates one period. For rolling windows and delayed cliff changes, retain multi-period conformance samples alongside the pack. The drift script accepts a fixture file with a `cases` array whose entries contain `id`, `inputs` (decimal strings or one string per period), `periods`, and optionally a first-of-month `start`. Use a sample across the rising and resetting threshold, including the period before it.
+2. Each authoring fixture evaluates one period. For rolling windows and delayed cliff changes, retain multi-period conformance samples alongside the pack. Each sample in the `cases` array supplies an `id`, `inputs` (decimal strings or one string per period), `periods`, and exact expected outputs. Include the period before a threshold crossing and the period when the allowance resets.
 3. Save the returned package document and canonical hash. The infix authoring path compiles a permissionless JSON `PackageDocument`. If submitting JSON directly, use `arguments.document` and set `execution: "declarative"` and `permissions: []`. Keep executable conformance inputs in the authoring fixtures and repository tests since the returned package retains their descriptions. Use `pack_inspect` to verify the saved private release and its exact built formulas.
-4. For a change to a published pack, run this command from a Thonglo source checkout. Compare both the structural diff and exact period and port deltas. Explain interface changes, thresholds crossed, and any supported or unsupported billing behavior in the review.
+4. For a standalone catalog pack, compare the published and proposed documents with the pricing pack SDK. Review structural changes and exact period and port deltas. Explain interface changes and thresholds crossed in the review.
 
    ```sh
-   pnpm exec tsx scripts/pack_drift_diff.ts before.json after.json --samples conformance.json --json
+   node --input-type=module <<'NODE'
+   import { readFileSync } from 'node:fs';
+   import { diffPacks } from '@77eggs/pricing-packs';
+
+   const read = path => JSON.parse(readFileSync(path, 'utf8'));
+   const samples = read('conformance.json').cases.map(({ id, inputs, periods }) => ({ id, inputs, months: periods }));
+   const report = diffPacks(read('before.json'), read('after.json'), { samples });
+   console.log(JSON.stringify(report, null, 2));
+   NODE
    ```
 
 ## Prepare distribution

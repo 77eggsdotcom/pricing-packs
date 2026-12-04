@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/supabase",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
-      "description": "One month at the published default inputs.",
+      "description": "One $10 Micro project uses the whole compute credit.",
       "periods": 1,
       "inputs": {},
       "expected": [
@@ -18,8 +18,40 @@
       ]
     },
     {
+      "id": "compute-credit-boundary",
+      "description": "Pro applies one $10 credit to all eligible compute.",
+      "periods": 3,
+      "inputs": {
+        "compute_addon_cost": [
+          "9",
+          "10",
+          "15"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "25",
+          "base_and_compute_cost": "25",
+          "overage_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "monthly_cost": "25",
+          "base_and_compute_cost": "25",
+          "overage_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "monthly_cost": "30",
+          "base_and_compute_cost": "30",
+          "overage_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
       "id": "separate-paid-grants",
-      "description": "Paid usage applies separate cached and uncached grants.",
+      "description": "Paid usage applies separate cached and uncached grants and the published file storage rate.",
       "periods": 1,
       "inputs": {
         "mau": "100001",
@@ -30,9 +62,170 @@
       },
       "expected": [
         {
-          "monthly_cost": "25.29925",
+          "monthly_cost": "25.29955",
           "base_and_compute_cost": "25",
-          "overage_cost": "0.29925",
+          "overage_cost": "0.29955",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "two-micro-projects",
+      "description": "Two 8 GB primary disks each use their own grant and share one compute credit.",
+      "periods": 1,
+      "inputs": {
+        "project_count": "2",
+        "compute_addon_cost": "20",
+        "db_storage_gb": "16"
+      },
+      "expected": [
+        {
+          "monthly_cost": "35",
+          "base_and_compute_cost": "35",
+          "overage_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "uneven-itemized-disk",
+      "description": "Itemized disk preserves an individual project’s excess when other projects have unused capacity.",
+      "periods": 1,
+      "inputs": {
+        "project_count": "3",
+        "compute_addon_cost": "30",
+        "db_storage_gb": "60",
+        "use_itemized_gp3_overage": "1",
+        "billable_gp3_storage_gb": "42"
+      },
+      "expected": [
+        {
+          "monthly_cost": "50.25",
+          "base_and_compute_cost": "45",
+          "overage_cost": "5.25",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "itemized-zero",
+      "description": "An explicit zero billable disk value takes precedence over the aggregate estimate.",
+      "periods": 1,
+      "inputs": {
+        "use_itemized_gp3_overage": "1",
+        "billable_gp3_storage_gb": "0",
+        "db_storage_gb": "20"
+      },
+      "expected": [
+        {
+          "monthly_cost": "25",
+          "base_and_compute_cost": "25",
+          "overage_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "free-peak-db-size",
+      "description": "Free accepts 500 MB and flags a higher peak logical size.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "0",
+        "free_peak_db_size_gb": [
+          "0.5",
+          "0.501"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_and_compute_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_and_compute_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "free-legacy-db-size",
+      "description": "Free keeps the logical size check for existing callers.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "0",
+        "db_storage_gb": "0.51"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_and_compute_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "free-two-projects-peak-db-size",
+      "description": "Two Free projects have a combined size of 0.8 GB. A 0.4 GB per-project peak fits and a 0.51 GB per-project peak flags the limit.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "0",
+        "project_count": "2",
+        "db_storage_gb": "0.8",
+        "free_peak_db_size_gb": [
+          "0.4",
+          "0.51"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_and_compute_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_and_compute_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "free-two-projects-legacy-db-size",
+      "description": "With a zero per-project peak, two projects use a 1 GB combined legacy threshold.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "0",
+        "project_count": "2",
+        "db_storage_gb": [
+          "0.8",
+          "1",
+          "1.001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_and_compute_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_and_compute_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_and_compute_cost": "0",
+          "overage_cost": "0",
           "exceeds_free_tier": true
         }
       ]

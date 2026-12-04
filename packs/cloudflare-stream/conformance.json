@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-stream",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Zero storage and delivery have zero incremental cost.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "monthly_cost": "0",
+          "requires_paid_upgrade": false
+        }
+      ]
+    },
+    {
+      "id": "included-storage-boundary-and-cliff",
+      "description": "The first stored minute above the bundle allowance costs one storage block.",
+      "periods": 3,
+      "inputs": {
+        "minutes_stored": [
+          "99",
+          "100",
+          "101"
+        ],
+        "included_stored_minutes": "100"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "monthly_cost": "0",
+          "requires_paid_upgrade": false
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "monthly_cost": "0",
+          "requires_paid_upgrade": false
+        },
+        {
+          "storage_cost": "5",
+          "delivery_cost": "0",
+          "monthly_cost": "5",
+          "requires_paid_upgrade": false
+        }
+      ]
+    },
+    {
+      "id": "storage-block-boundary-and-cliff",
+      "description": "Exactly 1,000 excess minutes use one block and one more minute starts a second block.",
+      "periods": 2,
+      "inputs": {
+        "minutes_stored": [
+          "1100",
+          "1101"
+        ],
+        "included_stored_minutes": "100"
+      },
+      "expected": [
+        {
+          "storage_cost": "5",
+          "delivery_cost": "0",
+          "monthly_cost": "5",
+          "requires_paid_upgrade": false
+        },
+        {
+          "storage_cost": "10",
+          "delivery_cost": "0",
+          "monthly_cost": "10",
+          "requires_paid_upgrade": false
+        }
+      ]
+    },
+    {
+      "id": "prorated-delivery",
+      "description": "60 billed delivery minutes cost USD 0.06, and extra minutes beyond 1,000 stay proportional.",
+      "periods": 3,
+      "inputs": {
+        "minutes_delivered": [
+          "60",
+          "1000",
+          "1001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0.06",
+          "monthly_cost": "0.06",
+          "requires_paid_upgrade": false
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "1",
+          "monthly_cost": "1",
+          "requires_paid_upgrade": false
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "1.001",
+          "monthly_cost": "1.001",
+          "requires_paid_upgrade": false
+        }
+      ]
+    },
+    {
+      "id": "storage-and-delivery",
+      "description": "The total adds payment for prepaid storage and billable delivery.",
+      "periods": 1,
+      "inputs": {
+        "minutes_stored": "1101",
+        "included_stored_minutes": "100",
+        "minutes_delivered": "60"
+      },
+      "expected": [
+        {
+          "storage_cost": "10",
+          "delivery_cost": "0.06",
+          "monthly_cost": "10.06",
+          "requires_paid_upgrade": false
+        }
+      ]
+    },
+    {
+      "id": "pro-business-complimentary-boundaries-and-cliffs",
+      "description": "The complimentary allocation costs zero through both allowances. Exceeding either allowance independently requires a paid upgrade.",
+      "periods": 3,
+      "inputs": {
+        "pro_business_complimentary_mode": "1",
+        "minutes_stored": [
+          "100",
+          "101",
+          "100"
+        ],
+        "minutes_delivered": [
+          "10000",
+          "10000",
+          "10001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "monthly_cost": "0",
+          "requires_paid_upgrade": false
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "monthly_cost": "0",
+          "requires_paid_upgrade": true
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "monthly_cost": "0",
+          "requires_paid_upgrade": true
+        }
+      ]
+    },
+    {
+      "id": "standalone-storage-block-cliff",
+      "description": "Standalone storage costs $5 at 1,000 minutes and $10 immediately above.",
+      "periods": 2,
+      "inputs": {
+        "minutes_stored": [
+          "1000",
+          "1001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "5",
+          "delivery_cost": "0",
+          "monthly_cost": "5",
+          "requires_paid_upgrade": false
+        },
+        {
+          "storage_cost": "10",
+          "delivery_cost": "0",
+          "monthly_cost": "10",
+          "requires_paid_upgrade": false
+        }
+      ]
+    },
+    {
+      "id": "purchased-capacity-with-no-usage",
+      "description": "One purchased standalone storage block costs $5 even with nothing stored or delivered.",
+      "periods": 1,
+      "inputs": {
+        "purchased_storage_blocks": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "5",
+          "delivery_cost": "0",
+          "monthly_cost": "5",
+          "requires_paid_upgrade": false
+        }
+      ]
+    }
+  ]
+}

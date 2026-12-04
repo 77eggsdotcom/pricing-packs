@@ -1,0 +1,655 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/lago-billing",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Launch with zero billings and events costs zero.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        }
+      ]
+    },
+    {
+      "id": "open-source-with-usage",
+      "description": "Self-hosted Open Source carries zero software charges at nonzero billings and event volume.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "0",
+        "monthly_billed_volume": "250000",
+        "monthly_events": "10000000"
+      },
+      "expected": [
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        }
+      ]
+    },
+    {
+      "id": "launch-full-one-time-allowances",
+      "description": "Usage equal to the full one-time allowances is covered when both balances remain available.",
+      "periods": 1,
+      "inputs": {
+        "monthly_billed_volume": "100000",
+        "monthly_events": "5000000",
+        "remaining_free_billing_allowance": "100000",
+        "remaining_free_event_allowance": "5000000"
+      },
+      "expected": [
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        }
+      ]
+    },
+    {
+      "id": "launch-remaining-allowances-and-overage-cliffs",
+      "description": "Charges begin one dollar or one event above the remaining balance for each Launch meter.",
+      "periods": 3,
+      "inputs": {
+        "remaining_free_billing_allowance": "50000",
+        "remaining_free_event_allowance": "2000000",
+        "monthly_billed_volume": [
+          "50000",
+          "50001",
+          "50000"
+        ],
+        "monthly_events": [
+          "2000000",
+          "2000000",
+          "2000001"
+        ]
+      },
+      "expected": [
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0.007",
+          "event_cost": "0",
+          "monthly_cost": "0.007",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0.00002",
+          "monthly_cost": "0.00002",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        }
+      ]
+    },
+    {
+      "id": "launch-depleted-allowances",
+      "description": "With depleted one-time allowances, both Launch meters charge from the first unit.",
+      "periods": 1,
+      "inputs": {
+        "monthly_billed_volume": "1000",
+        "monthly_events": "50000"
+      },
+      "expected": [
+        {
+          "volume_cost": "7",
+          "event_cost": "1",
+          "monthly_cost": "8",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        }
+      ]
+    },
+    {
+      "id": "scale-commitment-boundaries",
+      "description": "The monthly equivalent of the annual commitment raises usage costs only below 1,000 USD.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "2",
+        "monthly_billed_volume": "150000",
+        "monthly_events": [
+          "2000000",
+          "6000000",
+          "6050000"
+        ],
+        "scale_included_events": "1000000"
+      },
+      "expected": [
+        {
+          "volume_cost": "900",
+          "event_cost": "20",
+          "monthly_cost": "1000",
+          "minimum_commit_applied": true,
+          "requires_custom_event_quote": true
+        },
+        {
+          "volume_cost": "900",
+          "event_cost": "100",
+          "monthly_cost": "1000",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": true
+        },
+        {
+          "volume_cost": "900",
+          "event_cost": "101",
+          "monthly_cost": "1001",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": true
+        }
+      ]
+    },
+    {
+      "id": "scale-contracted-rates-and-included-events",
+      "description": "Scale applies both negotiated rates and prices events only beyond the contracted allowance.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "2",
+        "monthly_billed_volume": "300000",
+        "monthly_events": [
+          "2000000",
+          "2000001",
+          "4000000"
+        ],
+        "scale_billing_rate": "0.005",
+        "scale_event_rate_per_million": "18",
+        "scale_included_events": "2000000",
+        "scale_event_quote_confirmed": "1"
+      },
+      "expected": [
+        {
+          "volume_cost": "1500",
+          "event_cost": "0",
+          "monthly_cost": "1500",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "1500",
+          "event_cost": "0.000018",
+          "monthly_cost": "1500.000018",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "1500",
+          "event_cost": "36",
+          "monthly_cost": "1536",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        }
+      ]
+    },
+    {
+      "id": "launch-one-time-allowances-across-months",
+      "description": "Month one uses 80,000 USD and four million events from the one-time grants. With the remaining balances in month two, 10,000 USD of billings and one million events are charged.",
+      "periods": 2,
+      "inputs": {
+        "monthly_billed_volume": [
+          "80000",
+          "30000"
+        ],
+        "monthly_events": [
+          "4000000",
+          "2000000"
+        ],
+        "remaining_free_billing_allowance": [
+          "100000",
+          "20000"
+        ],
+        "remaining_free_event_allowance": [
+          "5000000",
+          "1000000"
+        ]
+      },
+      "expected": [
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "70",
+          "event_cost": "20",
+          "monthly_cost": "90",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        }
+      ]
+    },
+    {
+      "id": "scale-monthly-minimum-override",
+      "description": "The 900 USD usage charge is unmodified for a separately modeled annual settlement and uses the supplied floor when one applies this month.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "2",
+        "monthly_billed_volume": "150000",
+        "scale_monthly_minimum": [
+          "0",
+          "1200"
+        ]
+      },
+      "expected": [
+        {
+          "volume_cost": "900",
+          "event_cost": "0",
+          "monthly_cost": "900",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "900",
+          "event_cost": "0",
+          "monthly_cost": "1200",
+          "minimum_commit_applied": true,
+          "requires_custom_event_quote": false
+        }
+      ]
+    },
+    {
+      "id": "scale-annual-usage-meets-commitment",
+      "description": "A $12,000 usage charge in month one covers the entire annual commitment. The other eleven months cost $0.",
+      "periods": 12,
+      "inputs": {
+        "plan_tier": "2",
+        "scale_settlement_mode": "1",
+        "monthly_billed_volume": [
+          "2000000",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "volume_cost": "12000",
+          "event_cost": "0",
+          "monthly_cost": "12000",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        }
+      ]
+    },
+    {
+      "id": "scale-annual-true-up-of-each-contract-year",
+      "description": "At months 12 and 24 the annual minimum tops up the preceding contract year. Month 12 also bills its own usage. Year one usage ages out before year two settles.",
+      "periods": 24,
+      "inputs": {
+        "plan_tier": "2",
+        "scale_settlement_mode": "1",
+        "scale_annual_minimum": "9000",
+        "monthly_billed_volume": [
+          "1000000",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "250000",
+          "500000",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "volume_cost": "6000",
+          "event_cost": "0",
+          "monthly_cost": "6000",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "1500",
+          "event_cost": "0",
+          "monthly_cost": "3000",
+          "minimum_commit_applied": true,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "3000",
+          "event_cost": "0",
+          "monthly_cost": "3000",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "6000",
+          "minimum_commit_applied": true,
+          "requires_custom_event_quote": false
+        }
+      ]
+    },
+    {
+      "id": "scale-event-quote-eligibility",
+      "description": "Unquoted Scale usage above the event allowance triggers the quote flag. Included usage, confirmed Scale rates, and Launch or Open Source usage leave it clear.",
+      "periods": 5,
+      "inputs": {
+        "plan_tier": [
+          "2",
+          "2",
+          "2",
+          "1",
+          "0"
+        ],
+        "monthly_events": [
+          "1000000",
+          "100000000",
+          "100000000",
+          "100000000",
+          "100000000"
+        ],
+        "scale_included_events": [
+          "1000000",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "scale_event_quote_confirmed": [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "1000",
+          "minimum_commit_applied": true,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "2000",
+          "monthly_cost": "2000",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": true
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "2000",
+          "monthly_cost": "2000",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "2000",
+          "monthly_cost": "2000",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        },
+        {
+          "volume_cost": "0",
+          "event_cost": "0",
+          "monthly_cost": "0",
+          "minimum_commit_applied": false,
+          "requires_custom_event_quote": false
+        }
+      ]
+    }
+  ]
+}

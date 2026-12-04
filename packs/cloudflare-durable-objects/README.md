@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval cloudflare-durable-objects
 ```
 
-Monthly USD estimate for SQLite-backed Durable Objects on one account. Paid compute overages round to whole million-unit blocks. The Free check uses peak daily requests and duration, and billed GB-month approximates Free stored GB. Free SQLite row quotas, legacy key-value storage, Workers subscription, taxes, and negotiated pricing are excluded.
+Monthly USD estimate for SQLite-backed Durable Objects on one account. Paid compute overages round to whole million-unit blocks after the included allowances. The Free eligibility flag checks UTC-day peaks, peak account and per-object storage, and monthly totals that necessarily exceed a daily limit. Use the Workers pack for the subscription.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-durable-objects.json) · [2 executable fixtures](conformance.json) · `sha256:0e424fa25e58c85443758623c3f1e6007428f81056387ca64dbaa2c0c5db2c3d`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-durable-objects.json) · [12 executable fixtures](conformance.json) · `sha256:63b1655a46fef6ee018a3a231cce143cfe6a1d8e0f8c7dc7b140e039847578da`
 
 ## Pricing & Allowance Summary
 
@@ -24,13 +24,19 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
+| `active_wall_clock_seconds` | Billable wall-clock seconds | `second` | `0` | 0 | — | Additional monthly seconds of active or non-hibernatable idle Durable Object time, separate from GB-seconds already entered in do_duration_gb_s. |
 | `do_duration_gb_s` | Durable Object duration | `gb_second` | `0` | 0 | — | Monthly billable GB-seconds based on allocated memory and non-hibernating wall-clock time. |
 | `do_requests` | Durable Object requests | `request` | `0` | 0 | — | Monthly metered requests, including relevant HTTP, RPC, alarm, and WebSocket events. |
 | `do_rows_read` | Durable Object SQLite rows read | `row` | `0` | 0 | — | Monthly billed SQLite row reads. |
 | `do_rows_written` | Durable Object SQLite rows written | `row` | `0` | 0 | — | Monthly billed SQLite row writes. |
-| `do_storage_gb` | Durable Object SQLite storage | `gb_month` | `0` | 0 | — | Account-level SQLite storage in billed GB-month. |
+| `do_storage_gb` | Durable Object SQLite storage | `gb_month` | `0` | 0 | — | Billed account-level SQLite storage in GB-months. More than 5 GB-months also indicates that the Free account storage limit was exceeded. |
+| `peak_account_storage_gb` | Peak account SQLite storage | `gb` | `0` | 0 | — | Highest combined SQLite storage across the account during the modeled month in decimal GB. Workers Free is limited to 5 GB. |
 | `peak_daily_duration_gb_s` | Peak daily Durable Object duration | `gb_second` | `0` | 0 | — | Highest UTC-day metered GB-second total in the month. |
 | `peak_daily_requests` | Peak daily Durable Object requests | `request` | `0` | 0 | — | Highest UTC-day metered request total in the month. |
+| `peak_daily_rows_read` | Peak daily Durable Object SQLite rows read | `row` | `0` | 0 | — | Highest UTC-day SQLite rows-read total in the month. |
+| `peak_daily_rows_written` | Peak daily Durable Object SQLite rows written | `row` | `0` | 0 | — | Highest UTC-day SQLite rows-written total in the month. |
+| `peak_single_object_storage_gb` | Peak single-object SQLite storage | `gb` | `0` | 0 | — | Highest SQLite storage reached by any one Durable Object during the modeled month in decimal GB. Workers Free is limited to 1 GB per object. |
+| `websocket_incoming_messages` | Incoming WebSocket messages | `message` | `0` | 0 | — | Monthly billable incoming WebSocket messages to convert and add to do_requests. Count eligible messages separately from connection requests already in do_requests. |
 | `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
 
 ### Published rates, allowances, and thresholds
@@ -40,7 +46,9 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Formula node | Title | Values and units |
 | --- | --- | --- |
 | `compute_cost` | Durable Objects compute cost | `1 [one]`, `1000000 [request]`, `0.15 [usd]`, `400000 [gb_second]`, `1000000 [gb_second]`, `12.5 [usd]` |
-| `exceeds_free_tier` | Exceeds modeled Durable Objects Free limits | `100000 [request]`, `13000 [gb_second]`, `5 [gb_month]` |
+| `effective_duration_gb_s` | Effective Durable Object duration | `0.128 [gb_second_per_second]` |
+| `effective_requests` | Effective Durable Object requests | `20 [message]`, `1 [request]` |
+| `exceeds_free_tier` | Exceeds modeled Durable Objects Free limits | `100000 [request]`, `13000 [gb_second]`, `5 [gb_month]`, `5000000 [row]`, `100000 [row]`, `5 [gb]`, `1 [gb]`, `3100000 [request]`, `403000 [gb_second]`, `155000000 [row]`, `3100000 [row]` |
 | `storage_cost` | Durable Objects SQLite cost | `1 [one]`, `25000000000 [row]`, `1000000 [row]`, `0.001 [usd]`, `50000000 [row]`, `1 [usd]`, `5 [gb_month]`, `1 [gb_month]`, `0.2 [usd]` |
 
 ### Output ports
@@ -48,6 +56,8 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Port | Title | Unit | Type | Formula node |
 | --- | --- | --- | --- | --- |
 | `compute_cost` | Durable Objects compute cost | `usd` | quantity | `compute_cost` |
+| `effective_duration_gb_s` | Effective Durable Object duration | `gb_second` | quantity | `effective_duration_gb_s` |
+| `effective_requests` | Effective Durable Object requests | `request` | quantity | `effective_requests` |
 | `exceeds_free_tier` | Exceeds modeled Durable Objects Free limits | `one` | boolean | `exceeds_free_tier` |
 | `monthly_cost` | Durable Objects monthly cost | `usd` | quantity | `monthly_cost` |
 | `storage_cost` | Durable Objects SQLite cost | `usd` | quantity | `storage_cost` |
@@ -56,16 +66,27 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Node | Infix formula |
 | --- | --- |
-| `compute_cost` | `if(input(workers_paid_plan) = 1 [one], ceil(max(0 [request], input(do_requests) - 1000000 [request]) / 1000000 [request]) * 0.15 [usd] + ceil(max(0 [gb_second], input(do_duration_gb_s) - 400000 [gb_second]) / 1000000 [gb_second]) * 12.5 [usd], 0 [usd])` |
-| `exceeds_free_tier` | `input(peak_daily_requests) > 100000 [request] OR input(peak_daily_duration_gb_s) > 13000 [gb_second] OR input(do_storage_gb) > 5 [gb_month]` |
+| `compute_cost` | `if(input(workers_paid_plan) = 1 [one], ceil(max(0 [request], ref(effective_requests) - 1000000 [request]) / 1000000 [request]) * 0.15 [usd] + ceil(max(0 [gb_second], ref(effective_duration_gb_s) - 400000 [gb_second]) / 1000000 [gb_second]) * 12.5 [usd], 0 [usd])` |
+| `effective_duration_gb_s` | `input(do_duration_gb_s) + input(active_wall_clock_seconds) * 0.128 [gb_second_per_second]` |
+| `effective_requests` | `input(do_requests) + input(websocket_incoming_messages) / 20 [message] * 1 [request]` |
+| `exceeds_free_tier` | `input(peak_daily_requests) > 100000 [request] OR input(peak_daily_duration_gb_s) > 13000 [gb_second] OR input(do_storage_gb) > 5 [gb_month] OR input(peak_daily_rows_read) > 5000000 [row] OR input(peak_daily_rows_written) > 100000 [row] OR input(peak_account_storage_gb) > 5 [gb] OR input(peak_single_object_storage_gb) > 1 [gb] OR ref(effective_requests) > 3100000 [request] OR ref(effective_duration_gb_s) > 403000 [gb_second] OR input(do_rows_read) > 155000000 [row] OR input(do_rows_written) > 3100000 [row]` |
 | `monthly_cost` | `ref(compute_cost) + ref(storage_cost)` |
 | `storage_cost` | `if(input(workers_paid_plan) = 1 [one], max(0 [row], input(do_rows_read) - 25000000000 [row]) / 1000000 [row] * 0.001 [usd] + max(0 [row], input(do_rows_written) - 50000000 [row]) / 1000000 [row] * 1 [usd] + max(0 [gb_month], input(do_storage_gb) - 5 [gb_month]) / 1 [gb_month] * 0.2 [usd], 0 [usd])` |
 
 ## Conformance cases in the package
 
-- Paid compute and SQLite meters cost zero at their included allowances.
-- Excess requests and duration round up independently to whole million-unit blocks.
-- Peak requests, duration, and modeled storage above the Free limits are flagged.
+- One month at the published default inputs.
+- Compute overage rounds to whole blocks, while SQLite meters are prorated.
+- Paid charges zero at the included allowances. The SQLite activity exceeds what is possible within the Free daily caps.
+- The model adds exact WebSocket request equivalents before rounding Paid overages to whole-million blocks.
+- Wall-clock seconds convert at 0.128 GB-seconds per second before testing the included quota and overage block boundary.
+- Free accepts exact daily row quotas and flags one extra read or write independently.
+- Independent request, duration, and stored-data overages still flag the Free limit at zero charge.
+- Cloudflare example 3 yields 33,177,600 GB-seconds, $412.50 for duration, and $1.80 for requests before the Workers subscription.
+- One, 19, 20, and 21 messages contribute exact fractions. With 999,999.95 requests already metered, the first extra message fits and the second starts a block.
+- Half a million excess reads, half a million excess writes, and half an excess GB-month cost $0.6005.
+- Peak account storage and peak per-object storage independently flag one byte above the Free limits even when billed GB-months are below five.
+- Each usage meter can independently prove a daily Free-limit breach once its monthly total exceeds 31 times the daily cap.
 
 ## Executable conformance fixtures
 
@@ -73,7 +94,19 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
 | `whole-block-and-prorated-overages` | 1 | Compute overage rounds to whole blocks, while SQLite meters are prorated. |
+| `paid-included-boundaries` | 1 | Paid charges zero at the included allowances. The SQLite activity exceeds what is possible within the Free daily caps. |
+| `websocket-ratio-and-request-cliffs` | 4 | The model adds exact WebSocket request equivalents before rounding Paid overages to whole-million blocks. |
+| `wall-clock-paid-blocks` | 4 | Wall-clock seconds convert at 0.128 GB-seconds per second before testing the included quota and overage block boundary. |
+| `free-sqlite-daily-boundaries-and-cliffs` | 3 | Free accepts exact daily row quotas and flags one extra read or write independently. |
+| `free-legacy-limit-cliffs` | 3 | Independent request, duration, and stored-data overages still flag the Free limit at zero charge. |
+| `published-compute-example-three` | 1 | Cloudflare example 3 yields 33,177,600 GB-seconds, $412.50 for duration, and $1.80 for requests before the Workers subscription. |
+| `websocket-fractional-meter-and-allowance` | 6 | One, 19, 20, and 21 messages contribute exact fractions. With 999,999.95 requests already metered, the first extra message fits and the second starts a block. |
+| `paid-sqlite-fractional-overages` | 1 | Half a million excess reads, half a million excess writes, and half an excess GB-month cost $0.6005. |
+| `free-storage-peak-boundaries-and-cliffs` | 3 | Peak account storage and peak per-object storage independently flag one byte above the Free limits even when billed GB-months are below five. |
+| `free-impossible-monthly-totals` | 5 | Each usage meter can independently prove a daily Free-limit breach once its monthly total exceeds 31 times the daily cap. |
 
 ## Provider sources
 
 - <https://developers.cloudflare.com/durable-objects/platform/pricing/>
+- <https://developers.cloudflare.com/durable-objects/platform/limits/>
+- <https://blog.cloudflare.com/workers-production-safety/>

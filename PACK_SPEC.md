@@ -20,6 +20,8 @@ Multiply a quantity by its scale to get its value in base units. Additions and c
 
 `literal` reads `value` and `unit`, `input` reads `input_id`, and `ref` reads `node_id`. A formula can combine quantities with arithmetic, `min`, `max`, `ceil`, and `floor` or branch with comparisons and `if`. Same-month node references must form an acyclic graph. Each month uses its input overrides and the pack defaults. A scalar override applies to every month, and an array supplies one value per month.
 
+A zero-based `one` input with a whole-number maximum is a selector when used exclusively in equality tests that enumerate its options. The last option may be the fallback branch. The standalone evaluator requires a whole number for selector defaults and overrides.
+
 ### Charge bands
 
 A `charge` expression provides `quantity`, `included`, `base`, and `minimum` expressions, along with `quantity_unit`, `mode`, `bands`, and a unique `billing_key`. The billable amount is `max(0, quantity − included)`. The band `up_to` values measure billable quantity in `quantity_unit`. Use positive, strictly increasing finite bounds and one final `up_to: null` band. Each band’s `rate` expression has dimensions of money per unit of usage.

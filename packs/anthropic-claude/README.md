@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval anthropic-claude
 ```
 
-Monthly USD estimate for Claude text inference using catalog presets or custom rates. Enter distinct regular input, five-minute cache-write, cache-read, and output token volumes. Batch and US-only multipliers apply to all eligible token charges. Excludes one-hour cache writes, tools, and cloud-provider surcharges.
+Monthly USD estimate for first-party Claude Haiku 5.5, Sonnet 5.5, Opus 5.5, or editable Custom text rates. Enter distinct regular input, five-minute cache-write, cache-read, and output volumes. Haiku 5.5 charges higher rates for the whole request above 100,000 prompt tokens. Use Standard or eligible Batch pricing and choose US-only processing when supported. One-hour writes, Fast mode, tools, and cloud-provider rates are outside scope.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/anthropic-claude.json) · [2 executable fixtures](conformance.json) · `sha256:c2de3b18b0eaf34abfe461e2f7081b9cc74d8d31503a5dbfdffa974dd9139fc9`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/anthropic-claude.json) · [7 executable fixtures](conformance.json) · `sha256:a2e651969ddce87a4f747e4b765c9a589889b9f8a8bc76eed36a1b6be991fd03`
 
 ## Pricing & Allowance Summary
 
@@ -24,15 +24,22 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `cache_read_tokens` | Cache-read tokens | `token` | `0` | 0 | — | Monthly tokens read from a prompt cache. |
-| `cache_write_tokens` | Cache-write tokens | `token` | `0` | 0 | — | Monthly tokens written to a five-minute prompt cache. |
-| `input_rate_per_m` | Custom input rate | `usd` | `3` | 0 | — | USD per million regular input tokens in the Custom tier. Cache-write and cache-read rates are derived from this amount. |
-| `input_tokens` | Regular input tokens | `token` | `0` | 0 | — | Monthly input tokens excluding the tokens counted as cache writes or cache reads. |
-| `model_tier` | Claude model tier | `one` | `1` | 0 | 3 | Select 0 for Haiku, 1 for Sonnet, 2 for Opus, or 3 for Custom. |
+| `cache_read_tokens` | Cache-read tokens | `token` | `0` | 0 | — | Monthly cache-hit tokens excluding usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
+| `cache_write_tokens` | Cache-write tokens | `token` | `0` | 0 | — | Monthly five-minute cache-write tokens excluding usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
+| `custom_cache_read_rate` | Custom cache-hit rate | `usd` | `0` | 0 | — | USD per million cache-hit tokens on Custom. A positive rate overrides the derived 10% rate. Enable explicit Custom cache-hit pricing to use zero. |
+| `custom_us_inference_eligible` | Custom US-only processing eligibility confirmed | `one` | `0` | 0 | 1 | Set to 1 after confirming the Custom model supports first-party US-only processing. Set to 0 when support is unconfirmed or unavailable. |
+| `input_rate_per_m` | Custom input rate | `usd` | `3` | 0 | — | USD per million ordinary input tokens on Custom. Five-minute writes use 1.25 times this rate. Cache hits default to 10% of this rate and can be overridden. |
+| `input_tokens` | Regular input tokens | `token` | `0` | 0 | — | Monthly ordinary input tokens excluding cache writes, cache reads, and usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
+| `long_prompt_cache_read_tokens` | Long-prompt cache hits | `token` | `0` | 0 | — | Monthly cache hit tokens from requests above 100,000 prompt tokens. Include all hits from each qualifying request. |
+| `long_prompt_cache_write_tokens` | Long-prompt five-minute cache writes | `token` | `0` | 0 | — | Monthly five-minute cache write tokens from requests above 100,000 prompt tokens. Include all writes from each qualifying request. |
+| `long_prompt_input_tokens` | Long-prompt ordinary input | `token` | `0` | 0 | — | Monthly ordinary input from requests above 100,000 prompt tokens. Include the entire request’s ordinary input with cache writes and reads entered separately. |
+| `long_prompt_output_tokens` | Long-prompt output | `token` | `0` | 0 | — | Monthly billable output from requests above 100,000 prompt tokens. Include all output from each qualifying request. |
+| `model_tier` | Claude model tier | `one` | `1` | 0 | 3 | Select 0 for Claude Haiku 5.5, 1 for Claude Sonnet 5.5, 2 for Claude Opus 5.5, or 3 for Custom. |
 | `output_rate_per_m` | Custom output rate | `usd` | `15` | 0 | — | USD per million output tokens in the Custom tier. |
-| `output_tokens` | Output tokens | `token` | `0` | 0 | — | Monthly billable output tokens. |
-| `us_inference_only` | US-only inference | `one` | `0` | 0 | 1 | Set to 1 to multiply the modeled token charges by 1.1. |
-| `use_batch_api` | Batch API | `one` | `0` | 0 | 1 | Set to 1 to halve the modeled charges for eligible batch tokens. |
+| `output_tokens` | Output tokens | `token` | `0` | 0 | — | Monthly billable output tokens excluding usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
+| `us_inference_only` | US-only inference | `one` | `0` | 0 | 1 | Set to 1 for eligible first-party US-only processing on Claude 4.6 or later. This applies a 1.1 multiplier across all token meters for named presets and confirmed eligible Custom models. |
+| `use_batch_api` | Batch API | `one` | `0` | 0 | 1 | Select 1 to halve all token charges for eligible Batch requests in this scenario. |
+| `use_custom_cache_read_rate` | Explicit Custom cache-hit rate | `one` | `0` | 0 | 1 | Select 1 to apply the supplied Custom cache-hit rate including zero. When set to 0, a positive rate overrides the derived price and zero leaves the legacy 10% derivation in effect. |
 
 ### Published rates, allowances, and thresholds
 
@@ -40,44 +47,62 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
-| `cache_cost` | Prompt-cache write and read cost | `1000000 [token]`, `1.25 [one]`, `0.1 [one]` |
-| `input_cost` | Regular input cost | `1000000 [token]` |
-| `input_rate` | Claude input rate per million tokens | `1 [one]`, `2 [one]`, `15 [usd]`, `3 [usd]`, `0.8 [usd]` |
-| `output_cost` | Output cost | `1000000 [token]`, `1 [one]`, `2 [one]`, `75 [usd]`, `15 [usd]`, `4 [usd]` |
+| `cache_cost` | Prompt-cache write and read cost | `1000000 [token]`, `1.25 [one]` |
+| `cache_read_rate` | Claude cache-hit USD per million tokens | `1 [one]`, `2 [one]`, `0.1 [one]`, `0.2 [usd]`, `0.1 [usd]`, `0.01 [usd]` |
+| `input_cost` | Ordinary input cost | `1000000 [token]` |
+| `input_rate` | Claude ordinary input USD per million tokens | `1 [one]`, `2 [one]`, `4 [usd]`, `2 [usd]`, `0.1 [usd]` |
+| `long_prompt_multiplier` | Claude long-prompt token rate multiplier | `1 [one]`, `5 [one]` |
+| `output_cost` | Output cost | `1000000 [token]` |
+| `output_rate` | Claude output USD per million tokens | `1 [one]`, `2 [one]`, `20 [usd]`, `10 [usd]`, `0.5 [usd]` |
 | `pricing_multiplier` | Claude pricing multiplier | `1 [one]`, `0.5 [one]`, `1.1 [one]` |
+| `us_inference_ineligible` | Custom US-only processing eligibility unconfirmed | `3 [one]`, `1 [one]` |
 
 ### Output ports
 
 | Port | Title | Unit | Type | Formula node |
 | --- | --- | --- | --- | --- |
 | `cache_cost` | Prompt-cache write and read cost | `usd` | quantity | `cache_cost` |
-| `input_cost` | Regular input cost | `usd` | quantity | `input_cost` |
+| `input_cost` | Ordinary input cost | `usd` | quantity | `input_cost` |
 | `monthly_cost` | Claude monthly cost | `usd` | quantity | `monthly_cost` |
 | `output_cost` | Output cost | `usd` | quantity | `output_cost` |
+| `us_inference_ineligible` | Custom US-only processing eligibility unconfirmed | `one` | boolean | `us_inference_ineligible` |
 
 ## Formulas
 
 | Node | Infix formula |
 | --- | --- |
-| `cache_cost` | `(input(cache_write_tokens) / 1000000 [token] * (ref(input_rate) * 1.25 [one]) + input(cache_read_tokens) / 1000000 [token] * (ref(input_rate) * 0.1 [one])) * ref(pricing_multiplier)` |
-| `input_cost` | `(input(input_tokens) / 1000000 [token] * ref(input_rate)) * ref(pricing_multiplier)` |
-| `input_rate` | `if(input(model_tier) = 0 [one], 0.8 [usd], if(input(model_tier) = 1 [one], 3 [usd], if(input(model_tier) = 2 [one], 15 [usd], input(input_rate_per_m))))` |
+| `cache_cost` | `((input(cache_write_tokens) + input(long_prompt_cache_write_tokens) * ref(long_prompt_multiplier)) / 1000000 [token] * ref(input_rate) * 1.25 [one] + (input(cache_read_tokens) + input(long_prompt_cache_read_tokens) * ref(long_prompt_multiplier)) / 1000000 [token] * ref(cache_read_rate)) * ref(pricing_multiplier)` |
+| `cache_read_rate` | `if(input(model_tier) = 0 [one], 0.01 [usd], if(input(model_tier) = 1 [one], 0.1 [usd], if(input(model_tier) = 2 [one], 0.2 [usd], if(input(use_custom_cache_read_rate) = 1 [one] OR input(custom_cache_read_rate) > 0 [usd], input(custom_cache_read_rate), ref(input_rate) * 0.1 [one]))))` |
+| `input_cost` | `(input(input_tokens) + input(long_prompt_input_tokens) * ref(long_prompt_multiplier)) / 1000000 [token] * ref(input_rate) * ref(pricing_multiplier)` |
+| `input_rate` | `if(input(model_tier) = 0 [one], 0.1 [usd], if(input(model_tier) = 1 [one], 2 [usd], if(input(model_tier) = 2 [one], 4 [usd], input(input_rate_per_m))))` |
+| `long_prompt_multiplier` | `if(input(model_tier) = 0 [one], 5 [one], 1 [one])` |
 | `monthly_cost` | `ref(input_cost) + ref(cache_cost) + ref(output_cost)` |
-| `output_cost` | `(input(output_tokens) / 1000000 [token] * if(input(model_tier) = 0 [one], 4 [usd], if(input(model_tier) = 1 [one], 15 [usd], if(input(model_tier) = 2 [one], 75 [usd], input(output_rate_per_m))))) * ref(pricing_multiplier)` |
-| `pricing_multiplier` | `if(input(use_batch_api) = 1 [one], 0.5 [one], 1 [one]) * if(input(us_inference_only) = 1 [one], 1.1 [one], 1 [one])` |
+| `output_cost` | `(input(output_tokens) + input(long_prompt_output_tokens) * ref(long_prompt_multiplier)) / 1000000 [token] * ref(output_rate) * ref(pricing_multiplier)` |
+| `output_rate` | `if(input(model_tier) = 0 [one], 0.5 [usd], if(input(model_tier) = 1 [one], 10 [usd], if(input(model_tier) = 2 [one], 20 [usd], input(output_rate_per_m))))` |
+| `pricing_multiplier` | `if(input(use_batch_api) = 1 [one], 0.5 [one], 1 [one]) * if(input(us_inference_only) = 1 [one] AND NOT ref(us_inference_ineligible), 1.1 [one], 1 [one])` |
+| `us_inference_ineligible` | `input(model_tier) = 3 [one] AND input(us_inference_only) = 1 [one] AND input(custom_us_inference_eligible) = 0 [one]` |
 
 ## Conformance cases in the package
 
-- Five-minute cache writes cost 1.25 times the selected input rate and cache reads cost 0.1 times that rate.
-- Batch halves the input, cache, and output charges, with a further 1.1 multiplier for US-only inference when selected.
+- Sonnet 5.5 and Opus 5.5 have a model-specific cache-hit price of 5% of the ordinary input rate.
+- Haiku 5.5 applies its higher rates to the full request above 100,000 total prompt tokens.
+- Five-minute cache writes use 1.25 times the input rate. Eligible Batch and US-only adjustments stack.
+- Custom cache-hit pricing supports an explicit value or defaults to 10% of the selected Custom input rate.
+- Custom US-only pricing applies the 10% uplift only after eligibility is confirmed.
 
 ## Executable conformance fixtures
 
 | Case | Months | Description |
 | --- | ---: | --- |
-| `defaults` | 1 | One month at the published default inputs. |
-| `batch-us-cache` | 1 | Batch and US inference apply to the cache and token charges. |
+| `defaults` | 1 | Default no-usage estimate reports zero for all token meters. |
+| `named-models` | 3 | One million ordinary input, cache hits, and output tokens test the separate preset rates. |
+| `batch-us-cache` | 1 | Eligible Batch and US-only processing apply to all Sonnet 5.5 token categories. |
+| `haiku-prompt-boundary` | 2 | Haiku charges the higher tariff across the full 100,001-token request, including cache and output. |
+| `sonnet-and-opus-long-prompts` | 2 | Sonnet and Opus charge their standard rates for long-prompt input, writes, reads, and output. |
+| `custom-cache-hit-pricing` | 3 | Custom supports legacy derivation, a positive explicit rate, and a zero explicit rate. |
+| `custom-us-inference-eligibility` | 3 | Custom pricing at the $1 Haiku 4.5 input rate requires confirmation to apply the US-only multiplier. |
 
 ## Provider sources
 
 - <https://platform.claude.com/docs/en/about-claude/pricing>
+- <https://platform.claude.com/docs/en/about-claude/model-deprecations>

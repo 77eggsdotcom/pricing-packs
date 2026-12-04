@@ -104,3 +104,43 @@ Preset ID `indie-fly-neon-stripe` · Web application · [Open stack presets](htt
 | [@77eggs/upstash-redis](../packs/upstash-redis/README.md) | `upstash` | — |
 | [@77eggs/resend-email](../packs/resend-email/README.md) | `resend` | — |
 | [@77eggs/stripe-payments](../packs/stripe-payments/README.md) | `stripe` | — |
+
+## Mobile Paywall Monetization
+
+Model Superwall paywall fees, App Store and Google Play commissions, and a Workers and D1 backend on one Cloudflare account plan.
+
+Preset ID `mobile-paywall-monetization` · Mobile application · [Open stack presets](https://77eggs.com/packs?tab=stacks)
+
+| Component pack | Namespace | Shared input bindings |
+| --- | --- | --- |
+| [@77eggs/superwall](../packs/superwall/README.md) | `superwall` | — |
+| [@77eggs/apple-app-store](../packs/apple-app-store/README.md) | `app_store` | — |
+| [@77eggs/google-play](../packs/google-play/README.md) | `google_play` | — |
+| [@77eggs/cloudflare-workers](../packs/cloudflare-workers/README.md) | `workers` | `workers_paid_plan` → `workers_paid_plan` |
+| [@77eggs/cloudflare-d1](../packs/cloudflare-d1/README.md) | `d1` | `workers_paid_plan` → `workers_paid_plan` |
+
+### Shared inputs
+
+| Input | Title | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- |
+| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid across the stack. |
+
+## AI Usage Billing Stack
+
+Model Lago usage billing, Stripe payment fees, OpenAI inference, and a Workers and D1 backend on one Cloudflare account plan.
+
+Preset ID `ai-usage-billing-stack` · AI application · [Open stack presets](https://77eggs.com/packs?tab=stacks)
+
+| Component pack | Namespace | Shared input bindings |
+| --- | --- | --- |
+| [@77eggs/lago-billing](../packs/lago-billing/README.md) | `lago` | — |
+| [@77eggs/stripe-payments](../packs/stripe-payments/README.md) | `stripe` | — |
+| [@77eggs/openai-api](../packs/openai-api/README.md) | `openai` | — |
+| [@77eggs/cloudflare-workers](../packs/cloudflare-workers/README.md) | `workers` | `workers_paid_plan` → `workers_paid_plan` |
+| [@77eggs/cloudflare-d1](../packs/cloudflare-d1/README.md) | `d1` | `workers_paid_plan` → `workers_paid_plan` |
+
+### Shared inputs
+
+| Input | Title | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- |
+| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid across the stack. |

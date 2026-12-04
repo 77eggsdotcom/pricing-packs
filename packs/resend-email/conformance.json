@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/resend-email",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -13,13 +13,16 @@
           "monthly_cost": "0",
           "base_cost": "0",
           "overage_cost": "0",
-          "exceeds_free_tier": false
+          "exceeds_free_tier": false,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
         }
       ]
     },
     {
       "id": "daily-limit-cliff",
-      "description": "Daily email overage alone activates Pro.",
+      "description": "A peak daily quota count of 101, for example 100 outbound emails and one received email, requires a paid plan even below the monthly Free quota.",
       "periods": 1,
       "inputs": {
         "monthly_emails": "500",
@@ -30,7 +33,10 @@
           "monthly_cost": "20",
           "base_cost": "20",
           "overage_cost": "0",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
         }
       ]
     },
@@ -46,7 +52,818 @@
           "monthly_cost": "20.9",
           "base_cost": "20",
           "overage_cost": "0.9",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "marketing-at-and-above-1000",
+      "description": "The Marketing tier covers 1000 contacts. One more contact selects the next tier.",
+      "periods": 2,
+      "inputs": {
+        "marketing_contacts": [
+          "1000",
+          "1001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "40",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "40",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "marketing-at-and-above-5000",
+      "description": "The Marketing tier covers 5000 contacts. One more contact selects the next tier.",
+      "periods": 2,
+      "inputs": {
+        "marketing_contacts": [
+          "5000",
+          "5001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "40",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "40",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "80",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "80",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "marketing-at-and-above-10000",
+      "description": "The Marketing tier covers 10000 contacts. One more contact selects the next tier.",
+      "periods": 2,
+      "inputs": {
+        "marketing_contacts": [
+          "10000",
+          "10001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "80",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "80",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "120",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "120",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "marketing-at-and-above-15000",
+      "description": "The Marketing tier covers 15000 contacts. One more contact selects the next tier.",
+      "periods": 2,
+      "inputs": {
+        "marketing_contacts": [
+          "15000",
+          "15001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "120",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "120",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "180",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "180",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "marketing-at-and-above-25000",
+      "description": "The Marketing tier covers 25000 contacts. One more contact selects the next tier.",
+      "periods": 2,
+      "inputs": {
+        "marketing_contacts": [
+          "25000",
+          "25001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "180",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "180",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "250",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "250",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "marketing-at-and-above-50000",
+      "description": "The Marketing tier covers 50000 contacts. One more contact selects the next tier.",
+      "periods": 2,
+      "inputs": {
+        "marketing_contacts": [
+          "50000",
+          "50001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "250",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "250",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "450",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "450",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "marketing-at-and-above-100000",
+      "description": "The Marketing tier covers 100000 contacts. One more contact selects the next tier.",
+      "periods": 2,
+      "inputs": {
+        "marketing_contacts": [
+          "100000",
+          "100001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "450",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "450",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "650",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "650",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "marketing-at-and-above-150000",
+      "description": "The last public tier covers 150,000 contacts. One more contact requires a custom quote and retains 650 USD as a comparison.",
+      "periods": 2,
+      "inputs": {
+        "marketing_contacts": [
+          "150000",
+          "150001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "650",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "650",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "650",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "650",
+          "exceeds_marketing_catalog": true,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "transactional-free-monthly-boundary",
+      "description": "The monthly Free cap includes 3,000 emails. The next email selects Pro.",
+      "periods": 2,
+      "inputs": {
+        "monthly_emails": [
+          "3000",
+          "3001"
+        ],
+        "peak_daily_emails": "100"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "20",
+          "base_cost": "20",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "transactional-and-marketing",
+      "description": "Transactional Pro and its first overage block are billed independently of the Marketing tier.",
+      "periods": 1,
+      "inputs": {
+        "monthly_emails": "50001",
+        "marketing_contacts": "5001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "100.9",
+          "base_cost": "20",
+          "overage_cost": "0.9",
+          "exceeds_free_tier": true,
+          "marketing_cost": "80",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "scale-quota-and-addons",
+      "description": "Scale applies the first 0.90 USD overage bucket. Two domain packs raise the eligibility flag at both volumes.",
+      "periods": 2,
+      "inputs": {
+        "scale_tier_enabled": "1",
+        "monthly_emails": [
+          "100000",
+          "100001"
+        ],
+        "peak_daily_emails": "3001",
+        "dedicated_ip_count": "1",
+        "extra_domain_packs": "2",
+        "daily_outbound_emails": "3001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "160",
+          "base_cost": "90",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": true
+        },
+        {
+          "monthly_cost": "160.9",
+          "base_cost": "90",
+          "overage_cost": "0.9",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": true
+        }
+      ]
+    },
+    {
+      "id": "pro-50k-quota-and-first-overage",
+      "description": "Pro 50k charges its published base fee at the quota and one bucket at its own overage rate above the quota.",
+      "periods": 2,
+      "inputs": {
+        "transactional_plan_tier": "1",
+        "monthly_emails": [
+          "50000",
+          "50001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "20",
+          "base_cost": "20",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "20.9",
+          "base_cost": "20",
+          "overage_cost": "0.9",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "pro-100k-quota-and-first-overage",
+      "description": "Pro 100k charges its published base fee at the quota and one bucket at its own overage rate above the quota.",
+      "periods": 2,
+      "inputs": {
+        "transactional_plan_tier": "2",
+        "monthly_emails": [
+          "100000",
+          "100001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "35",
+          "base_cost": "35",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "35.9",
+          "base_cost": "35",
+          "overage_cost": "0.9",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "scale-100k-quota-and-first-overage",
+      "description": "Scale 100k charges its published base fee at the quota and one bucket at its own overage rate above the quota.",
+      "periods": 2,
+      "inputs": {
+        "transactional_plan_tier": "3",
+        "monthly_emails": [
+          "100000",
+          "100001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "90",
+          "base_cost": "90",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "90.9",
+          "base_cost": "90",
+          "overage_cost": "0.9",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "scale-200k-quota-and-first-overage",
+      "description": "Scale 200k charges its published base fee at the quota and one bucket at its own overage rate above the quota.",
+      "periods": 2,
+      "inputs": {
+        "transactional_plan_tier": "4",
+        "monthly_emails": [
+          "200000",
+          "200001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "160",
+          "base_cost": "160",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "160.8",
+          "base_cost": "160",
+          "overage_cost": "0.8",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "scale-500k-quota-and-first-overage",
+      "description": "Scale 500k charges its published base fee at the quota and one bucket at its own overage rate above the quota.",
+      "periods": 2,
+      "inputs": {
+        "transactional_plan_tier": "5",
+        "monthly_emails": [
+          "500000",
+          "500001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "350",
+          "base_cost": "350",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "350.7",
+          "base_cost": "350",
+          "overage_cost": "0.7",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "scale-1m-quota-and-first-overage",
+      "description": "Scale 1M charges its published base fee at the quota and one bucket at its own overage rate above the quota.",
+      "periods": 2,
+      "inputs": {
+        "transactional_plan_tier": "6",
+        "monthly_emails": [
+          "1000000",
+          "1000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "650",
+          "base_cost": "650",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "650.65",
+          "base_cost": "650",
+          "overage_cost": "0.65",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "scale-1-5m-quota-and-first-overage",
+      "description": "Scale 1.5M charges its published base fee at the quota and one bucket at its own overage rate above the quota.",
+      "periods": 2,
+      "inputs": {
+        "transactional_plan_tier": "7",
+        "monthly_emails": [
+          "1500000",
+          "1500001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "825",
+          "base_cost": "825",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "825.52",
+          "base_cost": "825",
+          "overage_cost": "0.52",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "scale-2-5m-quota-and-first-overage",
+      "description": "Scale 2.5M charges its published base fee at the quota and one bucket at its own overage rate above the quota.",
+      "periods": 2,
+      "inputs": {
+        "transactional_plan_tier": "8",
+        "monthly_emails": [
+          "2500000",
+          "2500001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1150",
+          "base_cost": "1150",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "1150.46",
+          "base_cost": "1150",
+          "overage_cost": "0.46",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "pro-overage-worked-example-and-second-bucket",
+      "description": "The first Pro bucket extends through 51,000 emails. The next email begins the second bucket, and the Resend worked example also uses two buckets.",
+      "periods": 4,
+      "inputs": {
+        "monthly_emails": [
+          "50003",
+          "51000",
+          "51001",
+          "51415"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "20.9",
+          "base_cost": "20",
+          "overage_cost": "0.9",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "20.9",
+          "base_cost": "20",
+          "overage_cost": "0.9",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "21.8",
+          "base_cost": "20",
+          "overage_cost": "1.8",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "21.8",
+          "base_cost": "20",
+          "overage_cost": "1.8",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "automatic-pro-cost-overrides",
+      "description": "Automatic selection continues to honor editable base, allowance, and overage inputs for the legacy Pro estimate.",
+      "periods": 1,
+      "inputs": {
+        "monthly_emails": "51001",
+        "pro_base_fee": "21",
+        "pro_included_emails": "51000",
+        "overage_per_1k_emails": "1.25"
+      },
+      "expected": [
+        {
+          "monthly_cost": "22.25",
+          "base_cost": "21",
+          "overage_cost": "1.25",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "manual-plan-overrides-legacy-scale-toggle",
+      "description": "An explicit Pro 100k selection is used even when the legacy Scale toggle is enabled.",
+      "periods": 1,
+      "inputs": {
+        "monthly_emails": "100000",
+        "scale_tier_enabled": "1",
+        "transactional_plan_tier": "2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "35",
+          "base_cost": "35",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "transactional-addon-eligibility",
+      "description": "The flag detects a Free domain add-on, a Pro IP, and a Scale IP at the outbound threshold. It clears for Scale just above the threshold and for a Pro domain add-on.",
+      "periods": 5,
+      "inputs": {
+        "monthly_emails": [
+          "0",
+          "3001",
+          "90000",
+          "90000",
+          "3001"
+        ],
+        "transactional_plan_tier": [
+          "0",
+          "1",
+          "3",
+          "3",
+          "1"
+        ],
+        "dedicated_ip_count": [
+          "0",
+          "1",
+          "1",
+          "1",
+          "0"
+        ],
+        "extra_domain_packs": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "daily_outbound_emails": [
+          "0",
+          "1000",
+          "3000",
+          "3001",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "20",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": true
+        },
+        {
+          "monthly_cost": "50",
+          "base_cost": "20",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": true
+        },
+        {
+          "monthly_cost": "120",
+          "base_cost": "90",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": true
+        },
+        {
+          "monthly_cost": "120",
+          "base_cost": "90",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "40",
+          "base_cost": "20",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        }
+      ]
+    },
+    {
+      "id": "scale-domain-addon-self-serve-limit",
+      "description": "Scale 100k with 100,001 emails accepts one self-serve domain pack. Two packs trigger add-on eligibility review.",
+      "periods": 2,
+      "inputs": {
+        "transactional_plan_tier": "3",
+        "monthly_emails": "100001",
+        "extra_domain_packs": [
+          "1",
+          "2"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "110.9",
+          "base_cost": "90",
+          "overage_cost": "0.9",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": false
+        },
+        {
+          "monthly_cost": "130.9",
+          "base_cost": "90",
+          "overage_cost": "0.9",
+          "exceeds_free_tier": true,
+          "marketing_cost": "0",
+          "exceeds_marketing_catalog": false,
+          "exceeds_addon_eligibility": true
         }
       ]
     }

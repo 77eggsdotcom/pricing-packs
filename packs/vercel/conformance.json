@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/vercel",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
-      "description": "One month at the published default inputs.",
+      "description": "One month at the default Pro assumptions.",
       "periods": 1,
       "inputs": {},
       "expected": [
@@ -13,18 +13,41 @@
           "monthly_cost": "20",
           "seat_cost": "20",
           "usage_overage_cost": "0",
-          "exceeds_hobby_tier": false
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": false,
+          "exceeds_flat_rate_cdn_tier": false
+        }
+      ]
+    },
+    {
+      "id": "pro-platform-minimum",
+      "description": "A Pro team pays the minimum platform fee with zero entered deploying seats.",
+      "periods": 1,
+      "inputs": {
+        "team_seats": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "20",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": false,
+          "exceeds_flat_rate_cdn_tier": false
         }
       ]
     },
     {
       "id": "hobby-cliff",
-      "description": "One extra edge request flags the Hobby limits.",
-      "periods": 1,
+      "description": "All modeled Hobby allowances are inclusive. The first excess CDN request raises the flag.",
+      "periods": 2,
       "inputs": {
         "plan_tier": "0",
         "fast_data_transfer_gb": "100",
-        "edge_requests": "1000001",
+        "edge_requests": [
+          "1000000",
+          "1000001"
+        ],
         "fluid_active_cpu_hours": "4",
         "fluid_memory_gb_hours": "360",
         "function_invocations": "1000000"
@@ -34,25 +57,310 @@
           "monthly_cost": "0",
           "seat_cost": "0",
           "usage_overage_cost": "0",
-          "exceeds_hobby_tier": true
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": false,
+          "exceeds_flat_rate_cdn_tier": false
+        },
+        {
+          "monthly_cost": "0",
+          "seat_cost": "0",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": false
         }
       ]
     },
     {
       "id": "pro-credit",
-      "description": "One usage credit applies per billed Pro seat.",
+      "description": "Two deploying seats share a single $20 credit against $30 of invocations.",
       "periods": 1,
       "inputs": {
         "team_seats": "2",
-        "fast_data_transfer_gb": "1200",
-        "edge_requests": "15000000"
+        "function_invocations": "50000000"
       },
       "expected": [
         {
-          "monthly_cost": "40",
+          "monthly_cost": "50",
           "seat_cost": "40",
+          "usage_overage_cost": "10",
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": false
+        }
+      ]
+    },
+    {
+      "id": "pro-fluid-meters",
+      "description": "CPU, memory, and invocations all start metering from the first unit on Pro.",
+      "periods": 1,
+      "inputs": {
+        "fluid_active_cpu_hours": "125",
+        "fluid_memory_gb_hours": "400",
+        "function_invocations": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "20.84",
+          "seat_cost": "20",
+          "usage_overage_cost": "0.84",
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": false
+        }
+      ]
+    },
+    {
+      "id": "on-demand-cdn",
+      "description": "On-demand CDN bills gross transfer and requests with the shared credit applied to their total.",
+      "periods": 2,
+      "inputs": {
+        "cdn_pricing_mode": "1",
+        "fast_data_transfer_gb": [
+          "80",
+          "100"
+        ],
+        "edge_requests": [
+          "1000000",
+          "5000000"
+        ],
+        "function_invocations": [
+          "10000000",
+          "0"
+        ],
+        "flat_rate_cdn_tier": "3"
+      },
+      "expected": [
+        {
+          "monthly_cost": "20",
+          "seat_cost": "20",
           "usage_overage_cost": "0",
-          "exceeds_hobby_tier": true
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": false
+        },
+        {
+          "monthly_cost": "25",
+          "seat_cost": "20",
+          "usage_overage_cost": "5",
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": false
+        }
+      ]
+    },
+    {
+      "id": "flat-rate-request-boundaries",
+      "description": "Requests at the active tier limit fit. The next request flags capacity and leaves the selected tier fee in place.",
+      "periods": 7,
+      "inputs": {
+        "flat_rate_cdn_tier": [
+          "0",
+          "0",
+          "1",
+          "1",
+          "2",
+          "2",
+          "3"
+        ],
+        "fast_data_transfer_gb": [
+          "1000",
+          "1000",
+          "50000",
+          "50000",
+          "50000",
+          "50000",
+          "50000"
+        ],
+        "edge_requests": [
+          "1000000",
+          "1000001",
+          "10000000",
+          "10000001",
+          "50000000",
+          "50000001",
+          "150000000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "20",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": false
+        },
+        {
+          "monthly_cost": "20",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": true
+        },
+        {
+          "monthly_cost": "40",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "20",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": false
+        },
+        {
+          "monthly_cost": "40",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "20",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": true
+        },
+        {
+          "monthly_cost": "120",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "100",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": false
+        },
+        {
+          "monthly_cost": "120",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "100",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": true
+        },
+        {
+          "monthly_cost": "320",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "300",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": false
+        }
+      ]
+    },
+    {
+      "id": "flat-rate-transfer-boundaries",
+      "description": "Transfer alone can exceed the active tier limit. The current-cycle CDN charge stays at the selected tier fee.",
+      "periods": 4,
+      "inputs": {
+        "fast_data_transfer_gb": [
+          "1000",
+          "1000.001",
+          "50000",
+          "50000.1"
+        ],
+        "flat_rate_cdn_tier": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "20",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": false
+        },
+        {
+          "monthly_cost": "20",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": true
+        },
+        {
+          "monthly_cost": "40",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "20",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": false
+        },
+        {
+          "monthly_cost": "40",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "20",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": true
+        }
+      ]
+    },
+    {
+      "id": "flat-rate-top-tier-current-cycle",
+      "description": "One request above the highest Flat Rate tier flags the next cycle and retains the $300 CDN fee for this cycle.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "team_seats": "1",
+        "cdn_pricing_mode": "0",
+        "flat_rate_cdn_tier": "3",
+        "edge_requests": "150000001",
+        "fast_data_transfer_gb": "50000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "320",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "300",
+          "exceeds_hobby_tier": true,
+          "exceeds_flat_rate_cdn_tier": true
+        }
+      ]
+    },
+    {
+      "id": "flat-rate-selected-tier-without-usage",
+      "description": "Each active Flat Rate CDN tier charges its fixed price with zero usage.",
+      "periods": 4,
+      "inputs": {
+        "flat_rate_cdn_tier": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "20",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "0",
+          "exceeds_hobby_tier": false,
+          "exceeds_flat_rate_cdn_tier": false
+        },
+        {
+          "monthly_cost": "40",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "20",
+          "exceeds_hobby_tier": false,
+          "exceeds_flat_rate_cdn_tier": false
+        },
+        {
+          "monthly_cost": "120",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "100",
+          "exceeds_hobby_tier": false,
+          "exceeds_flat_rate_cdn_tier": false
+        },
+        {
+          "monthly_cost": "320",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "flat_rate_cdn_cost": "300",
+          "exceeds_hobby_tier": false,
+          "exceeds_flat_rate_cdn_tier": false
         }
       ]
     }

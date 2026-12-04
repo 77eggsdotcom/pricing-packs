@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/clerk-auth",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
-      "description": "One month at the published default inputs.",
+      "description": "One month of Pro with usage within its grants.",
       "periods": 1,
       "inputs": {},
       "expected": [
@@ -14,17 +14,41 @@
           "base_cost": "25",
           "mru_overage_cost": "0",
           "sso_cost": "0",
-          "exceeds_free_tier": false
+          "exceeds_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "business-monthly",
+      "description": "Monthly Business includes 50,000 retained users and one SSO connection.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "monthly_retained_users": "50000",
+        "production_sso_connections": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "300",
+          "base_cost": "300",
+          "mru_overage_cost": "0",
+          "sso_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
         }
       ]
     },
     {
       "id": "free-over-cliff",
-      "description": "Free usage over 50,000 monthly retained users is flagged.",
-      "periods": 1,
+      "description": "Hobby flags the first user above the 50,000 retained-user allowance.",
+      "periods": 2,
       "inputs": {
         "plan_tier": "0",
-        "monthly_retained_users": "50001"
+        "monthly_retained_users": [
+          "50000",
+          "50001"
+        ]
       },
       "expected": [
         {
@@ -32,13 +56,22 @@
           "base_cost": "0",
           "mru_overage_cost": "0",
           "sso_cost": "0",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "mru_overage_cost": "0",
+          "sso_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
         }
       ]
     },
     {
       "id": "paid-over-cliff",
-      "description": "Pro bills one additional user above the allowance.",
+      "description": "Pro bills the first retained user over its allowance at $0.02.",
       "periods": 1,
       "inputs": {
         "monthly_retained_users": "50001"
@@ -49,7 +82,230 @@
           "base_cost": "25",
           "mru_overage_cost": "0.02",
           "sso_cost": "0",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "mru-graduated-bands",
+      "description": "Each retained-user rate applies only to the corresponding usage band.",
+      "periods": 6,
+      "inputs": {
+        "monthly_retained_users": [
+          "100000",
+          "100001",
+          "1000000",
+          "1000001",
+          "10000000",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1025",
+          "base_cost": "25",
+          "mru_overage_cost": "1000",
+          "sso_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1025.018",
+          "base_cost": "25",
+          "mru_overage_cost": "1000.018",
+          "sso_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "17225",
+          "base_cost": "25",
+          "mru_overage_cost": "17200",
+          "sso_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "17225.015",
+          "base_cost": "25",
+          "mru_overage_cost": "17200.015",
+          "sso_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "152225",
+          "base_cost": "25",
+          "mru_overage_cost": "152200",
+          "sso_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "152225.012",
+          "base_cost": "25",
+          "mru_overage_cost": "152200.012",
+          "sso_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "hobby-production-sso",
+      "description": "The first production SSO connection exceeds Hobby eligibility.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "0",
+        "production_sso_connections": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "mru_overage_cost": "0",
+          "sso_cost": "0",
+          "exceeds_free_tier": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "mru_overage_cost": "0",
+          "sso_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "pro-production-sso-grant",
+      "description": "Pro includes one connection per application and charges for the second.",
+      "periods": 2,
+      "inputs": {
+        "production_sso_connections": [
+          "1",
+          "2"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "25",
+          "base_cost": "25",
+          "mru_overage_cost": "0",
+          "sso_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "100",
+          "base_cost": "25",
+          "mru_overage_cost": "0",
+          "sso_cost": "75",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "sso-graduated-bands-and-quote",
+      "description": "A quote flag starts at connection 251, beyond the last published band.",
+      "periods": 6,
+      "inputs": {
+        "production_sso_connections": [
+          "15",
+          "16",
+          "100",
+          "101",
+          "250",
+          "251"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1075",
+          "base_cost": "25",
+          "mru_overage_cost": "0",
+          "sso_cost": "1050",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1135",
+          "base_cost": "25",
+          "mru_overage_cost": "0",
+          "sso_cost": "1110",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "6175",
+          "base_cost": "25",
+          "mru_overage_cost": "0",
+          "sso_cost": "6150",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "6223",
+          "base_cost": "25",
+          "mru_overage_cost": "0",
+          "sso_cost": "6198",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "13375",
+          "base_cost": "25",
+          "mru_overage_cost": "0",
+          "sso_cost": "13350",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "13423",
+          "base_cost": "25",
+          "mru_overage_cost": "0",
+          "sso_cost": "13398",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "legacy-sso-precedence",
+      "description": "Existing additional-connection input is honored when total is zero. A positive total takes precedence.",
+      "periods": 2,
+      "inputs": {
+        "extra_sso_connections": [
+          "15",
+          "50"
+        ],
+        "production_sso_connections": [
+          "0",
+          "16"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1135",
+          "base_cost": "25",
+          "mru_overage_cost": "0",
+          "sso_cost": "1110",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1135",
+          "base_cost": "25",
+          "mru_overage_cost": "0",
+          "sso_cost": "1110",
+          "exceeds_free_tier": true,
+          "requires_enterprise_quote": false
         }
       ]
     }

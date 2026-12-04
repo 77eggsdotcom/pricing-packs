@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/azure-container-apps",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -12,7 +12,9 @@
         {
           "monthly_cost": "0",
           "active_cost": "0",
-          "idle_cost": "0"
+          "idle_cost": "0",
+          "dedicated_cost": "0",
+          "gpu_cost": "0"
         }
       ]
     },
@@ -29,7 +31,263 @@
         {
           "monthly_cost": "0.0000274",
           "active_cost": "0.0000274",
-          "idle_cost": "0"
+          "idle_cost": "0",
+          "dedicated_cost": "0",
+          "gpu_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "at-consumption-grants",
+      "description": "Exact monthly active CPU, memory, and request grants incur no charges.",
+      "periods": 1,
+      "inputs": {
+        "vcpu_seconds": "180000",
+        "gib_seconds": "360000",
+        "monthly_requests": "2000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "dedicated_cost": "0",
+          "gpu_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "idle-at-and-above-remaining-grants",
+      "description": "Idle compute uses only the grant remaining after active usage. The next second of each meter incurs the idle rate.",
+      "periods": 2,
+      "inputs": {
+        "vcpu_seconds": "100000",
+        "gib_seconds": "300000",
+        "idle_vcpu_seconds": [
+          "80000",
+          "80001"
+        ],
+        "idle_gib_seconds": [
+          "60000",
+          "60001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "dedicated_cost": "0",
+          "gpu_cost": "0"
+        },
+        {
+          "monthly_cost": "0.000006",
+          "active_cost": "0",
+          "idle_cost": "0.000006",
+          "dedicated_cost": "0",
+          "gpu_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "dedicated-d4-730-hours",
+      "description": "One D4 node allocates 4 vCPUs and 16 GiB for 730 hours in a Dedicated environment.",
+      "periods": 1,
+      "inputs": {
+        "dedicated_environment_hours": "730",
+        "dedicated_vcpu_hours": "2920",
+        "dedicated_gib_hours": "11680"
+      },
+      "expected": [
+        {
+          "monthly_cost": "297.80788",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "dedicated_cost": "297.80788",
+          "gpu_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "dedicated-e4-730-hours",
+      "description": "One E4 node allocates 4 vCPUs and 32 GiB for 730 hours in a Dedicated environment.",
+      "periods": 1,
+      "inputs": {
+        "dedicated_environment_hours": "730",
+        "dedicated_vcpu_hours": "2920",
+        "dedicated_gib_hours": "23360"
+      },
+      "expected": [
+        {
+          "monthly_cost": "355.95092",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "dedicated_cost": "355.95092",
+          "gpu_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "dedicated-gpu-730-hours",
+      "description": "One NC24-A100 node in West US 3 uses 730 GPU hours and 730 management hours at the public retail rates. The GPU meter covers the node.",
+      "periods": 1,
+      "inputs": {
+        "dedicated_environment_hours": "730",
+        "dedicated_gpu_hours": "730"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3290.548",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "dedicated_cost": "73",
+          "gpu_cost": "3217.548"
+        }
+      ]
+    },
+    {
+      "id": "serverless-t4-gpu-seconds",
+      "description": "The GPU charge starts at the first allocated T4 GPU-second. Associated CPU and memory use stay within the monthly grants.",
+      "periods": 2,
+      "inputs": {
+        "serverless_t4_gpu_seconds": [
+          "1",
+          "3600"
+        ],
+        "vcpu_seconds": [
+          "8",
+          "28800"
+        ],
+        "gib_seconds": [
+          "56",
+          "201600"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.000073",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "dedicated_cost": "0",
+          "gpu_cost": "0.000073"
+        },
+        {
+          "monthly_cost": "0.2628",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "dedicated_cost": "0",
+          "gpu_cost": "0.2628"
+        }
+      ]
+    },
+    {
+      "id": "serverless-a100-and-active-compute",
+      "description": "The A100 GPU charge for one hour adds to billable active vCPU and memory usage above the Consumption grants.",
+      "periods": 1,
+      "inputs": {
+        "serverless_a100_gpu_seconds": "3600",
+        "vcpu_seconds": "266400",
+        "gib_seconds": "1152000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "6.354",
+          "active_cost": "4.4496",
+          "idle_cost": "0",
+          "dedicated_cost": "0",
+          "gpu_cost": "1.9044"
+        }
+      ]
+    },
+    {
+      "id": "environment-management-feature-hours",
+      "description": "Dedicated management alone costs 73 USD for 730 hours. Adding a private endpoint and planned maintenance for the same 730 hours adds 146 USD. The two premium features also incur charges on Consumption.",
+      "periods": 3,
+      "inputs": {
+        "dedicated_environment_hours": [
+          "730",
+          "730",
+          "0"
+        ],
+        "private_endpoint_hours": [
+          "0",
+          "730",
+          "730"
+        ],
+        "planned_maintenance_hours": [
+          "0",
+          "730",
+          "730"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "73",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "dedicated_cost": "73",
+          "gpu_cost": "0"
+        },
+        {
+          "monthly_cost": "219",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "dedicated_cost": "219",
+          "gpu_cost": "0"
+        },
+        {
+          "monthly_cost": "146",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "dedicated_cost": "146",
+          "gpu_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "tcp-connection-above-request-grant",
+      "description": "With two million metered HTTP requests, one additional billable TCP connection incurs the request rate.",
+      "periods": 2,
+      "inputs": {
+        "monthly_requests": [
+          "2000000",
+          "2000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "dedicated_cost": "0",
+          "gpu_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0000004",
+          "active_cost": "0.0000004",
+          "idle_cost": "0",
+          "dedicated_cost": "0",
+          "gpu_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "idle-billing-after-active-grants-exhausted",
+      "description": "One idle GiB-second and vCPU-second are fully billable when active usage exhausts both compute grants.",
+      "periods": 1,
+      "inputs": {
+        "vcpu_seconds": "180001",
+        "gib_seconds": "360001",
+        "idle_vcpu_seconds": "1",
+        "idle_gib_seconds": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.000033",
+          "active_cost": "0.000027",
+          "idle_cost": "0.000006",
+          "dedicated_cost": "0",
+          "gpu_cost": "0"
         }
       ]
     }

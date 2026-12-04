@@ -237,5 +237,111 @@
         "namespace": "stripe"
       }
     ]
+  },
+  {
+    "id": "mobile-paywall-monetization",
+    "title": "Mobile Paywall Monetization",
+    "category": "Mobile application",
+    "description": "Model Superwall paywall fees, App Store and Google Play commissions, and a Workers and D1 backend on one Cloudflare account plan.",
+    "packs": [
+      {
+        "name": "@77eggs/superwall",
+        "namespace": "superwall"
+      },
+      {
+        "name": "@77eggs/apple-app-store",
+        "namespace": "app_store"
+      },
+      {
+        "name": "@77eggs/google-play",
+        "namespace": "google_play"
+      },
+      {
+        "name": "@77eggs/cloudflare-workers",
+        "namespace": "workers",
+        "shared_input_bindings": {
+          "workers_paid_plan": "workers_paid_plan"
+        }
+      },
+      {
+        "name": "@77eggs/cloudflare-d1",
+        "namespace": "d1",
+        "shared_input_bindings": {
+          "workers_paid_plan": "workers_paid_plan"
+        }
+      }
+    ],
+    "shared_inputs": {
+      "workers_paid_plan": {
+        "title": "Workers Paid plan",
+        "definition": "Set to 0 for Workers Free or 1 for Workers Paid across the stack.",
+        "unit": "one",
+        "shape": "scalar",
+        "role": "assumption",
+        "scope": "shared",
+        "default": {
+          "kind": "scalar",
+          "value": "1"
+        },
+        "minimum": "0",
+        "maximum": "1",
+        "population": "One modeled billing pool.",
+        "aggregation": "One value per modeled calendar month.",
+        "locked": false
+      }
+    }
+  },
+  {
+    "id": "ai-usage-billing-stack",
+    "title": "AI Usage Billing Stack",
+    "category": "AI application",
+    "description": "Model Lago usage billing, Stripe payment fees, OpenAI inference, and a Workers and D1 backend on one Cloudflare account plan.",
+    "packs": [
+      {
+        "name": "@77eggs/lago-billing",
+        "namespace": "lago"
+      },
+      {
+        "name": "@77eggs/stripe-payments",
+        "namespace": "stripe"
+      },
+      {
+        "name": "@77eggs/openai-api",
+        "namespace": "openai"
+      },
+      {
+        "name": "@77eggs/cloudflare-workers",
+        "namespace": "workers",
+        "shared_input_bindings": {
+          "workers_paid_plan": "workers_paid_plan"
+        }
+      },
+      {
+        "name": "@77eggs/cloudflare-d1",
+        "namespace": "d1",
+        "shared_input_bindings": {
+          "workers_paid_plan": "workers_paid_plan"
+        }
+      }
+    ],
+    "shared_inputs": {
+      "workers_paid_plan": {
+        "title": "Workers Paid plan",
+        "definition": "Set to 0 for Workers Free or 1 for Workers Paid across the stack.",
+        "unit": "one",
+        "shape": "scalar",
+        "role": "assumption",
+        "scope": "shared",
+        "default": {
+          "kind": "scalar",
+          "value": "1"
+        },
+        "minimum": "0",
+        "maximum": "1",
+        "population": "One modeled billing pool.",
+        "aggregation": "One value per modeled calendar month.",
+        "locked": false
+      }
+    }
   }
 ]

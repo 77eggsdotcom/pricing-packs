@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval openai-api
 ```
 
-Monthly USD estimate for text token inference using OpenAI API catalog presets or custom rates. Supply uncached and cached input counts separately. Batch and data residency multipliers apply to all three meters when selected. Excludes tools, multimodal usage, storage, and other service tiers.
+Monthly USD estimate for OpenAI text inference on GPT-6 Luna, GPT-6.2 Sol, GPT-6.2 Astra, or editable Custom rates. Provide separate ordinary input, cache-hit, 30-minute write, 12-hour write, and output quantities for standard and long requests. Batch and regional processing adjustments apply to eligible usage. Tools, multimodal usage, storage, and other service tiers are outside scope.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/openai-api.json) · [2 executable fixtures](conformance.json) · `sha256:d66249eeeab5dbc826279ea3db6a237a4742f70ef66131d8bdeaca838295343b`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/openai-api.json) · [8 executable fixtures](conformance.json) · `sha256:42bfb3eab42d48e1f658850236b5cb527f460eeab0661bc0d88f3c50442526fa`
 
 ## Pricing & Allowance Summary
 
@@ -24,15 +24,28 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `cached_input_tokens` | Cached input tokens | `token` | `0` | 0 | — | Monthly input tokens billed at the cache-hit rate. |
-| `cached_rate_per_m` | Custom cached input rate | `usd` | `0.5` | 0 | — | USD per million cache-hit tokens when the Custom tier is selected. |
-| `data_residency_uplift` | Data residency uplift | `one` | `0` | 0 | 1 | Set to 1 to apply a 10% uplift to the modeled token charges. |
-| `input_rate_per_m` | Custom input rate | `usd` | `2` | 0 | — | USD per million uncached input tokens when the Custom tier is selected. |
-| `input_tokens` | Uncached input tokens | `token` | `0` | 0 | — | Monthly input tokens excluding those counted in cached input tokens. |
-| `model_tier` | OpenAI model tier | `one` | `1` | 0 | 3 | Select 0 for Budget/Mini, 1 for Workhorse, 2 for Frontier Reasoning, or 3 for Custom. |
-| `output_rate_per_m` | Custom output rate | `usd` | `8` | 0 | — | USD per million billable output tokens when the Custom tier is selected. |
-| `output_tokens` | Output tokens | `token` | `0` | 0 | — | Monthly billable output tokens including any billed reasoning tokens. |
-| `use_batch_api` | Batch API | `one` | `0` | 0 | 1 | Set to 1 to apply the modeled 50% discount to eligible batch token usage. |
+| `cache_write_12h_tokens` | Short-context 12-hour cache writes | `token` | `0` | 0 | — | Monthly 12-hour cache-write tokens in requests up to 272,000 input tokens. Keep separate from ordinary input and cache hits. |
+| `cache_write_30m_tokens` | Short-context 30-minute cache writes | `token` | `0` | 0 | — | Monthly 30-minute cache-write tokens in requests up to 272,000 input tokens. Keep separate from ordinary input and cache hits. |
+| `cached_input_tokens` | Cached input tokens | `token` | `0` | 0 | — | Monthly cache-hit input tokens in requests up to 272,000 input tokens. Exclude cache writes. |
+| `cached_rate_per_m` | Custom cached input rate | `usd` | `0.5` | 0 | — | Legacy Custom USD rate per million cache-hit input tokens. Used when the corresponding alias is zero and the alias set is disabled. |
+| `custom_cached_input_rate` | Custom cache-hit rate | `usd` | `0` | 0 | — | Custom USD rate per million cache-hit input tokens. A positive value overrides the legacy input. An explicit zero requires enabling the Custom alias set. |
+| `custom_input_rate` | Custom ordinary input rate | `usd` | `0` | 0 | — | Custom USD rate per million ordinary input tokens. A positive value overrides the legacy input. An explicit zero requires enabling the Custom alias set. |
+| `custom_output_rate` | Custom output token rate | `usd` | `0` | 0 | — | Custom USD rate per million output tokens. A positive value overrides the legacy input. An explicit zero requires enabling the Custom alias set. |
+| `custom_regional_eligible` | Custom regional processing eligibility confirmed | `one` | `0` | 0 | 1 | Set to 1 after confirming that the Custom model, processing region, and service tier qualify for the regional pricing uplift. Set to 0 when eligibility is unconfirmed or the uplift is inapplicable. |
+| `data_residency_uplift` | Data residency uplift | `one` | `0` | 0 | 1 | Legacy alias for regional_residency. Either flag set to 1 requests the uplift, subject to the same Custom eligibility check. |
+| `input_rate_per_m` | Custom input rate | `usd` | `2` | 0 | — | Legacy Custom USD rate per million ordinary input tokens. Used when the corresponding alias is zero and the alias set is disabled. |
+| `input_tokens` | Uncached input tokens | `token` | `0` | 0 | — | Monthly ordinary input tokens in requests up to 272,000 input tokens. Exclude all cache-hit and cache-write tokens. |
+| `long_context_cache_write_12h_tokens` | Long-context 12-hour cache writes | `token` | `0` | 0 | — | Monthly 12-hour cache-write tokens in requests above 272,000 input tokens. Include all matching writes from each qualifying request. |
+| `long_context_cache_write_30m_tokens` | Long-context 30-minute cache writes | `token` | `0` | 0 | — | Monthly 30-minute cache-write tokens in requests above 272,000 input tokens. Include all matching writes from each qualifying request. |
+| `long_context_cached_input_tokens` | Long-context cache hits | `token` | `0` | 0 | — | Monthly cache-hit input from requests above 272,000 input tokens. Include all cache hits from each qualifying request. |
+| `long_context_input_tokens` | Long-context ordinary input | `token` | `0` | 0 | — | Monthly ordinary input from requests above 272,000 input tokens. Include all ordinary input from each qualifying request and keep cache hits and writes separate. |
+| `long_context_output_tokens` | Long-context output | `token` | `0` | 0 | — | Monthly billable output from requests above 272,000 input tokens. Include all billable output from each qualifying request. |
+| `model_tier` | OpenAI model tier | `one` | `1` | 0 | 3 | Select 0 for GPT-6 Luna, 1 for GPT-6.2 Sol, 2 for GPT-6.2 Astra, or 3 for Custom. |
+| `output_rate_per_m` | Custom output rate | `usd` | `8` | 0 | — | Legacy Custom USD rate per million output tokens. Used when the corresponding alias is zero and the alias set is disabled. |
+| `output_tokens` | Output tokens | `token` | `0` | 0 | — | Monthly billable output tokens, including billed reasoning tokens, for requests up to 272,000 input tokens. |
+| `regional_residency` | Regional processing | `one` | `0` | 0 | 1 | Set to 1 to request the 10% regional processing uplift for an eligible endpoint and model. Confirm eligibility for Custom using custom_regional_eligible. |
+| `use_batch_api` | Batch API | `one` | `0` | 0 | 1 | Select 1 to apply the 50% discount for eligible Batch API usage. Meter usage with the same processing settings within this scenario. |
+| `use_custom_rate_aliases` | Custom rate alias set | `one` | `0` | 0 | 1 | Select 1 to use all three Custom aliases as entered, including zero. Select 0 to use individual positive aliases and fall back to the legacy rate for each zero alias. |
 
 ### Published rates, allowances, and thresholds
 
@@ -40,43 +53,70 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
-| `cached_input_cost` | Cached input cost | `1000000 [token]`, `1 [one]`, `2 [one]`, `2 [usd]`, `0.5 [usd]`, `0.0375 [usd]` |
-| `input_cost` | Uncached input cost | `1000000 [token]`, `1 [one]`, `2 [one]`, `8 [usd]`, `2 [usd]`, `0.15 [usd]` |
-| `output_cost` | Output cost | `1000000 [token]`, `1 [one]`, `2 [one]`, `40 [usd]`, `8 [usd]`, `0.6 [usd]` |
+| `cache_write_cost` | 30-minute and 12-hour cache write cost | `2 [one]`, `1.25 [one]`, `2.5 [one]`, `1000000 [token]` |
+| `cached_input_cost` | Cache-hit input cost | `2 [one]`, `1000000 [token]` |
+| `cached_input_rate` | Standard cache-hit input USD per million tokens | `1 [one]`, `2 [one]`, `0.4 [usd]`, `0.1 [usd]`, `0.01 [usd]` |
+| `input_cost` | Ordinary input cost | `2 [one]`, `1000000 [token]` |
+| `input_rate` | Standard ordinary input USD per million tokens | `1 [one]`, `2 [one]`, `8 [usd]`, `2 [usd]`, `0.1 [usd]` |
+| `output_cost` | Output token cost | `1.5 [one]`, `1000000 [token]` |
+| `output_rate` | Standard output USD per million tokens | `1 [one]`, `2 [one]`, `40 [usd]`, `10 [usd]`, `0.5 [usd]` |
 | `pricing_multiplier` | OpenAI pricing multiplier | `1 [one]`, `0.5 [one]`, `1.1 [one]` |
+| `regional_processing_requested` | Regional processing uplift requested | `1 [one]` |
+| `regional_residency_ineligible` | Custom regional processing eligibility unconfirmed | `3 [one]` |
 
 ### Output ports
 
 | Port | Title | Unit | Type | Formula node |
 | --- | --- | --- | --- | --- |
-| `cached_input_cost` | Cached input cost | `usd` | quantity | `cached_input_cost` |
-| `input_cost` | Uncached input cost | `usd` | quantity | `input_cost` |
+| `cache_write_cost` | 30-minute and 12-hour cache write cost | `usd` | quantity | `cache_write_cost` |
+| `cached_input_cost` | Cache-hit input cost | `usd` | quantity | `cached_input_cost` |
+| `input_cost` | Ordinary input cost | `usd` | quantity | `input_cost` |
 | `monthly_cost` | OpenAI API monthly cost | `usd` | quantity | `monthly_cost` |
-| `output_cost` | Output cost | `usd` | quantity | `output_cost` |
+| `output_cost` | Output token cost | `usd` | quantity | `output_cost` |
+| `regional_residency_ineligible` | Custom regional processing eligibility unconfirmed | `one` | boolean | `regional_residency_ineligible` |
 
 ## Formulas
 
 | Node | Infix formula |
 | --- | --- |
-| `cached_input_cost` | `(input(cached_input_tokens) / 1000000 [token] * if(input(model_tier) = 0 [one], 0.0375 [usd], if(input(model_tier) = 1 [one], 0.5 [usd], if(input(model_tier) = 2 [one], 2 [usd], input(cached_rate_per_m))))) * ref(pricing_multiplier)` |
-| `input_cost` | `(input(input_tokens) / 1000000 [token] * if(input(model_tier) = 0 [one], 0.15 [usd], if(input(model_tier) = 1 [one], 2 [usd], if(input(model_tier) = 2 [one], 8 [usd], input(input_rate_per_m))))) * ref(pricing_multiplier)` |
-| `monthly_cost` | `ref(input_cost) + ref(cached_input_cost) + ref(output_cost)` |
-| `output_cost` | `(input(output_tokens) / 1000000 [token] * if(input(model_tier) = 0 [one], 0.6 [usd], if(input(model_tier) = 1 [one], 8 [usd], if(input(model_tier) = 2 [one], 40 [usd], input(output_rate_per_m))))) * ref(pricing_multiplier)` |
-| `pricing_multiplier` | `if(input(use_batch_api) = 1 [one], 0.5 [one], 1 [one]) * if(input(data_residency_uplift) = 1 [one], 1.1 [one], 1 [one])` |
+| `cache_write_cost` | `((input(cache_write_30m_tokens) + input(long_context_cache_write_30m_tokens) * 2 [one]) * 1.25 [one] + (input(cache_write_12h_tokens) + input(long_context_cache_write_12h_tokens) * 2 [one]) * 2.5 [one]) / 1000000 [token] * ref(input_rate) * ref(pricing_multiplier)` |
+| `cached_input_cost` | `(input(cached_input_tokens) + input(long_context_cached_input_tokens) * 2 [one]) / 1000000 [token] * ref(cached_input_rate) * ref(pricing_multiplier)` |
+| `cached_input_rate` | `if(input(model_tier) = 0 [one], 0.01 [usd], if(input(model_tier) = 1 [one], 0.1 [usd], if(input(model_tier) = 2 [one], 0.4 [usd], if(input(use_custom_rate_aliases) = 1 [one] OR input(custom_cached_input_rate) > 0 [usd], input(custom_cached_input_rate), input(cached_rate_per_m)))))` |
+| `input_cost` | `(input(input_tokens) + input(long_context_input_tokens) * 2 [one]) / 1000000 [token] * ref(input_rate) * ref(pricing_multiplier)` |
+| `input_rate` | `if(input(model_tier) = 0 [one], 0.1 [usd], if(input(model_tier) = 1 [one], 2 [usd], if(input(model_tier) = 2 [one], 8 [usd], if(input(use_custom_rate_aliases) = 1 [one] OR input(custom_input_rate) > 0 [usd], input(custom_input_rate), input(input_rate_per_m)))))` |
+| `monthly_cost` | `ref(input_cost) + ref(cached_input_cost) + ref(cache_write_cost) + ref(output_cost)` |
+| `output_cost` | `(input(output_tokens) + input(long_context_output_tokens) * 1.5 [one]) / 1000000 [token] * ref(output_rate) * ref(pricing_multiplier)` |
+| `output_rate` | `if(input(model_tier) = 0 [one], 0.5 [usd], if(input(model_tier) = 1 [one], 10 [usd], if(input(model_tier) = 2 [one], 40 [usd], if(input(use_custom_rate_aliases) = 1 [one] OR input(custom_output_rate) > 0 [usd], input(custom_output_rate), input(output_rate_per_m)))))` |
+| `pricing_multiplier` | `if(input(use_batch_api) = 1 [one], 0.5 [one], 1 [one]) * if(ref(regional_processing_requested) AND NOT ref(regional_residency_ineligible), 1.1 [one], 1 [one])` |
+| `regional_processing_requested` | `input(regional_residency) = 1 [one] OR input(data_residency_uplift) = 1 [one]` |
+| `regional_residency_ineligible` | `input(model_tier) = 3 [one] AND ref(regional_processing_requested) AND input(custom_regional_eligible) = 0 [one]` |
 
 ## Conformance cases in the package
 
-- One million tokens in each of the three Workhorse meters costs $10.50 before adjustments.
-- Batch halves each component and the selected residency uplift multiplies the discounted bill by 1.1.
-- The Custom tier uses the supplied rates for all three meters.
+- The three named presets use published short-context input, cache-hit, and output rates.
+- The 30-minute and 12-hour cache write rates are 1.25 and 2.5 times the short-context input rate.
+- Requests over 272,000 input tokens use double the input and cache prices and 1.5 times the output price.
+- Eligible Batch and regional processing adjustments compose across all token meters.
+- Custom regional pricing applies the 10% uplift only after eligibility is confirmed.
 
 ## Executable conformance fixtures
 
 | Case | Months | Description |
 | --- | ---: | --- |
-| `defaults` | 1 | One month at the published default inputs. |
-| `batch-and-residency` | 1 | Batch and residency adjustments combine for each token meter. |
+| `defaults` | 1 | Default no-usage estimate reports zero for all token meters. |
+| `named-models` | 3 | One million ordinary input, cache-hit input, and output tokens test all three rates per named preset. |
+| `batch-and-residency` | 1 | Eligible Batch and regional processing multiply regular input, cache hits, and output at current Sol rates. |
+| `cache-write-ttls` | 2 | One million short-context cache writes use each TTL tariff separately. |
+| `context-boundary` | 2 | A 272,000-input request uses short rates. A 272,001-input request bills all input and output at long rates. |
+| `long-context-cache-ttls` | 1 | Long-context pricing doubles all input and cache costs and multiplies output by 1.5. |
+| `custom-rate-aliases` | 3 | Legacy Custom rates, individual positive aliases, and the explicit alias set all remain selectable. |
+| `custom-regional-eligibility` | 4 | Custom pricing at the $2 GPT-4.1 input rate requires confirmation to apply the regional uplift. The legacy alias follows the same rule. |
 
 ## Provider sources
 
 - <https://developers.openai.com/api/docs/pricing>
+- <https://developers.openai.com/api/docs/models/gpt-6-luna>
+- <https://developers.openai.com/api/docs/models/gpt-6.2-sol>
+- <https://developers.openai.com/api/docs/models/gpt-6.2-astra>
+- <https://developers.openai.com/api/docs/guides/prompt-caching>
+- <https://developers.openai.com/api/docs/guides/data-residency>

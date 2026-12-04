@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-images",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "The default Paid plan with zero usage costs zero.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "free-boundary-and-cliffs",
+      "description": "Free covers 5,000 transformations. Excess transformations, hosted storage, and hosted delivery each trigger the Free eligibility flag at zero cost.",
+      "periods": 4,
+      "inputs": {
+        "images_paid_plan": "0",
+        "unique_transformations": [
+          "5000",
+          "5001",
+          "5000",
+          "5000"
+        ],
+        "stored_images": [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "delivered_images": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "paid-storage-blocks",
+      "description": "Storage fees step at the first image and immediately after each 100,000-image boundary.",
+      "periods": 6,
+      "inputs": {
+        "stored_images": [
+          "0",
+          "1",
+          "100000",
+          "100001",
+          "200000",
+          "200001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "storage_cost": "5",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "5",
+          "exceeds_free_tier": true
+        },
+        {
+          "storage_cost": "5",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "5",
+          "exceeds_free_tier": true
+        },
+        {
+          "storage_cost": "10",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "10",
+          "exceeds_free_tier": true
+        },
+        {
+          "storage_cost": "10",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "10",
+          "exceeds_free_tier": true
+        },
+        {
+          "storage_cost": "15",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "15",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "paid-delivery-proration",
+      "description": "Delivery is proportional from one request through and above the 100,000-delivery rate unit.",
+      "periods": 4,
+      "inputs": {
+        "delivered_images": [
+          "1",
+          "50000",
+          "100000",
+          "100001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0.00001",
+          "transformation_cost": "0",
+          "monthly_cost": "0.00001",
+          "exceeds_free_tier": true
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0.5",
+          "transformation_cost": "0",
+          "monthly_cost": "0.5",
+          "exceeds_free_tier": true
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "1",
+          "transformation_cost": "0",
+          "monthly_cost": "1",
+          "exceeds_free_tier": true
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "1.00001",
+          "transformation_cost": "0",
+          "monthly_cost": "1.00001",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "paid-transformation-included-and-overage",
+      "description": "Transformations incur charges only above 5,000 and prorate partial groups of 1,000.",
+      "periods": 3,
+      "inputs": {
+        "unique_transformations": [
+          "5000",
+          "5001",
+          "6000"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "transformation_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "transformation_cost": "0.0005",
+          "monthly_cost": "0.0005",
+          "exceeds_free_tier": true
+        },
+        {
+          "storage_cost": "0",
+          "delivery_cost": "0",
+          "transformation_cost": "0.5",
+          "monthly_cost": "0.5",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "paid-combined-meters",
+      "description": "Monthly cost adds storage capacity, delivery, and transformation charges.",
+      "periods": 1,
+      "inputs": {
+        "stored_images": "100001",
+        "delivered_images": "50750",
+        "unique_transformations": "6500"
+      },
+      "expected": [
+        {
+          "storage_cost": "10",
+          "delivery_cost": "0.5075",
+          "transformation_cost": "0.75",
+          "monthly_cost": "11.2575",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

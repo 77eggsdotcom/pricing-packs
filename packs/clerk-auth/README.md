@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval clerk-auth
 ```
 
-Monthly USD estimate for one Clerk application on Hobby, Pro, or Business, based on monthly retained users and billable enterprise SSO connections. Hobby usage above its modeled limits is flagged. Organizations, Directory Sync, volume discounts, and optional add-ons are excluded.
+Monthly USD estimate for one Clerk application on Hobby, Pro, or Business at monthly subscription prices. Paid plans apply published graduated monthly retained user and enterprise SSO prices. Hobby flags modeled usage above its allowances or any production enterprise SSO. At 251 total production SSO connections, the model carries forward the last listed marginal rate as a planning estimate and flags that a quote is required. Organizations, Directory Sync, annual subscriptions, and other add-ons are outside scope.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/clerk-auth.json) · [3 executable fixtures](conformance.json) · `sha256:4cf2516370dbea2acea4388f9f6e91308c2709e0932da0bee927d2cecabb2818`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/clerk-auth.json) · [9 executable fixtures](conformance.json) · `sha256:652e86d3798831d2770832e97c95e4c165997a3c99dbae93fc356d247d4a921d`
 
 ## Pricing & Allowance Summary
 
@@ -24,9 +24,10 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `extra_sso_connections` | Additional SSO connections | `sso_connection` | `0` | 0 | — | Billable enterprise SSO connections above the paid plan’s included connection. |
+| `extra_sso_connections` | Additional SSO connections | `sso_connection` | `0` | 0 | — | Legacy paid connection count above the one included SSO connection. Paid billing uses this value when the new total production connection input is zero. |
 | `monthly_retained_users` | Monthly retained users | `mru` | `0` | 0 | — | Monthly users who return at least 24 hours after signing up, per Clerk’s retention rule. |
-| `plan_tier` | Clerk plan | `one` | `1` | 0 | 2 | Select 0 for Hobby, 1 for Pro, or 2 for Business. |
+| `plan_tier` | Clerk plan | `one` | `1` | 0 | 2 | Select 0 for Hobby, 1 for Pro at $25 billed monthly, or 2 for Business at $300 billed monthly. |
+| `production_sso_connections` | Production enterprise SSO connections | `sso_connection` | `0` | 0 | — | Total production SAML, OIDC, or EASIE connections for the application. Hobby requires an upgrade at the first. Pro and Business include one per app. A positive value takes precedence over the legacy extra-connection count for paid billing. |
 
 ### Published rates, allowances, and thresholds
 
@@ -35,9 +36,12 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Formula node | Title | Values and units |
 | --- | --- | --- |
 | `base_cost` | Clerk subscription | `1 [one]`, `2 [one]`, `300 [usd]`, `25 [usd]` |
+| `billable_sso_connections` | Billable production SSO connections | `1 [sso_connection]` |
 | `exceeds_free_tier` | Exceeds Clerk Hobby usage limits | `50000 [mru]` |
-| `mru_overage_cost` | Clerk retained user overages | `1 [one]`, `2 [one]`, `50000 [mru]`, `1 [mru]`, `0.02 [usd]` |
-| `sso_cost` | Clerk additional SSO | `1 [one]`, `2 [one]`, `1 [sso_connection]`, `75 [usd]` |
+| `has_paid_plan` | Paid Clerk plan selected | `1 [one]`, `2 [one]` |
+| `mru_overage_cost` | Graduated Clerk retained user charges | `50000 [mru]`, `950000 [mru]`, `9950000 [mru]`, `0.02 [usd_per_mru]`, `0.018 [usd_per_mru]`, `0.015 [usd_per_mru]`, `0.012 [usd_per_mru]` |
+| `requires_enterprise_quote` | Clerk enterprise SSO quote required | `250 [sso_connection]` |
+| `sso_cost` | Graduated Clerk enterprise SSO charges | `14 [sso_connection]`, `99 [sso_connection]`, `75 [usd_per_sso_connection]`, `60 [usd_per_sso_connection]`, `48 [usd_per_sso_connection]` |
 
 ### Output ports
 
@@ -46,33 +50,44 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `base_cost` | Clerk subscription | `usd` | quantity | `base_cost` |
 | `exceeds_free_tier` | Exceeds Clerk Hobby usage limits | `one` | boolean | `exceeds_free_tier` |
 | `monthly_cost` | Clerk monthly cost | `usd` | quantity | `monthly_cost` |
-| `mru_overage_cost` | Clerk retained user overages | `usd` | quantity | `mru_overage_cost` |
-| `sso_cost` | Clerk additional SSO | `usd` | quantity | `sso_cost` |
+| `mru_overage_cost` | Graduated Clerk retained user charges | `usd` | quantity | `mru_overage_cost` |
+| `requires_enterprise_quote` | Clerk enterprise SSO quote required | `one` | boolean | `requires_enterprise_quote` |
+| `sso_cost` | Graduated Clerk enterprise SSO charges | `usd` | quantity | `sso_cost` |
 
 ## Formulas
 
 | Node | Infix formula |
 | --- | --- |
 | `base_cost` | `if(input(plan_tier) = 1 [one], 25 [usd], if(input(plan_tier) = 2 [one], 300 [usd], 0 [usd]))` |
-| `exceeds_free_tier` | `input(monthly_retained_users) > 50000 [mru] OR input(extra_sso_connections) > 0 [sso_connection]` |
+| `billable_sso_connections` | `if(input(production_sso_connections) > 0 [sso_connection], max(0 [sso_connection], input(production_sso_connections) - 1 [sso_connection]), input(extra_sso_connections))` |
+| `exceeds_free_tier` | `input(monthly_retained_users) > 50000 [mru] OR input(production_sso_connections) > 0 [sso_connection] OR input(extra_sso_connections) > 0 [sso_connection]` |
+| `has_paid_plan` | `input(plan_tier) = 1 [one] OR input(plan_tier) = 2 [one]` |
 | `monthly_cost` | `ref(base_cost) + ref(mru_overage_cost) + ref(sso_cost)` |
-| `mru_overage_cost` | `if(input(plan_tier) = 1 [one] OR input(plan_tier) = 2 [one], max(0 [mru], input(monthly_retained_users) - 50000 [mru]) / 1 [mru] * 0.02 [usd], 0 [usd])` |
-| `sso_cost` | `if(input(plan_tier) = 1 [one] OR input(plan_tier) = 2 [one], input(extra_sso_connections) / 1 [sso_connection] * 75 [usd], 0 [usd])` |
+| `mru_overage_cost` | `if(ref(has_paid_plan), charge(quantity: input(monthly_retained_users), included: 50000 [mru], base: 0 [usd], minimum: 0 [usd], mode: graduated, bands: [{up_to: 50000, rate: 0.02 [usd_per_mru]}, {up_to: 950000, rate: 0.018 [usd_per_mru]}, {up_to: 9950000, rate: 0.015 [usd_per_mru]}, {up_to: unbounded, rate: 0.012 [usd_per_mru]}], billing_key: clerk_mru_overage, quantity_unit: mru), 0 [usd])` |
+| `requires_enterprise_quote` | `ref(has_paid_plan) AND ref(billable_sso_connections) >= 250 [sso_connection]` |
+| `sso_cost` | `if(ref(has_paid_plan), charge(quantity: ref(billable_sso_connections), included: 0 [sso_connection], base: 0 [usd], minimum: 0 [usd], mode: graduated, bands: [{up_to: 14, rate: 75 [usd_per_sso_connection]}, {up_to: 99, rate: 60 [usd_per_sso_connection]}, {up_to: unbounded, rate: 48 [usd_per_sso_connection]}], billing_key: clerk_sso_overage, quantity_unit: sso_connection), 0 [usd])` |
 
 ## Conformance cases in the package
 
-- 50,000 monthly retained users are included on each modeled plan.
-- At 50,001 retained users, Hobby is flagged and Pro adds $0.02 to its $25 monthly fee.
-- Each supplied billable SSO connection beyond the included connection adds $75 on paid plans.
+- Hobby permits 50,000 retained users. Its first production enterprise SSO connection requires an upgrade.
+- Pro with 1 million monthly retained users costs $17,225 at the published graduated rates.
+- Pro with 16 production SSO connections costs $1,135. A quote is required starting at 251 total connections.
 
 ## Executable conformance fixtures
 
 | Case | Months | Description |
 | --- | ---: | --- |
-| `defaults` | 1 | One month at the published default inputs. |
-| `free-over-cliff` | 1 | Free usage over 50,000 monthly retained users is flagged. |
-| `paid-over-cliff` | 1 | Pro bills one additional user above the allowance. |
+| `defaults` | 1 | One month of Pro with usage within its grants. |
+| `business-monthly` | 1 | Monthly Business includes 50,000 retained users and one SSO connection. |
+| `free-over-cliff` | 2 | Hobby flags the first user above the 50,000 retained-user allowance. |
+| `paid-over-cliff` | 1 | Pro bills the first retained user over its allowance at $0.02. |
+| `mru-graduated-bands` | 6 | Each retained-user rate applies only to the corresponding usage band. |
+| `hobby-production-sso` | 2 | The first production SSO connection exceeds Hobby eligibility. |
+| `pro-production-sso-grant` | 2 | Pro includes one connection per application and charges for the second. |
+| `sso-graduated-bands-and-quote` | 6 | A quote flag starts at connection 251, beyond the last published band. |
+| `legacy-sso-precedence` | 2 | Existing additional-connection input is honored when total is zero. A positive total takes precedence. |
 
 ## Provider sources
 
 - <https://clerk.com/pricing>
+- <https://clerk.com/articles/clerk-pricing-explained>
