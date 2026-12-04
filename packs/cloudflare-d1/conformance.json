@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-d1",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "paid-overages",
+      "description": "Read, write, storage, and database-count allowances are independent.",
+      "periods": 1,
+      "inputs": {
+        "d1_rows_read": "25000500000",
+        "d1_rows_written": "50500000",
+        "d1_storage_gb": "5.5",
+        "d1_databases": "100001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.9755",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-durable-objects",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "whole-block-and-prorated-overages",
+      "description": "Compute overage rounds to whole blocks, while SQLite meters are prorated.",
+      "periods": 1,
+      "inputs": {
+        "do_requests": "1000001",
+        "do_duration_gb_s": "400000.01",
+        "do_rows_read": "25001000000",
+        "do_rows_written": "51000000",
+        "do_storage_gb": "5.5"
+      },
+      "expected": [
+        {
+          "monthly_cost": "13.751",
+          "compute_cost": "12.65",
+          "storage_cost": "1.101",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

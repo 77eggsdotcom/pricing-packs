@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/aws-lambda-s3",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "lambda_cost": "0",
+          "storage_cost": "0",
+          "egress_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "grants",
+      "description": "Lambda and outbound transfer are exactly at the grants.",
+      "periods": 1,
+      "inputs": {
+        "monthly_requests": "1000000",
+        "lambda_gb_seconds": "400000",
+        "egress_gb": "100"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "lambda_cost": "0",
+          "storage_cost": "0",
+          "egress_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "third-storage-band",
+      "description": "One GB of S3 storage is charged at the third tier.",
+      "periods": 1,
+      "inputs": {
+        "storage_gb": "512001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "11315.221",
+          "lambda_cost": "0",
+          "storage_cost": "11315.221",
+          "egress_cost": "0"
+        }
+      ]
+    }
+  ]
+}

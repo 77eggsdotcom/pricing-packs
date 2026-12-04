@@ -1,0 +1,241 @@
+[
+  {
+    "id": "cloudflare-full-stack",
+    "title": "Cloudflare Full Stack",
+    "category": "Infrastructure",
+    "description": "Model Workers, D1, R2, Durable Objects, Queues, and Observability for one Cloudflare account. The Workers subscription is charged once.",
+    "packs": [
+      {
+        "name": "@77eggs/cloudflare-workers",
+        "namespace": "workers",
+        "shared_input_bindings": {
+          "workers_paid_plan": "workers_paid_plan"
+        }
+      },
+      {
+        "name": "@77eggs/cloudflare-d1",
+        "namespace": "d1",
+        "shared_input_bindings": {
+          "workers_paid_plan": "workers_paid_plan"
+        }
+      },
+      {
+        "name": "@77eggs/cloudflare-r2",
+        "namespace": "r2"
+      },
+      {
+        "name": "@77eggs/cloudflare-durable-objects",
+        "namespace": "durable_objects",
+        "shared_input_bindings": {
+          "workers_paid_plan": "workers_paid_plan"
+        }
+      },
+      {
+        "name": "@77eggs/cloudflare-queues",
+        "namespace": "queues",
+        "shared_input_bindings": {
+          "workers_paid_plan": "workers_paid_plan"
+        }
+      },
+      {
+        "name": "@77eggs/cloudflare-observability",
+        "namespace": "observability",
+        "shared_input_bindings": {
+          "workers_paid_plan": "workers_paid_plan"
+        }
+      }
+    ],
+    "shared_inputs": {
+      "workers_paid_plan": {
+        "title": "Workers Paid plan",
+        "definition": "Set to 0 for Workers Free or 1 for Workers Paid across the stack.",
+        "unit": "one",
+        "shape": "scalar",
+        "role": "assumption",
+        "scope": "shared",
+        "default": {
+          "kind": "scalar",
+          "value": "1"
+        },
+        "minimum": "0",
+        "maximum": "1",
+        "population": "One modeled billing pool.",
+        "aggregation": "One value per modeled calendar month.",
+        "locked": false
+      }
+    }
+  },
+  {
+    "id": "nextjs-vercel-supabase-ai",
+    "title": "Next.js, Supabase, and AI",
+    "category": "Web application",
+    "description": "Budget a Next.js SaaS on Vercel with Supabase, OpenAI inference, Resend email, and Stripe payments.",
+    "packs": [
+      {
+        "name": "@77eggs/vercel",
+        "namespace": "vercel"
+      },
+      {
+        "name": "@77eggs/supabase",
+        "namespace": "supabase"
+      },
+      {
+        "name": "@77eggs/openai-api",
+        "namespace": "openai"
+      },
+      {
+        "name": "@77eggs/resend-email",
+        "namespace": "resend"
+      },
+      {
+        "name": "@77eggs/stripe-payments",
+        "namespace": "stripe"
+      }
+    ]
+  },
+  {
+    "id": "aws-serverless-saas",
+    "title": "AWS Serverless SaaS",
+    "category": "Infrastructure",
+    "description": "Price Lambda, S3, CloudFront, DynamoDB, SES, and Stripe. Enter public S3 egress and CloudFront viewer traffic in their respective meters.",
+    "packs": [
+      {
+        "name": "@77eggs/aws-lambda",
+        "namespace": "lambda"
+      },
+      {
+        "name": "@77eggs/aws-s3",
+        "namespace": "s3"
+      },
+      {
+        "name": "@77eggs/aws-cloudfront",
+        "namespace": "cloudfront"
+      },
+      {
+        "name": "@77eggs/aws-dynamodb",
+        "namespace": "dynamodb"
+      },
+      {
+        "name": "@77eggs/aws-ses",
+        "namespace": "ses"
+      },
+      {
+        "name": "@77eggs/stripe-payments",
+        "namespace": "stripe"
+      }
+    ]
+  },
+  {
+    "id": "mobile-app-monetization",
+    "title": "Mobile App Monetization",
+    "category": "Mobile application",
+    "description": "Model App Store and Google Play commissions, RevenueCat fees, and a Workers and D1 backend on one account plan.",
+    "packs": [
+      {
+        "name": "@77eggs/apple-app-store",
+        "namespace": "app_store"
+      },
+      {
+        "name": "@77eggs/google-play",
+        "namespace": "google_play"
+      },
+      {
+        "name": "@77eggs/revenuecat",
+        "namespace": "revenuecat"
+      },
+      {
+        "name": "@77eggs/cloudflare-workers",
+        "namespace": "workers",
+        "shared_input_bindings": {
+          "workers_paid_plan": "workers_paid_plan"
+        }
+      },
+      {
+        "name": "@77eggs/cloudflare-d1",
+        "namespace": "d1",
+        "shared_input_bindings": {
+          "workers_paid_plan": "workers_paid_plan"
+        }
+      }
+    ],
+    "shared_inputs": {
+      "workers_paid_plan": {
+        "title": "Workers Paid plan",
+        "definition": "Set to 0 for Workers Free or 1 for Workers Paid across the stack.",
+        "unit": "one",
+        "shape": "scalar",
+        "role": "assumption",
+        "scope": "shared",
+        "default": {
+          "kind": "scalar",
+          "value": "1"
+        },
+        "minimum": "0",
+        "maximum": "1",
+        "population": "One modeled billing pool.",
+        "aggregation": "One value per modeled calendar month.",
+        "locked": false
+      }
+    }
+  },
+  {
+    "id": "ai-agent-saas",
+    "title": "AI Agent SaaS",
+    "category": "AI application",
+    "description": "Budget Claude and OpenAI inference, Cloudflare Workers and R2, Stripe fees, and Resend email. Enter each provider’s token usage separately.",
+    "packs": [
+      {
+        "name": "@77eggs/anthropic-claude",
+        "namespace": "claude"
+      },
+      {
+        "name": "@77eggs/openai-api",
+        "namespace": "openai"
+      },
+      {
+        "name": "@77eggs/cloudflare-workers",
+        "namespace": "workers"
+      },
+      {
+        "name": "@77eggs/cloudflare-r2",
+        "namespace": "r2"
+      },
+      {
+        "name": "@77eggs/stripe-payments",
+        "namespace": "stripe"
+      },
+      {
+        "name": "@77eggs/resend-email",
+        "namespace": "resend"
+      }
+    ]
+  },
+  {
+    "id": "indie-fly-neon-stripe",
+    "title": "Indie SaaS on Fly.io",
+    "category": "Web application",
+    "description": "Model Fly.io hosting, Neon Postgres, Upstash Redis, Resend email, and Stripe fees.",
+    "packs": [
+      {
+        "name": "@77eggs/fly-io",
+        "namespace": "fly"
+      },
+      {
+        "name": "@77eggs/neon-postgres",
+        "namespace": "neon"
+      },
+      {
+        "name": "@77eggs/upstash-redis",
+        "namespace": "upstash"
+      },
+      {
+        "name": "@77eggs/resend-email",
+        "namespace": "resend"
+      },
+      {
+        "name": "@77eggs/stripe-payments",
+        "namespace": "stripe"
+      }
+    ]
+  }
+]

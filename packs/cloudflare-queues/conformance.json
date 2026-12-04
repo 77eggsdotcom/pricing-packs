@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-queues",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "over-operation-and-count-grants",
+      "description": "Additional queue operations and queue count have separate charges.",
+      "periods": 1,
+      "inputs": {
+        "queues_operations": "1250000",
+        "queue_count": "10001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.2",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

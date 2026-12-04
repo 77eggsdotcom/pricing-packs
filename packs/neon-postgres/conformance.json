@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/neon-postgres",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "first-launch-egress-overage",
+      "description": "Launch egress starts billing after 500 GB.",
+      "periods": 1,
+      "inputs": {
+        "cu_hours": "100",
+        "storage_gb": "2",
+        "history_gb": "3",
+        "extra_branches": "2",
+        "egress_gb": "501"
+      },
+      "expected": [
+        {
+          "monthly_cost": "14.99",
+          "compute_cost": "10.6",
+          "storage_cost": "1.3",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

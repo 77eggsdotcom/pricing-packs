@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/openrouter",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "token_cost": "0",
+          "platform_fee_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "byok-at-grant",
+      "description": "Bring-your-own-key inference fits the allowance exactly.",
+      "periods": 1,
+      "inputs": {
+        "payment_mode": "2",
+        "output_tokens": "3125000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "25000",
+          "token_cost": "25000",
+          "platform_fee_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "byok-over-grant",
+      "description": "Bring-your-own-key fee applies only above the grant.",
+      "periods": 1,
+      "inputs": {
+        "payment_mode": "2",
+        "output_tokens": "3126000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "25008.4",
+          "token_cost": "25008",
+          "platform_fee_cost": "0.4"
+        }
+      ]
+    }
+  ]
+}

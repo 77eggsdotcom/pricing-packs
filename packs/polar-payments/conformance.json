@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/polar-payments",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "transaction_cost": "0",
+          "international_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "plus-international-subscriptions",
+      "description": "The selected paid tier includes cross-border and legacy subscription fees.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "gross_revenue": "1000",
+        "transaction_count": "20",
+        "international_revenue": "200",
+        "legacy_subscription_revenue": "600"
+      },
+      "expected": [
+        {
+          "monthly_cost": "146",
+          "base_cost": "100",
+          "transaction_cost": "43",
+          "international_cost": "3"
+        }
+      ]
+    }
+  ]
+}

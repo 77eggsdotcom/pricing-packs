@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/stripe-payments",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "processing_cost": "0",
+          "billing_cost": "0",
+          "international_fx_cost": "0",
+          "tax_cost": "0",
+          "ach_cost": "0",
+          "dispute_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "cross-border-tax-ach-disputes",
+      "description": "Cross-border charges, tax, capped ACH, and disputes add to the Stripe bill.",
+      "periods": 1,
+      "inputs": {
+        "gross_revenue": "1000",
+        "transaction_count": "10",
+        "billing_revenue": "500",
+        "international_revenue": "200",
+        "fx_conversion_revenue": "100",
+        "tax_revenue": "400",
+        "ach_revenue": "2000",
+        "ach_transactions": "2",
+        "dispute_count": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "66.5",
+          "processing_cost": "32",
+          "billing_cost": "3.5",
+          "international_fx_cost": "4",
+          "tax_cost": "2",
+          "ach_cost": "10",
+          "dispute_cost": "15"
+        }
+      ]
+    }
+  ]
+}

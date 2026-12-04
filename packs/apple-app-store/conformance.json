@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/apple-app-store",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "year1_commission": "0",
+          "year2_plus_commission": "0",
+          "trailing_12m_proceeds": "0",
+          "small_business_eligible": true
+        }
+      ]
+    },
+    {
+      "id": "eligible-at-limit",
+      "description": "Eligible proceeds plus the prior-year amount can equal the limit.",
+      "periods": 1,
+      "inputs": {
+        "year1_gross_revenue": "1000000",
+        "prior_year_proceeds": "150000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "150000",
+          "year1_commission": "150000",
+          "year2_plus_commission": "0",
+          "trailing_12m_proceeds": "850000",
+          "small_business_eligible": true
+        }
+      ]
+    },
+    {
+      "id": "ineligible-over-limit",
+      "description": "One dollar over the limit triggers the standard rate.",
+      "periods": 1,
+      "inputs": {
+        "year1_gross_revenue": "1000000",
+        "prior_year_proceeds": "150001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "300000",
+          "year1_commission": "300000",
+          "year2_plus_commission": "0",
+          "trailing_12m_proceeds": "850000",
+          "small_business_eligible": false
+        }
+      ]
+    },
+    {
+      "id": "rolling-proceeds-cliff",
+      "description": "Month 12 exceeds the proceeds limit. Month 13 regains eligibility after the opening month expires.",
+      "periods": 13,
+      "inputs": {
+        "year1_gross_revenue": [
+          "150000",
+          "75000",
+          "75000",
+          "75000",
+          "75000",
+          "75000",
+          "75000",
+          "75000",
+          "75000",
+          "75000",
+          "75000",
+          "75000",
+          "75000"
+        ],
+        "year2_plus_sub_revenue": [
+          "20000",
+          "20000",
+          "20000",
+          "20000",
+          "20000",
+          "20000",
+          "20000",
+          "20000",
+          "20000",
+          "20000",
+          "20000",
+          "20000",
+          "20000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "25500",
+          "year1_commission": "22500",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "144500",
+          "small_business_eligible": true
+        },
+        {
+          "monthly_cost": "14250",
+          "year1_commission": "11250",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "225250",
+          "small_business_eligible": true
+        },
+        {
+          "monthly_cost": "14250",
+          "year1_commission": "11250",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "306000",
+          "small_business_eligible": true
+        },
+        {
+          "monthly_cost": "14250",
+          "year1_commission": "11250",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "386750",
+          "small_business_eligible": true
+        },
+        {
+          "monthly_cost": "14250",
+          "year1_commission": "11250",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "467500",
+          "small_business_eligible": true
+        },
+        {
+          "monthly_cost": "14250",
+          "year1_commission": "11250",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "548250",
+          "small_business_eligible": true
+        },
+        {
+          "monthly_cost": "14250",
+          "year1_commission": "11250",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "629000",
+          "small_business_eligible": true
+        },
+        {
+          "monthly_cost": "14250",
+          "year1_commission": "11250",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "709750",
+          "small_business_eligible": true
+        },
+        {
+          "monthly_cost": "14250",
+          "year1_commission": "11250",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "790500",
+          "small_business_eligible": true
+        },
+        {
+          "monthly_cost": "14250",
+          "year1_commission": "11250",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "871250",
+          "small_business_eligible": true
+        },
+        {
+          "monthly_cost": "14250",
+          "year1_commission": "11250",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "952000",
+          "small_business_eligible": true
+        },
+        {
+          "monthly_cost": "25500",
+          "year1_commission": "22500",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "1032750",
+          "small_business_eligible": false
+        },
+        {
+          "monthly_cost": "14250",
+          "year1_commission": "11250",
+          "year2_plus_commission": "3000",
+          "trailing_12m_proceeds": "969000",
+          "small_business_eligible": true
+        }
+      ]
+    }
+  ]
+}

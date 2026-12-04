@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/azure-container-apps",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "active_cost": "0",
+          "idle_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "one-unit-over-grants",
+      "description": "A single unit above each grant is prorated.",
+      "periods": 1,
+      "inputs": {
+        "vcpu_seconds": "180001",
+        "gib_seconds": "360001",
+        "monthly_requests": "2000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000274",
+          "active_cost": "0.0000274",
+          "idle_cost": "0"
+        }
+      ]
+    }
+  ]
+}

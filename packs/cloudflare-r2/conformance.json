@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-r2",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "standard_cost": "0",
+          "ia_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "standard-grants",
+      "description": "Standard storage, Class A, and Class B each fit an allowance.",
+      "periods": 1,
+      "inputs": {
+        "storage_gb": "10",
+        "r2_class_a_operations": "1000000",
+        "r2_class_b_operations": "10000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "standard_cost": "0",
+          "ia_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "whole-block-overages",
+      "description": "Fractional usage past the Standard grants rounds up and IA has separate charges.",
+      "periods": 1,
+      "inputs": {
+        "storage_gb": "10.01",
+        "r2_class_a_operations": "1000001",
+        "r2_class_b_operations": "10000001",
+        "ia_storage_gb": "0.01",
+        "ia_class_a_operations": "1",
+        "ia_class_b_operations": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "14.785",
+          "standard_cost": "4.875",
+          "ia_cost": "9.91",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

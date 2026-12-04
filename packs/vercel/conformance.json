@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/vercel",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "20",
+          "seat_cost": "20",
+          "usage_overage_cost": "0",
+          "exceeds_hobby_tier": false
+        }
+      ]
+    },
+    {
+      "id": "hobby-cliff",
+      "description": "One extra edge request flags the Hobby limits.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "0",
+        "fast_data_transfer_gb": "100",
+        "edge_requests": "1000001",
+        "fluid_active_cpu_hours": "4",
+        "fluid_memory_gb_hours": "360",
+        "function_invocations": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "seat_cost": "0",
+          "usage_overage_cost": "0",
+          "exceeds_hobby_tier": true
+        }
+      ]
+    },
+    {
+      "id": "pro-credit",
+      "description": "One usage credit applies per billed Pro seat.",
+      "periods": 1,
+      "inputs": {
+        "team_seats": "2",
+        "fast_data_transfer_gb": "1200",
+        "edge_requests": "15000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "40",
+          "seat_cost": "40",
+          "usage_overage_cost": "0",
+          "exceeds_hobby_tier": true
+        }
+      ]
+    }
+  ]
+}

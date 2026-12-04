@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/twilio-sms",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_sms_cost": "0",
+          "carrier_surcharge_cost": "0",
+          "number_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "segment-direction",
+      "description": "Carrier fees apply to outbound segments, with local numbers billed separately.",
+      "periods": 1,
+      "inputs": {
+        "outbound_segments": "1000",
+        "inbound_segments": "500",
+        "local_numbers": "2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "18.75",
+          "base_sms_cost": "12.45",
+          "carrier_surcharge_cost": "4",
+          "number_cost": "2.3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/deepgram-speech",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "batch_cost": "0",
+          "streaming_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "growth-multichannel",
+      "description": "Growth discount applies to both batch and streaming usage.",
+      "periods": 1,
+      "inputs": {
+        "batch_mono_minutes": "60",
+        "batch_multi_minutes": "120",
+        "streaming_mono_minutes": "30",
+        "streaming_multi_minutes": "45",
+        "growth_discount": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.2216",
+          "batch_cost": "0.7056",
+          "streaming_cost": "0.516"
+        }
+      ]
+    }
+  ]
+}

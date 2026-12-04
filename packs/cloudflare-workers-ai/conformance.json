@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-workers-ai",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "total_neurons": "0",
+          "billable_neurons": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "40-significant-digit-rate",
+      "description": "One billable neuron preserves 40 significant rate digits.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000",
+        "input_neurons_per_million": "300001",
+        "price_per_1k_neurons": "0.1234567890123456789012345678901234567891"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0001234567890123456789012345678901234567891",
+          "total_neurons": "300001",
+          "billable_neurons": "1",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

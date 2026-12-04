@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/aws-rds",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "47.45",
+          "compute_cost": "47.45",
+          "storage_cost": "0",
+          "backup_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "multi-az-backup",
+      "description": "Standby compute and storage are billed with the primary backup allowance.",
+      "periods": 1,
+      "inputs": {
+        "instance_tier": "3",
+        "instance_count": "2",
+        "hours_per_month": "100",
+        "custom_hourly_rate": "0.2",
+        "storage_gb": "100",
+        "backup_storage_gb": "125",
+        "multi_az": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "105.375",
+          "compute_cost": "80",
+          "storage_cost": "23",
+          "backup_cost": "2.375"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-workers-d1-r2",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "5",
+          "workers_cost": "5",
+          "d1_cost": "0",
+          "r2_cost": "0",
+          "durable_objects_cost": "0",
+          "queues_cost": "0",
+          "observability_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "one-class-a-operation",
+      "description": "One R2 Class A operation above its grant bills a whole block plus the Workers subscription.",
+      "periods": 1,
+      "inputs": {
+        "r2_class_a_operations": "1000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "9.5",
+          "workers_cost": "5",
+          "d1_cost": "0",
+          "r2_cost": "4.5",
+          "durable_objects_cost": "0",
+          "queues_cost": "0",
+          "observability_cost": "0"
+        }
+      ]
+    }
+  ]
+}

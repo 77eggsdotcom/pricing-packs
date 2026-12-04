@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/openai-api",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "batch-and-residency",
+      "description": "Batch and residency adjustments combine for each token meter.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "2000000",
+        "cached_input_tokens": "500000",
+        "output_tokens": "250000",
+        "use_batch_api": "1",
+        "data_residency_uplift": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.4375",
+          "input_cost": "2.2",
+          "cached_input_cost": "0.1375",
+          "output_cost": "1.1"
+        }
+      ]
+    }
+  ]
+}

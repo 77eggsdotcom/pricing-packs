@@ -1,0 +1,24 @@
+---
+description: Model repository operating costs, pricing, or margins in 77eggs when the user asks for an economics review.
+globs:
+  - "**/wrangler.jsonc"
+  - "**/wrangler.toml"
+  - "**/package.json"
+  - "**/vercel.json"
+  - "**/fly.toml"
+  - "**/Dockerfile"
+  - "**/prisma/schema.prisma"
+  - "**/drizzle.config.*"
+alwaysApply: false
+---
+
+# Repository economics
+
+When the user requests a cost or margin model, read the Repo to Economics skill if it is installed. Use this workflow for the current repository.
+
+1. Extract nonsecret dependency names, deployment settings, and binding types locally. Confirm actual providers and plans. Never read, print, or upload raw API keys, `.env` and secret-file contents, raw customer or billing records, or identifiable logs. Use locally prepared monthly usage or spend aggregates with units, dates, and a measured or estimated label.
+2. Connect to `https://77eggs.com/mcp` over Streamable HTTP using the client's OAuth flow. Call `workspace_whoami`, then `project_list` to select the intended organization and project. Discover tools via `tools/list`.
+3. Match the evidence to official packs with `pack_search` and `pack_inspect`. Compare billing scopes before selecting a stack preset. Use `model_validate`, then `model_create` with `payload.project_id` and the validated document to start a complete monthly model. Keep currencies, dimensions, assumptions, and candidate choices explicit.
+4. Propose the pinned stack with `pack_apply_stack` or individual releases with `pack_apply`. Confirm the current base revision before each dependent proposal. Use `changeset_propose` for the cost and margin wiring and `changeset_preview` for the pending diff. Return the Workbench proposal link for review.
+5. Once a revision is approved, evaluate with `evaluation_create` and `job_get`, vary drivers with `simulation_sensitivity` and `simulation_montecarlo`, and solve a price on the cent lattice with `solve_create` and `solve_get`. Cite scope, feasibility, and the binding constraint.
+6. If requested, use `report_bundle_get` to get verified figures and `report_publish` to host a self-contained, zero-egress report for authorized organization readers. Return the Workbench URL. Keep the report free of credentials, identifiers, and external resources.

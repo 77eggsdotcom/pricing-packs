@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/fly-io",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "storage_cost": "0",
+          "network_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "snapshot-overage",
+      "description": "Only snapshot storage above the grant adds to the four compute presets.",
+      "periods": 1,
+      "inputs": {
+        "shared_1x_256_hours": "1",
+        "shared_1x_1gb_hours": "1",
+        "performance_1x_2gb_hours": "1",
+        "performance_2x_4gb_hours": "1",
+        "extra_ram_gb": "1",
+        "volume_gb": "20",
+        "snapshot_gb": "10.5",
+        "dedicated_ipv4_count": "2",
+        "egress_gb": "50"
+      },
+      "expected": [
+        {
+          "monthly_cost": "14.1878",
+          "compute_cost": "6.1478",
+          "storage_cost": "3.04",
+          "network_cost": "5"
+        }
+      ]
+    }
+  ]
+}

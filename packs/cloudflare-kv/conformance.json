@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-kv",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "paid-overages",
+      "description": "Operation and storage allowances are applied per KV meter.",
+      "periods": 1,
+      "inputs": {
+        "kv_reads": "10500000",
+        "kv_writes": "1100000",
+        "kv_deletes": "1100000",
+        "kv_lists": "1100000",
+        "kv_storage_gb": "2",
+        "kv_namespaces": "1001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.35",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

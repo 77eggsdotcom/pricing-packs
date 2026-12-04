@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/google-play",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "iap_commission": "0",
+          "subscription_commission": "0",
+          "trailing_12m_gross": "0",
+          "under_1m_tier": true
+        }
+      ]
+    },
+    {
+      "id": "subscriptions-use-headroom",
+      "description": "Subscriptions consume the rolling threshold before IAP headroom is allocated.",
+      "periods": 1,
+      "inputs": {
+        "iap_gross_revenue": "100000",
+        "subscription_gross_revenue": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "180000",
+          "iap_commission": "30000",
+          "subscription_commission": "150000",
+          "trailing_12m_gross": "1100000",
+          "under_1m_tier": false
+        }
+      ]
+    },
+    {
+      "id": "rolling-gross-cliff",
+      "description": "Month 12 splits purchases at the $1M limit. Month 13 expires the opening month and restores the 15% tier.",
+      "periods": 13,
+      "inputs": {
+        "iap_gross_revenue": [
+          "120000",
+          "70000",
+          "70000",
+          "70000",
+          "70000",
+          "70000",
+          "70000",
+          "70000",
+          "70000",
+          "70000",
+          "70000",
+          "70000",
+          "70000"
+        ],
+        "subscription_gross_revenue": [
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000",
+          "10000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "19500",
+          "iap_commission": "18000",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "130000",
+          "under_1m_tier": true
+        },
+        {
+          "monthly_cost": "12000",
+          "iap_commission": "10500",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "210000",
+          "under_1m_tier": true
+        },
+        {
+          "monthly_cost": "12000",
+          "iap_commission": "10500",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "290000",
+          "under_1m_tier": true
+        },
+        {
+          "monthly_cost": "12000",
+          "iap_commission": "10500",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "370000",
+          "under_1m_tier": true
+        },
+        {
+          "monthly_cost": "12000",
+          "iap_commission": "10500",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "450000",
+          "under_1m_tier": true
+        },
+        {
+          "monthly_cost": "12000",
+          "iap_commission": "10500",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "530000",
+          "under_1m_tier": true
+        },
+        {
+          "monthly_cost": "12000",
+          "iap_commission": "10500",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "610000",
+          "under_1m_tier": true
+        },
+        {
+          "monthly_cost": "12000",
+          "iap_commission": "10500",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "690000",
+          "under_1m_tier": true
+        },
+        {
+          "monthly_cost": "12000",
+          "iap_commission": "10500",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "770000",
+          "under_1m_tier": true
+        },
+        {
+          "monthly_cost": "12000",
+          "iap_commission": "10500",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "850000",
+          "under_1m_tier": true
+        },
+        {
+          "monthly_cost": "12000",
+          "iap_commission": "10500",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "930000",
+          "under_1m_tier": true
+        },
+        {
+          "monthly_cost": "13500",
+          "iap_commission": "12000",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "1010000",
+          "under_1m_tier": false
+        },
+        {
+          "monthly_cost": "12000",
+          "iap_commission": "10500",
+          "subscription_commission": "1500",
+          "trailing_12m_gross": "960000",
+          "under_1m_tier": true
+        }
+      ]
+    }
+  ]
+}

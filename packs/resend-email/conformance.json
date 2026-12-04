@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/resend-email",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "daily-limit-cliff",
+      "description": "Daily email overage alone activates Pro.",
+      "periods": 1,
+      "inputs": {
+        "monthly_emails": "500",
+        "peak_daily_emails": "101"
+      },
+      "expected": [
+        {
+          "monthly_cost": "20",
+          "base_cost": "20",
+          "overage_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "first-pro-block",
+      "description": "One email above the Pro allowance activates one whole overage block.",
+      "periods": 1,
+      "inputs": {
+        "monthly_emails": "50001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "20.9",
+          "base_cost": "20",
+          "overage_cost": "0.9",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/clerk-auth",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "25",
+          "base_cost": "25",
+          "mru_overage_cost": "0",
+          "sso_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "free-over-cliff",
+      "description": "Free usage over 50,000 monthly retained users is flagged.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "0",
+        "monthly_retained_users": "50001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "mru_overage_cost": "0",
+          "sso_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "paid-over-cliff",
+      "description": "Pro bills one additional user above the allowance.",
+      "periods": 1,
+      "inputs": {
+        "monthly_retained_users": "50001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "25.02",
+          "base_cost": "25",
+          "mru_overage_cost": "0.02",
+          "sso_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "packs": [
+    {
+      "slug": "anthropic-claude",
+      "name": "@77eggs/anthropic-claude",
+      "version": "1.0.0",
+      "package_hash": "sha256:c2de3b18b0eaf34abfe461e2f7081b9cc74d8d31503a5dbfdffa974dd9139fc9"
+    },
+    {
+      "slug": "apple-app-store",
+      "name": "@77eggs/apple-app-store",
+      "version": "1.0.0",
+      "package_hash": "sha256:103a213ddfa783ff70d145bbb1abfe8a8057ea8c52d5d935757c43d4f14ec66a"
+    },
+    {
+      "slug": "appstore-google-play",
+      "name": "@77eggs/appstore-google-play",
+      "version": "1.0.0",
+      "package_hash": "sha256:b13aa88f5383af4c0edfd79c12861550116d291e02e1ac7056855d5b47101244"
+    },
+    {
+      "slug": "aws-cloudfront",
+      "name": "@77eggs/aws-cloudfront",
+      "version": "1.0.0",
+      "package_hash": "sha256:1e905658c32660e44e3ddd1c3f82ef2b291eb08068caccd1b55225e6e8d47837"
+    },
+    {
+      "slug": "aws-dynamodb",
+      "name": "@77eggs/aws-dynamodb",
+      "version": "1.0.0",
+      "package_hash": "sha256:e0db235250d5affcaf07a6e4bfe1ceb300b2ef2b72e32bcc54d7d31de685009a"
+    },
+    {
+      "slug": "aws-lambda",
+      "name": "@77eggs/aws-lambda",
+      "version": "1.0.0",
+      "package_hash": "sha256:82721aa31a0d31ac6d5a16cad98d5d59564b2489a4b9cc28ba0e4234adeb07b8"
+    },
+    {
+      "slug": "aws-lambda-s3",
+      "name": "@77eggs/aws-lambda-s3",
+      "version": "1.0.0",
+      "package_hash": "sha256:79e1cb6decdd9bfe7a60e36fa36b2d36a0a351a5d1f7d61d7e9cfaa647948b47"
+    },
+    {
+      "slug": "aws-rds",
+      "name": "@77eggs/aws-rds",
+      "version": "1.0.0",
+      "package_hash": "sha256:6ec64fc79a6a2b1b7faf665144a4c5b76820c1a9d8f0e31ae611338e37d37f7d"
+    },
+    {
+      "slug": "aws-s3",
+      "name": "@77eggs/aws-s3",
+      "version": "1.0.0",
+      "package_hash": "sha256:69d05e03386f1d87e0dc733df5af0787b41bc235a41a6c55cd4f259efb6cb869"
+    },
+    {
+      "slug": "aws-ses",
+      "name": "@77eggs/aws-ses",
+      "version": "1.0.0",
+      "package_hash": "sha256:7e4b4f678614e6d2f13fef7471f80611d978eeec8bcefb3f861285e981753c37"
+    },
+    {
+      "slug": "azure-container-apps",
+      "name": "@77eggs/azure-container-apps",
+      "version": "1.0.0",
+      "package_hash": "sha256:8324c2b0f7527142edb2249633ab1bc0127fd65a5e1b27f5ad1fcd18536f0585"
+    },
+    {
+      "slug": "clerk-auth",
+      "name": "@77eggs/clerk-auth",
+      "version": "1.0.0",
+      "package_hash": "sha256:4cf2516370dbea2acea4388f9f6e91308c2709e0932da0bee927d2cecabb2818"
+    },
+    {
+      "slug": "cloudflare-d1",
+      "name": "@77eggs/cloudflare-d1",
+      "version": "1.0.0",
+      "package_hash": "sha256:e61f49abef74f602a07f8c1d3640e99de2e8f5d63a8eb40014d601870647913c"
+    },
+    {
+      "slug": "cloudflare-durable-objects",
+      "name": "@77eggs/cloudflare-durable-objects",
+      "version": "1.0.0",
+      "package_hash": "sha256:0e424fa25e58c85443758623c3f1e6007428f81056387ca64dbaa2c0c5db2c3d"
+    },
+    {
+      "slug": "cloudflare-kv",
+      "name": "@77eggs/cloudflare-kv",
+      "version": "1.0.0",
+      "package_hash": "sha256:6505113a57499fb9a015f19396e2c815c243f182a176f88128fa7277049dfbb3"
+    },
+    {
+      "slug": "cloudflare-observability",
+      "name": "@77eggs/cloudflare-observability",
+      "version": "1.0.0",
+      "package_hash": "sha256:d0317660f793b113484960be795fd183ea2354abadf2efceb6c3e5a108a8decc"
+    },
+    {
+      "slug": "cloudflare-queues",
+      "name": "@77eggs/cloudflare-queues",
+      "version": "1.0.0",
+      "package_hash": "sha256:7c7730b84261c4a6cb1a280f9627277cd161f5f96434dcdf1afe4fc6239e1337"
+    },
+    {
+      "slug": "cloudflare-r2",
+      "name": "@77eggs/cloudflare-r2",
+      "version": "1.0.0",
+      "package_hash": "sha256:84f1c7cfc84312b6507a2082e9feefc58c660ca5c25e278ad7e9962d0a0480f6"
+    },
+    {
+      "slug": "cloudflare-workers",
+      "name": "@77eggs/cloudflare-workers",
+      "version": "1.0.0",
+      "package_hash": "sha256:7f0c2984d7d488978b163485b9465849c79c5c60525e32c170ca8fc1df41795a"
+    },
+    {
+      "slug": "cloudflare-workers-ai",
+      "name": "@77eggs/cloudflare-workers-ai",
+      "version": "1.0.0",
+      "package_hash": "sha256:b88ab2e4f64c1c011546389aab93c152b6417575be61a4e272d4cdc90306e71d"
+    },
+    {
+      "slug": "cloudflare-workers-d1-r2",
+      "name": "@77eggs/cloudflare-workers-d1-r2",
+      "version": "1.0.0",
+      "package_hash": "sha256:685476eb1ca68c2c5c7ed8a9b2f45e56c2f216ed6f65da0efd526dd23721b9d4"
+    },
+    {
+      "slug": "deepgram-speech",
+      "name": "@77eggs/deepgram-speech",
+      "version": "1.0.0",
+      "package_hash": "sha256:0f0982ee318a8075219b50531ab2757db6791a1750a38d4a3bbb011bd0c33cc8"
+    },
+    {
+      "slug": "fly-io",
+      "name": "@77eggs/fly-io",
+      "version": "1.0.0",
+      "package_hash": "sha256:2e6a232c80d40c1d181209dc4322b718dd467f0e8e8e6eb9402db1444cfc9299"
+    },
+    {
+      "slug": "gcp-cloud-run",
+      "name": "@77eggs/gcp-cloud-run",
+      "version": "1.0.0",
+      "package_hash": "sha256:2722e29acea50e5809a75b92a24279a3270e166b17f5e09f1b5d031987a08603"
+    },
+    {
+      "slug": "google-gemini",
+      "name": "@77eggs/google-gemini",
+      "version": "1.0.0",
+      "package_hash": "sha256:66e8b5d2f021445efc1ed0725387d0821f0a9f89b4ea48ac775cf6e126680d54"
+    },
+    {
+      "slug": "google-play",
+      "name": "@77eggs/google-play",
+      "version": "1.0.0",
+      "package_hash": "sha256:12e709cf3f7f5c3f40983ebc6f3b1e88388cfd70f81303fea1f53e54966c26d9"
+    },
+    {
+      "slug": "modal-gpu",
+      "name": "@77eggs/modal-gpu",
+      "version": "1.0.0",
+      "package_hash": "sha256:95bf00061551904c824c61a70873dde3a795915cb2b0d64d781c2dcc9a755508"
+    },
+    {
+      "slug": "namecheap-domains",
+      "name": "@77eggs/namecheap-domains",
+      "version": "1.0.0",
+      "package_hash": "sha256:5c80c084a5cbff449c6792c4dc26c1bd6f59cc547e69d5cbaf67448ef219cfa1"
+    },
+    {
+      "slug": "neon-postgres",
+      "name": "@77eggs/neon-postgres",
+      "version": "1.0.0",
+      "package_hash": "sha256:6275040c0f1f875e5971099bb325f4cbbd1b42a447be6fc91b628e8113fd7fa6"
+    },
+    {
+      "slug": "openai-api",
+      "name": "@77eggs/openai-api",
+      "version": "1.0.0",
+      "package_hash": "sha256:d66249eeeab5dbc826279ea3db6a237a4742f70ef66131d8bdeaca838295343b"
+    },
+    {
+      "slug": "openrouter",
+      "name": "@77eggs/openrouter",
+      "version": "1.0.0",
+      "package_hash": "sha256:c803118b0a23a6d93a95b68663fdda12cd586ae86fa221f4c35d5117f0b088dc"
+    },
+    {
+      "slug": "paddle-mor",
+      "name": "@77eggs/paddle-mor",
+      "version": "1.0.0",
+      "package_hash": "sha256:0cd58c32ee254679e14a6d39f7e758d29128eb5e2927962b9826f404b8a24b7e"
+    },
+    {
+      "slug": "polar-payments",
+      "name": "@77eggs/polar-payments",
+      "version": "1.0.0",
+      "package_hash": "sha256:6dd34fc5a94b282d431359603aa06eeecbacb75419694816da5b308a3fa182f5"
+    },
+    {
+      "slug": "resend-email",
+      "name": "@77eggs/resend-email",
+      "version": "1.0.0",
+      "package_hash": "sha256:19dfd80057933fc580596c4127c58fbf166c1fa737299b91a0562f085d997cc7"
+    },
+    {
+      "slug": "revenuecat",
+      "name": "@77eggs/revenuecat",
+      "version": "1.0.0",
+      "package_hash": "sha256:28a9661a7bd3d592bd15a7605a2131aa7e19472aa24a5c4f0865ecef20c99389"
+    },
+    {
+      "slug": "stripe-payments",
+      "name": "@77eggs/stripe-payments",
+      "version": "1.0.0",
+      "package_hash": "sha256:1f2bcf583e6ef9c98e665b1640cac10f4ba20049b3ada453e82a2c5c78df2291"
+    },
+    {
+      "slug": "supabase",
+      "name": "@77eggs/supabase",
+      "version": "1.0.0",
+      "package_hash": "sha256:f39a1d9486cf3c5ba48bba7a559b7c9e9524c7ed838975d32415287b02faf87f"
+    },
+    {
+      "slug": "turso-sqlite",
+      "name": "@77eggs/turso-sqlite",
+      "version": "1.0.0",
+      "package_hash": "sha256:9bae3d3eb5d751efc85409bb305fa62b08e8e1c171cbf8db42106c7074bcb91e"
+    },
+    {
+      "slug": "twilio-sms",
+      "name": "@77eggs/twilio-sms",
+      "version": "1.0.0",
+      "package_hash": "sha256:c9adae7641ae50bd028ad122f888cc97424d52c3ce39cdb2fab6a0b23872463d"
+    },
+    {
+      "slug": "upstash-redis",
+      "name": "@77eggs/upstash-redis",
+      "version": "1.0.0",
+      "package_hash": "sha256:07540b05aa7764f55b91588e80d4a3ca6c07286420020354175b5c186d22f566"
+    },
+    {
+      "slug": "vercel",
+      "name": "@77eggs/vercel",
+      "version": "1.0.0",
+      "package_hash": "sha256:facb34074f05f4e6594fd157cca00e07bcf7fce47b897008a7a40f62d8ca5f97"
+    }
+  ]
+}

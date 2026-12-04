@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/anthropic-claude",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "input_cost": "0",
+          "cache_cost": "0",
+          "output_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "batch-us-cache",
+      "description": "Batch and US inference apply to the cache and token charges.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000",
+        "cache_write_tokens": "200000",
+        "cache_read_tokens": "500000",
+        "output_tokens": "100000",
+        "use_batch_api": "1",
+        "us_inference_only": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.97",
+          "input_cost": "1.65",
+          "cache_cost": "0.495",
+          "output_cost": "0.825"
+        }
+      ]
+    }
+  ]
+}

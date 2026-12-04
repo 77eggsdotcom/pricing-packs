@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/revenuecat",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "at-full-volume-cliff",
+      "description": "Tracked revenue at the free limit has no charge.",
+      "periods": 1,
+      "inputs": {
+        "monthly_tracked_revenue": "2500"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "above-full-volume-cliff",
+      "description": "Above the free limit the percentage applies to the full tracked revenue.",
+      "periods": 1,
+      "inputs": {
+        "monthly_tracked_revenue": "2600"
+      },
+      "expected": [
+        {
+          "monthly_cost": "26",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

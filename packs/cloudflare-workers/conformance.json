@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-workers",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "5",
+          "base_cost": "5",
+          "overage_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "free-cliff",
+      "description": "A single request beyond the Free grant is flagged without overage.",
+      "periods": 1,
+      "inputs": {
+        "workers_paid_plan": "0",
+        "monthly_requests": "3000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "prorated-paid-overage",
+      "description": "Half-block request and CPU overages add to the Paid base.",
+      "periods": 1,
+      "inputs": {
+        "monthly_requests": "10500000",
+        "cpu_ms": "30500000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.16",
+          "base_cost": "5",
+          "overage_cost": "0.16",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

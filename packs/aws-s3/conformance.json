@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/aws-s3",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "storage_cost": "0",
+          "request_cost": "0",
+          "egress_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "graduated-storage-egress",
+      "description": "Both storage and egress cross their highest included bands.",
+      "periods": 1,
+      "inputs": {
+        "storage_gb": "512001",
+        "ia_storage_gb": "200",
+        "glacier_ir_storage_gb": "100",
+        "put_requests": "1000",
+        "get_requests": "1000",
+        "egress_gb": "154101"
+      },
+      "expected": [
+        {
+          "monthly_cost": "22909.3764",
+          "storage_cost": "11318.121",
+          "request_cost": "0.0054",
+          "egress_cost": "11591.25"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/namecheap-domains",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "repeating-amortization",
+      "description": "One domain amortizes its annual renewal across 12 months with 40 significant digits.",
+      "periods": 1,
+      "inputs": {
+        "active_domains": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.681666666666666666666666666666666666667"
+        }
+      ]
+    },
+    {
+      "id": "registration-subset-cap",
+      "description": "First-year registrations are capped at active domains.",
+      "periods": 1,
+      "inputs": {
+        "active_domains": "12",
+        "first_year_domains": "13"
+      },
+      "expected": [
+        {
+          "monthly_cost": "16.18"
+        }
+      ]
+    }
+  ]
+}

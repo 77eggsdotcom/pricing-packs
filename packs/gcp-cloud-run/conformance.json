@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/gcp-cloud-run",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "request_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "free-grants",
+      "description": "Active CPU, memory, and requests reach the exact free grants.",
+      "periods": 1,
+      "inputs": {
+        "vcpu_seconds": "180000",
+        "gib_seconds": "360000",
+        "monthly_requests": "2000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "active_cost": "0",
+          "idle_cost": "0",
+          "request_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "idle-without-traffic",
+      "description": "Warm instance usage is billed with no request traffic.",
+      "periods": 1,
+      "inputs": {
+        "idle_vcpu_seconds": "2628000",
+        "idle_gib_seconds": "1314000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "9.855",
+          "active_cost": "0",
+          "idle_cost": "9.855",
+          "request_cost": "0"
+        }
+      ]
+    }
+  ]
+}

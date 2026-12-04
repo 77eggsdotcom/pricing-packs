@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/upstash-redis",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "command_cost": "0",
+          "storage_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "payg-overages",
+      "description": "PAYG bandwidth and database charges start above their allowances.",
+      "periods": 1,
+      "inputs": {
+        "monthly_commands": "100000",
+        "storage_gb": "2",
+        "bandwidth_gb": "201",
+        "database_count": "11"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.23",
+          "command_cost": "0.2",
+          "storage_cost": "0.5",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

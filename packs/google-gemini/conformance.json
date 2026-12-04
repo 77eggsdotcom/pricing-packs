@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/google-gemini",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "batch-cached-input",
+      "description": "Batch pricing halves uncached, cached, and output charges.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "2500000",
+        "cached_input_tokens": "1500000",
+        "output_tokens": "500000",
+        "use_batch_api": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.05625",
+          "input_cost": "0.375",
+          "cached_input_cost": "0.05625",
+          "output_cost": "0.625"
+        }
+      ]
+    }
+  ]
+}

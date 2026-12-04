@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/supabase",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "25",
+          "base_and_compute_cost": "25",
+          "overage_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "separate-paid-grants",
+      "description": "Paid usage applies separate cached and uncached grants.",
+      "periods": 1,
+      "inputs": {
+        "mau": "100001",
+        "db_storage_gb": "9",
+        "file_storage_gb": "101",
+        "egress_gb": "251",
+        "cached_egress_gb": "252"
+      },
+      "expected": [
+        {
+          "monthly_cost": "25.29925",
+          "base_and_compute_cost": "25",
+          "overage_cost": "0.29925",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

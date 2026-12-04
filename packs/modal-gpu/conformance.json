@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/modal-gpu",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "gpu_cost": "0",
+          "compute_cost": "0",
+          "gross_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "floor-after-credit",
+      "description": "Starter credit floors a positive gross GPU charge at zero.",
+      "periods": 1,
+      "inputs": {
+        "gpu_seconds": "1000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "gpu_cost": "0.222",
+          "compute_cost": "0",
+          "gross_cost": "0.222"
+        }
+      ]
+    },
+    {
+      "id": "regional-h100",
+      "description": "The regional multiplier applies before the monthly credit.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "4",
+        "gpu_seconds": "36000",
+        "cpu_core_seconds": "72000",
+        "memory_gib_seconds": "144000",
+        "region_multiplier": "1.1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "14.830368",
+          "gpu_cost": "43.4412",
+          "compute_cost": "1.389168",
+          "gross_cost": "44.830368"
+        }
+      ]
+    }
+  ]
+}

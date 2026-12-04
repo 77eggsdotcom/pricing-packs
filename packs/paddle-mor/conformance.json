@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/paddle-mor",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "custom-percentage-and-fixed",
+      "description": "Custom percentages and per-transaction fees combine.",
+      "periods": 1,
+      "inputs": {
+        "gross_revenue": "1000",
+        "transaction_count": "20",
+        "percentage_rate": "0.04",
+        "fixed_fee": "0.25"
+      },
+      "expected": [
+        {
+          "monthly_cost": "45"
+        }
+      ]
+    }
+  ]
+}

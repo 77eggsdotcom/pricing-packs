@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/turso-sqlite",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_database_limit": false
+        }
+      ]
+    },
+    {
+      "id": "developer-database-cliff",
+      "description": "The database count above the Developer allowance is flagged.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "rows_read": "2500000000",
+        "rows_written": "25000000",
+        "storage_gb": "9",
+        "database_count": "1001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4.99",
+          "base_cost": "4.99",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_database_limit": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/aws-cloudfront",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "egress_cost": "0",
+          "request_cost": "0",
+          "exceeds_flat_plan_egress_allowance": false
+        }
+      ]
+    },
+    {
+      "id": "free-grants",
+      "description": "Pay-as-you-go traffic fits exactly within the included grants.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "1024",
+        "https_requests": "10000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "egress_cost": "0",
+          "request_cost": "0",
+          "exceeds_flat_plan_egress_allowance": false
+        }
+      ]
+    },
+    {
+      "id": "flat-plan-allowance",
+      "description": "The flat plan flags egress above its allowance.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "https_requests": "10000000",
+        "egress_gb": "51201"
+      },
+      "expected": [
+        {
+          "monthly_cost": "15",
+          "egress_cost": "0",
+          "request_cost": "0",
+          "exceeds_flat_plan_egress_allowance": true
+        }
+      ]
+    }
+  ]
+}
