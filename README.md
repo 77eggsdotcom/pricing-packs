@@ -45,7 +45,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (49)
+## Official packs (53)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -60,7 +60,9 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/aws-s3](packs/aws-s3/README.md) | 1.0.0 | [Pack](packs/aws-s3/pack.json) | [Fixtures](packs/aws-s3/conformance.json) |
 | [@77eggs/aws-ses](packs/aws-ses/README.md) | 1.0.0 | [Pack](packs/aws-ses/pack.json) | [Fixtures](packs/aws-ses/conformance.json) |
 | [@77eggs/azure-container-apps](packs/azure-container-apps/README.md) | 1.1.0 | [Pack](packs/azure-container-apps/pack.json) | [Fixtures](packs/azure-container-apps/conformance.json) |
+| [@77eggs/azure-vm](packs/azure-vm/README.md) | 1.0.0 | [Pack](packs/azure-vm/pack.json) | [Fixtures](packs/azure-vm/conformance.json) |
 | [@77eggs/clerk-auth](packs/clerk-auth/README.md) | 1.1.0 | [Pack](packs/clerk-auth/pack.json) | [Fixtures](packs/clerk-auth/conformance.json) |
+| [@77eggs/cloudflare-analytics-engine](packs/cloudflare-analytics-engine/README.md) | 1.0.0 | [Pack](packs/cloudflare-analytics-engine/pack.json) | [Fixtures](packs/cloudflare-analytics-engine/conformance.json) |
 | [@77eggs/cloudflare-d1](packs/cloudflare-d1/README.md) | 1.0.0 | [Pack](packs/cloudflare-d1/pack.json) | [Fixtures](packs/cloudflare-d1/conformance.json) |
 | [@77eggs/cloudflare-durable-objects](packs/cloudflare-durable-objects/README.md) | 1.1.0 | [Pack](packs/cloudflare-durable-objects/pack.json) | [Fixtures](packs/cloudflare-durable-objects/conformance.json) |
 | [@77eggs/cloudflare-images](packs/cloudflare-images/README.md) | 1.0.0 | [Pack](packs/cloudflare-images/pack.json) | [Fixtures](packs/cloudflare-images/conformance.json) |
@@ -75,6 +77,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/cloudflare-workers-d1-r2](packs/cloudflare-workers-d1-r2/README.md) | 1.0.0 | [Pack](packs/cloudflare-workers-d1-r2/pack.json) | [Fixtures](packs/cloudflare-workers-d1-r2/conformance.json) |
 | [@77eggs/cloudflare-zone-plans](packs/cloudflare-zone-plans/README.md) | 1.0.0 | [Pack](packs/cloudflare-zone-plans/pack.json) | [Fixtures](packs/cloudflare-zone-plans/conformance.json) |
 | [@77eggs/deepgram-speech](packs/deepgram-speech/README.md) | 1.0.0 | [Pack](packs/deepgram-speech/pack.json) | [Fixtures](packs/deepgram-speech/conformance.json) |
+| [@77eggs/firebase-auth](packs/firebase-auth/README.md) | 1.0.0 | [Pack](packs/firebase-auth/pack.json) | [Fixtures](packs/firebase-auth/conformance.json) |
 | [@77eggs/fly-io](packs/fly-io/README.md) | 1.0.0 | [Pack](packs/fly-io/pack.json) | [Fixtures](packs/fly-io/conformance.json) |
 | [@77eggs/gcp-cloud-run](packs/gcp-cloud-run/README.md) | 1.0.0 | [Pack](packs/gcp-cloud-run/pack.json) | [Fixtures](packs/gcp-cloud-run/conformance.json) |
 | [@77eggs/google-gemini](packs/google-gemini/README.md) | 1.0.0 | [Pack](packs/google-gemini/pack.json) | [Fixtures](packs/google-gemini/conformance.json) |
@@ -96,6 +99,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/superwall](packs/superwall/README.md) | 1.0.0 | [Pack](packs/superwall/pack.json) | [Fixtures](packs/superwall/conformance.json) |
 | [@77eggs/turso-sqlite](packs/turso-sqlite/README.md) | 1.0.0 | [Pack](packs/turso-sqlite/pack.json) | [Fixtures](packs/turso-sqlite/conformance.json) |
 | [@77eggs/twilio-sms](packs/twilio-sms/README.md) | 1.0.0 | [Pack](packs/twilio-sms/pack.json) | [Fixtures](packs/twilio-sms/conformance.json) |
+| [@77eggs/typesafe-moderation](packs/typesafe-moderation/README.md) | 1.0.0 | [Pack](packs/typesafe-moderation/pack.json) | [Fixtures](packs/typesafe-moderation/conformance.json) |
 | [@77eggs/upstash-redis](packs/upstash-redis/README.md) | 1.0.0 | [Pack](packs/upstash-redis/pack.json) | [Fixtures](packs/upstash-redis/conformance.json) |
 | [@77eggs/vercel](packs/vercel/README.md) | 1.1.0 | [Pack](packs/vercel/pack.json) | [Fixtures](packs/vercel/conformance.json) |
 

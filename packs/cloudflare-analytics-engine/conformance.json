@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudflare-analytics-engine",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs costs zero.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "write_cost": "0",
+          "read_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "free-allowance-boundaries",
+      "description": "Workers Free daily limits and their 30-day equivalents are inclusive.",
+      "periods": 1,
+      "inputs": {
+        "workers_paid_plan": "0",
+        "data_points_written": "3000000",
+        "read_queries": "300000",
+        "peak_daily_data_points": "100000",
+        "peak_daily_read_queries": "10000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "write_cost": "0",
+          "read_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "paid-allowance-boundaries",
+      "description": "Workers Paid includes 10 million writes and 1 million reads. These totals exceed the modeled Free limits.",
+      "periods": 1,
+      "inputs": {
+        "data_points_written": "10000000",
+        "read_queries": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "write_cost": "0",
+          "read_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "paid-overage",
+      "description": "On Workers Paid, 11.25 million writes cost $0.3125 and 2.25 million reads cost $1.25.",
+      "periods": 1,
+      "inputs": {
+        "data_points_written": "11250000",
+        "read_queries": "2250000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.5625",
+          "write_cost": "0.3125",
+          "read_cost": "1.25",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "free-daily-peaks",
+      "description": "A peak above either Workers Free daily limit sets the Free limit flag and costs zero.",
+      "periods": 2,
+      "inputs": {
+        "workers_paid_plan": "0",
+        "peak_daily_data_points": [
+          "100001",
+          "100000"
+        ],
+        "peak_daily_read_queries": [
+          "10000",
+          "10001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "write_cost": "0",
+          "read_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "monthly_cost": "0",
+          "write_cost": "0",
+          "read_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "free-monthly-usage",
+      "description": "Either monthly total can exceed the modeled Free limit when no daily peak is supplied.",
+      "periods": 2,
+      "inputs": {
+        "workers_paid_plan": "0",
+        "data_points_written": [
+          "3000001",
+          "3000000"
+        ],
+        "read_queries": [
+          "300000",
+          "300001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "write_cost": "0",
+          "read_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "monthly_cost": "0",
+          "write_cost": "0",
+          "read_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

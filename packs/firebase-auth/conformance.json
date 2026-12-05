@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/firebase-auth",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One month at the published default inputs costs zero.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "standard_mau_cost": "0",
+          "saml_oidc_cost": "0",
+          "phone_sms_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "free-allowance-boundaries",
+      "description": "All three allowances are inclusive at 50,000 standard MAUs, 50 SAML/OIDC MAUs, and 300 SMS.",
+      "periods": 1,
+      "inputs": {
+        "monthly_active_users": "50000",
+        "saml_oidc_mau": "50",
+        "phone_sms_verifications": "300"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "standard_mau_cost": "0",
+          "saml_oidc_cost": "0",
+          "phone_sms_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "graduated-standard-maus",
+      "description": "Graduated standard MAU pricing costs $275 at 100,000 users and $6,015 at 1.5 million users.",
+      "periods": 2,
+      "inputs": {
+        "monthly_active_users": [
+          "100000",
+          "1500000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "275",
+          "standard_mau_cost": "275",
+          "saml_oidc_cost": "0",
+          "phone_sms_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "monthly_cost": "6015",
+          "standard_mau_cost": "6015",
+          "saml_oidc_cost": "0",
+          "phone_sms_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "top-standard-mau-band",
+      "description": "Ten million standard MAUs cost $33,215. Each additional MAU costs $0.0025.",
+      "periods": 2,
+      "inputs": {
+        "monthly_active_users": [
+          "10000000",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "33215",
+          "standard_mau_cost": "33215",
+          "saml_oidc_cost": "0",
+          "phone_sms_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "monthly_cost": "33215.0025",
+          "standard_mau_cost": "33215.0025",
+          "saml_oidc_cost": "0",
+          "phone_sms_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "saml-oidc-overage",
+      "description": "Seventy-five enterprise MAUs incur $0.375 in SAML/OIDC charges.",
+      "periods": 1,
+      "inputs": {
+        "saml_oidc_mau": "75"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.375",
+          "standard_mau_cost": "0",
+          "saml_oidc_cost": "0.375",
+          "phone_sms_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "sms-overage",
+      "description": "Four hundred SMS cost $1 at the default destination rate and $5 at $0.05 per SMS.",
+      "periods": 2,
+      "inputs": {
+        "phone_sms_verifications": "400",
+        "sms_rate_usd": [
+          "0.01",
+          "0.05"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1",
+          "standard_mau_cost": "0",
+          "saml_oidc_cost": "0",
+          "phone_sms_cost": "1",
+          "exceeds_free_tier": true
+        },
+        {
+          "monthly_cost": "5",
+          "standard_mau_cost": "0",
+          "saml_oidc_cost": "0",
+          "phone_sms_cost": "5",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "spark-free-tier-flag",
+      "description": "Spark stays at zero cost and flags usage above the free allowances.",
+      "periods": 1,
+      "inputs": {
+        "identity_platform_enabled": "0",
+        "monthly_active_users": "50001",
+        "saml_oidc_mau": "51",
+        "phone_sms_verifications": "301"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "standard_mau_cost": "0",
+          "saml_oidc_cost": "0",
+          "phone_sms_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

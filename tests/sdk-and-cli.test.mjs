@@ -34,10 +34,10 @@ function temporaryDirectory(context) {
   return directory;
 }
 
-test('lists all 49 packs and reproduces their canonical bytes and manifest hashes', () => {
+test('lists all 53 packs and reproduces their canonical bytes and manifest hashes', () => {
   const manifest = JSON.parse(read('manifest.json'));
   const entries = listPacks();
-  assert.equal(entries.length, 49);
+  assert.equal(entries.length, 53);
   assert.deepEqual(entries.map(({ slug, name, version, package_hash }) => ({ slug, name, version, package_hash })), manifest.packs);
   for (const { slug, name, package_hash, description, output_ports } of entries) {
     const pack = getPack(name);
@@ -263,14 +263,15 @@ test('CLI diffs package files, describes a stack, and validates every fixture', 
   assert.equal(stack.stacks_url, 'https://77eggs.com/packs?tab=stacks');
   assert.equal(stack.packs[0].calculator_url, 'https://77eggs.com/packs/@77eggs/cloudflare-workers');
   assert.match(succeed(cli('stack', 'cloudflare-full-stack')), /Shared inputs[\s\S]+workers_paid_plan/);
+  const packs = listPacks();
   const totals = { cases: 0, months: 0 };
-  for (const { slug } of listPacks()) {
+  for (const { slug } of packs) {
     const { cases } = JSON.parse(read(`packs/${slug}/conformance.json`));
     totals.cases += cases.length;
     totals.months += cases.reduce((months, sample) => months + sample.periods, 0);
   }
   assert.equal(succeed(cli('validate')).trim(),
-    `Validated 49 pricing packs, 8 stack presets, ${totals.cases} conformance cases, and ${totals.months} evaluated months.`);
+    `Validated ${packs.length} pricing packs, ${listStacks().length} stack presets, ${totals.cases} conformance cases, and ${totals.months} evaluated months.`);
 });
 
 test('documentation generation is idempotent and --check reports missing or stale files without writing', context => {

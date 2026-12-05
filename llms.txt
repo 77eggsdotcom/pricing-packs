@@ -35,8 +35,12 @@
 - [@77eggs/aws-ses README](packs/aws-ses/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-container-apps JSON](packs/azure-container-apps/pack.json) — Canonical package v1.1.0.
 - [@77eggs/azure-container-apps README](packs/azure-container-apps/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/azure-vm JSON](packs/azure-vm/pack.json) — Canonical package v1.0.0.
+- [@77eggs/azure-vm README](packs/azure-vm/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/clerk-auth JSON](packs/clerk-auth/pack.json) — Canonical package v1.1.0.
 - [@77eggs/clerk-auth README](packs/clerk-auth/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/cloudflare-analytics-engine JSON](packs/cloudflare-analytics-engine/pack.json) — Canonical package v1.0.0.
+- [@77eggs/cloudflare-analytics-engine README](packs/cloudflare-analytics-engine/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/cloudflare-d1 JSON](packs/cloudflare-d1/pack.json) — Canonical package v1.0.0.
 - [@77eggs/cloudflare-d1 README](packs/cloudflare-d1/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/cloudflare-durable-objects JSON](packs/cloudflare-durable-objects/pack.json) — Canonical package v1.1.0.
@@ -65,6 +69,8 @@
 - [@77eggs/cloudflare-zone-plans README](packs/cloudflare-zone-plans/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/deepgram-speech JSON](packs/deepgram-speech/pack.json) — Canonical package v1.0.0.
 - [@77eggs/deepgram-speech README](packs/deepgram-speech/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/firebase-auth JSON](packs/firebase-auth/pack.json) — Canonical package v1.0.0.
+- [@77eggs/firebase-auth README](packs/firebase-auth/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/fly-io JSON](packs/fly-io/pack.json) — Canonical package v1.0.0.
 - [@77eggs/fly-io README](packs/fly-io/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/gcp-cloud-run JSON](packs/gcp-cloud-run/pack.json) — Canonical package v1.0.0.
@@ -107,6 +113,8 @@
 - [@77eggs/turso-sqlite README](packs/turso-sqlite/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/twilio-sms JSON](packs/twilio-sms/pack.json) — Canonical package v1.0.0.
 - [@77eggs/twilio-sms README](packs/twilio-sms/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/typesafe-moderation JSON](packs/typesafe-moderation/pack.json) — Canonical package v1.0.0.
+- [@77eggs/typesafe-moderation README](packs/typesafe-moderation/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/upstash-redis JSON](packs/upstash-redis/pack.json) — Canonical package v1.0.0.
 - [@77eggs/upstash-redis README](packs/upstash-redis/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/vercel JSON](packs/vercel/pack.json) — Canonical package v1.1.0.

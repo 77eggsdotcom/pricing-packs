@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/typesafe-moderation",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Zero input tokens cost zero.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "input_token_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "one-million-input-tokens",
+      "description": "A million input tokens costs $0.042.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.042",
+          "input_token_cost": "0.042"
+        }
+      ]
+    },
+    {
+      "id": "quarter-billion-input-tokens",
+      "description": "Two hundred fifty million input tokens cost $10.50.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "250000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "10.5",
+          "input_token_cost": "10.5"
+        }
+      ]
+    },
+    {
+      "id": "one-billion-input-tokens",
+      "description": "A billion input tokens cost $42.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "42",
+          "input_token_cost": "42"
+        }
+      ]
+    }
+  ]
+}

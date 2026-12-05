@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/azure-vm",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "A B2s for 730 on-demand hours with a 32 GiB disk costs $32.768.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "32.768",
+          "on_demand_cost": "30.368",
+          "spot_cost": "0",
+          "disk_cost": "2.4"
+        }
+      ]
+    },
+    {
+      "id": "b1s-standby",
+      "description": "A B1s for 120 on-demand hours and 24 hours at the Spot fallback rate costs $3.8976 including a 32 GiB disk.",
+      "periods": 1,
+      "inputs": {
+        "vm_sku": "0",
+        "on_demand_hours": "120",
+        "spot_hours": "24"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.8976",
+          "on_demand_cost": "1.248",
+          "spot_cost": "0.2496",
+          "disk_cost": "2.4"
+        }
+      ]
+    },
+    {
+      "id": "d2s-v5-standby-and-spot",
+      "description": "A D2s v5 for 100 on-demand and 250 Spot hours plus a 32 GiB disk costs $17.0665.",
+      "periods": 1,
+      "inputs": {
+        "vm_sku": "3",
+        "on_demand_hours": "100",
+        "spot_hours": "250"
+      },
+      "expected": [
+        {
+          "monthly_cost": "17.0665",
+          "on_demand_cost": "9.6",
+          "spot_cost": "5.0665",
+          "disk_cost": "2.4"
+        }
+      ]
+    },
+    {
+      "id": "d4s-v5-spot-only",
+      "description": "A D4s v5 for 100 Spot hours costs $4.0531 without modeled disk capacity.",
+      "periods": 1,
+      "inputs": {
+        "vm_sku": "4",
+        "on_demand_hours": "0",
+        "spot_hours": "100",
+        "managed_disk_gib": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4.0531",
+          "on_demand_cost": "0",
+          "spot_cost": "4.0531",
+          "disk_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "f2s-v2-spot-and-disk",
+      "description": "An F2s v2 for 400 Spot hours with a 64 GiB disk costs $12.3836.",
+      "periods": 1,
+      "inputs": {
+        "vm_sku": "5",
+        "on_demand_hours": "0",
+        "spot_hours": "400",
+        "managed_disk_gib": "64"
+      },
+      "expected": [
+        {
+          "monthly_cost": "12.3836",
+          "on_demand_cost": "0",
+          "spot_cost": "7.5836",
+          "disk_cost": "4.8"
+        }
+      ]
+    },
+    {
+      "id": "hourly-rates-by-sku",
+      "description": "One on-demand and one Spot hour per SKU verify all East US Linux rates and each B-series fallback.",
+      "periods": 6,
+      "inputs": {
+        "vm_sku": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "on_demand_hours": "1",
+        "spot_hours": "1",
+        "managed_disk_gib": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0208",
+          "on_demand_cost": "0.0104",
+          "spot_cost": "0.0104",
+          "disk_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0832",
+          "on_demand_cost": "0.0416",
+          "spot_cost": "0.0416",
+          "disk_cost": "0"
+        },
+        {
+          "monthly_cost": "0.1664",
+          "on_demand_cost": "0.0832",
+          "spot_cost": "0.0832",
+          "disk_cost": "0"
+        },
+        {
+          "monthly_cost": "0.116266",
+          "on_demand_cost": "0.096",
+          "spot_cost": "0.020266",
+          "disk_cost": "0"
+        },
+        {
+          "monthly_cost": "0.232531",
+          "on_demand_cost": "0.192",
+          "spot_cost": "0.040531",
+          "disk_cost": "0"
+        },
+        {
+          "monthly_cost": "0.103559",
+          "on_demand_cost": "0.0846",
+          "spot_cost": "0.018959",
+          "disk_cost": "0"
+        }
+      ]
+    }
+  ]
+}

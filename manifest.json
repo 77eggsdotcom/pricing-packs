@@ -68,10 +68,22 @@
       "package_hash": "sha256:cf746971c86f92cf15ee068fab39fc7d6e7a6fb9ac699ea0059f89061cf4b545"
     },
     {
+      "slug": "azure-vm",
+      "name": "@77eggs/azure-vm",
+      "version": "1.0.0",
+      "package_hash": "sha256:17e5448344e29d18401eb1482ff753671076cdc9288d00df5ba8a69a320d16cf"
+    },
+    {
       "slug": "clerk-auth",
       "name": "@77eggs/clerk-auth",
       "version": "1.1.0",
       "package_hash": "sha256:652e86d3798831d2770832e97c95e4c165997a3c99dbae93fc356d247d4a921d"
+    },
+    {
+      "slug": "cloudflare-analytics-engine",
+      "name": "@77eggs/cloudflare-analytics-engine",
+      "version": "1.0.0",
+      "package_hash": "sha256:9454829ee89be344615be85941eec18e08ecd0b0b5c8208b913ebe2d8757d4dc"
     },
     {
       "slug": "cloudflare-d1",
@@ -156,6 +168,12 @@
       "name": "@77eggs/deepgram-speech",
       "version": "1.0.0",
       "package_hash": "sha256:0f0982ee318a8075219b50531ab2757db6791a1750a38d4a3bbb011bd0c33cc8"
+    },
+    {
+      "slug": "firebase-auth",
+      "name": "@77eggs/firebase-auth",
+      "version": "1.0.0",
+      "package_hash": "sha256:7cb2640231ad710e644b48d1d4dfbcbf51459432502355359e99e20e843ef7a4"
     },
     {
       "slug": "fly-io",
@@ -282,6 +300,12 @@
       "name": "@77eggs/twilio-sms",
       "version": "1.0.0",
       "package_hash": "sha256:c9adae7641ae50bd028ad122f888cc97424d52c3ce39cdb2fab6a0b23872463d"
+    },
+    {
+      "slug": "typesafe-moderation",
+      "name": "@77eggs/typesafe-moderation",
+      "version": "1.0.0",
+      "package_hash": "sha256:f052c05c282934639e17f6fe4677b787de6ed91df9c71536d01f73cea06df4c3"
     },
     {
       "slug": "upstash-redis",
