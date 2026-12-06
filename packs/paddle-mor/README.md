@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval paddle-mor
 ```
 
-Paddle Merchant of Record standard pay-as-you-go Checkout fees in USD. Both fee rates can be overridden for contracted pricing. Excludes taxes collected from buyers, currency conversion, payouts, and special pricing for low-value or high-volume sales.
+Paddle Merchant of Record pay-as-you-go Checkout fees in USD, with optional dispute fees and $15 charges for applicable international SWIFT payouts. Local ACH and SEPA payouts add no charge. Override Checkout and dispute fee rates for contracted pricing. Excludes disputed principal, buyer taxes, currency conversion, and special pricing for low-value or high-volume sales.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/paddle-mor.json) · [2 executable fixtures](conformance.json) · `sha256:0cd58c32ee254679e14a6d39f7e758d29128eb5e2927962b9826f404b8a24b7e`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/paddle-mor.json) · [5 executable fixtures](conformance.json) · `sha256:df7d0078edf854fbb369d6008fa8975e1d2af43897159f108dc2461c5fe931ec`
 
 ## Pricing & Allowance Summary
 
@@ -24,9 +24,12 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
+| `dispute_count` | Disputes | `dispute` | `0` | 0 | — | Monthly USD Checkout disputes subject to a chargeback fee. |
+| `dispute_fee` | Dispute fee | `usd_per_dispute` | `20` | 0 | — | USD charged per dispute. Override for a different Paddle agreement. |
 | `fixed_fee` | Fixed Checkout fee | `usd_per_transaction` | `0.5` | 0 | — | USD fee per Checkout transaction. |
 | `gross_revenue` | Gross Checkout revenue | `usd` | `0` | 0 | — | USD monthly Checkout revenue on which Paddle charges a percentage fee. |
 | `percentage_rate` | Checkout percentage fee | `one` | `0.05` | 0 | 1 | Fraction of gross Checkout revenue charged as a merchant-of-record fee. |
+| `swift_payout_count` | SWIFT payouts | `payout` | `0` | 0 | — | Count only payouts subject to the $15 SWIFT wire fee. Local ACH and SEPA payouts add no charge. |
 | `transaction_count` | Checkout transactions | `transaction` | `0` | 0 | — | Monthly count of Checkout transactions that incur a fixed fee. |
 
 ### Published rates, allowances, and thresholds
@@ -35,23 +38,31 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
+| `payout_cost` | Paddle SWIFT payout fees | `1 [payout]`, `15 [usd]` |
 
 ### Output ports
 
 | Port | Title | Unit | Type | Formula node |
 | --- | --- | --- | --- | --- |
-| `monthly_cost` | Paddle monthly Checkout fees | `usd` | quantity | `monthly_cost` |
+| `checkout_cost` | Paddle Checkout fees | `usd` | quantity | `checkout_cost` |
+| `dispute_cost` | Paddle dispute fees | `usd` | quantity | `dispute_cost` |
+| `monthly_cost` | Paddle monthly fees | `usd` | quantity | `monthly_cost` |
+| `payout_cost` | Paddle SWIFT payout fees | `usd` | quantity | `payout_cost` |
 
 ## Formulas
 
 | Node | Infix formula |
 | --- | --- |
-| `monthly_cost` | `input(gross_revenue) * input(percentage_rate) + input(transaction_count) * input(fixed_fee)` |
+| `checkout_cost` | `input(gross_revenue) * input(percentage_rate) + input(transaction_count) * input(fixed_fee)` |
+| `dispute_cost` | `input(dispute_count) * input(dispute_fee)` |
+| `monthly_cost` | `ref(checkout_cost) + ref(dispute_cost) + ref(payout_cost)` |
+| `payout_cost` | `input(swift_payout_count) / 1 [payout] * 15 [usd]` |
 
 ## Conformance cases in the package
 
 - Zero revenue and transactions produce zero fees.
 - At default rates, $1,000 from 20 Checkout transactions costs $60.
+- Disputes cost $20 each by default. Each applicable SWIFT payout adds $15.
 
 ## Executable conformance fixtures
 
@@ -59,7 +70,12 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
 | `custom-percentage-and-fixed` | 1 | Custom percentages and per-transaction fees combine. |
+| `checkout-only` | 1 | At default rates $1,000 from 20 Checkout transactions costs $60. |
+| `disputes-and-payouts` | 1 | Two disputes at $20 and three SWIFT payouts at $15 add $85 to Checkout fees. |
+| `dispute-fee-override` | 1 | A contracted dispute rate applies only to disputes. |
 
 ## Provider sources
 
 - <https://www.paddle.com/pricing>
+- <https://www.paddle.com/help/manage/risk-prevention/understanding-chargebacks-with-paddle>
+- <https://www.paddle.com/help/manage/get-paid/when-and-how-do-i-get-paid>

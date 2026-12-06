@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval aws-cloudfront
 ```
 
-Monthly USD cost for one CloudFront distribution serving US viewers on pay-as-you-go or flat-rate Pro or Business. Flat tiers include WAF features and have a modeled 50 TB egress allowance with no metered surcharge. The allowance output identifies scenarios that exceed this volume. Origin charges, flat-plan request eligibility, and bundled credits are outside this estimate.
+Monthly USD cost for one CloudFront distribution serving US viewers on pay-as-you-go or flat-rate Pro or Business. Pay-as-you-go graduates viewer egress after the 1 TiB grant, including the 500 TiB and 4 PiB bands. Flat plans include WAF features and have no metered surcharge. Separate flags identify usage above the modeled 50 TiB egress or the HTTPS request allowance (10 million Pro, 125 million Business). Origin charges and bundled credits are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-cloudfront.json) · [3 executable fixtures](conformance.json) · `sha256:1e905658c32660e44e3ddd1c3f82ef2b291eb08068caccd1b55225e6e8d47837`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-cloudfront.json) · [6 executable fixtures](conformance.json) · `sha256:da918d215d5229d328a4a47a215066072f0116ca5b5ca20aa742c49c9757f5b2`
 
 ## Pricing & Allowance Summary
 
@@ -34,8 +34,9 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
-| `egress_cost` | CloudFront viewer egress cost | `1 [one]`, `2 [one]`, `1024 [gib]`, `10240 [gib]`, `1 [gib]`, `0.085 [usd]`, `51200 [gib]`, `0.08 [usd]`, `153600 [gib]`, `0.06 [usd]`, `0.04 [usd]` |
+| `egress_cost` | CloudFront viewer egress cost | `1 [one]`, `2 [one]`, `1024 [gib]`, `10240 [gib]`, `1 [gib]`, `0.085 [usd]`, `51200 [gib]`, `0.08 [usd]`, `153600 [gib]`, `0.06 [usd]`, `512000 [gib]`, `0.04 [usd]`, `4194304 [gib]`, `0.03 [usd]`, `0.02 [usd]` |
 | `exceeds_flat_plan_egress_allowance` | Above flat plan egress allowance | `1 [one]`, `2 [one]`, `51200 [gib]` |
+| `exceeds_flat_plan_request_allowance` | Above flat plan request allowance | `1 [one]`, `10000000 [request]`, `2 [one]`, `125000000 [request]` |
 | `monthly_cost` | CloudFront monthly cost | `1 [one]`, `2 [one]`, `200 [usd]`, `15 [usd]` |
 | `request_cost` | CloudFront HTTPS request cost | `1 [one]`, `2 [one]`, `10000000 [request]`, `1000000 [request]`, `1 [usd]` |
 
@@ -45,6 +46,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | --- | --- | --- | --- | --- |
 | `egress_cost` | CloudFront viewer egress cost | `usd` | quantity | `egress_cost` |
 | `exceeds_flat_plan_egress_allowance` | Above flat plan egress allowance | `one` | boolean | `exceeds_flat_plan_egress_allowance` |
+| `exceeds_flat_plan_request_allowance` | Above flat plan request allowance | `one` | boolean | `exceeds_flat_plan_request_allowance` |
 | `monthly_cost` | CloudFront monthly cost | `usd` | quantity | `monthly_cost` |
 | `request_cost` | CloudFront HTTPS request cost | `usd` | quantity | `request_cost` |
 
@@ -52,15 +54,17 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Node | Infix formula |
 | --- | --- |
-| `egress_cost` | `if(input(plan_tier) = 1 [one] OR input(plan_tier) = 2 [one], 0 [usd], max(0 [gib], min(max(0 [gib], input(egress_gb) - 1024 [gib]), 10240 [gib]) - 0 [gib]) / 1 [gib] * 0.085 [usd] + max(0 [gib], min(max(0 [gib], input(egress_gb) - 1024 [gib]), 51200 [gib]) - 10240 [gib]) / 1 [gib] * 0.08 [usd] + max(0 [gib], min(max(0 [gib], input(egress_gb) - 1024 [gib]), 153600 [gib]) - 51200 [gib]) / 1 [gib] * 0.06 [usd] + max(0 [gib], max(0 [gib], input(egress_gb) - 1024 [gib]) - 153600 [gib]) / 1 [gib] * 0.04 [usd])` |
+| `egress_cost` | `if(input(plan_tier) = 1 [one] OR input(plan_tier) = 2 [one], 0 [usd], max(0 [gib], min(max(0 [gib], input(egress_gb) - 1024 [gib]), 10240 [gib]) - 0 [gib]) / 1 [gib] * 0.085 [usd] + max(0 [gib], min(max(0 [gib], input(egress_gb) - 1024 [gib]), 51200 [gib]) - 10240 [gib]) / 1 [gib] * 0.08 [usd] + max(0 [gib], min(max(0 [gib], input(egress_gb) - 1024 [gib]), 153600 [gib]) - 51200 [gib]) / 1 [gib] * 0.06 [usd] + max(0 [gib], min(max(0 [gib], input(egress_gb) - 1024 [gib]), 512000 [gib]) - 153600 [gib]) / 1 [gib] * 0.04 [usd] + max(0 [gib], min(max(0 [gib], input(egress_gb) - 1024 [gib]), 4194304 [gib]) - 512000 [gib]) / 1 [gib] * 0.03 [usd] + max(0 [gib], max(0 [gib], input(egress_gb) - 1024 [gib]) - 4194304 [gib]) / 1 [gib] * 0.02 [usd])` |
 | `exceeds_flat_plan_egress_allowance` | `(input(plan_tier) = 1 [one] OR input(plan_tier) = 2 [one]) AND input(egress_gb) > 51200 [gib]` |
+| `exceeds_flat_plan_request_allowance` | `input(plan_tier) = 1 [one] AND input(https_requests) > 10000000 [request] OR input(plan_tier) = 2 [one] AND input(https_requests) > 125000000 [request]` |
 | `monthly_cost` | `if(input(plan_tier) = 1 [one], 15 [usd], if(input(plan_tier) = 2 [one], 200 [usd], ref(egress_cost) + ref(request_cost)))` |
 | `request_cost` | `if(input(plan_tier) = 1 [one] OR input(plan_tier) = 2 [one], 0 [usd], max(0 [request], input(https_requests) - 10000000 [request]) / 1000000 [request] * 1 [usd])` |
 
 ## Conformance cases in the package
 
-- Pay-as-you-go includes 1,024 GB of egress and 10 million HTTPS requests each month.
-- Pro and Business are fixed at $15 and $200 per month. More than 50 TB of egress flags the flat plan allowance.
+- Pay-as-you-go includes 1,024 GiB of egress and 10 million HTTPS requests each month.
+- Pay-as-you-go egress above the free grant graduates to $0.03 per GiB past 512,000 billable GiB and $0.02 past 4,194,304 billable GiB.
+- Pro and Business cost $15 and $200 per month. Egress past 50 TiB or requests past the plan limit raise independent flags.
 
 ## Executable conformance fixtures
 
@@ -69,6 +73,9 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `defaults` | 1 | One month at the published default inputs. |
 | `free-grants` | 1 | Pay-as-you-go traffic fits exactly within the included grants. |
 | `flat-plan-allowance` | 1 | The flat plan flags egress above its allowance. |
+| `pro-request-allowance` | 2 | Pro covers 10 million HTTPS requests and flags the next request without a surcharge. |
+| `business-request-allowance` | 2 | Business covers 125 million HTTPS requests and flags the next request without a surcharge. |
+| `high-volume-egress` | 4 | The next GiB after 500 TiB and 4 PiB of billable egress uses the lower rate. |
 
 ## Provider sources
 

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/paddle-mor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -10,7 +10,10 @@
       "inputs": {},
       "expected": [
         {
-          "monthly_cost": "0"
+          "monthly_cost": "0",
+          "checkout_cost": "0",
+          "dispute_cost": "0",
+          "payout_cost": "0"
         }
       ]
     },
@@ -26,7 +29,65 @@
       },
       "expected": [
         {
-          "monthly_cost": "45"
+          "monthly_cost": "45",
+          "checkout_cost": "45",
+          "dispute_cost": "0",
+          "payout_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "checkout-only",
+      "description": "At default rates $1,000 from 20 Checkout transactions costs $60.",
+      "periods": 1,
+      "inputs": {
+        "gross_revenue": "1000",
+        "transaction_count": "20"
+      },
+      "expected": [
+        {
+          "monthly_cost": "60",
+          "checkout_cost": "60",
+          "dispute_cost": "0",
+          "payout_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "disputes-and-payouts",
+      "description": "Two disputes at $20 and three SWIFT payouts at $15 add $85 to Checkout fees.",
+      "periods": 1,
+      "inputs": {
+        "gross_revenue": "1000",
+        "transaction_count": "20",
+        "dispute_count": "2",
+        "swift_payout_count": "3"
+      },
+      "expected": [
+        {
+          "monthly_cost": "145",
+          "checkout_cost": "60",
+          "dispute_cost": "40",
+          "payout_cost": "45"
+        }
+      ]
+    },
+    {
+      "id": "dispute-fee-override",
+      "description": "A contracted dispute rate applies only to disputes.",
+      "periods": 1,
+      "inputs": {
+        "gross_revenue": "1000",
+        "transaction_count": "20",
+        "dispute_count": "1",
+        "dispute_fee": "17.5"
+      },
+      "expected": [
+        {
+          "monthly_cost": "77.5",
+          "checkout_cost": "60",
+          "dispute_cost": "17.5",
+          "payout_cost": "0"
         }
       ]
     }

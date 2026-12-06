@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval typesafe-moderation
 
 Monthly USD estimate for TypeSafe Jev moderation and structured decisions with the System One model. Monthly input tokens are billed at $0.042 per million and output tokens are free. Include all billed input tokens from request state and questions. Negotiated pricing and taxes are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/typesafe-moderation.json) · [4 executable fixtures](conformance.json) · `sha256:f052c05c282934639e17f6fe4677b787de6ed91df9c71536d01f73cea06df4c3`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/typesafe-moderation.json) · [4 executable fixtures](conformance.json) · `sha256:91352ab2a9a7065ff6c5ee59b5b21df6a0d5858e0d93eb9f57e3702e59d55669`
 
 ## Pricing & Allowance Summary
 
@@ -63,4 +63,4 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 ## Provider sources
 
 - <https://typesafe.ai/>
-- <https://openrouter.ai/>
+- <https://openrouter.ai/~typesafe/jev-latest>

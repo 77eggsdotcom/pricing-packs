@@ -8,11 +8,11 @@
 npx @77eggs/pricing-packs eval appstore-google-play
 ```
 
-Estimates Apple App Store and Google Play commissions for revenue cohorts using the classic 15% small-business and 30% standard rates. Supply eligible monthly gross revenue separately using the applicable program rules. Apple eligibility uses annual proceeds and Google Play schedules vary by program, market, and transaction type. Override the rates for your specific store agreement.
+Legacy simplified composite for Apple App Store and Google Play commissions. It applies the classic 15% reduced and 30% standard rates to revenue cohorts you supply. Use @77eggs/apple-app-store for Apple Small Business and year-2+ renewals, or @77eggs/google-play for Google Play’s 2026 decoupled service and billing fees.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/appstore-google-play.json) · [2 executable fixtures](conformance.json) · `sha256:b13aa88f5383af4c0edfd79c12861550116d291e02e1ac7056855d5b47101244`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/appstore-google-play.json) · [2 executable fixtures](conformance.json) · `sha256:01602801e5827e5ae9984a82d7666e8afe445ca1df6f33830a0e800b9973e587`
 
 ## Pricing & Allowance Summary
 

@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval google-play
 ```
 
-Google Play commissions on a monthly timeline. For enrolled publishers, the first $1 million of rolling 12-month gross revenue qualifies eligible in-app purchases for the reduced rate. Current-month subscriptions consume the remaining allowance before in-app purchases. Subscriptions keep their reduced rate across the threshold. The split-fee scenario removes five percentage points by default. Excludes calendar-year resets, market- and install-specific service fees, third-party billing charges, and taxes.
+Google Play commissions using a modeled rolling 12-month $1 million gross threshold. For enrolled publishers, subscriptions use remaining threshold headroom before one-time purchases and retain their 15% rate across the threshold. The June 2026 fee overhaul models new-install IAP above the threshold at 25% (20% service fee plus 5% Google Play Billing) in the US, UK, EEA, Australia, and Japan after their rollout dates. Override the standard rate to 30% for existing installs or markets on the previous schedule, or 20% for eligible Play Games Level Up or Apps Experience new installs. Alternative billing removes five percentage points by default. Excludes calendar-year resets, third-party billing costs, and taxes.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/google-play.json) · [3 executable fixtures](conformance.json) · `sha256:12e709cf3f7f5c3f40983ebc6f3b1e88388cfd70f81303fea1f53e54966c26d9`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/google-play.json) · [5 executable fixtures](conformance.json) · `sha256:1890a2b8f4cb00f713e24fdb13b2eac844cb8270bd38bbfaa59282efe75822ba`
 
 ## Pricing & Allowance Summary
 
@@ -27,7 +27,7 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 | `billing_fee_discount` | Billing fee discount | `one` | `0.05` | 0 | 1 | Fraction removed from applicable rates when alternative billing is enabled. |
 | `enrolled_15_percent` | 15% service-fee enrollment | `one` | `1` | 0 | 1 | Set to 1 to apply the reduced rate to qualifying in-app purchases, or 0 to use only the standard rate on those purchases. |
 | `iap_gross_revenue` | In-app purchase revenue | `usd` | `0` | 0 | — | USD gross revenue from in-app purchases excluding auto-renewing subscriptions. |
-| `iap_standard_rate` | Standard in-app purchase rate | `one` | `0.3` | 0 | 1 | Fraction charged on in-app purchase revenue outside the reduced tier, including the billing component. |
+| `iap_standard_rate` | Standard in-app purchase rate | `one` | `0.25` | 0 | 1 | Fraction charged on one-time purchases outside the reduced tier. Default 0.25 models new installs in rolled-out markets at a 20% service fee plus 5% Google Play Billing. Set 0.30 for existing installs or markets on the previous schedule, or 0.20 for eligible Play Games Level Up or Apps Experience new installs. |
 | `reduced_rate` | Reduced service-fee rate | `one` | `0.15` | 0 | 1 | Fraction charged on eligible in-app purchases and on subscriptions, including the billing component. |
 | `subscription_gross_revenue` | Auto-renewing subscription revenue | `usd` | `0` | 0 | — | USD gross subscription revenue in the modeled month. |
 | `use_alternative_billing` | Alternative billing | `one` | `0` | 0 | 1 | Set to 1 to remove the configured Google Play billing charge from modeled rates, or 0 to include it. |
@@ -68,9 +68,10 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 ## Conformance cases in the package
 
-- For enrolled publishers, in-app purchase volume is split across the 15% and 30% rates when the rolling window crosses $1 million.
-- Auto-renewing subscriptions pay 15% at the default rate, including months above $1 million.
-- Alternative billing removes five percentage points from each applicable rate at the default discount.
+- For enrolled publishers, one-time purchases split across the 15% and 25% rates when rolling gross sales cross $1 million.
+- Auto-renewing subscriptions pay 15% by default, including months above the threshold.
+- A standard IAP rate override of 30% models existing installs or markets on the previous schedule. Eligible Play Games Level Up or Apps Experience new installs can use 20%.
+- Alternative billing removes five percentage points by default, leaving 20% standard new-install IAP and 10% subscriptions.
 
 ## Executable conformance fixtures
 
@@ -79,6 +80,8 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `defaults` | 1 | One month at the published default inputs. |
 | `subscriptions-use-headroom` | 1 | Subscriptions consume the rolling threshold before IAP headroom is allocated. |
 | `rolling-gross-cliff` | 13 | Month 12 splits purchases at the $1M limit. Month 13 expires the opening month and restores the 15% tier. |
+| `standard-rate-override` | 1 | An explicit 30% override models standard IAP pricing for existing installs or markets on the previous schedule. |
+| `alternative-billing` | 1 | Alternative billing charges 20% on new-install IAP above the threshold and 10% on subscriptions. |
 
 ## Provider sources
 

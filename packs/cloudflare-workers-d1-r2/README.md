@@ -8,11 +8,11 @@
 npx @77eggs/pricing-packs eval cloudflare-workers-d1-r2
 ```
 
-Monthly USD estimate for one Workers Paid account with D1, R2 Standard, SQLite-backed Durable Objects, Queue operations, and Cloudflare Observability logs and traces. Use account-wide usage to apply each allowance and the $5 subscription once. R2 rounds excess usage to whole billing blocks. The estimate prorates Durable Object compute overages, which Cloudflare bills in whole blocks. Resource-count surcharges, R2 Infrequent Access, taxes, and negotiated pricing are outside this estimate.
+Monthly USD estimate for one Workers Paid account with D1, R2 Standard, SQLite-backed Durable Objects, Queue operations, and Cloudflare Observability logs and traces. Use account-wide usage to apply each allowance and the $5 subscription once. R2 rounds excess usage to whole billing blocks. Durable Object request and duration overages round up to whole million-unit blocks. SQLite rows and storage are prorated. Resource-count surcharges, R2 Infrequent Access, taxes, and negotiated pricing are outside this estimate.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-workers-d1-r2.json) · [2 executable fixtures](conformance.json) · `sha256:685476eb1ca68c2c5c7ed8a9b2f45e56c2f216ed6f65da0efd526dd23721b9d4`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-workers-d1-r2.json) · [3 executable fixtures](conformance.json) · `sha256:4bedb8e95f1960d620f2be66f31b72b518e21474239c82885bd3dc3c067e7985`
 
 ## Pricing & Allowance Summary
 
@@ -67,7 +67,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Node | Infix formula |
 | --- | --- |
 | `d1_cost` | `max(0 [row], input(d1_rows_read) - 25000000000 [row]) / 1000000 [row] * 0.001 [usd] + max(0 [row], input(d1_rows_written) - 50000000 [row]) / 1000000 [row] * 1 [usd] + max(0 [gb_month], input(d1_storage_gb) - 5 [gb_month]) / 1 [gb_month] * 0.75 [usd]` |
-| `durable_objects_cost` | `max(0 [request], input(do_requests) - 1000000 [request]) / 1000000 [request] * 0.15 [usd] + max(0 [gb_second], input(do_duration_gb_s) - 400000 [gb_second]) / 1000000 [gb_second] * 12.5 [usd] + max(0 [row], input(do_rows_read) - 25000000000 [row]) / 1000000 [row] * 0.001 [usd] + max(0 [row], input(do_rows_written) - 50000000 [row]) / 1000000 [row] * 1 [usd] + max(0 [gb_month], input(do_storage_gb) - 5 [gb_month]) / 1 [gb_month] * 0.2 [usd]` |
+| `durable_objects_cost` | `ceil(max(0 [request], input(do_requests) - 1000000 [request]) / 1000000 [request]) * 0.15 [usd] + ceil(max(0 [gb_second], input(do_duration_gb_s) - 400000 [gb_second]) / 1000000 [gb_second]) * 12.5 [usd] + max(0 [row], input(do_rows_read) - 25000000000 [row]) / 1000000 [row] * 0.001 [usd] + max(0 [row], input(do_rows_written) - 50000000 [row]) / 1000000 [row] * 1 [usd] + max(0 [gb_month], input(do_storage_gb) - 5 [gb_month]) / 1 [gb_month] * 0.2 [usd]` |
 | `monthly_cost` | `ref(workers_cost) + ref(d1_cost) + ref(r2_cost) + ref(durable_objects_cost) + ref(queues_cost) + ref(observability_cost)` |
 | `observability_cost` | `max(0 [gb], input(observability_ingested_gb) - 50 [gb]) / 1 [gb] * 0.25 [usd] + max(0 [gb_month], input(observability_storage_gb) - 10 [gb_month]) / 1 [gb_month] * 0.1 [usd]` |
 | `queues_cost` | `max(0 [operation], input(queues_operations) - 1000000 [operation]) / 1000000 [operation] * 0.4 [usd]` |
@@ -77,7 +77,8 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 ## Conformance cases in the package
 
 - The Workers Paid base is $5 at zero usage and at the included allowance boundaries.
-- Workers, D1, SQLite-backed Durable Objects, Queue operations, and Observability overages are prorated at their respective rates.
+- Workers, D1, Durable Object SQLite, Queue operations, and Observability overages are prorated at their respective rates.
+- A started million-unit Durable Object compute block costs $0.15 for requests or $12.50 for GB-seconds.
 - A fraction of the first paid R2 billing block incurs the full block price.
 - The total adds each product subtotal once. Zero usage on the new meters preserves the Workers, D1, and R2 estimate.
 
@@ -87,6 +88,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
 | `one-class-a-operation` | 1 | One R2 Class A operation above its grant bills a whole block plus the Workers subscription. |
+| `durable-objects-compute-blocks` | 2 | A fraction of a million requests or GB-seconds above the included allowance bills one full block. |
 
 ## Provider sources
 
@@ -95,5 +97,4 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 - <https://developers.cloudflare.com/d1/platform/pricing/>
 - <https://developers.cloudflare.com/r2/pricing/>
 - <https://developers.cloudflare.com/queues/platform/pricing/>
-- <https://developers.cloudflare.com/workers/observability/logs/workers-logs/#pricing>
 - <https://developers.cloudflare.com/observability/pricing/>

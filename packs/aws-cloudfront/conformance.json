@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/aws-cloudfront",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -13,7 +13,8 @@
           "monthly_cost": "0",
           "egress_cost": "0",
           "request_cost": "0",
-          "exceeds_flat_plan_egress_allowance": false
+          "exceeds_flat_plan_egress_allowance": false,
+          "exceeds_flat_plan_request_allowance": false
         }
       ]
     },
@@ -30,7 +31,8 @@
           "monthly_cost": "0",
           "egress_cost": "0",
           "request_cost": "0",
-          "exceeds_flat_plan_egress_allowance": false
+          "exceeds_flat_plan_egress_allowance": false,
+          "exceeds_flat_plan_request_allowance": false
         }
       ]
     },
@@ -48,7 +50,107 @@
           "monthly_cost": "15",
           "egress_cost": "0",
           "request_cost": "0",
-          "exceeds_flat_plan_egress_allowance": true
+          "exceeds_flat_plan_egress_allowance": true,
+          "exceeds_flat_plan_request_allowance": false
+        }
+      ]
+    },
+    {
+      "id": "pro-request-allowance",
+      "description": "Pro covers 10 million HTTPS requests and flags the next request without a surcharge.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "1",
+        "https_requests": [
+          "10000000",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "15",
+          "egress_cost": "0",
+          "request_cost": "0",
+          "exceeds_flat_plan_egress_allowance": false,
+          "exceeds_flat_plan_request_allowance": false
+        },
+        {
+          "monthly_cost": "15",
+          "egress_cost": "0",
+          "request_cost": "0",
+          "exceeds_flat_plan_egress_allowance": false,
+          "exceeds_flat_plan_request_allowance": true
+        }
+      ]
+    },
+    {
+      "id": "business-request-allowance",
+      "description": "Business covers 125 million HTTPS requests and flags the next request without a surcharge.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "2",
+        "https_requests": [
+          "125000000",
+          "125000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "200",
+          "egress_cost": "0",
+          "request_cost": "0",
+          "exceeds_flat_plan_egress_allowance": false,
+          "exceeds_flat_plan_request_allowance": false
+        },
+        {
+          "monthly_cost": "200",
+          "egress_cost": "0",
+          "request_cost": "0",
+          "exceeds_flat_plan_egress_allowance": false,
+          "exceeds_flat_plan_request_allowance": true
+        }
+      ]
+    },
+    {
+      "id": "high-volume-egress",
+      "description": "The next GiB after 500 TiB and 4 PiB of billable egress uses the lower rate.",
+      "periods": 4,
+      "inputs": {
+        "egress_gb": [
+          "513024",
+          "513025",
+          "4195328",
+          "4195329"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "24627.2",
+          "egress_cost": "24627.2",
+          "request_cost": "0",
+          "exceeds_flat_plan_egress_allowance": false,
+          "exceeds_flat_plan_request_allowance": false
+        },
+        {
+          "monthly_cost": "24627.23",
+          "egress_cost": "24627.23",
+          "request_cost": "0",
+          "exceeds_flat_plan_egress_allowance": false,
+          "exceeds_flat_plan_request_allowance": false
+        },
+        {
+          "monthly_cost": "135096.32",
+          "egress_cost": "135096.32",
+          "request_cost": "0",
+          "exceeds_flat_plan_egress_allowance": false,
+          "exceeds_flat_plan_request_allowance": false
+        },
+        {
+          "monthly_cost": "135096.34",
+          "egress_cost": "135096.34",
+          "request_cost": "0",
+          "exceeds_flat_plan_egress_allowance": false,
+          "exceeds_flat_plan_request_allowance": false
         }
       ]
     }

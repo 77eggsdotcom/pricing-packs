@@ -8,11 +8,11 @@
 npx @77eggs/pricing-packs eval firebase-auth
 ```
 
-Monthly USD estimate for Firebase Authentication with Identity Platform. The Blaze estimate applies graduated standard MAU pricing, separate enterprise SAML/OIDC pricing, and a configurable SMS destination rate. The first ten SMS per day are modeled as 300 per 30-day month. Spark returns zero cost and flags modeled usage above the allowances. Other Firebase products, taxes, and negotiated pricing are excluded.
+Monthly USD estimate for Firebase Authentication. Blaze with Identity Platform applies graduated standard MAU pricing, separate SAML/OIDC pricing, and a configurable SMS rate. The first ten SMS per day are modeled as 300 per 30-day month. The modeled Spark option excludes Identity Platform and returns zero cost. It flags over 50,000 standard MAUs or any SAML/OIDC or phone SMS usage. Spark projects upgraded to Identity Platform, other Firebase products, taxes, and negotiated pricing are outside this estimate.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/firebase-auth.json) · [7 executable fixtures](conformance.json) · `sha256:7cb2640231ad710e644b48d1d4dfbcbf51459432502355359e99e20e843ef7a4`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/firebase-auth.json) · [9 executable fixtures](conformance.json) · `sha256:fca6efb5a1215b80fb6faecf2cab42ffa98b823d8750726a42f23ff4137b024c`
 
 ## Pricing & Allowance Summary
 
@@ -20,7 +20,7 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `identity_platform_enabled` | Identity Platform billing plan | `one` | `1` | 0 | 1 | Select 0 for Spark or 1 for Blaze with Identity Platform pay-as-you-go billing. |
+| `identity_platform_enabled` | Identity Platform billing plan | `one` | `1` | 0 | 1 | Select 0 for Spark without Identity Platform or 1 for Blaze with Identity Platform pay-as-you-go billing. |
 | `monthly_active_users` | Standard monthly active users | `mau` | `0` | 0 | — | Monthly active users of standard Identity Platform sign-in providers. Count enterprise SAML and OIDC users separately. |
 | `phone_sms_verifications` | Phone and multi-factor SMS | `sms` | `0` | 0 | — | Number of SMS messages sent for phone verification or multi-factor authentication during the month. |
 | `saml_oidc_mau` | SAML and OIDC monthly active users | `mau` | `0` | 0 | — | Monthly active users of enterprise SAML or OIDC identity providers. |
@@ -32,7 +32,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
-| `exceeds_free_tier` | Exceeds Firebase Authentication free allowances | `50000 [mau]`, `50 [mau]`, `300 [sms]` |
+| `exceeds_free_tier` | Exceeds Firebase Authentication free allowances | `50000 [mau]`, `1 [one]`, `50 [mau]`, `300 [sms]` |
 | `phone_sms_cost` | Phone SMS cost | `1 [one]`, `300 [sms]` |
 | `saml_oidc_cost` | SAML and OIDC MAU cost | `1 [one]`, `0.015 [usd_per_mau]`, `50 [mau]` |
 | `standard_mau_cost` | Standard MAU cost | `1 [one]`, `50000 [mau]`, `950000 [mau]`, `9950000 [mau]`, `0.0055 [usd_per_mau]`, `0.0046 [usd_per_mau]`, `0.0032 [usd_per_mau]`, `0.0025 [usd_per_mau]` |
@@ -51,7 +51,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Node | Infix formula |
 | --- | --- |
-| `exceeds_free_tier` | `input(monthly_active_users) > 50000 [mau] OR input(saml_oidc_mau) > 50 [mau] OR input(phone_sms_verifications) > 300 [sms]` |
+| `exceeds_free_tier` | `input(monthly_active_users) > 50000 [mau] OR input(saml_oidc_mau) > if(input(identity_platform_enabled) = 1 [one], 50 [mau], 0 [mau]) OR input(phone_sms_verifications) > if(input(identity_platform_enabled) = 1 [one], 300 [sms], 0 [sms])` |
 | `monthly_cost` | `ref(standard_mau_cost) + ref(saml_oidc_cost) + ref(phone_sms_cost)` |
 | `phone_sms_cost` | `if(input(identity_platform_enabled) = 1 [one], charge(quantity: input(phone_sms_verifications), included: 300 [sms], base: 0 [usd], minimum: 0 [usd], mode: graduated, bands: [{up_to: unbounded, rate: input(sms_rate_usd)}], billing_key: phone_sms_verifications, quantity_unit: sms), 0 [usd])` |
 | `saml_oidc_cost` | `if(input(identity_platform_enabled) = 1 [one], charge(quantity: input(saml_oidc_mau), included: 50 [mau], base: 0 [usd], minimum: 0 [usd], mode: graduated, bands: [{up_to: unbounded, rate: 0.015 [usd_per_mau]}], billing_key: saml_oidc_mau, quantity_unit: mau), 0 [usd])` |
@@ -60,12 +60,12 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 ## Conformance cases in the package
 
 - One month at the published default inputs costs zero.
-- All three allowances are inclusive at 50,000 standard MAUs, 50 SAML/OIDC MAUs, and 300 SMS.
+- Blaze includes 50,000 standard MAUs, 50 SAML/OIDC MAUs, and 300 SMS.
 - Graduated standard MAU pricing costs $275 at 100,000 users and $6,015 at 1.5 million users.
 - Ten million standard MAUs cost $33,215. Each additional MAU costs $0.0025.
 - Seventy-five enterprise MAUs incur $0.375 in SAML/OIDC charges.
 - Four hundred SMS cost $1 at the default destination rate and $5 at $0.05 per SMS.
-- Spark stays at zero cost and flags usage above the free allowances.
+- Spark without Identity Platform stays at zero cost and flags more than 50,000 standard MAUs or any SAML/OIDC or phone SMS usage.
 
 ## Executable conformance fixtures
 
@@ -77,7 +77,9 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `top-standard-mau-band` | 2 | Ten million standard MAUs cost $33,215. Each additional MAU costs $0.0025. |
 | `saml-oidc-overage` | 1 | Seventy-five enterprise MAUs incur $0.375 in SAML/OIDC charges. |
 | `sms-overage` | 2 | Four hundred SMS cost $1 at the default destination rate and $5 at $0.05 per SMS. |
-| `spark-free-tier-flag` | 1 | Spark stays at zero cost and flags usage above the free allowances. |
+| `spark-free-tier-flag` | 1 | Spark flags one standard MAU above the modeled 50,000 allowance and returns zero cost. |
+| `spark-saml-oidc` | 1 | Spark without Identity Platform flags the first enterprise MAU. |
+| `spark-phone-sms` | 1 | The first phone verification SMS exceeds the modeled Spark allowance. |
 
 ## Provider sources
 

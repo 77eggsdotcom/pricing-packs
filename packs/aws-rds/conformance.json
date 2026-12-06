@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/aws-rds",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -36,6 +36,33 @@
           "compute_cost": "80",
           "storage_cost": "23",
           "backup_cost": "2.375"
+        }
+      ]
+    },
+    {
+      "id": "m7g-large-compute",
+      "description": "730 db.m7g.large hours price Single-AZ compute and the modeled Multi-AZ standby.",
+      "periods": 2,
+      "inputs": {
+        "instance_tier": "2",
+        "hours_per_month": "730",
+        "multi_az": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "122.64",
+          "compute_cost": "122.64",
+          "storage_cost": "0",
+          "backup_cost": "0"
+        },
+        {
+          "monthly_cost": "245.28",
+          "compute_cost": "245.28",
+          "storage_cost": "0",
+          "backup_cost": "0"
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/cloudflare-workers-d1-r2",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -34,6 +34,41 @@
           "d1_cost": "0",
           "r2_cost": "4.5",
           "durable_objects_cost": "0",
+          "queues_cost": "0",
+          "observability_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "durable-objects-compute-blocks",
+      "description": "A fraction of a million requests or GB-seconds above the included allowance bills one full block.",
+      "periods": 2,
+      "inputs": {
+        "do_requests": [
+          "1100000",
+          "1000000"
+        ],
+        "do_duration_gb_s": [
+          "400000",
+          "900000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.15",
+          "workers_cost": "5",
+          "d1_cost": "0",
+          "r2_cost": "0",
+          "durable_objects_cost": "0.15",
+          "queues_cost": "0",
+          "observability_cost": "0"
+        },
+        {
+          "monthly_cost": "17.5",
+          "workers_cost": "5",
+          "d1_cost": "0",
+          "r2_cost": "0",
+          "durable_objects_cost": "12.5",
           "queues_cost": "0",
           "observability_cost": "0"
         }

@@ -16,14 +16,14 @@
     {
       "slug": "appstore-google-play",
       "name": "@77eggs/appstore-google-play",
-      "version": "1.0.0",
-      "package_hash": "sha256:b13aa88f5383af4c0edfd79c12861550116d291e02e1ac7056855d5b47101244"
+      "version": "1.0.1",
+      "package_hash": "sha256:01602801e5827e5ae9984a82d7666e8afe445ca1df6f33830a0e800b9973e587"
     },
     {
       "slug": "aws-cloudfront",
       "name": "@77eggs/aws-cloudfront",
-      "version": "1.0.0",
-      "package_hash": "sha256:1e905658c32660e44e3ddd1c3f82ef2b291eb08068caccd1b55225e6e8d47837"
+      "version": "1.1.0",
+      "package_hash": "sha256:da918d215d5229d328a4a47a215066072f0116ca5b5ca20aa742c49c9757f5b2"
     },
     {
       "slug": "aws-dynamodb",
@@ -46,8 +46,8 @@
     {
       "slug": "aws-rds",
       "name": "@77eggs/aws-rds",
-      "version": "1.0.0",
-      "package_hash": "sha256:6ec64fc79a6a2b1b7faf665144a4c5b76820c1a9d8f0e31ae611338e37d37f7d"
+      "version": "1.1.0",
+      "package_hash": "sha256:7807cee363ed5eb63303b392aaa629c5bbd99412727421bcaae8d49fbbd46436"
     },
     {
       "slug": "aws-s3",
@@ -70,8 +70,8 @@
     {
       "slug": "azure-vm",
       "name": "@77eggs/azure-vm",
-      "version": "1.0.0",
-      "package_hash": "sha256:17e5448344e29d18401eb1482ff753671076cdc9288d00df5ba8a69a320d16cf"
+      "version": "1.0.1",
+      "package_hash": "sha256:5615db6fe6c4d82a7be0eb72fce76b88851ade1f1eec87f32a3699d7991ebc8a"
     },
     {
       "slug": "clerk-auth",
@@ -154,8 +154,8 @@
     {
       "slug": "cloudflare-workers-d1-r2",
       "name": "@77eggs/cloudflare-workers-d1-r2",
-      "version": "1.0.0",
-      "package_hash": "sha256:685476eb1ca68c2c5c7ed8a9b2f45e56c2f216ed6f65da0efd526dd23721b9d4"
+      "version": "1.1.0",
+      "package_hash": "sha256:4bedb8e95f1960d620f2be66f31b72b518e21474239c82885bd3dc3c067e7985"
     },
     {
       "slug": "cloudflare-zone-plans",
@@ -166,14 +166,14 @@
     {
       "slug": "deepgram-speech",
       "name": "@77eggs/deepgram-speech",
-      "version": "1.0.0",
-      "package_hash": "sha256:0f0982ee318a8075219b50531ab2757db6791a1750a38d4a3bbb011bd0c33cc8"
+      "version": "1.1.0",
+      "package_hash": "sha256:a4dcfbca1fb08aa625e556d799fc2e5610bf1f54967547af316ee4926d1c3409"
     },
     {
       "slug": "firebase-auth",
       "name": "@77eggs/firebase-auth",
-      "version": "1.0.0",
-      "package_hash": "sha256:7cb2640231ad710e644b48d1d4dfbcbf51459432502355359e99e20e843ef7a4"
+      "version": "1.1.0",
+      "package_hash": "sha256:fca6efb5a1215b80fb6faecf2cab42ffa98b823d8750726a42f23ff4137b024c"
     },
     {
       "slug": "fly-io",
@@ -196,8 +196,8 @@
     {
       "slug": "google-play",
       "name": "@77eggs/google-play",
-      "version": "1.0.0",
-      "package_hash": "sha256:12e709cf3f7f5c3f40983ebc6f3b1e88388cfd70f81303fea1f53e54966c26d9"
+      "version": "1.1.0",
+      "package_hash": "sha256:1890a2b8f4cb00f713e24fdb13b2eac844cb8270bd38bbfaa59282efe75822ba"
     },
     {
       "slug": "lago-billing",
@@ -250,8 +250,8 @@
     {
       "slug": "paddle-mor",
       "name": "@77eggs/paddle-mor",
-      "version": "1.0.0",
-      "package_hash": "sha256:0cd58c32ee254679e14a6d39f7e758d29128eb5e2927962b9826f404b8a24b7e"
+      "version": "1.1.0",
+      "package_hash": "sha256:df7d0078edf854fbb369d6008fa8975e1d2af43897159f108dc2461c5fe931ec"
     },
     {
       "slug": "polar-payments",
@@ -262,8 +262,8 @@
     {
       "slug": "resend-email",
       "name": "@77eggs/resend-email",
-      "version": "1.1.0",
-      "package_hash": "sha256:626f450a8cd6b19ccc7234ee9f15d0324cfa2d4047f44c02b895e485d8d659a9"
+      "version": "1.1.1",
+      "package_hash": "sha256:081c678b7f1b4debfb08b6516de78cf91d3bb3e854d2fbad0df63baff7decf6e"
     },
     {
       "slug": "revenuecat",
@@ -304,8 +304,8 @@
     {
       "slug": "typesafe-moderation",
       "name": "@77eggs/typesafe-moderation",
-      "version": "1.0.0",
-      "package_hash": "sha256:f052c05c282934639e17f6fe4677b787de6ed91df9c71536d01f73cea06df4c3"
+      "version": "1.0.1",
+      "package_hash": "sha256:91352ab2a9a7065ff6c5ee59b5b21df6a0d5858e0d93eb9f57e3702e59d55669"
     },
     {
       "slug": "upstash-redis",

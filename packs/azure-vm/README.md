@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval azure-vm
 
 Monthly USD estimate for Linux Azure Virtual Machines in East US. Choose one of six SKUs and supply on-demand and Spot hours separately. Spot hours for B-series SKUs use the on-demand rate for budgeting. The disk estimate uses $0.075 per GiB-month for Standard SSD LRS, based on East US E4 and E6 capacity prices. Spot rates may change. Disk transactions, networking, licenses, reservations, and taxes are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/azure-vm.json) · [6 executable fixtures](conformance.json) · `sha256:17e5448344e29d18401eb1482ff753671076cdc9288d00df5ba8a69a320d16cf`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/azure-vm.json) · [6 executable fixtures](conformance.json) · `sha256:5615db6fe6c4d82a7be0eb72fce76b88851ade1f1eec87f32a3699d7991ebc8a`
 
 ## Pricing & Allowance Summary
 
@@ -79,4 +79,4 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 - <https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/>
 - <https://azure.microsoft.com/en-us/pricing/details/managed-disks/>
-- <https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&%24filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20armRegionName%20eq%20%27eastus%27%20and%20priceType%20eq%20%27Consumption%27>
+- <https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices>

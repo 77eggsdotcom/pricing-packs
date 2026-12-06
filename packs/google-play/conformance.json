@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/google-play",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -28,8 +28,8 @@
       },
       "expected": [
         {
-          "monthly_cost": "180000",
-          "iap_commission": "30000",
+          "monthly_cost": "175000",
+          "iap_commission": "25000",
           "subscription_commission": "150000",
           "trailing_12m_gross": "1100000",
           "under_1m_tier": false
@@ -151,8 +151,8 @@
           "under_1m_tier": true
         },
         {
-          "monthly_cost": "13500",
-          "iap_commission": "12000",
+          "monthly_cost": "13000",
+          "iap_commission": "11500",
           "subscription_commission": "1500",
           "trailing_12m_gross": "1010000",
           "under_1m_tier": false
@@ -163,6 +163,45 @@
           "subscription_commission": "1500",
           "trailing_12m_gross": "960000",
           "under_1m_tier": true
+        }
+      ]
+    },
+    {
+      "id": "standard-rate-override",
+      "description": "An explicit 30% override models standard IAP pricing for existing installs or markets on the previous schedule.",
+      "periods": 1,
+      "inputs": {
+        "iap_gross_revenue": "100000",
+        "subscription_gross_revenue": "1000000",
+        "iap_standard_rate": "0.3"
+      },
+      "expected": [
+        {
+          "monthly_cost": "180000",
+          "iap_commission": "30000",
+          "subscription_commission": "150000",
+          "trailing_12m_gross": "1100000",
+          "under_1m_tier": false
+        }
+      ]
+    },
+    {
+      "id": "alternative-billing",
+      "description": "Alternative billing charges 20% on new-install IAP above the threshold and 10% on subscriptions.",
+      "periods": 1,
+      "inputs": {
+        "iap_gross_revenue": "100000",
+        "subscription_gross_revenue": "1000000",
+        "use_alternative_billing": "1",
+        "billing_fee_discount": "0.05"
+      },
+      "expected": [
+        {
+          "monthly_cost": "120000",
+          "iap_commission": "20000",
+          "subscription_commission": "100000",
+          "trailing_12m_gross": "1100000",
+          "under_1m_tier": false
         }
       ]
     }

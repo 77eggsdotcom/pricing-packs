@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval aws-rds
 
 Monthly USD cost for on-demand RDS PostgreSQL in US East (N. Virginia) using selected instance presets, gp3 storage, and excess backup storage. Multi-AZ models one synchronous standby for each primary instance. Additional IOPS or throughput, burst CPU credits, transfers, reserved pricing, and optional services are outside this estimate.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-rds.json) · [2 executable fixtures](conformance.json) · `sha256:6ec64fc79a6a2b1b7faf665144a4c5b76820c1a9d8f0e31ae611338e37d37f7d`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-rds.json) · [3 executable fixtures](conformance.json) · `sha256:7807cee363ed5eb63303b392aaa629c5bbd99412727421bcaae8d49fbbd46436`
 
 ## Pricing & Allowance Summary
 
@@ -39,7 +39,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Formula node | Title | Values and units |
 | --- | --- | --- |
 | `backup_cost` | RDS excess backup cost | `1 [gib_month]`, `0.095 [usd]` |
-| `compute_cost` | RDS instance cost | `1 [instance]`, `1 [one]`, `2 [one]`, `1 [hour]`, `0.145 [usd]`, `0.065 [usd]`, `0.016 [usd]` |
+| `compute_cost` | RDS instance cost | `1 [instance]`, `1 [one]`, `2 [one]`, `1 [hour]`, `0.168 [usd]`, `0.065 [usd]`, `0.016 [usd]` |
 | `storage_cost` | RDS gp3 storage cost | `1 [one]`, `2 [one]`, `1 [gib_month]`, `0.115 [usd]` |
 
 ### Output ports
@@ -56,13 +56,14 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Node | Infix formula |
 | --- | --- |
 | `backup_cost` | `max(0 [gib_month], input(backup_storage_gb) - input(storage_gb)) / 1 [gib_month] * 0.095 [usd]` |
-| `compute_cost` | `input(instance_count) / 1 [instance] * if(input(multi_az) = 1 [one], 2 [one], 1 [one]) * (input(hours_per_month) / 1 [hour] * if(input(instance_tier) = 0 [one], 0.016 [usd], if(input(instance_tier) = 1 [one], 0.065 [usd], if(input(instance_tier) = 2 [one], 0.145 [usd], input(custom_hourly_rate)))))` |
+| `compute_cost` | `input(instance_count) / 1 [instance] * if(input(multi_az) = 1 [one], 2 [one], 1 [one]) * (input(hours_per_month) / 1 [hour] * if(input(instance_tier) = 0 [one], 0.016 [usd], if(input(instance_tier) = 1 [one], 0.065 [usd], if(input(instance_tier) = 2 [one], 0.168 [usd], input(custom_hourly_rate)))))` |
 | `monthly_cost` | `ref(compute_cost) + ref(storage_cost) + ref(backup_cost)` |
 | `storage_cost` | `if(input(multi_az) = 1 [one], 2 [one], 1 [one]) * (input(storage_gb) / 1 [gib_month] * 0.115 [usd])` |
 
 ## Conformance cases in the package
 
 - One db.t4g.medium running 730 hours costs $47.45 in compute before any Multi-AZ multiplier.
+- One db.m7g.large running 730 hours costs $122.64 in Single-AZ compute. The modeled standby doubles compute to $245.28.
 - Multi-AZ doubles compute and primary storage charges. Backup charges apply only above the total primary storage amount.
 
 ## Executable conformance fixtures
@@ -71,6 +72,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
 | `multi-az-backup` | 1 | Standby compute and storage are billed with the primary backup allowance. |
+| `m7g-large-compute` | 2 | 730 db.m7g.large hours price Single-AZ compute and the modeled Multi-AZ standby. |
 
 ## Provider sources
 

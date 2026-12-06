@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval resend-email
 
 Monthly USD estimate for Resend transactional email and independent Marketing and Broadcasts pricing by contact count. Automatic mode estimates Free or Pro 50k from monthly usage and the supplied daily peak. Select a published paid tier to estimate its base and overage charges. Paid overages use started 1,000-email buckets and assume transactional pay-as-you-go is enabled. The 650 USD Marketing figure above 150,000 contacts is a comparison from the last public tier. Use an Enterprise quote for that scenario.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/resend-email.json) · [27 executable fixtures](conformance.json) · `sha256:626f450a8cd6b19ccc7234ee9f15d0324cfa2d4047f44c02b895e485d8d659a9`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/resend-email.json) · [27 executable fixtures](conformance.json) · `sha256:081c678b7f1b4debfb08b6516de78cf91d3bb3e854d2fbad0df63baff7decf6e`
 
 ## Pricing & Allowance Summary
 
@@ -122,7 +122,6 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 ## Provider sources
 
 - <https://resend.com/pricing>
-- <https://resend.com/pricing.md>
 - <https://resend.com/changelog/pay-as-you-go-pricing>
 - <https://resend.com/changelog/account-usage-api>
 - <https://resend.com/docs/knowledge-base/how-to-add-more-domains>

@@ -8,11 +8,11 @@
 npx @77eggs/pricing-packs eval deepgram-speech
 ```
 
-Monthly USD estimate for Deepgram Nova-3 speech-to-text using catalog rates for batch and streaming audio in monolingual and multilingual modes. The optional Growth discount reduces both cost components. Excludes contract commitments, add-ons, text-to-speech, and other models.
+Monthly USD estimate for Deepgram Nova-3 speech-to-text using separate Pay As You Go and Growth rates for monolingual and multilingual batch and streaming audio. Streaming defaults to the promotion active in December 2026 through February 13, 2027. Select regular list rates for usage outside that offer. Excludes contract commitments, add-ons, text-to-speech, and other models.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/deepgram-speech.json) · [2 executable fixtures](conformance.json) · `sha256:0f0982ee318a8075219b50531ab2757db6791a1750a38d4a3bbb011bd0c33cc8`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/deepgram-speech.json) · [5 executable fixtures](conformance.json) · `sha256:a4dcfbca1fb08aa625e556d799fc2e5610bf1f54967547af316ee4926d1c3409`
 
 ## Pricing & Allowance Summary
 
@@ -22,9 +22,10 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 | --- | --- | --- | --- | --- | --- | --- |
 | `batch_mono_minutes` | Batch monolingual minutes | `audio_minute` | `0` | 0 | — | Monthly billable monolingual audio minutes processed asynchronously. |
 | `batch_multi_minutes` | Batch multilingual minutes | `audio_minute` | `0` | 0 | — | Monthly billable multilingual audio minutes processed asynchronously. |
-| `growth_discount` | Growth discount | `one` | `0` | 0 | 1 | Set to 1 for a 20% discount on all four catalog meters. |
+| `growth_discount` | Growth discount | `one` | `0` | 0 | 1 | Set to 0 for Pay As You Go or 1 for the published Growth rate on each batch and streaming meter. |
 | `streaming_mono_minutes` | Streaming monolingual minutes | `audio_minute` | `0` | 0 | — | Monthly billable audio minutes streamed in monolingual mode. |
 | `streaming_multi_minutes` | Streaming multilingual minutes | `audio_minute` | `0` | 0 | — | Monthly billable audio minutes streamed in multilingual mode. |
+| `streaming_promo_pricing` | Streaming promo pricing | `one` | `1` | 0 | 1 | Set to 1 for the streaming rates active in December 2026 through February 13, 2027, or to 0 for regular list rates. |
 
 ### Published rates, allowances, and thresholds
 
@@ -32,9 +33,8 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
-| `batch_cost` | Batch transcription cost | `1 [audio_minute]`, `0.0043 [usd]`, `0.0052 [usd]` |
-| `pricing_multiplier` | Deepgram pricing multiplier | `1 [one]`, `0.8 [one]` |
-| `streaming_cost` | Streaming transcription cost | `1 [audio_minute]`, `0.0077 [usd]`, `0.0092 [usd]` |
+| `batch_cost` | Batch transcription cost | `1 [audio_minute]`, `1 [one]`, `0.0043 [usd]`, `0.0036 [usd]`, `0.0052 [usd]` |
+| `streaming_cost` | Streaming transcription cost | `1 [audio_minute]`, `1 [one]`, `0.0077 [usd]`, `0.0065 [usd]`, `0.0048 [usd]`, `0.0042 [usd]`, `0.0092 [usd]`, `0.0078 [usd]`, `0.0058 [usd]`, `0.005 [usd]` |
 
 ### Output ports
 
@@ -48,22 +48,25 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Node | Infix formula |
 | --- | --- |
-| `batch_cost` | `(input(batch_mono_minutes) / 1 [audio_minute] * 0.0043 [usd] + input(batch_multi_minutes) / 1 [audio_minute] * 0.0052 [usd]) * ref(pricing_multiplier)` |
+| `batch_cost` | `input(batch_mono_minutes) / 1 [audio_minute] * if(input(growth_discount) = 1 [one], 0.0036 [usd], 0.0043 [usd]) + input(batch_multi_minutes) / 1 [audio_minute] * if(input(growth_discount) = 1 [one], 0.0043 [usd], 0.0052 [usd])` |
 | `monthly_cost` | `ref(batch_cost) + ref(streaming_cost)` |
-| `pricing_multiplier` | `if(input(growth_discount) = 1 [one], 0.8 [one], 1 [one])` |
-| `streaming_cost` | `(input(streaming_mono_minutes) / 1 [audio_minute] * 0.0077 [usd] + input(streaming_multi_minutes) / 1 [audio_minute] * 0.0092 [usd]) * ref(pricing_multiplier)` |
+| `streaming_cost` | `input(streaming_mono_minutes) / 1 [audio_minute] * if(input(streaming_promo_pricing) = 1 [one], if(input(growth_discount) = 1 [one], 0.0042 [usd], 0.0048 [usd]), if(input(growth_discount) = 1 [one], 0.0065 [usd], 0.0077 [usd])) + input(streaming_multi_minutes) / 1 [audio_minute] * if(input(streaming_promo_pricing) = 1 [one], if(input(growth_discount) = 1 [one], 0.005 [usd], 0.0058 [usd]), if(input(growth_discount) = 1 [one], 0.0078 [usd], 0.0092 [usd]))` |
 
 ## Conformance cases in the package
 
-- Batch and streaming each charge distinct rates for monolingual and multilingual minutes.
-- Enabling the modeled Growth discount multiplies each charge by 0.8.
+- Batch audio uses published Pay As You Go or Growth rates for each language mode.
+- Promotional streaming and list streaming both apply separate Pay As You Go and Growth rates.
+- The promo selector changes streaming rates only.
 
 ## Executable conformance fixtures
 
 | Case | Months | Description |
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
-| `growth-multichannel` | 1 | Growth discount applies to both batch and streaming usage. |
+| `payg-promo` | 1 | Default Pay As You Go rates apply the streaming promotion. |
+| `growth-promo` | 1 | Growth uses its published batch and promotional streaming rates. |
+| `payg-list` | 1 | Disabling the promotion applies Pay As You Go list streaming rates. |
+| `growth-list` | 1 | Disabling the promotion applies Growth list streaming rates. |
 
 ## Provider sources
 

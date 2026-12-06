@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/deepgram-speech",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -17,8 +17,26 @@
       ]
     },
     {
-      "id": "growth-multichannel",
-      "description": "Growth discount applies to both batch and streaming usage.",
+      "id": "payg-promo",
+      "description": "Default Pay As You Go rates apply the streaming promotion.",
+      "periods": 1,
+      "inputs": {
+        "batch_mono_minutes": "60",
+        "batch_multi_minutes": "120",
+        "streaming_mono_minutes": "30",
+        "streaming_multi_minutes": "45"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.287",
+          "batch_cost": "0.882",
+          "streaming_cost": "0.405"
+        }
+      ]
+    },
+    {
+      "id": "growth-promo",
+      "description": "Growth uses its published batch and promotional streaming rates.",
       "periods": 1,
       "inputs": {
         "batch_mono_minutes": "60",
@@ -29,9 +47,48 @@
       },
       "expected": [
         {
-          "monthly_cost": "1.2216",
-          "batch_cost": "0.7056",
-          "streaming_cost": "0.516"
+          "monthly_cost": "1.083",
+          "batch_cost": "0.732",
+          "streaming_cost": "0.351"
+        }
+      ]
+    },
+    {
+      "id": "payg-list",
+      "description": "Disabling the promotion applies Pay As You Go list streaming rates.",
+      "periods": 1,
+      "inputs": {
+        "batch_mono_minutes": "60",
+        "batch_multi_minutes": "120",
+        "streaming_mono_minutes": "30",
+        "streaming_multi_minutes": "45",
+        "streaming_promo_pricing": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.527",
+          "batch_cost": "0.882",
+          "streaming_cost": "0.645"
+        }
+      ]
+    },
+    {
+      "id": "growth-list",
+      "description": "Disabling the promotion applies Growth list streaming rates.",
+      "periods": 1,
+      "inputs": {
+        "batch_mono_minutes": "60",
+        "batch_multi_minutes": "120",
+        "streaming_mono_minutes": "30",
+        "streaming_multi_minutes": "45",
+        "growth_discount": "1",
+        "streaming_promo_pricing": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.278",
+          "batch_cost": "0.732",
+          "streaming_cost": "0.546"
         }
       ]
     }

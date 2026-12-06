@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/firebase-auth",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -138,13 +138,47 @@
     },
     {
       "id": "spark-free-tier-flag",
-      "description": "Spark stays at zero cost and flags usage above the free allowances.",
+      "description": "Spark flags one standard MAU above the modeled 50,000 allowance and returns zero cost.",
       "periods": 1,
       "inputs": {
         "identity_platform_enabled": "0",
-        "monthly_active_users": "50001",
-        "saml_oidc_mau": "51",
-        "phone_sms_verifications": "301"
+        "monthly_active_users": "50001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "standard_mau_cost": "0",
+          "saml_oidc_cost": "0",
+          "phone_sms_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "spark-saml-oidc",
+      "description": "Spark without Identity Platform flags the first enterprise MAU.",
+      "periods": 1,
+      "inputs": {
+        "identity_platform_enabled": "0",
+        "saml_oidc_mau": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "standard_mau_cost": "0",
+          "saml_oidc_cost": "0",
+          "phone_sms_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "spark-phone-sms",
+      "description": "The first phone verification SMS exceeds the modeled Spark allowance.",
+      "periods": 1,
+      "inputs": {
+        "identity_platform_enabled": "0",
+        "phone_sms_verifications": "1"
       },
       "expected": [
         {
