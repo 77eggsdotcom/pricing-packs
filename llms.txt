@@ -21,7 +21,7 @@
 - [@77eggs/appstore-google-play README](packs/appstore-google-play/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-cloudfront JSON](packs/aws-cloudfront/pack.json) — Canonical package v1.0.0.
 - [@77eggs/aws-cloudfront README](packs/aws-cloudfront/README.md) — Pricing summary, formulas, and provider references.
-- [@77eggs/aws-dynamodb JSON](packs/aws-dynamodb/pack.json) — Canonical package v1.0.0.
+- [@77eggs/aws-dynamodb JSON](packs/aws-dynamodb/pack.json) — Canonical package v1.1.0.
 - [@77eggs/aws-dynamodb README](packs/aws-dynamodb/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-lambda JSON](packs/aws-lambda/pack.json) — Canonical package v1.0.0.
 - [@77eggs/aws-lambda README](packs/aws-lambda/README.md) — Pricing summary, formulas, and provider references.
@@ -33,7 +33,7 @@
 - [@77eggs/aws-s3 README](packs/aws-s3/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-ses JSON](packs/aws-ses/pack.json) — Canonical package v1.0.0.
 - [@77eggs/aws-ses README](packs/aws-ses/README.md) — Pricing summary, formulas, and provider references.
-- [@77eggs/azure-container-apps JSON](packs/azure-container-apps/pack.json) — Canonical package v1.1.0.
+- [@77eggs/azure-container-apps JSON](packs/azure-container-apps/pack.json) — Canonical package v1.1.1.
 - [@77eggs/azure-container-apps README](packs/azure-container-apps/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-vm JSON](packs/azure-vm/pack.json) — Canonical package v1.0.0.
 - [@77eggs/azure-vm README](packs/azure-vm/README.md) — Pricing summary, formulas, and provider references.
@@ -75,7 +75,7 @@
 - [@77eggs/fly-io README](packs/fly-io/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/gcp-cloud-run JSON](packs/gcp-cloud-run/pack.json) — Canonical package v1.0.0.
 - [@77eggs/gcp-cloud-run README](packs/gcp-cloud-run/README.md) — Pricing summary, formulas, and provider references.
-- [@77eggs/google-gemini JSON](packs/google-gemini/pack.json) — Canonical package v1.0.0.
+- [@77eggs/google-gemini JSON](packs/google-gemini/pack.json) — Canonical package v1.1.0.
 - [@77eggs/google-gemini README](packs/google-gemini/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-play JSON](packs/google-play/pack.json) — Canonical package v1.0.0.
 - [@77eggs/google-play README](packs/google-play/README.md) — Pricing summary, formulas, and provider references.
@@ -97,7 +97,7 @@
 - [@77eggs/orb-billing README](packs/orb-billing/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/paddle-mor JSON](packs/paddle-mor/pack.json) — Canonical package v1.0.0.
 - [@77eggs/paddle-mor README](packs/paddle-mor/README.md) — Pricing summary, formulas, and provider references.
-- [@77eggs/polar-payments JSON](packs/polar-payments/pack.json) — Canonical package v1.0.0.
+- [@77eggs/polar-payments JSON](packs/polar-payments/pack.json) — Canonical package v1.1.0.
 - [@77eggs/polar-payments README](packs/polar-payments/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/resend-email JSON](packs/resend-email/pack.json) — Canonical package v1.1.0.
 - [@77eggs/resend-email README](packs/resend-email/README.md) — Pricing summary, formulas, and provider references.
@@ -105,11 +105,11 @@
 - [@77eggs/revenuecat README](packs/revenuecat/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/stripe-payments JSON](packs/stripe-payments/pack.json) — Canonical package v1.1.0.
 - [@77eggs/stripe-payments README](packs/stripe-payments/README.md) — Pricing summary, formulas, and provider references.
-- [@77eggs/supabase JSON](packs/supabase/pack.json) — Canonical package v1.1.0.
+- [@77eggs/supabase JSON](packs/supabase/pack.json) — Canonical package v1.2.0.
 - [@77eggs/supabase README](packs/supabase/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/superwall JSON](packs/superwall/pack.json) — Canonical package v1.0.0.
 - [@77eggs/superwall README](packs/superwall/README.md) — Pricing summary, formulas, and provider references.
-- [@77eggs/turso-sqlite JSON](packs/turso-sqlite/pack.json) — Canonical package v1.0.0.
+- [@77eggs/turso-sqlite JSON](packs/turso-sqlite/pack.json) — Canonical package v1.1.0.
 - [@77eggs/turso-sqlite README](packs/turso-sqlite/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/twilio-sms JSON](packs/twilio-sms/pack.json) — Canonical package v1.0.0.
 - [@77eggs/twilio-sms README](packs/twilio-sms/README.md) — Pricing summary, formulas, and provider references.

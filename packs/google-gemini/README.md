@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval google-gemini
 ```
 
-Monthly USD estimate for Gemini API text inference using catalog presets or custom rates. Use separate uncached input and cache-hit token volumes. Cache hits use one quarter of the selected input rate, and eligible batch usage receives a 50% discount. Excludes cache storage, long-context surcharges, grounding, and multimodal charges.
+Monthly USD estimate for Gemini API text inference using December 2026 presets or custom rates. Presets cover Gemini 2.5 Flash-Lite, Gemini 3.8 Flash at its rate through December 31, 2026, and Gemini 3.1 Pro Preview for prompts up to 200,000 tokens. Cache reads cost 10% of the selected uncached input rate. The batch option applies a 50% discount to all modeled token charges. Cache storage, long-context surcharges, grounding, and multimodal charges are outside this estimate.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/google-gemini.json) · [2 executable fixtures](conformance.json) · `sha256:66e8b5d2f021445efc1ed0725387d0821f0a9f89b4ea48ac775cf6e126680d54`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/google-gemini.json) · [6 executable fixtures](conformance.json) · `sha256:6095224090430022d11cd57649728b8c0416ba3faac3228000f8b018f89ca45b`
 
 ## Pricing & Allowance Summary
 
@@ -24,13 +24,13 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `cached_input_tokens` | Cached input tokens | `token` | `0` | 0 | — | Monthly input tokens read from a context cache. |
-| `input_rate_per_m` | Custom input rate | `usd` | `0.3` | 0 | — | USD per million uncached input tokens in the Custom tier. Cache hits use 25% of this rate. |
+| `cached_input_tokens` | Cached input tokens | `token` | `0` | 0 | — | Monthly input tokens read from a context cache, billed at 10% of the selected uncached input rate before the modeled batch discount. |
+| `input_rate_per_m` | Custom input rate | `usd` | `0.75` | 0 | — | USD per million uncached input tokens in the Custom tier. The cache-read rate is 10% of this rate. |
 | `input_tokens` | Uncached input tokens | `token` | `0` | 0 | — | Monthly input tokens excluding those counted in cached input tokens. |
-| `model_tier` | Gemini model tier | `one` | `1` | 0 | 3 | Select 0 for Flash-Lite, 1 for Flash, 2 for Pro/Frontier, or 3 for Custom. |
-| `output_rate_per_m` | Custom output rate | `usd` | `2.5` | 0 | — | USD per million output tokens in the Custom tier. |
+| `model_tier` | Gemini model tier | `one` | `1` | 0 | 3 | Select 0 for Gemini 2.5 Flash-Lite, 1 for Gemini 3.8 Flash (December 2026 rates), 2 for Gemini 3.1 Pro Preview (prompts up to 200,000 tokens), or 3 for Custom. |
+| `output_rate_per_m` | Custom output rate | `usd` | `3.75` | 0 | — | USD per million output tokens in the Custom tier. |
 | `output_tokens` | Output tokens | `token` | `0` | 0 | — | Monthly billable output tokens including any billed thinking tokens. |
-| `use_batch_api` | Batch API | `one` | `0` | 0 | 1 | Set to 1 to halve the modeled charges for eligible batch tokens. |
+| `use_batch_api` | Batch API | `one` | `0` | 0 | 1 | Set to 1 to halve the modeled uncached input, cached input, and output charges for eligible batch usage. Set to 0 for standard pricing. |
 
 ### Published rates, allowances, and thresholds
 
@@ -38,10 +38,10 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
-| `cached_input_cost` | Cached input cost | `1000000 [token]`, `0.25 [one]` |
+| `cached_input_cost` | Cached input cost | `1000000 [token]`, `0.1 [one]` |
 | `input_cost` | Uncached input cost | `1000000 [token]` |
-| `input_rate` | Gemini input rate per million tokens | `1 [one]`, `2 [one]`, `2.5 [usd]`, `0.3 [usd]`, `0.1 [usd]` |
-| `output_cost` | Output cost | `1000000 [token]`, `1 [one]`, `2 [one]`, `15 [usd]`, `2.5 [usd]`, `0.4 [usd]` |
+| `input_rate` | Gemini input rate per million tokens | `1 [one]`, `2 [one]`, `2 [usd]`, `0.75 [usd]`, `0.1 [usd]` |
+| `output_cost` | Output cost | `1000000 [token]`, `1 [one]`, `2 [one]`, `12 [usd]`, `3.75 [usd]`, `0.4 [usd]` |
 | `pricing_multiplier` | Gemini pricing multiplier | `1 [one]`, `0.5 [one]` |
 
 ### Output ports
@@ -57,18 +57,19 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Node | Infix formula |
 | --- | --- |
-| `cached_input_cost` | `(input(cached_input_tokens) / 1000000 [token] * (ref(input_rate) * 0.25 [one])) * ref(pricing_multiplier)` |
+| `cached_input_cost` | `(input(cached_input_tokens) / 1000000 [token] * (ref(input_rate) * 0.1 [one])) * ref(pricing_multiplier)` |
 | `input_cost` | `(input(input_tokens) / 1000000 [token] * ref(input_rate)) * ref(pricing_multiplier)` |
-| `input_rate` | `if(input(model_tier) = 0 [one], 0.1 [usd], if(input(model_tier) = 1 [one], 0.3 [usd], if(input(model_tier) = 2 [one], 2.5 [usd], input(input_rate_per_m))))` |
+| `input_rate` | `if(input(model_tier) = 0 [one], 0.1 [usd], if(input(model_tier) = 1 [one], 0.75 [usd], if(input(model_tier) = 2 [one], 2 [usd], input(input_rate_per_m))))` |
 | `monthly_cost` | `ref(input_cost) + ref(cached_input_cost) + ref(output_cost)` |
-| `output_cost` | `(input(output_tokens) / 1000000 [token] * if(input(model_tier) = 0 [one], 0.4 [usd], if(input(model_tier) = 1 [one], 2.5 [usd], if(input(model_tier) = 2 [one], 15 [usd], input(output_rate_per_m))))) * ref(pricing_multiplier)` |
+| `output_cost` | `(input(output_tokens) / 1000000 [token] * if(input(model_tier) = 0 [one], 0.4 [usd], if(input(model_tier) = 1 [one], 3.75 [usd], if(input(model_tier) = 2 [one], 12 [usd], input(output_rate_per_m))))) * ref(pricing_multiplier)` |
 | `pricing_multiplier` | `if(input(use_batch_api) = 1 [one], 0.5 [one], 1 [one])` |
 
 ## Conformance cases in the package
 
-- Flash charges $0.30 per million uncached input tokens, $0.075 per million cache-hit tokens, and $2.50 per million output tokens.
-- Batch halves each charge, including cache hits.
-- The Custom tier derives the cache-hit rate from the supplied uncached rate.
+- Flash-Lite charges $0.10 for uncached input, $0.01 for cache reads, and $0.40 for output per million tokens.
+- The default Gemini 3.8 Flash preset charges $0.75 for uncached input, $0.075 for cache reads, and $3.75 for output per million tokens at December 2026 rates.
+- Gemini 3.1 Pro Preview charges $2 for uncached input, $0.20 for cache reads, and $12 for output per million tokens for prompts up to 200,000 tokens.
+- The batch option halves all modeled token charges, including cache reads. The Custom tier derives its cache-read rate from the supplied uncached rate.
 
 ## Executable conformance fixtures
 
@@ -76,6 +77,10 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
 | `batch-cached-input` | 1 | Batch pricing halves uncached, cached, and output charges. |
+| `default-flash-rates` | 1 | The default Gemini 3.8 Flash preset prices each token meter at the December 2026 standard rate. |
+| `flash-lite` | 1 | Flash-Lite uses the low-cost preset and a 10% cache-read rate. |
+| `pro-standard-context` | 1 | Gemini 3.1 Pro Preview prices requests with prompts up to 200,000 tokens. |
+| `custom-cache` | 1 | The Custom cache-read rate follows the overridden input rate. |
 
 ## Provider sources
 

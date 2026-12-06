@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval polar-payments
 ```
 
-Polar Merchant of Record fees in USD for Starter, Pro, Growth, Scale, and grandfathered Early Member accounts. Includes the international card surcharge and the Early Member subscription surcharge. Excludes payout, dispute, currency conversion, and tax amounts.
+Polar Merchant of Record fees in USD for Starter, Pro, Growth, Scale, and grandfathered Early Member accounts. Includes international and Early Member subscription surcharges and $15 per dispute. For months with payouts, estimates one $2 active-account fee, $0.25 per payout, and 0.25% of nonnegative proceeds after modeled fees. Cross-border payout transfer fees, currency conversion, and tax are outside this estimate.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/polar-payments.json) · [2 executable fixtures](conformance.json) · `sha256:6dd34fc5a94b282d431359603aa06eeecbacb75419694816da5b308a3fa182f5`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/polar-payments.json) · [5 executable fixtures](conformance.json) · `sha256:364ca25957fdb0be63697453c21f34b297d69681c5ed0bf4bede8b604e07564f`
 
 ## Pricing & Allowance Summary
 
@@ -24,9 +24,11 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
+| `dispute_count` | Disputes | `transaction` | `0` | 0 | — | Monthly payment disputes charged the $15 per-dispute fee. |
 | `gross_revenue` | Gross payment revenue | `usd` | `0` | 0 | — | USD gross checkout revenue subject to Polar transaction fees in the modeled month. |
 | `international_revenue` | International card revenue | `usd` | `0` | 0 | — | USD gross payment revenue from non-US cards. Amounts are capped at gross payment revenue. |
 | `legacy_subscription_revenue` | Early Member subscription revenue | `usd` | `0` | 0 | — | USD subscription revenue used for the Early Member surcharge. Amounts are capped at gross payment revenue. |
+| `payout_count` | Payouts | `transaction` | `0` | 0 | — | Monthly payout count. A positive count enables payout fees and assumes that this month’s net proceeds are paid out. |
 | `plan_tier` | Polar plan | `one` | `0` | 0 | 4 | 0 for Starter, 1 for Pro, 2 for Growth, 3 for Scale, or 4 for grandfathered Early Member pricing. |
 | `transaction_count` | Payments | `transaction` | `0` | 0 | — | Monthly count of payments charged the per-transaction fee. |
 
@@ -37,7 +39,9 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Formula node | Title | Values and units |
 | --- | --- | --- |
 | `base_cost` | Polar monthly plan fee | `1 [one]`, `2 [one]`, `3 [one]`, `4 [one]`, `400 [usd]`, `100 [usd]`, `20 [usd]` |
+| `dispute_cost` | Polar dispute fees | `15 [usd_per_transaction]` |
 | `international_cost` | Polar international card fees | `0.015 [one]` |
+| `payout_cost` | Polar payout fees | `2 [usd]`, `0.25 [usd_per_transaction]`, `0.0025 [one]` |
 | `transaction_cost` | Polar payment and subscription fees | `1 [one]`, `2 [one]`, `3 [one]`, `4 [one]`, `0.05 [one]`, `0.04 [one]`, `0.034 [one]`, `0.036 [one]`, `0.038 [one]`, `0.5 [usd_per_transaction]`, `0.4 [usd_per_transaction]`, `0.3 [usd_per_transaction]`, `0.35 [usd_per_transaction]`, `0.005 [one]` |
 
 ### Output ports
@@ -45,8 +49,10 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Port | Title | Unit | Type | Formula node |
 | --- | --- | --- | --- | --- |
 | `base_cost` | Polar monthly plan fee | `usd` | quantity | `base_cost` |
+| `dispute_cost` | Polar dispute fees | `usd` | quantity | `dispute_cost` |
 | `international_cost` | Polar international card fees | `usd` | quantity | `international_cost` |
 | `monthly_cost` | Polar monthly fees | `usd` | quantity | `monthly_cost` |
+| `payout_cost` | Polar payout fees | `usd` | quantity | `payout_cost` |
 | `transaction_cost` | Polar payment and subscription fees | `usd` | quantity | `transaction_cost` |
 
 ## Formulas
@@ -54,8 +60,10 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Node | Infix formula |
 | --- | --- |
 | `base_cost` | `if(input(plan_tier) = 1 [one], 20 [usd], if(input(plan_tier) = 2 [one], 100 [usd], if(input(plan_tier) = 3 [one], 400 [usd], if(input(plan_tier) = 4 [one], 0 [usd], 0 [usd]))))` |
+| `dispute_cost` | `input(dispute_count) * 15 [usd_per_transaction]` |
 | `international_cost` | `min(input(international_revenue), input(gross_revenue)) * 0.015 [one]` |
-| `monthly_cost` | `ref(base_cost) + ref(transaction_cost) + ref(international_cost)` |
+| `monthly_cost` | `ref(base_cost) + ref(transaction_cost) + ref(international_cost) + ref(dispute_cost) + ref(payout_cost)` |
+| `payout_cost` | `if(input(payout_count) > 0 [transaction], 2 [usd] + input(payout_count) * 0.25 [usd_per_transaction] + 0.0025 [one] * max(0 [usd], input(gross_revenue) - ref(base_cost) - ref(transaction_cost) - ref(international_cost) - ref(dispute_cost)), 0 [usd])` |
 | `transaction_cost` | `input(gross_revenue) * if(input(plan_tier) = 1 [one], 0.038 [one], if(input(plan_tier) = 2 [one], 0.036 [one], if(input(plan_tier) = 3 [one], 0.034 [one], if(input(plan_tier) = 4 [one], 0.04 [one], 0.05 [one])))) + input(transaction_count) * if(input(plan_tier) = 1 [one], 0.4 [usd_per_transaction], if(input(plan_tier) = 2 [one], 0.35 [usd_per_transaction], if(input(plan_tier) = 3 [one], 0.3 [usd_per_transaction], if(input(plan_tier) = 4 [one], 0.4 [usd_per_transaction], 0.5 [usd_per_transaction])))) + if(input(plan_tier) = 4 [one], min(input(legacy_subscription_revenue), input(gross_revenue)) * 0.005 [one], 0 [usd])` |
 
 ## Conformance cases in the package
@@ -63,6 +71,8 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 - Starter charges 5% plus $0.50 per payment with no monthly base charge.
 - Pro, Growth and Scale each combine a monthly plan fee with their lower per-payment rate.
 - International card volume adds 1.5% on all tiers. Subscription volume adds 0.5% on Early Member only.
+- Each dispute adds $15. With no payouts, the payout fee is zero.
+- Payouts incur a $2 active-month fee, $0.25 per payout, and 0.25% of proceeds after plan, payment, international, and dispute fees. The proceeds used for this percentage charge are floored at zero.
 
 ## Executable conformance fixtures
 
@@ -70,8 +80,13 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
 | `plus-international-subscriptions` | 1 | The selected paid tier includes cross-border and legacy subscription fees. |
+| `disputes-without-payouts` | 1 | Disputes cost $15 each without activating payout fees. |
+| `payouts-after-fees` | 1 | Three payouts incur a fixed monthly fee, a fee per payout, and a percentage of net proceeds after disputes. |
+| `payout-proceeds-floor` | 1 | A payout month with negative net proceeds still pays the fixed and per-payout charges. |
 
 ## Provider sources
 
 - <https://polar.sh/resources/pricing>
 - <https://polar.sh/blog/introducing-polar-plans>
+- <https://polar.sh/docs/merchant-of-record/fees>
+- <https://polar.sh/docs/features/finance/payouts>

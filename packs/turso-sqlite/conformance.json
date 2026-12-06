@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/turso-sqlite",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -19,23 +19,106 @@
       ]
     },
     {
-      "id": "developer-database-cliff",
-      "description": "The database count above the Developer allowance is flagged.",
-      "periods": 1,
+      "id": "free-database-limit",
+      "description": "Free allows 100 total databases and flags the next database without charging overage.",
+      "periods": 2,
       "inputs": {
-        "plan_tier": "1",
-        "rows_read": "2500000000",
-        "rows_written": "25000000",
-        "storage_gb": "9",
-        "database_count": "1001"
+        "rows_read": "500000000",
+        "rows_written": "10000000",
+        "storage_gb": "5",
+        "database_count": [
+          "100",
+          "101"
+        ]
       },
       "expected": [
         {
-          "monthly_cost": "4.99",
-          "base_cost": "4.99",
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_database_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
           "overage_cost": "0",
           "exceeds_free_tier": true,
           "exceeds_database_limit": true
+        }
+      ]
+    },
+    {
+      "id": "developer-monthly-overages",
+      "description": "Developer uses monthly pricing, applies all three overage rates above its allowances, and has no total database limit.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "1",
+        "rows_read": [
+          "2500000000",
+          "2501000000"
+        ],
+        "rows_written": [
+          "25000000",
+          "26000000"
+        ],
+        "storage_gb": [
+          "9",
+          "10"
+        ],
+        "database_count": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.99",
+          "base_cost": "5.99",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_database_limit": false
+        },
+        {
+          "monthly_cost": "7.741",
+          "base_cost": "5.99",
+          "overage_cost": "1.751",
+          "exceeds_free_tier": true,
+          "exceeds_database_limit": false
+        }
+      ]
+    },
+    {
+      "id": "scaler-monthly-overages",
+      "description": "Scaler applies its own monthly price, allowances, and overage rates without a total database limit.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "2",
+        "rows_read": [
+          "100000000000",
+          "100001000000"
+        ],
+        "rows_written": [
+          "100000000",
+          "101000000"
+        ],
+        "storage_gb": [
+          "24",
+          "25"
+        ],
+        "database_count": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "29",
+          "base_cost": "29",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_database_limit": false
+        },
+        {
+          "monthly_cost": "30.3008",
+          "base_cost": "29",
+          "overage_cost": "1.3008",
+          "exceeds_free_tier": true,
+          "exceeds_database_limit": false
         }
       ]
     }

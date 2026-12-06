@@ -28,8 +28,8 @@
     {
       "slug": "aws-dynamodb",
       "name": "@77eggs/aws-dynamodb",
-      "version": "1.0.0",
-      "package_hash": "sha256:e0db235250d5affcaf07a6e4bfe1ceb300b2ef2b72e32bcc54d7d31de685009a"
+      "version": "1.1.0",
+      "package_hash": "sha256:7313cf9650400a54ea7c865a7017d6f58ef0e9089b62133f8f65f4e51ac84dcf"
     },
     {
       "slug": "aws-lambda",
@@ -64,8 +64,8 @@
     {
       "slug": "azure-container-apps",
       "name": "@77eggs/azure-container-apps",
-      "version": "1.1.0",
-      "package_hash": "sha256:cf746971c86f92cf15ee068fab39fc7d6e7a6fb9ac699ea0059f89061cf4b545"
+      "version": "1.1.1",
+      "package_hash": "sha256:539ac66aaa3b438f1b0237858d4e4d64c193150447e68c5c807542eabaf977a8"
     },
     {
       "slug": "azure-vm",
@@ -190,8 +190,8 @@
     {
       "slug": "google-gemini",
       "name": "@77eggs/google-gemini",
-      "version": "1.0.0",
-      "package_hash": "sha256:66e8b5d2f021445efc1ed0725387d0821f0a9f89b4ea48ac775cf6e126680d54"
+      "version": "1.1.0",
+      "package_hash": "sha256:6095224090430022d11cd57649728b8c0416ba3faac3228000f8b018f89ca45b"
     },
     {
       "slug": "google-play",
@@ -256,8 +256,8 @@
     {
       "slug": "polar-payments",
       "name": "@77eggs/polar-payments",
-      "version": "1.0.0",
-      "package_hash": "sha256:6dd34fc5a94b282d431359603aa06eeecbacb75419694816da5b308a3fa182f5"
+      "version": "1.1.0",
+      "package_hash": "sha256:364ca25957fdb0be63697453c21f34b297d69681c5ed0bf4bede8b604e07564f"
     },
     {
       "slug": "resend-email",
@@ -280,8 +280,8 @@
     {
       "slug": "supabase",
       "name": "@77eggs/supabase",
-      "version": "1.1.0",
-      "package_hash": "sha256:156610ad95817d8fe3c6f2791162376776621b0585490582da9c401880c8ab16"
+      "version": "1.2.0",
+      "package_hash": "sha256:e06f4463d6a1a0a33e48f52e612d682a87a514537b870999578c8a8396f0b296"
     },
     {
       "slug": "superwall",
@@ -292,8 +292,8 @@
     {
       "slug": "turso-sqlite",
       "name": "@77eggs/turso-sqlite",
-      "version": "1.0.0",
-      "package_hash": "sha256:9bae3d3eb5d751efc85409bb305fa62b08e8e1c171cbf8db42106c7074bcb91e"
+      "version": "1.1.0",
+      "package_hash": "sha256:740374b47a1044a641decdf1917f8f7a717941a9b29e41ec19734a33ef34dc14"
     },
     {
       "slug": "twilio-sms",

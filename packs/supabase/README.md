@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval supabase
 ```
 
-Monthly USD estimate for one Supabase Free or Pro organization. Pro applies one $10 monthly compute credit and an 8 GB disk allowance per default gp3 primary project. Supply combined disk for equal-size projects or enter the individually calculated billable gp3 disk. Enter cached and uncached egress separately. Free flags usage above the modeled allowances. Backups, Edge Functions, Realtime, other disk types, read replicas, optional add-ons, and Spend Cap behavior are outside scope.
+Monthly USD estimate for one Supabase Free or Pro organization. Pro applies one $10 monthly compute credit and an 8 GB disk allowance per default gp3 primary project. Supply combined disk for equal-size projects or enter the individually calculated billable gp3 disk. Enter cached and uncached egress separately. Pro includes 50 monthly active SSO users and charges $0.015 per additional SSO user. Free flags any SSO usage and usage above its other modeled allowances. Backups, Edge Functions, Realtime, other disk types, read replicas, optional add-ons, and Spend Cap behavior are outside scope.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.2.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/supabase.json) · [10 executable fixtures](conformance.json) · `sha256:156610ad95817d8fe3c6f2791162376776621b0585490582da9c401880c8ab16`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/supabase.json) · [12 executable fixtures](conformance.json) · `sha256:e06f4463d6a1a0a33e48f52e612d682a87a514537b870999578c8a8396f0b296`
 
 ## Pricing & Allowance Summary
 
@@ -34,6 +34,7 @@ Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 | `mau` | Monthly active users | `mau` | `0` | 0 | — | Monthly users counted by Supabase Auth. |
 | `plan_tier` | Supabase plan | `one` | `1` | 0 | 1 | Select 0 for Free or 1 for Pro. |
 | `project_count` | Primary projects | `one` | `1` | 1 | — | Number of primary projects. The aggregate Pro estimate includes 8 GB-month per project. The Free combined-size fallback includes 500 MB per project. |
+| `sso_mau` | Monthly active SSO users | `mau` | `0` | 0 | — | Monthly active users billed on the separate SAML SSO meter. Free does not include SSO. Pro includes 50 SSO MAUs per month. |
 | `use_itemized_gp3_overage` | Itemized gp3 disk overage | `one` | `0` | 0 | 1 | Select 1 to use the supplied combined billable gp3 disk for Pro. Select 0 to deduct 8 GB-month per project from the aggregate provisioned disk. |
 
 ### Published rates, allowances, and thresholds
@@ -46,6 +47,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `billable_db_disk` | Pro billable gp3 primary disk | `1 [one]`, `8 [gb_month]` |
 | `exceeds_free_tier` | Exceeds Supabase Free usage limits | `50000 [mau]`, `0.5 [gb_month]`, `0.5 [gb]`, `1 [gb_month]`, `5 [gb]` |
 | `overage_cost` | Supabase usage overages | `1 [one]`, `100000 [mau]`, `1 [mau]`, `0.00325 [usd]`, `1 [gb_month]`, `0.125 [usd]`, `100 [gb_month]`, `0.0213 [usd]`, `250 [gb]`, `1 [gb]`, `0.09 [usd]`, `0.03 [usd]` |
+| `sso_cost` | Supabase SSO usage overage | `1 [one]`, `50 [mau]`, `1 [mau]`, `0.015 [usd]` |
 
 ### Output ports
 
@@ -55,6 +57,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `exceeds_free_tier` | Exceeds Supabase Free usage limits | `one` | boolean | `exceeds_free_tier` |
 | `monthly_cost` | Supabase monthly cost | `usd` | quantity | `monthly_cost` |
 | `overage_cost` | Supabase usage overages | `usd` | quantity | `overage_cost` |
+| `sso_cost` | Supabase SSO usage overage | `usd` | quantity | `sso_cost` |
 
 ## Formulas
 
@@ -62,9 +65,10 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | --- | --- |
 | `base_and_compute_cost` | `if(input(plan_tier) = 1 [one], 25 [usd] + max(0 [usd], input(compute_addon_cost) - 10 [usd]), 0 [usd])` |
 | `billable_db_disk` | `if(input(use_itemized_gp3_overage) = 1 [one], input(billable_gp3_storage_gb), max(0 [gb_month], input(db_storage_gb) - input(project_count) * 8 [gb_month]))` |
-| `exceeds_free_tier` | `input(mau) > 50000 [mau] OR if(input(free_peak_db_size_gb) > 0 [gb], input(free_peak_db_size_gb) > 0.5 [gb], input(db_storage_gb) > 0.5 [gb_month] * input(project_count)) OR input(file_storage_gb) > 1 [gb_month] OR input(egress_gb) > 5 [gb] OR input(cached_egress_gb) > 5 [gb]` |
+| `exceeds_free_tier` | `input(mau) > 50000 [mau] OR if(input(free_peak_db_size_gb) > 0 [gb], input(free_peak_db_size_gb) > 0.5 [gb], input(db_storage_gb) > 0.5 [gb_month] * input(project_count)) OR input(file_storage_gb) > 1 [gb_month] OR input(egress_gb) > 5 [gb] OR input(cached_egress_gb) > 5 [gb] OR input(plan_tier) = 0 [one] AND input(sso_mau) > 0 [mau]` |
 | `monthly_cost` | `ref(base_and_compute_cost) + ref(overage_cost)` |
-| `overage_cost` | `if(input(plan_tier) = 1 [one], max(0 [mau], input(mau) - 100000 [mau]) / 1 [mau] * 0.00325 [usd] + ref(billable_db_disk) / 1 [gb_month] * 0.125 [usd] + max(0 [gb_month], input(file_storage_gb) - 100 [gb_month]) / 1 [gb_month] * 0.0213 [usd] + max(0 [gb], input(egress_gb) - 250 [gb]) / 1 [gb] * 0.09 [usd] + max(0 [gb], input(cached_egress_gb) - 250 [gb]) / 1 [gb] * 0.03 [usd], 0 [usd])` |
+| `overage_cost` | `if(input(plan_tier) = 1 [one], max(0 [mau], input(mau) - 100000 [mau]) / 1 [mau] * 0.00325 [usd] + ref(billable_db_disk) / 1 [gb_month] * 0.125 [usd] + max(0 [gb_month], input(file_storage_gb) - 100 [gb_month]) / 1 [gb_month] * 0.0213 [usd] + max(0 [gb], input(egress_gb) - 250 [gb]) / 1 [gb] * 0.09 [usd] + max(0 [gb], input(cached_egress_gb) - 250 [gb]) / 1 [gb] * 0.03 [usd] + ref(sso_cost), 0 [usd])` |
+| `sso_cost` | `if(input(plan_tier) = 1 [one], max(0 [mau], input(sso_mau) - 50 [mau]) / 1 [mau] * 0.015 [usd], 0 [usd])` |
 
 ## Conformance cases in the package
 
@@ -73,6 +77,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 - Mixed disk sizes can be entered as the sum of their separately deducted billable gp3 GB-months.
 - Cached and uncached egress have separate allowances. File storage overage is $0.0213 per GB-month.
 - Free uses the highest per-project peak when supplied. With a zero peak, the legacy threshold scales with project count.
+- Free flags any SSO usage. Pro includes 50 SSO monthly active users and charges $0.015 per additional SSO user.
 
 ## Executable conformance fixtures
 
@@ -88,6 +93,8 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `free-legacy-db-size` | 1 | Free keeps the logical size check for existing callers. |
 | `free-two-projects-peak-db-size` | 2 | Two Free projects have a combined size of 0.8 GB. A 0.4 GB per-project peak fits and a 0.51 GB per-project peak flags the limit. |
 | `free-two-projects-legacy-db-size` | 3 | With a zero per-project peak, two projects use a 1 GB combined legacy threshold. |
+| `free-sso-ineligible` | 2 | Free flags any SSO use without charging a paid overage. |
+| `pro-sso-overage` | 3 | Pro includes the first 50 SSO users and adds billable SSO to other usage overages. |
 
 ## Provider sources
 
@@ -95,3 +102,4 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 - <https://supabase.com/docs/guides/platform/manage-your-usage/disk-size>
 - <https://supabase.com/docs/guides/platform/manage-your-usage/storage-size>
 - <https://supabase.com/docs/guides/platform/database-size>
+- <https://supabase.com/docs/guides/platform/manage-your-usage/monthly-active-users-sso>

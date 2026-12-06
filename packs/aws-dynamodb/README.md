@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval aws-dynamodb
 ```
 
-Monthly USD budget for DynamoDB Standard tables in US East (N. Virginia) using catalog on-demand rates of $1.25 per million write request units and $0.25 per million read request units. The first 25 GB of eligible Standard storage are included. Provisioned capacity, Standard-IA, global tables, backup, and streams are outside this estimate.
+Monthly USD budget for DynamoDB Standard tables in US East (N. Virginia) using on-demand rates of $0.625 per million write request units and $0.125 per million read request units. The first 25 GB of eligible Standard storage are included, with additional storage at $0.25 per GB-month. Provisioned capacity, Standard-IA, global tables, backup, and streams are outside this estimate.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-dynamodb.json) · [2 executable fixtures](conformance.json) · `sha256:e0db235250d5affcaf07a6e4bfe1ceb300b2ef2b72e32bcc54d7d31de685009a`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-dynamodb.json) · [2 executable fixtures](conformance.json) · `sha256:7313cf9650400a54ea7c865a7017d6f58ef0e9089b62133f8f65f4e51ac84dcf`
 
 ## Pricing & Allowance Summary
 
@@ -34,9 +34,9 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
-| `read_cost` | DynamoDB read request cost | `1000000 [rru]`, `0.25 [usd]` |
+| `read_cost` | DynamoDB read request cost | `1000000 [rru]`, `0.125 [usd]` |
 | `storage_cost` | DynamoDB Standard storage cost | `25 [gib_month]`, `1 [gib_month]`, `0.25 [usd]` |
-| `write_cost` | DynamoDB write request cost | `1000000 [wru]`, `1.25 [usd]` |
+| `write_cost` | DynamoDB write request cost | `1000000 [wru]`, `0.625 [usd]` |
 
 ### Output ports
 
@@ -52,13 +52,13 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Node | Infix formula |
 | --- | --- |
 | `monthly_cost` | `ref(write_cost) + ref(read_cost) + ref(storage_cost)` |
-| `read_cost` | `input(read_request_units) / 1000000 [rru] * 0.25 [usd]` |
+| `read_cost` | `input(read_request_units) / 1000000 [rru] * 0.125 [usd]` |
 | `storage_cost` | `max(0 [gib_month], input(storage_gb) - 25 [gib_month]) / 1 [gib_month] * 0.25 [usd]` |
-| `write_cost` | `input(write_request_units) / 1000000 [wru] * 1.25 [usd]` |
+| `write_cost` | `input(write_request_units) / 1000000 [wru] * 0.625 [usd]` |
 
 ## Conformance cases in the package
 
-- Each million write request units costs $1.25 and each million read request units costs $0.25 at catalog rates.
+- Each million write request units costs $0.625 and each million read request units costs $0.125 at US East (N. Virginia) on-demand rates.
 - Storage at or below 25 GB is included, and each additional GB-month costs $0.25.
 
 ## Executable conformance fixtures
@@ -66,7 +66,7 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | Case | Months | Description |
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
-| `storage-grant` | 1 | The storage grant applies before read and write usage is billed. |
+| `storage-grant` | 1 | Read and write requests are billed independently of the 25 GB storage grant. |
 
 ## Provider sources
 

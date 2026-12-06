@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/aws-dynamodb",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -19,7 +19,7 @@
     },
     {
       "id": "storage-grant",
-      "description": "The storage grant applies before read and write usage is billed.",
+      "description": "Read and write requests are billed independently of the 25 GB storage grant.",
       "periods": 1,
       "inputs": {
         "write_request_units": "3000000",
@@ -28,9 +28,9 @@
       },
       "expected": [
         {
-          "monthly_cost": "5.25",
-          "write_cost": "3.75",
-          "read_cost": "0.5",
+          "monthly_cost": "3.125",
+          "write_cost": "1.875",
+          "read_cost": "0.25",
           "storage_cost": "1"
         }
       ]

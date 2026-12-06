@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/polar-payments",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -13,7 +13,9 @@
           "monthly_cost": "0",
           "base_cost": "0",
           "transaction_cost": "0",
-          "international_cost": "0"
+          "international_cost": "0",
+          "dispute_cost": "0",
+          "payout_cost": "0"
         }
       ]
     },
@@ -33,7 +35,77 @@
           "monthly_cost": "146",
           "base_cost": "100",
           "transaction_cost": "43",
-          "international_cost": "3"
+          "international_cost": "3",
+          "dispute_cost": "0",
+          "payout_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "disputes-without-payouts",
+      "description": "Disputes cost $15 each without activating payout fees.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "gross_revenue": "1000",
+        "transaction_count": "20",
+        "international_revenue": "200",
+        "legacy_subscription_revenue": "600",
+        "dispute_count": "2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "176",
+          "base_cost": "100",
+          "transaction_cost": "43",
+          "international_cost": "3",
+          "dispute_cost": "30",
+          "payout_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "payouts-after-fees",
+      "description": "Three payouts incur a fixed monthly fee, a fee per payout, and a percentage of net proceeds after disputes.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "gross_revenue": "1000",
+        "transaction_count": "20",
+        "international_revenue": "200",
+        "legacy_subscription_revenue": "600",
+        "dispute_count": "2",
+        "payout_count": "3"
+      },
+      "expected": [
+        {
+          "monthly_cost": "180.81",
+          "base_cost": "100",
+          "transaction_cost": "43",
+          "international_cost": "3",
+          "dispute_cost": "30",
+          "payout_cost": "4.81"
+        }
+      ]
+    },
+    {
+      "id": "payout-proceeds-floor",
+      "description": "A payout month with negative net proceeds still pays the fixed and per-payout charges.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "gross_revenue": "10",
+        "dispute_count": "1",
+        "payout_count": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "117.61",
+          "base_cost": "100",
+          "transaction_cost": "0.36",
+          "international_cost": "0",
+          "dispute_cost": "15",
+          "payout_cost": "2.25"
         }
       ]
     }

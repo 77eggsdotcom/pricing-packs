@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/supabase",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "cases": [
     {
       "id": "defaults",
@@ -13,7 +13,8 @@
           "monthly_cost": "25",
           "base_and_compute_cost": "25",
           "overage_cost": "0",
-          "exceeds_free_tier": false
+          "exceeds_free_tier": false,
+          "sso_cost": "0"
         }
       ]
     },
@@ -33,19 +34,22 @@
           "monthly_cost": "25",
           "base_and_compute_cost": "25",
           "overage_cost": "0",
-          "exceeds_free_tier": false
+          "exceeds_free_tier": false,
+          "sso_cost": "0"
         },
         {
           "monthly_cost": "25",
           "base_and_compute_cost": "25",
           "overage_cost": "0",
-          "exceeds_free_tier": false
+          "exceeds_free_tier": false,
+          "sso_cost": "0"
         },
         {
           "monthly_cost": "30",
           "base_and_compute_cost": "30",
           "overage_cost": "0",
-          "exceeds_free_tier": false
+          "exceeds_free_tier": false,
+          "sso_cost": "0"
         }
       ]
     },
@@ -65,7 +69,8 @@
           "monthly_cost": "25.29955",
           "base_and_compute_cost": "25",
           "overage_cost": "0.29955",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": true,
+          "sso_cost": "0"
         }
       ]
     },
@@ -83,7 +88,8 @@
           "monthly_cost": "35",
           "base_and_compute_cost": "35",
           "overage_cost": "0",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": true,
+          "sso_cost": "0"
         }
       ]
     },
@@ -103,7 +109,8 @@
           "monthly_cost": "50.25",
           "base_and_compute_cost": "45",
           "overage_cost": "5.25",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": true,
+          "sso_cost": "0"
         }
       ]
     },
@@ -121,7 +128,8 @@
           "monthly_cost": "25",
           "base_and_compute_cost": "25",
           "overage_cost": "0",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": true,
+          "sso_cost": "0"
         }
       ]
     },
@@ -141,13 +149,15 @@
           "monthly_cost": "0",
           "base_and_compute_cost": "0",
           "overage_cost": "0",
-          "exceeds_free_tier": false
+          "exceeds_free_tier": false,
+          "sso_cost": "0"
         },
         {
           "monthly_cost": "0",
           "base_and_compute_cost": "0",
           "overage_cost": "0",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": true,
+          "sso_cost": "0"
         }
       ]
     },
@@ -164,7 +174,8 @@
           "monthly_cost": "0",
           "base_and_compute_cost": "0",
           "overage_cost": "0",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": true,
+          "sso_cost": "0"
         }
       ]
     },
@@ -186,13 +197,15 @@
           "monthly_cost": "0",
           "base_and_compute_cost": "0",
           "overage_cost": "0",
-          "exceeds_free_tier": false
+          "exceeds_free_tier": false,
+          "sso_cost": "0"
         },
         {
           "monthly_cost": "0",
           "base_and_compute_cost": "0",
           "overage_cost": "0",
-          "exceeds_free_tier": true
+          "exceeds_free_tier": true,
+          "sso_cost": "0"
         }
       ]
     },
@@ -214,18 +227,85 @@
           "monthly_cost": "0",
           "base_and_compute_cost": "0",
           "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "sso_cost": "0"
+        },
+        {
+          "monthly_cost": "0",
+          "base_and_compute_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": false,
+          "sso_cost": "0"
+        },
+        {
+          "monthly_cost": "0",
+          "base_and_compute_cost": "0",
+          "overage_cost": "0",
+          "exceeds_free_tier": true,
+          "sso_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "free-sso-ineligible",
+      "description": "Free flags any SSO use without charging a paid overage.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "0",
+        "sso_mau": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_and_compute_cost": "0",
+          "overage_cost": "0",
+          "sso_cost": "0",
           "exceeds_free_tier": false
         },
         {
           "monthly_cost": "0",
           "base_and_compute_cost": "0",
           "overage_cost": "0",
-          "exceeds_free_tier": false
+          "sso_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "pro-sso-overage",
+      "description": "Pro includes the first 50 SSO users and adds billable SSO to other usage overages.",
+      "periods": 3,
+      "inputs": {
+        "sso_mau": [
+          "50",
+          "51",
+          "60"
+        ],
+        "egress_gb": "251"
+      },
+      "expected": [
+        {
+          "monthly_cost": "25.09",
+          "base_and_compute_cost": "25",
+          "overage_cost": "0.09",
+          "sso_cost": "0",
+          "exceeds_free_tier": true
         },
         {
-          "monthly_cost": "0",
-          "base_and_compute_cost": "0",
-          "overage_cost": "0",
+          "monthly_cost": "25.105",
+          "base_and_compute_cost": "25",
+          "overage_cost": "0.105",
+          "sso_cost": "0.015",
+          "exceeds_free_tier": true
+        },
+        {
+          "monthly_cost": "25.24",
+          "base_and_compute_cost": "25",
+          "overage_cost": "0.24",
+          "sso_cost": "0.15",
           "exceeds_free_tier": true
         }
       ]

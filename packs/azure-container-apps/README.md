@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval azure-container-apps
 
 Monthly USD estimate for Azure Container Apps using East US retail rates. Model subscription-wide Consumption usage with the monthly compute and request grants. The estimate applies compute grants to active usage first, then idle usage. Dedicated plan management, private endpoints, and planned maintenance each accrue separate environment hours. The Dedicated GPU price uses the same retail rate as West US 3, where Microsoft lists Dedicated A100 profiles. Dedicated GPU usage covers the node. Serverless GPU usage adds to active Consumption compute. Other networking and ancillary costs are separate.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/azure-container-apps.json) · [12 executable fixtures](conformance.json) · `sha256:cf746971c86f92cf15ee068fab39fc7d6e7a6fb9ac699ea0059f89061cf4b545`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/azure-container-apps.json) · [12 executable fixtures](conformance.json) · `sha256:539ac66aaa3b438f1b0237858d4e4d64c193150447e68c5c807542eabaf977a8`
 
 ## Pricing & Allowance Summary
 
@@ -100,7 +100,5 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 - <https://azure.microsoft.com/en-us/pricing/details/container-apps/>
 - <https://learn.microsoft.com/en-us/azure/container-apps/billing>
 - <https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices>
-- <https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&%24filter=serviceName%20eq%20%27Azure%20Container%20Apps%27%20and%20armRegionName%20eq%20%27eastus%27%20and%20priceType%20eq%20%27Consumption%27>
 - <https://learn.microsoft.com/en-us/azure/container-apps/workload-profiles-overview>
 - <https://learn.microsoft.com/en-us/azure/container-apps/planned-maintenance>
-- <https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&%24filter=serviceName%20eq%20%27Azure%20Container%20Apps%27%20and%20armRegionName%20eq%20%27westus3%27%20and%20priceType%20eq%20%27Consumption%27>

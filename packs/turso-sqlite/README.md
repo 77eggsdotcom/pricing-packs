@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval turso-sqlite
 ```
 
-Monthly USD estimate for one Turso Free, Developer, or Scaler account using the catalog plans. Paid usage above the selected row and storage allowances incurs overages. The selected database count limit is reported separately because the model has no per-database overage price. Transfer, backups, and custom plan terms are excluded.
+Monthly USD estimate for one Turso account billed monthly. Free includes 100 databases, 5 GB of storage, 500 million rows read, and 10 million rows written. Developer costs $5.99 and Scaler costs $29 per month, with unlimited total databases and tier-specific allowances and overage rates for storage, rows read, and rows written. Sync usage, backups, annual discounts, and custom plan terms are outside this estimate.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/turso-sqlite.json) · [2 executable fixtures](conformance.json) · `sha256:9bae3d3eb5d751efc85409bb305fa62b08e8e1c171cbf8db42106c7074bcb91e`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/turso-sqlite.json) · [4 executable fixtures](conformance.json) · `sha256:740374b47a1044a641decdf1917f8f7a717941a9b29e41ec19734a33ef34dc14`
 
 ## Pricing & Allowance Summary
 
@@ -24,7 +24,7 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| `database_count` | Database count | `database` | `1` | 0 | — | Total databases in the modeled account. |
+| `database_count` | Database count | `database` | `1` | 0 | — | Total databases in the modeled account. Free includes up to 100 databases. Developer and Scaler have no total database count limit. |
 | `plan_tier` | Turso plan | `one` | `0` | 0 | 2 | Select 0 for Free, 1 for Developer, or 2 for Scaler. |
 | `rows_read` | Rows read | `row` | `0` | 0 | — | Monthly metered rows read across the account. |
 | `rows_written` | Rows written | `row` | `0` | 0 | — | Monthly metered rows written across the account. |
@@ -36,10 +36,10 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Formula node | Title | Values and units |
 | --- | --- | --- |
-| `base_cost` | Turso subscription cost | `1 [one]`, `2 [one]`, `24.92 [usd]`, `4.99 [usd]` |
-| `exceeds_database_limit` | Exceeds selected Turso database count limit | `1 [one]`, `2 [one]`, `500 [database]`, `10000 [database]`, `1000 [database]` |
-| `exceeds_free_tier` | Exceeds Turso Free usage limits | `500000000 [row]`, `10000000 [row]`, `5 [gb_month]`, `500 [database]` |
-| `overage_cost` | Turso usage overages | `1 [one]`, `2 [one]`, `500000000 [row]`, `100000000000 [row]`, `2500000000 [row]`, `1000000 [row]`, `0.001 [usd]`, `10000000 [row]`, `100000000 [row]`, `25000000 [row]`, `1 [usd]`, `5 [gb_month]`, `24 [gb_month]`, `9 [gb_month]`, `1 [gb_month]`, `0.75 [usd]` |
+| `base_cost` | Turso subscription cost | `1 [one]`, `2 [one]`, `29 [usd]`, `5.99 [usd]` |
+| `exceeds_database_limit` | Exceeds selected Turso database count limit | `100 [database]` |
+| `exceeds_free_tier` | Exceeds Turso Free usage limits | `500000000 [row]`, `10000000 [row]`, `5 [gb_month]`, `100 [database]` |
+| `overage_cost` | Turso usage overages | `1 [one]`, `2 [one]`, `500000000 [row]`, `100000000000 [row]`, `2500000000 [row]`, `1000000 [row]`, `0.0008 [usd]`, `0.001 [usd]`, `10000000 [row]`, `100000000 [row]`, `25000000 [row]`, `0.8 [usd]`, `1 [usd]`, `5 [gb_month]`, `24 [gb_month]`, `9 [gb_month]`, `1 [gb_month]`, `0.5 [usd]`, `0.75 [usd]` |
 
 ### Output ports
 
@@ -55,25 +55,28 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 | Node | Infix formula |
 | --- | --- |
-| `base_cost` | `if(input(plan_tier) = 1 [one], 4.99 [usd], if(input(plan_tier) = 2 [one], 24.92 [usd], 0 [usd]))` |
-| `exceeds_database_limit` | `input(database_count) > if(input(plan_tier) = 1 [one], 1000 [database], if(input(plan_tier) = 2 [one], 10000 [database], 500 [database]))` |
-| `exceeds_free_tier` | `input(rows_read) > 500000000 [row] OR input(rows_written) > 10000000 [row] OR input(storage_gb) > 5 [gb_month] OR input(database_count) > 500 [database]` |
+| `base_cost` | `if(input(plan_tier) = 1 [one], 5.99 [usd], if(input(plan_tier) = 2 [one], 29 [usd], 0 [usd]))` |
+| `exceeds_database_limit` | `input(plan_tier) = 0 [one] AND input(database_count) > 100 [database]` |
+| `exceeds_free_tier` | `input(rows_read) > 500000000 [row] OR input(rows_written) > 10000000 [row] OR input(storage_gb) > 5 [gb_month] OR input(database_count) > 100 [database]` |
 | `monthly_cost` | `ref(base_cost) + ref(overage_cost)` |
-| `overage_cost` | `if(input(plan_tier) = 1 [one] OR input(plan_tier) = 2 [one], max(0 [row], input(rows_read) - if(input(plan_tier) = 1 [one], 2500000000 [row], if(input(plan_tier) = 2 [one], 100000000000 [row], 500000000 [row]))) / 1000000 [row] * 0.001 [usd] + max(0 [row], input(rows_written) - if(input(plan_tier) = 1 [one], 25000000 [row], if(input(plan_tier) = 2 [one], 100000000 [row], 10000000 [row]))) / 1000000 [row] * 1 [usd] + max(0 [gb_month], input(storage_gb) - if(input(plan_tier) = 1 [one], 9 [gb_month], if(input(plan_tier) = 2 [one], 24 [gb_month], 5 [gb_month]))) / 1 [gb_month] * 0.75 [usd], 0 [usd])` |
+| `overage_cost` | `if(input(plan_tier) = 1 [one] OR input(plan_tier) = 2 [one], max(0 [row], input(rows_read) - if(input(plan_tier) = 1 [one], 2500000000 [row], if(input(plan_tier) = 2 [one], 100000000000 [row], 500000000 [row]))) / 1000000 [row] * if(input(plan_tier) = 1 [one], 0.001 [usd], 0.0008 [usd]) + max(0 [row], input(rows_written) - if(input(plan_tier) = 1 [one], 25000000 [row], if(input(plan_tier) = 2 [one], 100000000 [row], 10000000 [row]))) / 1000000 [row] * if(input(plan_tier) = 1 [one], 1 [usd], 0.8 [usd]) + max(0 [gb_month], input(storage_gb) - if(input(plan_tier) = 1 [one], 9 [gb_month], if(input(plan_tier) = 2 [one], 24 [gb_month], 5 [gb_month]))) / 1 [gb_month] * if(input(plan_tier) = 1 [one], 0.75 [usd], 0.5 [usd]), 0 [usd])` |
 
 ## Conformance cases in the package
 
-- Free usage is $0 and is flagged if it exceeds its row, storage, or database limits.
-- At its included row and storage allowances, Developer costs $4.99 and Scaler costs $24.92.
-- The database count limit can be exceeded without a modeled dollar charge.
+- Free usage is $0 and is flagged above 100 databases, 5 GB of storage, 500 million rows read, or 10 million rows written.
+- Developer costs $5.99 per month and includes 9 GB of storage, 2.5 billion rows read, and 25 million rows written. Overage costs $0.75 per GB, $1 per billion reads, and $1 per million writes.
+- Scaler costs $29 per month and includes 24 GB of storage, 100 billion rows read, and 100 million rows written. Overage costs $0.50 per GB, $0.80 per billion reads, and $0.80 per million writes.
+- Developer and Scaler have no total database count limit.
 
 ## Executable conformance fixtures
 
 | Case | Months | Description |
 | --- | ---: | --- |
 | `defaults` | 1 | One month at the published default inputs. |
-| `developer-database-cliff` | 1 | The database count above the Developer allowance is flagged. |
+| `free-database-limit` | 2 | Free allows 100 total databases and flags the next database without charging overage. |
+| `developer-monthly-overages` | 2 | Developer uses monthly pricing, applies all three overage rates above its allowances, and has no total database limit. |
+| `scaler-monthly-overages` | 2 | Scaler applies its own monthly price, allowances, and overage rates without a total database limit. |
 
 ## Provider sources
 
-- <https://turso.tech/pricing>
+- <https://turso.tech/pricing?frequency=monthly>
