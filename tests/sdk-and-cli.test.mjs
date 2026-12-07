@@ -11,7 +11,7 @@ import {
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(join(root, file), 'utf8');
 const workers = 'cloudflare-workers';
-const workersHash = 'sha256:7f0c2984d7d488978b163485b9465849c79c5c60525e32c170ca8fc1df41795a';
+const workersHash = 'sha256:c4187505405da2ca63edc67ed55ed99b5042c8c5e6d9304a09d55c3cef55b973';
 
 function run(script, args, cwd = root) {
   const result = spawnSync(process.execPath, [join(cwd, script), ...args], { cwd, encoding: 'utf8' });
@@ -58,7 +58,7 @@ test('lists all 53 packs and reproduces their canonical bytes and manifest hashe
 test('evaluates a scoped name or custom document and reports each monthly output exactly', () => {
   const result = evaluatePack('@77eggs/cloudflare-workers', { monthly_requests: '10500000', cpu_ms: '30500000' });
   assert.deepEqual(result, {
-    pack: '@77eggs/cloudflare-workers', version: '1.0.0', package_hash: workersHash, months: 1,
+    pack: '@77eggs/cloudflare-workers', version: '1.0.1', package_hash: workersHash, months: 1,
     outputs: [{ base_cost: '5', exceeds_free_tier: true, monthly_cost: '5.16', overage_cost: '0.16' }],
     monthly_cost: '5.16',
   });
@@ -188,10 +188,10 @@ test('rejects fractional selector defaults and overrides while accepting decimal
 test('diffs rate and contract changes and compares exact per-month sample outputs', () => {
   const before = getPack(workers);
   const after = structuredClone(before);
-  after.version = '1.0.1';
+  after.version = '1.0.2';
   after.fragment.nodes.base_cost.expression.then.value = '7';
   const change = diffPacks(before, after, { samples: [{ id: 'paid', months: 2, inputs: { monthly_requests: ['0', '11000000'] } }] });
-  assert.deepEqual(change.metadata_changes.version, { before: '1.0.0', after: '1.0.1' });
+  assert.deepEqual(change.metadata_changes.version, { before: '1.0.1', after: '1.0.2' });
   assert.equal(change.node_changes.changed[0].expression.after.then.value, '7');
   assert.equal(change.has_breaking_changes, false);
   assert.equal(change.hash_before, workersHash);
@@ -236,7 +236,7 @@ test('reads all eight stack presets with their package membership and shared inp
 test('CLI lists and evaluates packs in text and JSON using both flag syntaxes', () => {
   accessSync(join(root, 'bin/cli.mjs'), constants.X_OK);
   assert.deepEqual(JSON.parse(succeed(cli('list', '--json'))), listPacks());
-  assert.match(succeed(cli('list')), /cloudflare-workers  v1\.0\.0[\s\S]+exceeds_free_tier \(boolean\)/);
+  assert.match(succeed(cli('list')), /cloudflare-workers  v1\.0\.1[\s\S]+exceeds_free_tier \(boolean\)/);
   const result = JSON.parse(succeed(cli('eval', '@77eggs/cloudflare-workers', '--monthly_requests=10500000', '--cpu_ms', '30500000', '--json')));
   assert.equal(result.monthly_cost, '5.16');
   assert.equal(result.outputs[0].exceeds_free_tier, true);

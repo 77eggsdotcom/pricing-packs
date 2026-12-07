@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval aws-ses
 
 Monthly USD cost for outbound Amazon SES in US East (N. Virginia) with À la Carte or first-band Essentials send rates, attachment traffic, and standard dedicated IPs. Essentials volume discounts, other plan tiers, managed IPs, inbound mail, and temporary free allowances are outside this estimate.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-ses.json) · [2 executable fixtures](conformance.json) · `sha256:7e4b4f678614e6d2f13fef7471f80611d978eeec8bcefb3f861285e981753c37`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-ses.json) · [2 executable fixtures](conformance.json) · `sha256:79d8e066301b7e58ffd44939f52e3905b6901a0d006560788e09012e143f4dff`
 
 ## Pricing & Allowance Summary
 

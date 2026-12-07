@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval supabase
 
 Monthly USD estimate for one Supabase Free or Pro organization. Pro applies one $10 monthly compute credit and an 8 GB disk allowance per default gp3 primary project. Supply combined disk for equal-size projects or enter the individually calculated billable gp3 disk. Enter cached and uncached egress separately. Pro includes 50 monthly active SSO users and charges $0.015 per additional SSO user. Free flags any SSO usage and usage above its other modeled allowances. Backups, Edge Functions, Realtime, other disk types, read replicas, optional add-ons, and Spend Cap behavior are outside scope.
 
-Version **1.2.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.2.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/supabase.json) · [12 executable fixtures](conformance.json) · `sha256:e06f4463d6a1a0a33e48f52e612d682a87a514537b870999578c8a8396f0b296`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/supabase.json) · [12 executable fixtures](conformance.json) · `sha256:6e3679b86ed978b9141f1c5100a1c963a7d820440fcadd68e6233eb4c960e16e`
 
 ## Pricing & Allowance Summary
 

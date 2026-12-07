@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval anthropic-claude
 
 Monthly USD estimate for first-party Claude Haiku 5.5, Sonnet 5.5, Opus 5.5, or editable Custom text rates. Enter distinct regular input, five-minute cache-write, cache-read, and output volumes. Haiku 5.5 charges higher rates for the whole request above 100,000 prompt tokens. Use Standard or eligible Batch pricing and choose US-only processing when supported. One-hour writes, Fast mode, tools, and cloud-provider rates are outside scope.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/anthropic-claude.json) · [7 executable fixtures](conformance.json) · `sha256:a2e651969ddce87a4f747e4b765c9a589889b9f8a8bc76eed36a1b6be991fd03`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/anthropic-claude.json) · [7 executable fixtures](conformance.json) · `sha256:24de848220a4a1d88d025cef43472dc54a588fb78731de9accb496f8d2e2261e`
 
 ## Pricing & Allowance Summary
 

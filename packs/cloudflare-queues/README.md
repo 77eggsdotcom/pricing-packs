@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval cloudflare-queues
 
 Monthly USD estimate for account-level queue operations and queue count. Enter billed operations after accounting for reads, writes, deletes, retries, and message sizes. The Free check uses peak daily operations and queue count. Workers subscription, message retention constraints, taxes, and negotiated pricing are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-queues.json) · [2 executable fixtures](conformance.json) · `sha256:7c7730b84261c4a6cb1a280f9627277cd161f5f96434dcdf1afe4fc6239e1337`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-queues.json) · [2 executable fixtures](conformance.json) · `sha256:23ecbc5d8c6465091c0b4df204f6c35c00509c103fdc602fd9e1006f8801d27f`
 
 ## Pricing & Allowance Summary
 

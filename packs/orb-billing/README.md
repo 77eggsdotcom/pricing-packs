@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval orb-billing
 
 Monthly USD estimate for Orb Business credits and Enterprise contract terms. Business prices the shared credits consumed by invoices, events, and exported rows after applying the remaining starter balance. Enterprise uses supplied invoice and event terms, a platform fee, and a minimum commitment.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/orb-billing.json) · [8 executable fixtures](conformance.json) · `sha256:70263e4eed0c4dfbb8766ee121b9be8a644498ae479bbb9f1f4ae1d65f8eb4ce`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/orb-billing.json) · [8 executable fixtures](conformance.json) · `sha256:16dc9b6f77a0918db72c6db8be1cccc705c1098ec71cadcc3f335e3c6c335175`
 
 ## Pricing & Allowance Summary
 

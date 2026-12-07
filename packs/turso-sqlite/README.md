@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval turso-sqlite
 
 Monthly USD estimate for one Turso account billed monthly. Free includes 100 databases, 5 GB of storage, 500 million rows read, and 10 million rows written. Developer costs $5.99 and Scaler costs $29 per month, with unlimited total databases and tier-specific allowances and overage rates for storage, rows read, and rows written. Sync usage, backups, annual discounts, and custom plan terms are outside this estimate.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/turso-sqlite.json) · [4 executable fixtures](conformance.json) · `sha256:740374b47a1044a641decdf1917f8f7a717941a9b29e41ec19734a33ef34dc14`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/turso-sqlite.json) · [4 executable fixtures](conformance.json) · `sha256:861550ef4bfef0a55f7c350aaf07feff32b84dcc750e52699079c07eb4bf8ab7`
 
 ## Pricing & Allowance Summary
 

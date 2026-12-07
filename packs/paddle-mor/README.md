@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval paddle-mor
 
 Paddle Merchant of Record pay-as-you-go Checkout fees in USD, with optional dispute fees and $15 charges for applicable international SWIFT payouts. Local ACH and SEPA payouts add no charge. Override Checkout and dispute fee rates for contracted pricing. Excludes disputed principal, buyer taxes, currency conversion, and special pricing for low-value or high-volume sales.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/paddle-mor.json) · [5 executable fixtures](conformance.json) · `sha256:df7d0078edf854fbb369d6008fa8975e1d2af43897159f108dc2461c5fe931ec`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/paddle-mor.json) · [5 executable fixtures](conformance.json) · `sha256:776f749676974d63bcb7643e125925885fc896338ea1d2da45c9323b75518ee8`
 
 ## Pricing & Allowance Summary
 

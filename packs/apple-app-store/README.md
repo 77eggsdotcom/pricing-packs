@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval apple-app-store
 
 Apple App Store commissions on a monthly timeline. Small Business eligibility compares prior-year proceeds plus the latest 12 months of gross revenue net of the configured Small Business rate to $1 million. Month-end eligibility sets the rate on the full month of first-year revenue. Later auto-renewals use 15% in every month. Excludes Apple’s fiscal-year and re-enrollment rules, regional terms, taxes, refunds, and other fees.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/apple-app-store.json) · [4 executable fixtures](conformance.json) · `sha256:103a213ddfa783ff70d145bbb1abfe8a8057ea8c52d5d935757c43d4f14ec66a`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/apple-app-store.json) · [4 executable fixtures](conformance.json) · `sha256:1f1082da94cb66e2fd901fd5dabcc96c0a6d39ddc07171848463adfe8d7a23e8`
 
 ## Pricing & Allowance Summary
 

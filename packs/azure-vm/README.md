@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval azure-vm
 
 Monthly USD estimate for Linux Azure Virtual Machines in East US. Choose one of six SKUs and supply on-demand and Spot hours separately. Spot hours for B-series SKUs use the on-demand rate for budgeting. The disk estimate uses $0.075 per GiB-month for Standard SSD LRS, based on East US E4 and E6 capacity prices. Spot rates may change. Disk transactions, networking, licenses, reservations, and taxes are excluded.
 
-Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.2** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/azure-vm.json) · [6 executable fixtures](conformance.json) · `sha256:5615db6fe6c4d82a7be0eb72fce76b88851ade1f1eec87f32a3699d7991ebc8a`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/azure-vm.json) · [6 executable fixtures](conformance.json) · `sha256:ba5e928575c33f89ecc7a758f66a757eae9f6d2e700b374394a08d6946e5d4b0`
 
 ## Pricing & Allowance Summary
 

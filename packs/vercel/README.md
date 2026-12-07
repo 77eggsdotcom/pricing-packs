@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval vercel
 
 Monthly USD estimate for one Vercel Hobby or Pro team at base rates. Pro has a $20 platform fee with one deploying seat and one shared $20 credit for eligible usage. Flat Rate CDN charges the tier active in the modeled billing cycle and flags usage above its capacity. Select on-demand CDN to bill raw transfer and requests. Hobby flags modeled usage above its allowances. Origin transfer, regional premiums, add-ons, and taxes are outside scope.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/vercel.json) · [10 executable fixtures](conformance.json) · `sha256:6075185301ff440f9061e3c3efbf9189c050886d66911ac585e1cf384cedd3ba`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/vercel.json) · [10 executable fixtures](conformance.json) · `sha256:98d2c4c99258e0ea8d02bc70748a5bc80fd5d7f78b3416653e8c5233d122ebfb`
 
 ## Pricing & Allowance Summary
 

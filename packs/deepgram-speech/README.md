@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval deepgram-speech
 
 Monthly USD estimate for Deepgram Nova-3 speech-to-text using separate Pay As You Go and Growth rates for monolingual and multilingual batch and streaming audio. Streaming defaults to the promotion active in December 2026 through February 13, 2027. Select regular list rates for usage outside that offer. Excludes contract commitments, add-ons, text-to-speech, and other models.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/deepgram-speech.json) · [5 executable fixtures](conformance.json) · `sha256:a4dcfbca1fb08aa625e556d799fc2e5610bf1f54967547af316ee4926d1c3409`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/deepgram-speech.json) · [5 executable fixtures](conformance.json) · `sha256:33b04f53cfb52fb54b1eb8caf449f2708935f70bb969471e706476a9f1137e70`
 
 ## Pricing & Allowance Summary
 

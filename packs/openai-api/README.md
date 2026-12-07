@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval openai-api
 
 Monthly USD estimate for OpenAI text inference on GPT-6 Luna, GPT-6.2 Sol, GPT-6.2 Astra, or editable Custom rates. Provide separate ordinary input, cache-hit, 30-minute write, 12-hour write, and output quantities for standard and long requests. Batch and regional processing adjustments apply to eligible usage. Tools, multimodal usage, storage, and other service tiers are outside scope.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/openai-api.json) · [8 executable fixtures](conformance.json) · `sha256:42bfb3eab42d48e1f658850236b5cb527f460eeab0661bc0d88f3c50442526fa`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/openai-api.json) · [8 executable fixtures](conformance.json) · `sha256:322ef965bcd4afe156ffae771e0ee03390c13a35f637e0ffd2c58b0475a068e6`
 
 ## Pricing & Allowance Summary
 

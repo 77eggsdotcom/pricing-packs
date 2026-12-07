@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval cloudflare-workers-ai
 
 Monthly USD estimate for token-metered Workers AI inference. Choose a catalog model preset or set custom neuron conversion inputs, which default to Llama 3.3 70B FP8 Fast. The estimate pools daily allowances across the month. Uneven daily usage can incur higher Paid charges or exceed Free eligibility. Workers subscription, cached token rates, prepaid AI Gateway credits, and taxes are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-workers-ai.json) · [2 executable fixtures](conformance.json) · `sha256:b88ab2e4f64c1c011546389aab93c152b6417575be61a4e272d4cdc90306e71d`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-workers-ai.json) · [2 executable fixtures](conformance.json) · `sha256:5e6fe19486bb626d1d131b39763d10c600009d9aa8270c1404731b9e5ea8a85e`
 
 ## Pricing & Allowance Summary
 

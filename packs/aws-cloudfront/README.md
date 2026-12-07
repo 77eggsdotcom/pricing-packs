@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval aws-cloudfront
 
 Monthly USD cost for one CloudFront distribution serving US viewers on pay-as-you-go or flat-rate Pro or Business. Pay-as-you-go graduates viewer egress after the 1 TiB grant, including the 500 TiB and 4 PiB bands. Flat plans include WAF features and have no metered surcharge. Separate flags identify usage above the modeled 50 TiB egress or the HTTPS request allowance (10 million Pro, 125 million Business). Origin charges and bundled credits are excluded.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-cloudfront.json) · [6 executable fixtures](conformance.json) · `sha256:da918d215d5229d328a4a47a215066072f0116ca5b5ca20aa742c49c9757f5b2`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-cloudfront.json) · [6 executable fixtures](conformance.json) · `sha256:082042a088c1cc042e385d57d0e0ee3f7fe526b458be118bfce7ae42ac586f7c`
 
 ## Pricing & Allowance Summary
 

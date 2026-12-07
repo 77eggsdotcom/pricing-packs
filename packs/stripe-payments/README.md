@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval stripe-payments
 
 US Stripe card processing in USD with pay-as-you-go Billing, card surcharges for international cards and currency conversion, no-code Tax Basic, ACH Direct Debit, received card disputes, one-time Invoicing, and post-payment invoices for one-time Checkout and Payment Links purchases. Supply Billing and Tax volumes independently of gross card revenue. Each ACH payment or post-payment invoice belongs to either a precise cap cohort or the corresponding aggregate pool. A pooled cap can overstate fees for unequal amounts. The estimate excludes manually entered card surcharges, bank-transfer processing, refunds, payouts, dispute responses, and tax remittance.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/stripe-payments.json) · [13 executable fixtures](conformance.json) · `sha256:c2d019e93157bdeb6c5e7e2ab13b930e7a862428e404f704f26ebbfb0117380a`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/stripe-payments.json) · [13 executable fixtures](conformance.json) · `sha256:506b477b8cd906c77da8943d7613f3f019c41c4317f34072ad7c5d02a26b6544`
 
 ## Pricing & Allowance Summary
 

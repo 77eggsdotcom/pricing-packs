@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval firebase-auth
 
 Monthly USD estimate for Firebase Authentication. Blaze with Identity Platform applies graduated standard MAU pricing, separate SAML/OIDC pricing, and a configurable SMS rate. The first ten SMS per day are modeled as 300 per 30-day month. The modeled Spark option excludes Identity Platform and returns zero cost. It flags over 50,000 standard MAUs or any SAML/OIDC or phone SMS usage. Spark projects upgraded to Identity Platform, other Firebase products, taxes, and negotiated pricing are outside this estimate.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/firebase-auth.json) · [9 executable fixtures](conformance.json) · `sha256:fca6efb5a1215b80fb6faecf2cab42ffa98b823d8750726a42f23ff4137b024c`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/firebase-auth.json) · [9 executable fixtures](conformance.json) · `sha256:44df3c1e788f7e2d853b4a2993b3add5d6bdf095374999974de02e38d55b0a60`
 
 ## Pricing & Allowance Summary
 

@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval upstash-redis
 
 Monthly USD estimate for the Upstash Redis Free or Pay as You Go plan. PAYG charges commands and storage from the first unit and applies bandwidth and database allowances once to the modeled billing pool. Free flags usage outside its limits without a modeled surcharge. Fixed plans, read replicas, backups, and optional services are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/upstash-redis.json) · [2 executable fixtures](conformance.json) · `sha256:07540b05aa7764f55b91588e80d4a3ca6c07286420020354175b5c186d22f566`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/upstash-redis.json) · [2 executable fixtures](conformance.json) · `sha256:db83acc1a70855d4d837b84b863a35982a3c1fd2888bacd5c276ff9f16e37c9c`
 
 ## Pricing & Allowance Summary
 

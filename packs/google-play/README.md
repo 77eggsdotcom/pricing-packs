@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval google-play
 
 Google Play commissions using a modeled rolling 12-month $1 million gross threshold. For enrolled publishers, subscriptions use remaining threshold headroom before one-time purchases and retain their 15% rate across the threshold. The June 2026 fee overhaul models new-install IAP above the threshold at 25% (20% service fee plus 5% Google Play Billing) in the US, UK, EEA, Australia, and Japan after their rollout dates. Override the standard rate to 30% for existing installs or markets on the previous schedule, or 20% for eligible Play Games Level Up or Apps Experience new installs. Alternative billing removes five percentage points by default. Excludes calendar-year resets, third-party billing costs, and taxes.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/google-play.json) · [5 executable fixtures](conformance.json) · `sha256:1890a2b8f4cb00f713e24fdb13b2eac844cb8270bd38bbfaa59282efe75822ba`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/google-play.json) · [5 executable fixtures](conformance.json) · `sha256:fef2b4bdd3f0c87625c4f3ea4ab6bff9751a8375a7051ef35f788eb474c56d48`
 
 ## Pricing & Allowance Summary
 

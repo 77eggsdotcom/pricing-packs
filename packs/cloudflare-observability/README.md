@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval cloudflare-observability
 
 Monthly USD estimate for ingestion and storage across Cloudflare Observability datasets that share an account allowance, including Workers Logs and Traces. The Free check uses the supplied daily peak and a 30-day ingestion allowance. Legacy Log Explorer, retention modeling, Workers subscription, taxes, and negotiated pricing are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-observability.json) · [2 executable fixtures](conformance.json) · `sha256:d0317660f793b113484960be795fd183ea2354abadf2efceb6c3e5a108a8decc`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-observability.json) · [2 executable fixtures](conformance.json) · `sha256:d77b7f67bdf544040bd701f27031e638d0a7d7bccf4864f5f210c941a9155a3f`
 
 ## Pricing & Allowance Summary
 

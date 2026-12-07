@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval modal-gpu
 
 Monthly USD compute estimate for Modal GPU, vCPU, and memory billed per second. Choose regular or non-preemptible Sandbox CPU and memory pricing. The regional factor scales eligible compute and the Starter credit offsets the resulting gross cost. Enter billable metered usage including startup and warm capacity. Storage, transfer, model APIs, plan fees, and enterprise discounts are outside scope.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/modal-gpu.json) · [6 executable fixtures](conformance.json) · `sha256:8558eabd684e6f2e49880de12f1eee4a7874828e19bba431da97b42815e2e8b7`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/modal-gpu.json) · [6 executable fixtures](conformance.json) · `sha256:5c20c848200d75c41a04c588196fafffd960c99a4d8bd44221cc1e70c78d449f`
 
 ## Pricing & Allowance Summary
 

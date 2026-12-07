@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval cloudflare-kv
 
 Monthly USD estimate for account-level Workers KV reads, writes, deletes, list requests, stored data, and namespaces. Daily Free limits use the supplied peaks, and billed GB-month approximates Free stored GB. Workers subscription, per-key capacity limits, taxes, and negotiated pricing are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-kv.json) · [2 executable fixtures](conformance.json) · `sha256:6505113a57499fb9a015f19396e2c815c243f182a176f88128fa7277049dfbb3`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-kv.json) · [2 executable fixtures](conformance.json) · `sha256:b7e33f6e26ba85e3823ea88cc0d8a30245c0c2939da47420cc237a9b95779bf8`
 
 ## Pricing & Allowance Summary
 

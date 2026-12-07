@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval cloudflare-vectorize
 
 Monthly USD estimate for queried dimensions, stored dimensions, and indexes in one Cloudflare Vectorize account. Workers Paid prices each meter above its inclusion. The Free eligibility flag reports the Free limits for either plan.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-vectorize.json) · [6 executable fixtures](conformance.json) · `sha256:a1dcff58e34fe61e216af8b170ce059095cde1a9b25d744e27c5685b2ddbf9e6`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-vectorize.json) · [6 executable fixtures](conformance.json) · `sha256:5e4458ad239b6c0187ebcd407121050b1da4407b16165a2af73482738fb9dbba`
 
 ## Pricing & Allowance Summary
 

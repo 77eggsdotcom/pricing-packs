@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval namecheap-domains
 
 Amortizes annual domain fees over twelve equal months. Defaults use Namecheap’s regular USD .com registration, renewal, and ICANN fees. Override rates for other TLDs and enter any annual SSL or DNS add-on charge per active domain. Promotions, volume discounts, and taxes are outside this estimate.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/namecheap-domains.json) · [3 executable fixtures](conformance.json) · `sha256:5c80c084a5cbff449c6792c4dc26c1bd6f59cc547e69d5cbaf67448ef219cfa1`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/namecheap-domains.json) · [3 executable fixtures](conformance.json) · `sha256:820df4ac38d1f43ad81266075d3c8590dd55eb12ea736c93359797357382661c`
 
 ## Pricing & Allowance Summary
 

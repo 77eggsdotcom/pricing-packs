@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval twilio-sms
 
 Monthly USD estimate for US local long-code SMS with separate inbound and outbound segment counts. The adjustable A2P 10DLC pass-through estimate applies to outbound segments. Includes local number rental. Excludes registration and campaign fees, inbound carrier charges, MMS, international messaging, and volume discounts.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/twilio-sms.json) · [2 executable fixtures](conformance.json) · `sha256:c9adae7641ae50bd028ad122f888cc97424d52c3ce39cdb2fab6a0b23872463d`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/twilio-sms.json) · [2 executable fixtures](conformance.json) · `sha256:8b6adf85cc596894f514857cbfc3a708e1592a372ea0790defe1bb7a2c978bc6`
 
 ## Pricing & Allowance Summary
 

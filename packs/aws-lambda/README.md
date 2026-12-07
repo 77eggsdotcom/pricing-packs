@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval aws-lambda
 
 Monthly USD cost for on-demand AWS Lambda in US East (N. Virginia). Model one billing pool on ARM64 or x86 and apply the recurring free request and compute grants once. Provisioned Concurrency, extra ephemeral storage, networking, and temporary credits are outside this estimate.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-lambda.json) · [3 executable fixtures](conformance.json) · `sha256:82721aa31a0d31ac6d5a16cad98d5d59564b2489a4b9cc28ba0e4234adeb07b8`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-lambda.json) · [3 executable fixtures](conformance.json) · `sha256:917feaea0801f1d9dd05be24690c1972f43103d5d33605b18217b0f5cf61ac4d`
 
 ## Pricing & Allowance Summary
 

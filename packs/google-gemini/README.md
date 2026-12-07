@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval google-gemini
 
 Monthly USD estimate for Gemini API text inference using December 2026 presets or custom rates. Presets cover Gemini 2.5 Flash-Lite, Gemini 3.8 Flash at its rate through December 31, 2026, and Gemini 3.1 Pro Preview for prompts up to 200,000 tokens. Cache reads cost 10% of the selected uncached input rate. The batch option applies a 50% discount to all modeled token charges. Cache storage, long-context surcharges, grounding, and multimodal charges are outside this estimate.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/google-gemini.json) · [6 executable fixtures](conformance.json) · `sha256:6095224090430022d11cd57649728b8c0416ba3faac3228000f8b018f89ca45b`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/google-gemini.json) · [6 executable fixtures](conformance.json) · `sha256:33f9b8a29ed3aede4784e166888c92864076b82d6376955b6cb371fa64efe9be`
 
 ## Pricing & Allowance Summary
 

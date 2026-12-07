@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval cloudflare-d1
 
 Monthly USD estimate for D1 rows read and written, database storage, and database count on one account. Daily Free limits use the supplied peaks, and billed GB-month approximates Free stored GB. Workers subscription, per-database capacity limits, taxes, and negotiated pricing are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-d1.json) · [2 executable fixtures](conformance.json) · `sha256:e61f49abef74f602a07f8c1d3640e99de2e8f5d63a8eb40014d601870647913c`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-d1.json) · [2 executable fixtures](conformance.json) · `sha256:373eff8248f84e87ed2b8f0248c9817f8f88c23b24a55617afcf69e36136defd`
 
 ## Pricing & Allowance Summary
 

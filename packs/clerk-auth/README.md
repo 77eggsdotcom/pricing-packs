@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval clerk-auth
 
 Monthly USD estimate for one Clerk application on Hobby, Pro, or Business at monthly subscription prices. Paid plans apply published graduated monthly retained user and enterprise SSO prices. Hobby flags modeled usage above its allowances or any production enterprise SSO. At 251 total production SSO connections, the model carries forward the last listed marginal rate as a planning estimate and flags that a quote is required. Organizations, Directory Sync, annual subscriptions, and other add-ons are outside scope.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/clerk-auth.json) · [9 executable fixtures](conformance.json) · `sha256:652e86d3798831d2770832e97c95e4c165997a3c99dbae93fc356d247d4a921d`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/clerk-auth.json) · [9 executable fixtures](conformance.json) · `sha256:acb807af8f17b9048ddaacd28eab448be224a3f95db05b41388cfee9d8bcad2a`
 
 ## Pricing & Allowance Summary
 

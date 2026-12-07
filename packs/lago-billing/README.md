@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval lago-billing
 
 Monthly Lago software costs for self-hosted AGPLv3 Open Source, Launch, and Scale. Launch uses remaining one-time allowances. Scale supports a monthly budget or contract floor and a contract-year true-up for annual settlement.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/lago-billing.json) · [12 executable fixtures](conformance.json) · `sha256:cb2b65a3dea223f12b70d7d4089b56482340098a277c3376de4ab882dfe12298`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/lago-billing.json) · [12 executable fixtures](conformance.json) · `sha256:750214697b143885ff67895005120952cf09adf4ce92e5087de4bcbe0690a9f2`
 
 ## Pricing & Allowance Summary
 

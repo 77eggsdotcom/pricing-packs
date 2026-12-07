@@ -51,7 +51,7 @@
         "definition": "Set to 0 for Workers Free or 1 for Workers Paid across the stack.",
         "unit": "one",
         "shape": "scalar",
-        "role": "assumption",
+        "role": "decision",
         "scope": "shared",
         "default": {
           "kind": "scalar",
@@ -164,7 +164,7 @@
         "definition": "Set to 0 for Workers Free or 1 for Workers Paid across the stack.",
         "unit": "one",
         "shape": "scalar",
-        "role": "assumption",
+        "role": "decision",
         "scope": "shared",
         "default": {
           "kind": "scalar",
@@ -277,7 +277,7 @@
         "definition": "Set to 0 for Workers Free or 1 for Workers Paid across the stack.",
         "unit": "one",
         "shape": "scalar",
-        "role": "assumption",
+        "role": "decision",
         "scope": "shared",
         "default": {
           "kind": "scalar",
@@ -330,7 +330,7 @@
         "definition": "Set to 0 for Workers Free or 1 for Workers Paid across the stack.",
         "unit": "one",
         "shape": "scalar",
-        "role": "assumption",
+        "role": "decision",
         "scope": "shared",
         "default": {
           "kind": "scalar",

@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval cloudflare-workers
 
 Monthly USD estimate for one Workers account, including the Workers Paid subscription and metered request and CPU usage. The Free check uses peak daily requests, peak CPU per invocation, and a 30-day request allowance. Enter usage subject to the Workers meters. Other Cloudflare products, taxes, and negotiated pricing are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-workers.json) · [3 executable fixtures](conformance.json) · `sha256:7f0c2984d7d488978b163485b9465849c79c5c60525e32c170ca8fc1df41795a`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-workers.json) · [3 executable fixtures](conformance.json) · `sha256:c4187505405da2ca63edc67ed55ed99b5042c8c5e6d9304a09d55c3cef55b973`
 
 ## Pricing & Allowance Summary
 

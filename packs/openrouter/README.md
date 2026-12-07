@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval openrouter
 
 Monthly USD estimate for routing text inference at configurable token rates. Credit-card and crypto fees apply to the modeled credits consumed. Bring-your-own-key mode estimates provider-billed inference at the same input rates and adds a 5% fee on list-price inference above the monthly allowance. Excludes payment fee minimums, per-request model fees, taxes, and enterprise terms.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/openrouter.json) · [3 executable fixtures](conformance.json) · `sha256:c803118b0a23a6d93a95b68663fdda12cd586ae86fa221f4c35d5117f0b088dc`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/openrouter.json) · [3 executable fixtures](conformance.json) · `sha256:f74d24bbe2dc1c908d4e172b71a2fc341b832b7c1044dca569f1851284892d80`
 
 ## Pricing & Allowance Summary
 

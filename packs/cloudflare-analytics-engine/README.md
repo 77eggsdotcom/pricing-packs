@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval cloudflare-analytics-engine
 
 Monthly USD estimate using the published Workers Analytics Engine rates. Workers Paid includes 10 million data points written and 1 million read queries per month. Additional usage costs $0.25 per million writes and $1 per million reads. The Free check uses peak UTC-day usage and 30-day totals derived from the Free daily limits. Cloudflare provides these rates for estimates ahead of billing. Workers subscriptions, taxes, and negotiated pricing are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-analytics-engine.json) · [6 executable fixtures](conformance.json) · `sha256:9454829ee89be344615be85941eec18e08ecd0b0b5c8208b913ebe2d8757d4dc`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-analytics-engine.json) · [6 executable fixtures](conformance.json) · `sha256:b080eca93b172b63026863c98c567633deb59b6c8aea7b467afbf1f3e0fd5f89`
 
 ## Pricing & Allowance Summary
 

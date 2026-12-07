@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval cloudflare-stream
 
 Monthly USD estimate for standalone Cloudflare Stream or the Pro and Business complimentary allocation. The complimentary mode indicates when paid Stream is required. Standalone storage uses prepaid 1,000-minute blocks, and billable delivery is priced proportionally.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-stream.json) · [8 executable fixtures](conformance.json) · `sha256:796b9a546a20d53a35d6e0031f20821e9c119be93f0f942680ed5e0e1687ab41`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-stream.json) · [8 executable fixtures](conformance.json) · `sha256:6d5153f54c6753a95cf0892dd3d626d51c812e59aefe7c88ad5d227b2946b9e8`
 
 ## Pricing & Allowance Summary
 

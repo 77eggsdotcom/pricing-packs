@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval neon-postgres
 
 Monthly USD accrued-cost estimate for one Neon Postgres project on Free or Launch. Launch meters compute, retained history, database storage, additional branches, and egress over its allowance. Free checks monthly compute and egress alongside peak project storage and branch count. Restore-window eligibility, account-wide limits, other plans, and custom pricing are outside scope.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/neon-postgres.json) · [6 executable fixtures](conformance.json) · `sha256:1557939108e03b9c332454c31f8afcc23e2003cb03d9dd05ba7a2dc65a23172f`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/neon-postgres.json) · [6 executable fixtures](conformance.json) · `sha256:a278d1ee046c14b08202ebc47dd40b49daa140060b790ecc3729300e818161b5`
 
 ## Pricing & Allowance Summary
 

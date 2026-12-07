@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval cloudflare-zone-plans
 
 Monthly USD estimate for Cloudflare Free, Pro, or Business zones on the same billing cadence, with optional Smart Shield + Argo Basic. For separate zone allowances, sum the billable gigabytes after each zone’s included first GB. Aggregate traffic gives a single-zone estimate or a pooled lower bound for separately billed zones.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-zone-plans.json) · [9 executable fixtures](conformance.json) · `sha256:4702952cfb63e7ee5d4da7dc1651a2fff7afb8ac99c5996fdc65463e58eada35`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-zone-plans.json) · [9 executable fixtures](conformance.json) · `sha256:3a86b86b79cde1bc0db530e879afe26b5a6ede0d79dbbb5a1dff20ce01d8767f`
 
 ## Pricing & Allowance Summary
 

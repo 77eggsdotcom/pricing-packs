@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval aws-rds
 
 Monthly USD cost for on-demand RDS PostgreSQL in US East (N. Virginia) using selected instance presets, gp3 storage, and excess backup storage. Multi-AZ models one synchronous standby for each primary instance. Additional IOPS or throughput, burst CPU credits, transfers, reserved pricing, and optional services are outside this estimate.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-rds.json) · [3 executable fixtures](conformance.json) · `sha256:7807cee363ed5eb63303b392aaa629c5bbd99412727421bcaae8d49fbbd46436`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/aws-rds.json) · [3 executable fixtures](conformance.json) · `sha256:730c85839bed1db48a7744808e9795cfdd1afe33219b32ce7a5cae40d839ea36`
 
 ## Pricing & Allowance Summary
 

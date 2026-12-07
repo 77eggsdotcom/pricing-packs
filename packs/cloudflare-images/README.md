@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval cloudflare-images
 
 Monthly USD estimate for standalone Cloudflare Images. Paid storage is the minimum required purchase in 100,000-image blocks. Paid delivery is proportional to billable requests, and transformations are priced proportionally above 5,000. Free supports transformations only. The Free eligibility flag applies to either plan.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-images.json) · [6 executable fixtures](conformance.json) · `sha256:54b3b9438366260087fa55956613836c84434ded1bc66648e6a6b887558ff847`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-images.json) · [6 executable fixtures](conformance.json) · `sha256:5046659287d19624a1d7fe7bdd1f2d75540a3f19489f2d1807820d684e072eb8`
 
 ## Pricing & Allowance Summary
 

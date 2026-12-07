@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval revenuecat
 
 RevenueCat Pro fees on gross monthly tracked revenue before store commissions and tax deductions. The free threshold and paid rate are adjustable. Above the threshold, the fee applies to the entire month’s tracked revenue. Excludes grace periods, custom terms, and payment processing or store fees.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/revenuecat.json) · [3 executable fixtures](conformance.json) · `sha256:28a9661a7bd3d592bd15a7605a2131aa7e19472aa24a5c4f0865ecef20c99389`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/revenuecat.json) · [3 executable fixtures](conformance.json) · `sha256:0bdaa2e5e74307252e768b385954d92b6aeb306f1221cd0fa4afd06a975a136e`
 
 ## Pricing & Allowance Summary
 

@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval polar-payments
 
 Polar Merchant of Record fees in USD for Starter, Pro, Growth, Scale, and grandfathered Early Member accounts. Includes international and Early Member subscription surcharges and $15 per dispute. For months with payouts, estimates one $2 active-account fee, $0.25 per payout, and 0.25% of nonnegative proceeds after modeled fees. Cross-border payout transfer fees, currency conversion, and tax are outside this estimate.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/polar-payments.json) · [5 executable fixtures](conformance.json) · `sha256:364ca25957fdb0be63697453c21f34b297d69681c5ed0bf4bede8b604e07564f`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/polar-payments.json) · [5 executable fixtures](conformance.json) · `sha256:697aadfba39c9631a946ab88c95ea93d3fd15fefd1fa4d38cf8211d2e1e432a1`
 
 ## Pricing & Allowance Summary
 

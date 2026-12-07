@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval fly-io
 
 Monthly USD estimate for selected Fly.io Machines, additional RAM, volumes, snapshots, dedicated IPv4 addresses, and public egress priced at the North America and Europe catalog rates. Supply aggregate monthly usage across Machines. Other sizes, regional price differences, private traffic, and managed services are excluded.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/fly-io.json) · [2 executable fixtures](conformance.json) · `sha256:2e6a232c80d40c1d181209dc4322b718dd467f0e8e8e6eb9402db1444cfc9299`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/fly-io.json) · [2 executable fixtures](conformance.json) · `sha256:3fba9c2f72b38655c37d69431f82b96a081cb32ad7bde202e867320c182104fa`
 
 ## Pricing & Allowance Summary
 

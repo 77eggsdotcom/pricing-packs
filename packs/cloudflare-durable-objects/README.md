@@ -14,9 +14,9 @@ npx @77eggs/pricing-packs eval cloudflare-durable-objects
 
 Monthly USD estimate for SQLite-backed Durable Objects on one account. Paid compute overages round to whole million-unit blocks after the included allowances. The Free eligibility flag checks UTC-day peaks, peak account and per-object storage, and monthly totals that necessarily exceed a daily limit. Use the Workers pack for the subscription.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-durable-objects.json) · [12 executable fixtures](conformance.json) · `sha256:63b1655a46fef6ee018a3a231cce143cfe6a1d8e0f8c7dc7b140e039847578da`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-durable-objects.json) · [12 executable fixtures](conformance.json) · `sha256:497596dd579f4f8d93724058f6074c308dcc6167e616d43f1056c8cd8c2c641d`
 
 ## Pricing & Allowance Summary
 

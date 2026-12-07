@@ -10,9 +10,9 @@ npx @77eggs/pricing-packs eval metronome-billing
 
 Metronome Starter charges 0.8% of billing volume plus 0.04 USD per 1,000 ingest events. This model prorates event charges by count. Custom uses the supplied contract rates and minimum commitment.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/metronome-billing.json) · [4 executable fixtures](conformance.json) · `sha256:1496e28f2f064b9d8d273ee1c024afbe2c80c4e46c8ba7e43f123b777e465ddf`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/metronome-billing.json) · [4 executable fixtures](conformance.json) · `sha256:7ff3b07cf294df2ac3097a83e4a0776646d12769feeac1453b845e6b3b2d4bcd`
 
 ## Pricing & Allowance Summary
 
