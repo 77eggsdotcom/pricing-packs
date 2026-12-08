@@ -190,8 +190,8 @@
     {
       "slug": "google-gemini",
       "name": "@77eggs/google-gemini",
-      "version": "1.1.1",
-      "package_hash": "sha256:33f9b8a29ed3aede4784e166888c92864076b82d6376955b6cb371fa64efe9be"
+      "version": "1.2.0",
+      "package_hash": "sha256:3ae6c9cbf6052d5bfed28badcda55bd134397769a185586a1cd56597c553fc1a"
     },
     {
       "slug": "google-play",

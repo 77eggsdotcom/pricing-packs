@@ -75,7 +75,7 @@
 - [@77eggs/fly-io README](packs/fly-io/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/gcp-cloud-run JSON](packs/gcp-cloud-run/pack.json) — Canonical package v1.0.0.
 - [@77eggs/gcp-cloud-run README](packs/gcp-cloud-run/README.md) — Pricing summary, formulas, and provider references.
-- [@77eggs/google-gemini JSON](packs/google-gemini/pack.json) — Canonical package v1.1.1.
+- [@77eggs/google-gemini JSON](packs/google-gemini/pack.json) — Canonical package v1.2.0.
 - [@77eggs/google-gemini README](packs/google-gemini/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-play JSON](packs/google-play/pack.json) — Canonical package v1.1.1.
 - [@77eggs/google-play README](packs/google-play/README.md) — Pricing summary, formulas, and provider references.

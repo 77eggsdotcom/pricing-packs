@@ -82,7 +82,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/firebase-auth](packs/firebase-auth/README.md) | 1.1.1 | [Pack](packs/firebase-auth/pack.json) | [Fixtures](packs/firebase-auth/conformance.json) |
 | [@77eggs/fly-io](packs/fly-io/README.md) | 1.0.1 | [Pack](packs/fly-io/pack.json) | [Fixtures](packs/fly-io/conformance.json) |
 | [@77eggs/gcp-cloud-run](packs/gcp-cloud-run/README.md) | 1.0.0 | [Pack](packs/gcp-cloud-run/pack.json) | [Fixtures](packs/gcp-cloud-run/conformance.json) |
-| [@77eggs/google-gemini](packs/google-gemini/README.md) | 1.1.1 | [Pack](packs/google-gemini/pack.json) | [Fixtures](packs/google-gemini/conformance.json) |
+| [@77eggs/google-gemini](packs/google-gemini/README.md) | 1.2.0 | [Pack](packs/google-gemini/pack.json) | [Fixtures](packs/google-gemini/conformance.json) |
 | [@77eggs/google-play](packs/google-play/README.md) | 1.1.1 | [Pack](packs/google-play/pack.json) | [Fixtures](packs/google-play/conformance.json) |
 | [@77eggs/lago-billing](packs/lago-billing/README.md) | 1.0.1 | [Pack](packs/lago-billing/pack.json) | [Fixtures](packs/lago-billing/conformance.json) |
 | [@77eggs/metronome-billing](packs/metronome-billing/README.md) | 1.0.1 | [Pack](packs/metronome-billing/pack.json) | [Fixtures](packs/metronome-billing/conformance.json) |

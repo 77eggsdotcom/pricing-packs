@@ -9,6 +9,7 @@ import {
 } from '@77eggs/pricing-packs';
 import { monthPeriodInfo } from '../src/engine.mjs';
 import { formatFormula } from '../src/formula.mjs';
+import { integerSelectorIds } from '../src/schema.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(join(root, file), 'utf8');
@@ -17,6 +18,10 @@ const workersHash = 'sha256:c4187505405da2ca63edc67ed55ed99b5042c8c5e6d9304a09d5
 const r2 = 'cloudflare-r2';
 const marchRate = '0.01691935483870967741935483870967741935484';
 const marchCost = '16.91935483870967741935483870967741935484';
+const gemini = 'google-gemini';
+const geminiTokenUsage = { input_tokens: '1000000', cached_input_tokens: '1000000', output_tokens: '1000000' };
+const flashDecember = { input_cost: '0.75', cached_input_cost: '0.075', output_cost: '3.75', monthly_cost: '4.575' };
+const flashJanuary = { input_cost: '1.5', cached_input_cost: '0.15', output_cost: '7.5', monthly_cost: '9.15' };
 
 function run(script, args, cwd = root) {
   const result = spawnSync(process.execPath, [join(cwd, script), ...args], { cwd, encoding: 'utf8' });
@@ -215,6 +220,57 @@ test('evaluates both Cloudflare R2 v1.1.0 subscription schedules and preserves t
   assert.throws(() => evaluatePack(pack, { existing_payg_subscription: '0.5' }), /existing_payg_subscription.*whole-number selector/);
 });
 
+test('projects Gemini 3.8 Flash across the January rate transition in the SDK and CLI', () => {
+  const start = '2026-12-01';
+  const projection = evaluatePack(gemini, geminiTokenUsage, { start, months: 2 });
+  assert.deepEqual(projection.outputs, [flashDecember, flashJanuary]);
+  assert.equal(projection.version, '1.2.0');
+  const usageFlags = Object.entries(geminiTokenUsage).map(([id, value]) => `--${id}=${value}`);
+  const dated = JSON.parse(succeed(cli('eval', gemini, `--start=${start}`, '--months=2', ...usageFlags, '--json')));
+  assert.deepEqual(dated, projection);
+
+  const januaryBatch = evaluatePack(gemini, { ...geminiTokenUsage, use_batch_api: '1' }, { start: '2027-01-01' });
+  assert.deepEqual(januaryBatch.outputs, [flashDecember]);
+});
+
+test('rolls the default Gemini 3.8 Flash price forward at UTC year-end', context => {
+  context.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-31T23:59:59.999Z') });
+  const december = evaluatePack(gemini, geminiTokenUsage);
+  assert.equal(december.start, '2026-12-01');
+  assert.deepEqual(december.outputs, [flashDecember]);
+  context.mock.timers.setTime(Date.parse('2027-01-01T00:00:00Z'));
+  const january = evaluatePack(gemini, geminiTokenUsage);
+  assert.equal(january.start, '2027-01-01');
+  assert.deepEqual(january.outputs, [flashJanuary]);
+});
+
+test('prices Gemini 4 Neon and Carbon at 5% cache-read rates and halves every meter in batch mode', () => {
+  const scenarios = [
+    {
+      tier: '4', name: 'Gemini 4 Neon',
+      standard: { input_cost: '3', cached_input_cost: '0.15', output_cost: '15', monthly_cost: '18.15' },
+      batch: { input_cost: '1.5', cached_input_cost: '0.075', output_cost: '7.5', monthly_cost: '9.075' },
+    },
+    {
+      tier: '5', name: 'Gemini 4 Carbon',
+      standard: { input_cost: '4', cached_input_cost: '0.2', output_cost: '20', monthly_cost: '24.2' },
+      batch: { input_cost: '2', cached_input_cost: '0.1', output_cost: '10', monthly_cost: '12.1' },
+    },
+  ];
+  const options = { start: '2026-12-01', months: 2 };
+  for (const { tier, name, standard, batch } of scenarios) {
+    const inputs = { ...geminiTokenUsage, model_tier: tier };
+    assert.deepEqual(evaluatePack(gemini, inputs, options).outputs, [standard, standard], name);
+    assert.deepEqual(evaluatePack(gemini, { ...inputs, use_batch_api: '1' }, options).outputs, [batch, batch], name);
+  }
+});
+
+test('keeps Gemini model tier and batch mode as whole-number selectors', () => {
+  assert.deepEqual([...integerSelectorIds(getPack(gemini).fragment)].sort(), ['model_tier', 'use_batch_api']);
+  assert.throws(() => evaluatePack(gemini, { model_tier: '3.5' }), /model_tier.*whole-number selector from 0 to 5/);
+  assert.throws(() => evaluatePack(gemini, { use_batch_api: '0.5' }), /use_batch_api.*whole-number selector from 0 to 1/);
+});
+
 function chargePack() {
   const pack = getPack(workers);
   const unit = (dimension, scale, label) => ({ dimension, scale, label });
@@ -401,6 +457,28 @@ test('compares both versions at the requested sample start and keeps the default
   ]);
   assert.deepEqual(diff.samples[1].periods[0].monthly_cost, { before: '15', after: '15', delta: '0' });
   assert.throws(() => diffPacks(before, after, { samples: [{ start: '2027-02-30' }] }), /samples\[0\]\.start.*real YYYY-MM-DD/);
+});
+
+test('upgrades the published Gemini v1.1.1 pack without breaking its inputs, ports, or tier assignments', () => {
+  const before = JSON.parse(read('tests/fixtures/google-gemini-v1.1.1.json'));
+  const after = getPack(gemini);
+  const samples = ['0', '1', '2', '3'].map(model_tier => ({
+    id: `tier-${model_tier}`, start: '2026-12-01', months: 2,
+    inputs: { ...geminiTokenUsage, model_tier, input_rate_per_m: '4', output_rate_per_m: '6' },
+  }));
+  const diff = diffPacks(before, after, { samples });
+  assert.equal(diff.hash_before, 'sha256:33f9b8a29ed3aede4784e166888c92864076b82d6376955b6cb371fa64efe9be');
+  assert.equal(diff.has_breaking_changes, false);
+  assert.deepEqual(diff.input_changes.added, []);
+  assert.deepEqual(diff.input_changes.removed, []);
+  assert.deepEqual(diff.output_port_changes, { added: [], removed: [], changed: [] });
+  for (const sample of diff.samples) {
+    const unchangedPeriods = sample.id === 'tier-1' ? sample.periods.slice(0, 1) : sample.periods;
+    for (const period of unchangedPeriods) {
+      for (const { delta } of Object.values(period)) assert.equal(delta, '0', sample.id);
+    }
+  }
+  assert.deepEqual(diff.samples[1].periods[1].monthly_cost, { before: '4.575', after: '9.15', delta: '4.575' });
 });
 
 test('reads all eight stack presets with their package membership and shared input contracts', () => {

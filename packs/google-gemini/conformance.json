@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/google-gemini",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "cases": [
     {
       "id": "defaults",
@@ -20,6 +20,7 @@
     {
       "id": "batch-cached-input",
       "description": "Batch pricing halves uncached, cached, and output charges.",
+      "start": "2026-12-01",
       "periods": 1,
       "inputs": {
         "input_tokens": "2500000",
@@ -39,6 +40,7 @@
     {
       "id": "default-flash-rates",
       "description": "The default Gemini 3.8 Flash preset prices each token meter at the December 2026 standard rate.",
+      "start": "2026-12-01",
       "periods": 1,
       "inputs": {
         "input_tokens": "1000000",
@@ -110,6 +112,91 @@
           "input_cost": "4",
           "cached_input_cost": "0.4",
           "output_cost": "6"
+        }
+      ]
+    },
+    {
+      "id": "flash-38-2027-transition",
+      "description": "The Gemini 3.8 Flash standard and cache-read rates double at the January 2027 month boundary.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4.575",
+          "input_cost": "0.75",
+          "cached_input_cost": "0.075",
+          "output_cost": "3.75"
+        },
+        {
+          "monthly_cost": "9.15",
+          "input_cost": "1.5",
+          "cached_input_cost": "0.15",
+          "output_cost": "7.5"
+        }
+      ]
+    },
+    {
+      "id": "flash-38-batch-2027",
+      "description": "Batch pricing halves the scheduled January 2027 Gemini 3.8 Flash rates on all three token meters.",
+      "start": "2027-01-01",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "use_batch_api": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4.575",
+          "input_cost": "0.75",
+          "cached_input_cost": "0.075",
+          "output_cost": "3.75"
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-neon",
+      "description": "Gemini 4 Neon charges $0.15 per million cache reads, 5% of its $3 uncached input rate.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "model_tier": "4"
+      },
+      "expected": [
+        {
+          "monthly_cost": "18.15",
+          "input_cost": "3",
+          "cached_input_cost": "0.15",
+          "output_cost": "15"
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-carbon",
+      "description": "Gemini 4 Carbon charges $0.20 per million cache reads, 5% of its $4 uncached input rate.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "model_tier": "5"
+      },
+      "expected": [
+        {
+          "monthly_cost": "24.2",
+          "input_cost": "4",
+          "cached_input_cost": "0.2",
+          "output_cost": "20"
         }
       ]
     }
