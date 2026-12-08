@@ -218,6 +218,39 @@ export function validateConformance(pack, fixtures, file = 'conformance.json') {
   return { cases: fixtures.cases, periods };
 }
 
+export function validateCatalogRateSchedules(pack, file = pack.name) {
+  const nodes = pack.fragment?.nodes ?? {};
+  const seenTitles = new Map();
+  let latestEffectiveFrom;
+  for (const [nodeId, node] of Object.entries(nodes)) {
+    const schedules = [];
+    const visit = expr => {
+      if (expr === null || typeof expr !== "object") return;
+      if (expr.op === "rate_schedule") schedules.push(expr);
+      for (const value of Object.values(expr)) {
+        if (Array.isArray(value)) value.forEach(visit);
+        else visit(value);
+      }
+    };
+    visit(node.expression);
+    if (schedules.length === 0) continue;
+    assert(schedules.length === 1 && node.expression.op === "rate_schedule",
+      `${file}: node ${JSON.stringify(nodeId)} must dedicate a single top-level rate_schedule expression so each schedule has its own node and title (reference it with ref() from conditional or arithmetic nodes).`);
+    const normalizedTitle = (node.title ?? "").trim().toLowerCase();
+    assert(normalizedTitle.length > 0, `${file}: rate_schedule node ${JSON.stringify(nodeId)} must have a descriptive title.`);
+    const prior = seenTitles.get(normalizedTitle);
+    assert(!prior, `${file}: rate_schedule nodes ${JSON.stringify(prior)} and ${JSON.stringify(nodeId)} share duplicate title ${JSON.stringify(node.title)}. Give each schedule a distinct title.`);
+    seenTitles.set(normalizedTitle, nodeId);
+    for (const entry of schedules[0].entries) {
+      if (latestEffectiveFrom === undefined || entry.effective_from > latestEffectiveFrom) latestEffectiveFrom = entry.effective_from;
+    }
+  }
+  if (latestEffectiveFrom !== undefined && pack.effective_until !== undefined) {
+    assert(pack.effective_until > latestEffectiveFrom,
+      `${file}: effective_until (${pack.effective_until}) must be strictly after the latest rate_schedule effective_from (${latestEffectiveFrom}).`);
+  }
+}
+
 export function validateCatalog() {
   const { packs } = readManifest();
   const directories = readdirSync(new URL('packs/', catalogRoot)).sort();
@@ -226,6 +259,7 @@ export function validateCatalog() {
   let periods = 0;
   for (const entry of packs) {
     const pack = readManifestPack(entry);
+    validateCatalogRateSchedules(pack, `packs/${entry.slug}/pack.json`);
     const file = `packs/${entry.slug}/conformance.json`;
     const result = validateConformance(pack, readCatalogJson(file), file);
     cases += result.cases.length;

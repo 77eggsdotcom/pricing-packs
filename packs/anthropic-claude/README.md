@@ -6,7 +6,7 @@
 
 **Compare in Flagship Calculators**
 
-[AI Feature & Agent Pricing Margin Solver](https://77eggs.com/calculators/ai-feature-pricing-margin-solver) · [$20/mo Flat AI Plan Power-User Tail](https://77eggs.com/calculators/flat-20-ai-power-user-tail) · [Frontier LLM API & Prompt Caching Comparator](https://77eggs.com/calculators/frontier-llm-prompt-caching) · [Self-Hosted Modal GPU vs. Frontier LLM Break-Even](https://77eggs.com/calculators/modal-gpu-vs-frontier-llm) · [Hybrid Seat + Usage AI-SaaS Pricing Designer](https://77eggs.com/calculators/hybrid-seat-usage-ai-pricing)
+[$20/mo Flat AI Plan Power-User Tail](https://77eggs.com/calculators/flat-20-ai-power-user-tail) · [Frontier LLM API & Prompt Caching Comparator](https://77eggs.com/calculators/frontier-llm-prompt-caching) · [Self-Hosted Modal GPU vs. Frontier LLM Break-Even](https://77eggs.com/calculators/modal-gpu-vs-frontier-llm) · [Hybrid Seat + Usage AI-SaaS Pricing Designer](https://77eggs.com/calculators/hybrid-seat-usage-ai-pricing)
 
 ```sh
 npx @77eggs/pricing-packs eval anthropic-claude

@@ -6,7 +6,7 @@
 
 **Compare in Flagship Calculators**
 
-[Auth MAU/MRU Pricing Cliff: Clerk vs. Supabase vs. Native](https://77eggs.com/calculators/auth-mau-pricing-cliff)
+[Clerk vs. Firebase Auth Pricing Calculator](https://77eggs.com/calculators/clerk-vs-firebase-auth)
 
 ```sh
 npx @77eggs/pricing-packs eval clerk-auth

@@ -52,12 +52,12 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 
 `days` weights scheduled rates by the days they cover. `none` uses the rate at the start of the period.
 
-| Formula node | Formula branch | Effective date | Rate | Unit | Proration |
-| --- | --- | --- | ---: | --- | --- |
-| `flash_38_input_rate` | — | 2026-12-01 | `0.75` | `usd` | `days` |
-| `flash_38_input_rate` | — | 2027-01-01 | `1.5` | `usd` | `days` |
-| `flash_38_output_rate` | — | 2026-12-01 | `3.75` | `usd` | `days` |
-| `flash_38_output_rate` | — | 2027-01-01 | `7.5` | `usd` | `days` |
+| Formula node | Title | Formula branch | Effective date | Rate | Unit | Proration |
+| --- | --- | --- | --- | ---: | --- | --- |
+| `flash_38_input_rate` | Gemini 3.8 Flash input rate per million tokens | — | 2026-12-01 | `0.75` | `usd` | `days` |
+| `flash_38_input_rate` | Gemini 3.8 Flash input rate per million tokens | — | 2027-01-01 | `1.5` | `usd` | `days` |
+| `flash_38_output_rate` | Gemini 3.8 Flash output rate per million tokens | — | 2026-12-01 | `3.75` | `usd` | `days` |
+| `flash_38_output_rate` | Gemini 3.8 Flash output rate per million tokens | — | 2027-01-01 | `7.5` | `usd` | `days` |
 
 ### Output ports
 

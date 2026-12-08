@@ -71,7 +71,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/cloudflare-kv](packs/cloudflare-kv/README.md) | 1.0.1 | [Pack](packs/cloudflare-kv/pack.json) | [Fixtures](packs/cloudflare-kv/conformance.json) |
 | [@77eggs/cloudflare-observability](packs/cloudflare-observability/README.md) | 1.0.1 | [Pack](packs/cloudflare-observability/pack.json) | [Fixtures](packs/cloudflare-observability/conformance.json) |
 | [@77eggs/cloudflare-queues](packs/cloudflare-queues/README.md) | 1.0.1 | [Pack](packs/cloudflare-queues/pack.json) | [Fixtures](packs/cloudflare-queues/conformance.json) |
-| [@77eggs/cloudflare-r2](packs/cloudflare-r2/README.md) | 1.1.0 | [Pack](packs/cloudflare-r2/pack.json) | [Fixtures](packs/cloudflare-r2/conformance.json) |
+| [@77eggs/cloudflare-r2](packs/cloudflare-r2/README.md) | 1.1.1 | [Pack](packs/cloudflare-r2/pack.json) | [Fixtures](packs/cloudflare-r2/conformance.json) |
 | [@77eggs/cloudflare-stream](packs/cloudflare-stream/README.md) | 1.0.1 | [Pack](packs/cloudflare-stream/pack.json) | [Fixtures](packs/cloudflare-stream/conformance.json) |
 | [@77eggs/cloudflare-vectorize](packs/cloudflare-vectorize/README.md) | 1.0.1 | [Pack](packs/cloudflare-vectorize/pack.json) | [Fixtures](packs/cloudflare-vectorize/conformance.json) |
 | [@77eggs/cloudflare-workers](packs/cloudflare-workers/README.md) | 1.0.1 | [Pack](packs/cloudflare-workers/pack.json) | [Fixtures](packs/cloudflare-workers/conformance.json) |

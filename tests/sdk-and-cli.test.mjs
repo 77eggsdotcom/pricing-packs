@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import {
   canonicalJson, diffPacks, evaluatePack, getPack, getStack, hashPack, listPacks, listStacks, validatePack,
 } from '@77eggs/pricing-packs';
-import { monthPeriodInfo } from '../src/engine.mjs';
+import { monthPeriodInfo, validateCatalogRateSchedules } from '../src/engine.mjs';
 import { formatFormula } from '../src/formula.mjs';
 import { integerSelectorIds } from '../src/schema.mjs';
 
@@ -203,9 +203,9 @@ test('rejects invalid calendar fields and schedule entries with their field path
   assert.throws(() => validatePack(pack), /calendar_year.*mismatched dimensions/);
 });
 
-test('evaluates both Cloudflare R2 v1.1.0 subscription schedules and preserves the December whole-block fixtures', () => {
+test('evaluates both Cloudflare R2 v1.1.1 subscription schedules and preserves the December whole-block fixtures', () => {
   const pack = getPack(r2);
-  assert.equal(pack.version, '1.1.0');
+  assert.equal(pack.version, '1.1.1');
   assert.equal(pack.effective_until, '2028-01-01');
   const options = { start: '2026-12-01', months: 5 };
   const inputs = { storage_gb: '1010' };
@@ -475,10 +475,55 @@ test('upgrades the published Gemini v1.1.1 pack without breaking its inputs, por
   for (const sample of diff.samples) {
     const unchangedPeriods = sample.id === 'tier-1' ? sample.periods.slice(0, 1) : sample.periods;
     for (const period of unchangedPeriods) {
-      for (const { delta } of Object.values(period)) assert.equal(delta, '0', sample.id);
+      for (const entry of Object.values(period)) {
+        if (Object.hasOwn(entry, 'delta')) assert.equal(entry.delta, '0', sample.id);
+        else assert.equal(entry.before, entry.after, sample.id);
+      }
     }
   }
   assert.deepEqual(diff.samples[1].periods[1].monthly_cost, { before: '4.575', after: '9.15', delta: '4.575' });
+});
+
+test('upgrades Cloudflare R2 v1.1.0 to v1.1.1 with dedicated schedule nodes and zero math or interface drift', () => {
+  const before = JSON.parse(read('tests/fixtures/cloudflare-r2-v1.1.0.json'));
+  const after = getPack(r2);
+  const samples = [
+    { id: 'new-payg', start: '2026-12-01', months: 5, inputs: { storage_gb: '1010', existing_payg_subscription: '0' } },
+    { id: 'existing-payg', start: '2026-12-01', months: 5, inputs: { storage_gb: '1010', existing_payg_subscription: '1' } },
+  ];
+  const diff = diffPacks(before, after, { samples });
+  assert.equal(diff.has_breaking_changes, false);
+  assert.deepEqual(diff.input_changes, { added: [], removed: [], changed: [] });
+  assert.deepEqual(diff.output_port_changes, { added: [], removed: [], changed: [] });
+  assert.deepEqual(diff.node_changes.added, ['standard_storage_rate_existing_payg', 'standard_storage_rate_new_payg']);
+  for (const sample of diff.samples) {
+    for (const period of sample.periods) {
+      for (const entry of Object.values(period)) {
+        if (Object.hasOwn(entry, 'delta')) assert.equal(entry.delta, '0', sample.id);
+        else assert.equal(entry.before, entry.after, sample.id);
+      }
+    }
+  }
+});
+
+test('enforces dedicated, uniquely titled rate_schedule nodes and freshness coverage across the official catalog', () => {
+  const legacyR2 = JSON.parse(read('tests/fixtures/cloudflare-r2-v1.1.0.json'));
+  assert.throws(() => validateCatalogRateSchedules(legacyR2), /dedicate a single top-level rate_schedule/);
+
+  const nested = schedulePack();
+  nested.fragment.nodes.monthly_cost.expression = {
+    op: 'multiply',
+    args: [literal('1', 'one'), nested.fragment.nodes.monthly_cost.expression],
+  };
+  assert.throws(() => validateCatalogRateSchedules(nested), /dedicate a single top-level rate_schedule/);
+
+  const duplicateTitles = schedulePack();
+  duplicateTitles.fragment.nodes.second_cost = structuredClone(duplicateTitles.fragment.nodes.monthly_cost);
+  assert.throws(() => validateCatalogRateSchedules(duplicateTitles), /share duplicate title/);
+
+  const shortWindow = schedulePack();
+  shortWindow.effective_until = '2027-03-15';
+  assert.throws(() => validateCatalogRateSchedules(shortWindow), /effective_until.*strictly after/);
 });
 
 test('reads all eight stack presets with their package membership and shared input contracts', () => {

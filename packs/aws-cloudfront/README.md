@@ -6,7 +6,7 @@
 
 **Compare in Flagship Calculators**
 
-[Cloudflare vs. AWS Serverless Break-Even](https://77eggs.com/calculators/cloudflare-vs-aws-serverless)
+[Cloudflare vs. AWS Serverless Break-Even](https://77eggs.com/calculators/cloudflare-vs-aws-serverless) · [Cloudflare R2 vs. AWS S3 & CloudFront Egress Calculator](https://77eggs.com/calculators/cloudflare-r2-vs-aws-s3)
 
 ```sh
 npx @77eggs/pricing-packs eval aws-cloudfront

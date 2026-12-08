@@ -6,7 +6,7 @@
 
 **Compare in Flagship Calculators**
 
-[Indie / Next.js SaaS Hosting Showdown](https://77eggs.com/calculators/nextjs-saas-hosting-showdown) · [Serverless Postgres & Edge DB Comparator](https://77eggs.com/calculators/serverless-postgres-edge-db) · [Auth MAU/MRU Pricing Cliff: Clerk vs. Supabase vs. Native](https://77eggs.com/calculators/auth-mau-pricing-cliff)
+[Indie / Next.js SaaS Hosting Showdown](https://77eggs.com/calculators/nextjs-saas-hosting-showdown) · [Serverless Postgres & Edge DB Comparator](https://77eggs.com/calculators/serverless-postgres-edge-db)
 
 ```sh
 npx @77eggs/pricing-packs eval supabase

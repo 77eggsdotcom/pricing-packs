@@ -6,7 +6,7 @@
 
 **Compare in Flagship Calculators**
 
-[Cloudflare Full-Stack Cost Calculator](https://77eggs.com/calculators/cloudflare-full-stack) · [Cloudflare vs. AWS Serverless Break-Even](https://77eggs.com/calculators/cloudflare-vs-aws-serverless) · [Indie / Next.js SaaS Hosting Showdown](https://77eggs.com/calculators/nextjs-saas-hosting-showdown) · [Serverless Postgres & Edge DB Comparator](https://77eggs.com/calculators/serverless-postgres-edge-db) · [Auth MAU/MRU Pricing Cliff: Clerk vs. Supabase vs. Native](https://77eggs.com/calculators/auth-mau-pricing-cliff)
+[Cloudflare Full-Stack Cost Calculator](https://77eggs.com/calculators/cloudflare-full-stack) · [Cloudflare vs. AWS Serverless Break-Even](https://77eggs.com/calculators/cloudflare-vs-aws-serverless) · [Indie / Next.js SaaS Hosting Showdown](https://77eggs.com/calculators/nextjs-saas-hosting-showdown) · [Serverless Postgres & Edge DB Comparator](https://77eggs.com/calculators/serverless-postgres-edge-db)
 
 ```sh
 npx @77eggs/pricing-packs eval cloudflare-d1

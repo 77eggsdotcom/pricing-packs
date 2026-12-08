@@ -40,6 +40,8 @@ Use a real `YYYY-MM-DD` date as the SDK's `options.start` or the CLI's `--start`
 }
 ```
 
+Place each `rate_schedule` in its own dedicated formula node with a distinct, descriptive `title` (for example `standard_storage_rate_new_payg` and `standard_storage_rate_existing_payg`), and reference it with `ref(...)` from conditional or arithmetic nodes. Ensure the pack’s `effective_until` date (when set) extends strictly beyond the latest scheduled `effective_from` date.
+
 `prorate: "days"` is the default. For each segment of a period, multiply the rate by the number of UTC days it covers, then add those values and divide by the total days in the period. Each operation uses 40 significant digits and half-even rounding. The evaluator applies the unit scale to the resulting average. When there is no effective date inside the period, the period uses the rate active at its start without averaging. Use `prorate: "none"` to apply the period-start rate even when a new rate takes effect mid-period.
 
 ### Charge bands

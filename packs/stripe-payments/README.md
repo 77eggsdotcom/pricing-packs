@@ -6,7 +6,7 @@
 
 **Compare in Flagship Calculators**
 
-[AI Feature & Agent Pricing Margin Solver](https://77eggs.com/calculators/ai-feature-pricing-margin-solver) · [App Store vs. Google Play vs. Stripe Web Checkout](https://77eggs.com/calculators/appstore-google-play-vs-stripe) · [Stripe vs. Merchant of Record (Paddle & Polar)](https://77eggs.com/calculators/stripe-vs-mor-paddle-polar) · [Hybrid Seat + Usage AI-SaaS Pricing Designer](https://77eggs.com/calculators/hybrid-seat-usage-ai-pricing)
+[$20/mo Flat AI Plan Power-User Tail](https://77eggs.com/calculators/flat-20-ai-power-user-tail) · [App Store vs. Google Play vs. Stripe Web Checkout](https://77eggs.com/calculators/appstore-google-play-vs-stripe) · [Stripe vs. Merchant of Record (Paddle & Polar)](https://77eggs.com/calculators/stripe-vs-mor-paddle-polar) · [Hybrid Seat + Usage AI-SaaS Pricing Designer](https://77eggs.com/calculators/hybrid-seat-usage-ai-pricing)
 
 ```sh
 npx @77eggs/pricing-packs eval stripe-payments

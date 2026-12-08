@@ -6,7 +6,7 @@
 
 **Compare in Flagship Calculators**
 
-[Cloudflare Full-Stack Cost Calculator](https://77eggs.com/calculators/cloudflare-full-stack) · [Cloudflare vs. AWS Serverless Break-Even](https://77eggs.com/calculators/cloudflare-vs-aws-serverless) · [Indie / Next.js SaaS Hosting Showdown](https://77eggs.com/calculators/nextjs-saas-hosting-showdown) · [Auth MAU/MRU Pricing Cliff: Clerk vs. Supabase vs. Native](https://77eggs.com/calculators/auth-mau-pricing-cliff)
+[Cloudflare Full-Stack Cost Calculator](https://77eggs.com/calculators/cloudflare-full-stack) · [Cloudflare vs. AWS Serverless Break-Even](https://77eggs.com/calculators/cloudflare-vs-aws-serverless) · [Indie / Next.js SaaS Hosting Showdown](https://77eggs.com/calculators/nextjs-saas-hosting-showdown)
 
 ```sh
 npx @77eggs/pricing-packs eval cloudflare-workers

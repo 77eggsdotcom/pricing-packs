@@ -6,7 +6,7 @@
 
 **Compare in Flagship Calculators**
 
-[App Store vs. Google Play vs. Stripe Web Checkout](https://77eggs.com/calculators/appstore-google-play-vs-stripe)
+[App Store vs. Google Play vs. Stripe Web Checkout](https://77eggs.com/calculators/appstore-google-play-vs-stripe) · [RevenueCat vs. Superwall Pricing Calculator](https://77eggs.com/calculators/revenuecat-vs-superwall)
 
 ```sh
 npx @77eggs/pricing-packs eval google-play

@@ -4,6 +4,10 @@
 
 [**Try Live Calculator**](https://77eggs.com/packs/@77eggs/revenuecat) · [**Embed Widget**](https://77eggs.com/embed/packs/@77eggs/revenuecat) · [**Before-vs-After Drift Diff**](https://77eggs.com/packs?tab=drift)
 
+**Compare in Flagship Calculators**
+
+[RevenueCat vs. Superwall Pricing Calculator](https://77eggs.com/calculators/revenuecat-vs-superwall)
+
 ```sh
 npx @77eggs/pricing-packs eval revenuecat
 ```

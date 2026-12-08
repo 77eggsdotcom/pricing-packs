@@ -4,6 +4,10 @@
 
 [**Try Live Calculator**](https://77eggs.com/packs/@77eggs/firebase-auth) · [**Embed Widget**](https://77eggs.com/embed/packs/@77eggs/firebase-auth) · [**Before-vs-After Drift Diff**](https://77eggs.com/packs?tab=drift)
 
+**Compare in Flagship Calculators**
+
+[Clerk vs. Firebase Auth Pricing Calculator](https://77eggs.com/calculators/clerk-vs-firebase-auth)
+
 ```sh
 npx @77eggs/pricing-packs eval firebase-auth
 ```

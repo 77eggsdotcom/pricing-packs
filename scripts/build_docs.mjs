@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readCatalogJson, readStackPresets } from '../src/catalog.mjs';
-import { hashPack, validateConformance, validatePack } from '../src/engine.mjs';
+import { hashPack, validateCatalogRateSchedules, validateConformance, validatePack } from '../src/engine.mjs';
 import { formatFormula } from '../src/formula.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -22,13 +22,13 @@ const flagshipCalculators = {
     title: 'Cloudflare vs. AWS Serverless Break-Even',
     packs: ['cloudflare-workers', 'cloudflare-d1', 'cloudflare-r2', 'aws-lambda', 'aws-dynamodb', 'aws-s3', 'aws-cloudfront'],
   },
-  'ai-feature-pricing-margin-solver': {
-    title: 'AI Feature & Agent Pricing Margin Solver',
-    packs: ['openai-api', 'anthropic-claude', 'stripe-payments'],
+  'cloudflare-r2-vs-aws-s3': {
+    title: 'Cloudflare R2 vs. AWS S3 & CloudFront Egress Calculator',
+    packs: ['cloudflare-r2', 'aws-s3', 'aws-cloudfront'],
   },
   'flat-20-ai-power-user-tail': {
     title: '$20/mo Flat AI Plan Power-User Tail',
-    packs: ['openai-api', 'anthropic-claude', 'google-gemini'],
+    packs: ['openai-api', 'anthropic-claude', 'google-gemini', 'stripe-payments'],
   },
   'frontier-llm-prompt-caching': {
     title: 'Frontier LLM API & Prompt Caching Comparator',
@@ -62,15 +62,22 @@ const flagshipCalculators = {
     title: 'Self-Hosted Modal GPU vs. Frontier LLM Break-Even',
     packs: ['modal-gpu', 'openai-api', 'anthropic-claude'],
   },
-  'auth-mau-pricing-cliff': {
-    title: 'Auth MAU/MRU Pricing Cliff: Clerk vs. Supabase vs. Native',
-    packs: ['clerk-auth', 'supabase', 'cloudflare-workers', 'cloudflare-d1'],
-  },
   'hybrid-seat-usage-ai-pricing': {
     title: 'Hybrid Seat + Usage AI-SaaS Pricing Designer',
     packs: ['openai-api', 'anthropic-claude', 'stripe-payments'],
   },
-};
+  'clerk-vs-firebase-auth': {
+    title: 'Clerk vs. Firebase Auth Pricing Calculator',
+    packs: ['clerk-auth', 'firebase-auth'],
+  },
+  'revenuecat-vs-superwall': {
+    title: 'RevenueCat vs. Superwall Pricing Calculator',
+    packs: ['revenuecat', 'superwall', 'apple-app-store', 'google-play'],
+  },
+  'lago-vs-orb-vs-metronome': {
+    title: 'Lago vs. Orb vs. Metronome Usage Billing Calculator',
+    packs: ['lago-billing', 'orb-billing', 'metronome-billing'],
+  },};
 
 function rateLiterals(expression) {
   const rates = new Set();
@@ -117,11 +124,11 @@ function packReadme(pack, slug, hash, cases) {
   const comparisons = Object.entries(flagshipCalculators).filter(([, calculator]) => calculator.packs.includes(slug));
   const links = comparisons.map(([id, { title }]) => `[${title}](${site}/calculators/${id})`);
   const formulaRates = Object.entries(nodes).map(([id, node]) => ({ id, title: node.title, ...rateLiterals(node.expression) }));
-  const transitions = formulaRates.flatMap(({ id, schedules }) => schedules.flatMap(({ expression, conditions }) => {
+  const transitions = formulaRates.flatMap(({ id, title, schedules }) => schedules.flatMap(({ expression, conditions }) => {
     const condition = conditions.length > 1 ? { op: 'and', args: conditions } : conditions[0];
     const branch = condition ? code(formatFormula(condition)) : '—';
     return expression.entries.map(({ effective_from, value }) =>
-      `| ${code(id)} | ${branch} | ${effective_from} | ${code(value)} | ${code(expression.unit)} | ${code(expression.prorate ?? 'days')} |`);
+      `| ${code(id)} | ${tableCell(title)} | ${branch} | ${effective_from} | ${code(value)} | ${code(expression.unit)} | ${code(expression.prorate ?? 'days')} |`);
   }));
   const showStarts = cases.some(sample => sample.start !== undefined);
   return [
@@ -142,8 +149,8 @@ function packReadme(pack, slug, hash, cases) {
     ...(transitions.length ? [
       '', '### Scheduled rate transitions', '',
       '`days` weights scheduled rates by the days they cover. `none` uses the rate at the start of the period.', '',
-      '| Formula node | Formula branch | Effective date | Rate | Unit | Proration |',
-      '| --- | --- | --- | ---: | --- | --- |', ...transitions,
+      '| Formula node | Title | Formula branch | Effective date | Rate | Unit | Proration |',
+      '| --- | --- | --- | --- | ---: | --- | --- |', ...transitions,
     ] : []),
     '', '### Output ports', '', '| Port | Title | Unit | Type | Formula node |', '| --- | --- | --- | --- | --- |',
     ...Object.entries(output_ports).map(([port, id]) => {
@@ -279,6 +286,7 @@ function main() {
     const directory = `packs/${slug}`;
     const file = `${directory}/pack.json`;
     const pack = validatePack(readCatalogJson(file, true), file);
+    validateCatalogRateSchedules(pack, file);
     assert(pack.name.endsWith(`/${slug}`), `${file} name must end with /${slug}`);
     const package_hash = hashPack(pack);
     const fixturesFile = `${directory}/conformance.json`;

@@ -4,6 +4,10 @@
 
 [**Try Live Calculator**](https://77eggs.com/packs/@77eggs/lago-billing) · [**Embed Widget**](https://77eggs.com/embed/packs/@77eggs/lago-billing) · [**Before-vs-After Drift Diff**](https://77eggs.com/packs?tab=drift)
 
+**Compare in Flagship Calculators**
+
+[Lago vs. Orb vs. Metronome Usage Billing Calculator](https://77eggs.com/calculators/lago-vs-orb-vs-metronome)
+
 ```sh
 npx @77eggs/pricing-packs eval lago-billing
 ```

@@ -1,6 +1,6 @@
 {
   "name": "@77eggs/pricing-packs",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -20,7 +20,16 @@
       "import": "./src/index.mjs"
     }
   },
-  "files": ["bin/", "src/", "packs/", "stacks/", "manifest.json", "PACK_SPEC.md", "README.md", "LICENSE"],
+  "files": [
+    "bin/",
+    "src/",
+    "packs/",
+    "stacks/",
+    "manifest.json",
+    "PACK_SPEC.md",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=24"
   },
