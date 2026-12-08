@@ -44,6 +44,8 @@ After the authorized destination write is approved and with `exports:write`, cal
 
 Use a filtered monthly totals export in Vantage or a locally executed warehouse query that returns only aggregate rows. Use the same billing population, currency, dates, treatment of credits and taxes, and cost basis as the selected baseline metric. Record any known adjustments and keep only amounts approved for this model. Never read or transmit raw API keys, `.env` values, or itemized billing and customer records. [Vantage cost report exports](https://docs.vantage.sh/api)
 
+Connect `mcp.vantage.sh` and `https://77eggs.com/mcp` in the same local coding agent to read monthly cost-report totals from Vantage MCP. Verify that the currency, period dates, and billing population match the approved baseline, then send only the bounded monthly totals to 77eggs with `actuals_record`. Keep Vantage read credentials in the local MCP connection and leave itemized billing data at the source.
+
 Use `actuals_record` with `models:write`. Supply zero-based period indices from the baseline timeline and metric IDs from the pinned model. `periods[].driver_overrides` and `periods[].state_overrides` are optional observed values expressed in the declared input or quantity-node unit. State overrides carry balances or other reconciled values forward through lagged formulas. Record the intended set of closed periods in the entry. Leave unavailable observations out and flag the gap.
 
 ```json
