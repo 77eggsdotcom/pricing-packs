@@ -8,11 +8,11 @@
 npx @77eggs/pricing-packs eval cloudflare-workers-d1-r2
 ```
 
-Monthly USD estimate for one Workers Paid account with D1, R2 Standard, SQLite-backed Durable Objects, Queue operations, and Cloudflare Observability logs and traces. Use account-wide usage to apply each allowance and the $5 subscription once. R2 rounds excess usage to whole billing blocks. Durable Object request and duration overages round up to whole million-unit blocks. SQLite rows and storage are prorated. Resource-count surcharges, R2 Infrequent Access, taxes, and negotiated pricing are outside this estimate.
+Monthly USD estimate for one Workers Paid account with D1, R2 Standard, SQLite-backed Durable Objects, Queue operations, and Cloudflare Observability logs and traces. Use account-wide usage to apply each allowance and the $5 subscription once. R2 Standard storage rises from $0.015 to $0.0185 per GB-month on January 1, 2027 for new pay-as-you-go subscriptions and March 15, 2027 for existing pay-as-you-go subscriptions, prorated by calendar days. R2 rounds excess usage to whole billing blocks. Durable Object request and duration overages round up to whole million-unit blocks. SQLite rows and storage are prorated. Resource-count surcharges, R2 Infrequent Access, taxes, and negotiated pricing are outside this estimate.
 
-Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.2.0** · **MIT** · Reference dates 2026-12-01 to 2028-01-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-workers-d1-r2.json) · [3 executable fixtures](conformance.json) · `sha256:4bedb8e95f1960d620f2be66f31b72b518e21474239c82885bd3dc3c067e7985`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-workers-d1-r2.json) · [5 executable fixtures](conformance.json) · `sha256:51d2c4def243b6764a013003dbec8657841d93f9f14e8153c91bc17c34e1ba08`
 
 ## Pricing & Allowance Summary
 
@@ -29,6 +29,7 @@ Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 | `do_rows_read` | Durable Object SQLite rows read | `assumption` | `row` | `0` | 0 | — | Monthly billable SQLite rows read across Durable Objects. |
 | `do_rows_written` | Durable Object SQLite rows written | `assumption` | `row` | `0` | 0 | — | Monthly billable SQLite rows written across Durable Objects. |
 | `do_storage_gb` | Durable Object SQLite storage | `assumption` | `gb_month` | `0` | 0 | — | Monthly SQLite storage across Durable Objects in billed GB-month. |
+| `existing_payg_subscription` | Existing R2 PAYG subscription (before Jan 1, 2027) | `decision` | `one` | `0` | 0 | 1 | Set to 0 for new R2 pay-as-you-go subscriptions starting on or after January 1, 2027 ($0.0185/GB-month effective January 1, 2027), or 1 for existing pay-as-you-go subscriptions started before January 1, 2027 ($0.015/GB-month through March 14, 2027, then $0.0185/GB-month starting March 15, 2027). |
 | `monthly_requests` | Workers dynamic requests | `assumption` | `request` | `0` | 0 | — | Monthly billable Worker invocations. Exclude requests served solely by static assets. |
 | `observability_ingested_gb` | Observability ingestion | `assumption` | `gb` | `0` | 0 | — | Monthly ingested Workers Logs and Traces in GB. Include other datasets that share the account allowance. |
 | `observability_storage_gb` | Observability storage | `assumption` | `gb_month` | `0` | 0 | — | Monthly retained Observability data in billed GB-month across datasets that share the account allowance. |
@@ -47,8 +48,22 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `durable_objects_cost` | SQLite-backed Durable Objects monthly cost | `1000000 [request]`, `0.15 [usd]`, `400000 [gb_second]`, `1000000 [gb_second]`, `12.5 [usd]`, `25000000000 [row]`, `1000000 [row]`, `0.001 [usd]`, `50000000 [row]`, `1 [usd]`, `5 [gb_month]`, `1 [gb_month]`, `0.2 [usd]` |
 | `observability_cost` | Cloudflare Observability monthly cost | `50 [gb]`, `1 [gb]`, `0.25 [usd]`, `10 [gb_month]`, `1 [gb_month]`, `0.1 [usd]` |
 | `queues_cost` | Queue operations monthly cost | `1000000 [operation]`, `0.4 [usd]` |
-| `r2_cost` | R2 Standard monthly cost | `1000000 [operation]`, `4.5 [usd]`, `10000000 [operation]`, `0.36 [usd]`, `10 [gb_month]`, `1 [gb_month]`, `0.015 [usd]` |
+| `r2_cost` | R2 Standard monthly cost | `1000000 [operation]`, `4.5 [usd]`, `10000000 [operation]`, `0.36 [usd]`, `10 [gb_month]`, `1 [gb_month]` |
+| `r2_standard_storage_rate` | R2 Standard storage rate per GB-month | `1 [one]` |
+| `r2_standard_storage_rate_existing_payg` | R2 Standard storage rate (existing PAYG) per GB-month | `0.015 [usd] from 2026-12-01`, `0.0185 [usd] from 2027-03-15` |
+| `r2_standard_storage_rate_new_payg` | R2 Standard storage rate (new PAYG) per GB-month | `0.015 [usd] from 2026-12-01`, `0.0185 [usd] from 2027-01-01` |
 | `workers_cost` | Workers Paid monthly cost | `5 [usd]`, `10000000 [request]`, `1000000 [request]`, `0.3 [usd]`, `30000000 [cpu_ms]`, `1000000 [cpu_ms]`, `0.02 [usd]` |
+
+### Scheduled rate transitions
+
+`days` weights scheduled rates by the days they cover. `none` uses the rate at the start of the period.
+
+| Formula node | Title | Formula branch | Effective date | Rate | Unit | Proration |
+| --- | --- | --- | --- | ---: | --- | --- |
+| `r2_standard_storage_rate_existing_payg` | R2 Standard storage rate (existing PAYG) per GB-month | — | 2026-12-01 | `0.015` | `usd` | `days` |
+| `r2_standard_storage_rate_existing_payg` | R2 Standard storage rate (existing PAYG) per GB-month | — | 2027-03-15 | `0.0185` | `usd` | `days` |
+| `r2_standard_storage_rate_new_payg` | R2 Standard storage rate (new PAYG) per GB-month | — | 2026-12-01 | `0.015` | `usd` | `days` |
+| `r2_standard_storage_rate_new_payg` | R2 Standard storage rate (new PAYG) per GB-month | — | 2027-01-01 | `0.0185` | `usd` | `days` |
 
 ### Output ports
 
@@ -71,7 +86,10 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `monthly_cost` | `ref(workers_cost) + ref(d1_cost) + ref(r2_cost) + ref(durable_objects_cost) + ref(queues_cost) + ref(observability_cost)` |
 | `observability_cost` | `max(0 [gb], input(observability_ingested_gb) - 50 [gb]) / 1 [gb] * 0.25 [usd] + max(0 [gb_month], input(observability_storage_gb) - 10 [gb_month]) / 1 [gb_month] * 0.1 [usd]` |
 | `queues_cost` | `max(0 [operation], input(queues_operations) - 1000000 [operation]) / 1000000 [operation] * 0.4 [usd]` |
-| `r2_cost` | `ceil(max(0 [operation], input(r2_class_a_operations) - 1000000 [operation]) / 1000000 [operation]) * 4.5 [usd] + ceil(max(0 [operation], input(r2_class_b_operations) - 10000000 [operation]) / 1000000 [operation]) * 0.36 [usd] + ceil(max(0 [gb_month], input(storage_gb) - 10 [gb_month]) / 1 [gb_month]) * 0.015 [usd]` |
+| `r2_cost` | `ceil(max(0 [operation], input(r2_class_a_operations) - 1000000 [operation]) / 1000000 [operation]) * 4.5 [usd] + ceil(max(0 [operation], input(r2_class_b_operations) - 10000000 [operation]) / 1000000 [operation]) * 0.36 [usd] + ceil(max(0 [gb_month], input(storage_gb) - 10 [gb_month]) / 1 [gb_month]) * ref(r2_standard_storage_rate)` |
+| `r2_standard_storage_rate` | `if(input(existing_payg_subscription) = 1 [one], ref(r2_standard_storage_rate_existing_payg), ref(r2_standard_storage_rate_new_payg))` |
+| `r2_standard_storage_rate_existing_payg` | `rate_schedule(unit: usd, entries: [{effective_from: "2026-12-01", value: 0.015}, {effective_from: "2027-03-15", value: 0.0185}], prorate: days)` |
+| `r2_standard_storage_rate_new_payg` | `rate_schedule(unit: usd, entries: [{effective_from: "2026-12-01", value: 0.015}, {effective_from: "2027-01-01", value: 0.0185}], prorate: days)` |
 | `workers_cost` | `5 [usd] + max(0 [request], input(monthly_requests) - 10000000 [request]) / 1000000 [request] * 0.3 [usd] + max(0 [cpu_ms], input(cpu_ms) - 30000000 [cpu_ms]) / 1000000 [cpu_ms] * 0.02 [usd]` |
 
 ## Conformance cases in the package
@@ -81,14 +99,18 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 - A started million-unit Durable Object compute block costs $0.15 for requests or $12.50 for GB-seconds.
 - A fraction of the first paid R2 billing block incurs the full block price.
 - The total adds each product subtotal once. Zero usage on the new meters preserves the Workers, D1, and R2 estimate.
+- New R2 pay-as-you-go subscriptions use the $0.0185/GB-month Standard storage rate starting January 1, 2027.
+- Existing R2 pay-as-you-go subscriptions prorate March 2027 across 14 days at $0.015 and 17 days at $0.0185 per GB-month.
 
 ## Executable conformance fixtures
 
-| Case | Months | Description |
-| --- | ---: | --- |
-| `defaults` | 1 | One month at the published default inputs. |
-| `one-class-a-operation` | 1 | One R2 Class A operation above its grant bills a whole block plus the Workers subscription. |
-| `durable-objects-compute-blocks` | 2 | A fraction of a million requests or GB-seconds above the included allowance bills one full block. |
+| Case | Start | Months | Description |
+| --- | --- | ---: | --- |
+| `defaults` | Default | 1 | One month at the published default inputs. |
+| `one-class-a-operation` | Default | 1 | One R2 Class A operation above its grant bills a whole block plus the Workers subscription. |
+| `durable-objects-compute-blocks` | Default | 2 | A fraction of a million requests or GB-seconds above the included allowance bills one full block. |
+| `r2-new-payg-2027-transition` | 2026-12-01 | 2 | New R2 pay-as-you-go subscriptions step from $0.015 to $0.0185/GB-month on January 1, 2027 alongside the $5 Workers Paid base. |
+| `r2-existing-payg-march-2027-prorated` | 2026-12-01 | 5 | Existing R2 pay-as-you-go subscriptions prorate March 2027 across 14 days at $0.015 and 17 days at $0.0185/GB-month. |
 
 ## Provider sources
 

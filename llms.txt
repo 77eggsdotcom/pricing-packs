@@ -63,7 +63,7 @@
 - [@77eggs/cloudflare-workers README](packs/cloudflare-workers/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/cloudflare-workers-ai JSON](packs/cloudflare-workers-ai/pack.json) — Canonical package v1.0.1.
 - [@77eggs/cloudflare-workers-ai README](packs/cloudflare-workers-ai/README.md) — Pricing summary, formulas, and provider references.
-- [@77eggs/cloudflare-workers-d1-r2 JSON](packs/cloudflare-workers-d1-r2/pack.json) — Canonical package v1.1.0.
+- [@77eggs/cloudflare-workers-d1-r2 JSON](packs/cloudflare-workers-d1-r2/pack.json) — Canonical package v1.2.0.
 - [@77eggs/cloudflare-workers-d1-r2 README](packs/cloudflare-workers-d1-r2/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/cloudflare-zone-plans JSON](packs/cloudflare-zone-plans/pack.json) — Canonical package v1.0.1.
 - [@77eggs/cloudflare-zone-plans README](packs/cloudflare-zone-plans/README.md) — Pricing summary, formulas, and provider references.

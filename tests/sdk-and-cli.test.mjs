@@ -506,6 +506,19 @@ test('upgrades Cloudflare R2 v1.1.0 to v1.1.1 with dedicated schedule nodes and 
   }
 });
 
+test('upgrades Cloudflare Workers+D1+R2 v1.1.0 to v1.2.0 with the 2027 R2 schedule without breaking December outputs', () => {
+  const before = JSON.parse(read('tests/fixtures/cloudflare-workers-d1-r2-v1.1.0.json'));
+  const after = getPack('cloudflare-workers-d1-r2');
+  const diff = diffPacks(before, after, {
+    samples: [{ id: 'r2-transition', start: '2026-12-01', months: 2, inputs: { storage_gb: '1010' } }],
+  });
+  assert.equal(diff.has_breaking_changes, false);
+  assert.deepEqual(diff.input_changes.added, ['existing_payg_subscription']);
+  assert.deepEqual(diff.output_port_changes, { added: [], removed: [], changed: [] });
+  assert.deepEqual(diff.samples[0].periods[0].monthly_cost, { before: '20', after: '20', delta: '0' });
+  assert.deepEqual(diff.samples[0].periods[1].monthly_cost, { before: '20', after: '23.5', delta: '3.5' });
+});
+
 test('enforces dedicated, uniquely titled rate_schedule nodes and freshness coverage across the official catalog', () => {
   const legacyR2 = JSON.parse(read('tests/fixtures/cloudflare-r2-v1.1.0.json'));
   assert.throws(() => validateCatalogRateSchedules(legacyR2), /dedicate a single top-level rate_schedule/);

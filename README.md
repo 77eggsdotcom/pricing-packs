@@ -76,7 +76,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/cloudflare-vectorize](packs/cloudflare-vectorize/README.md) | 1.0.1 | [Pack](packs/cloudflare-vectorize/pack.json) | [Fixtures](packs/cloudflare-vectorize/conformance.json) |
 | [@77eggs/cloudflare-workers](packs/cloudflare-workers/README.md) | 1.0.1 | [Pack](packs/cloudflare-workers/pack.json) | [Fixtures](packs/cloudflare-workers/conformance.json) |
 | [@77eggs/cloudflare-workers-ai](packs/cloudflare-workers-ai/README.md) | 1.0.1 | [Pack](packs/cloudflare-workers-ai/pack.json) | [Fixtures](packs/cloudflare-workers-ai/conformance.json) |
-| [@77eggs/cloudflare-workers-d1-r2](packs/cloudflare-workers-d1-r2/README.md) | 1.1.0 | [Pack](packs/cloudflare-workers-d1-r2/pack.json) | [Fixtures](packs/cloudflare-workers-d1-r2/conformance.json) |
+| [@77eggs/cloudflare-workers-d1-r2](packs/cloudflare-workers-d1-r2/README.md) | 1.2.0 | [Pack](packs/cloudflare-workers-d1-r2/pack.json) | [Fixtures](packs/cloudflare-workers-d1-r2/conformance.json) |
 | [@77eggs/cloudflare-zone-plans](packs/cloudflare-zone-plans/README.md) | 1.0.1 | [Pack](packs/cloudflare-zone-plans/pack.json) | [Fixtures](packs/cloudflare-zone-plans/conformance.json) |
 | [@77eggs/deepgram-speech](packs/deepgram-speech/README.md) | 1.1.1 | [Pack](packs/deepgram-speech/pack.json) | [Fixtures](packs/deepgram-speech/conformance.json) |
 | [@77eggs/firebase-auth](packs/firebase-auth/README.md) | 1.1.1 | [Pack](packs/firebase-auth/pack.json) | [Fixtures](packs/firebase-auth/conformance.json) |

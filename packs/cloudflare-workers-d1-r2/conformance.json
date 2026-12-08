@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/cloudflare-workers-d1-r2",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "cases": [
     {
       "id": "defaults",
@@ -71,6 +71,93 @@
           "durable_objects_cost": "12.5",
           "queues_cost": "0",
           "observability_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "r2-new-payg-2027-transition",
+      "description": "New R2 pay-as-you-go subscriptions step from $0.015 to $0.0185/GB-month on January 1, 2027 alongside the $5 Workers Paid base.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "storage_gb": "1010",
+        "existing_payg_subscription": "0"
+      },
+      "expected": [
+        {
+          "workers_cost": "5",
+          "d1_cost": "0",
+          "durable_objects_cost": "0",
+          "queues_cost": "0",
+          "observability_cost": "0",
+          "r2_cost": "15",
+          "monthly_cost": "20"
+        },
+        {
+          "workers_cost": "5",
+          "d1_cost": "0",
+          "durable_objects_cost": "0",
+          "queues_cost": "0",
+          "observability_cost": "0",
+          "r2_cost": "18.5",
+          "monthly_cost": "23.5"
+        }
+      ]
+    },
+    {
+      "id": "r2-existing-payg-march-2027-prorated",
+      "description": "Existing R2 pay-as-you-go subscriptions prorate March 2027 across 14 days at $0.015 and 17 days at $0.0185/GB-month.",
+      "start": "2026-12-01",
+      "periods": 5,
+      "inputs": {
+        "storage_gb": "1010",
+        "existing_payg_subscription": "1"
+      },
+      "expected": [
+        {
+          "workers_cost": "5",
+          "d1_cost": "0",
+          "durable_objects_cost": "0",
+          "queues_cost": "0",
+          "observability_cost": "0",
+          "r2_cost": "15",
+          "monthly_cost": "20"
+        },
+        {
+          "workers_cost": "5",
+          "d1_cost": "0",
+          "durable_objects_cost": "0",
+          "queues_cost": "0",
+          "observability_cost": "0",
+          "r2_cost": "15",
+          "monthly_cost": "20"
+        },
+        {
+          "workers_cost": "5",
+          "d1_cost": "0",
+          "durable_objects_cost": "0",
+          "queues_cost": "0",
+          "observability_cost": "0",
+          "r2_cost": "15",
+          "monthly_cost": "20"
+        },
+        {
+          "workers_cost": "5",
+          "d1_cost": "0",
+          "durable_objects_cost": "0",
+          "queues_cost": "0",
+          "observability_cost": "0",
+          "r2_cost": "16.91935483870967741935483870967741935484",
+          "monthly_cost": "21.91935483870967741935483870967741935484"
+        },
+        {
+          "workers_cost": "5",
+          "d1_cost": "0",
+          "durable_objects_cost": "0",
+          "queues_cost": "0",
+          "observability_cost": "0",
+          "r2_cost": "18.5",
+          "monthly_cost": "23.5"
         }
       ]
     }

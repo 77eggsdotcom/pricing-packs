@@ -154,8 +154,8 @@
     {
       "slug": "cloudflare-workers-d1-r2",
       "name": "@77eggs/cloudflare-workers-d1-r2",
-      "version": "1.1.0",
-      "package_hash": "sha256:4bedb8e95f1960d620f2be66f31b72b518e21474239c82885bd3dc3c067e7985"
+      "version": "1.2.0",
+      "package_hash": "sha256:51d2c4def243b6764a013003dbec8657841d93f9f14e8153c91bc17c34e1ba08"
     },
     {
       "slug": "cloudflare-zone-plans",
