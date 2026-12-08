@@ -11,6 +11,7 @@ Open the authoritative pricing page and any referenced billing or plan documenta
 
 ## Model the actual billing rules
 
+- Classify each input as `decision` for a choice the team controls, `assumption` for uncertain external behavior such as usage, or `reference` for a published tariff or other fixed external rate. Record the data source separately from the role.
 - Specify one billable population per input. Define units with dimensions and scales. A price per request has dimension `{ "currency": 1, "request": -1 }` when request counts use `{ "request": 1 }`. Declare the billed currency and make any exchange-rate assumption explicit. Keep decimal quantities and rates as canonical strings.
 - Use `charge(...)` for included quantity, base, minimum, and bands. Select graduated or volume mode according to the rate schedule and encode any block rounding at the billed meter. Give shared plan fees one billing pool. Use separate meters when the vendor bills cache hits and misses, or ingress and egress, at different rates.
 - Use the `op: "window_aggregate"` expression for rolling ceilings or trailing totals, such as the result of `rolling_sum(eligible_revenue, 12)` in a monthly study. Specify whether the cliff applies at equality, in the crossing period, or from the next period. Use `previous(...)` when prior-period state matters. Expose a boolean node and port such as `output_ports.exceeds_free_tier` for violations. Supply quantity ports for costs and other billable measurements.
@@ -34,6 +35,10 @@ Open the authoritative pricing page and any referenced billing or plan documenta
    console.log(JSON.stringify(report, null, 2));
    NODE
    ```
+
+When you report the pack's impact in a model, get a bundle with `report_bundle_get` and read `bundle.metric_provenance` to identify the rates and inputs behind each result. Quote exact Tornado swings and call out `crosses_zero: true` as a break-even risk. Sample upstream `assumption` inputs in Monte Carlo and test tariff changes explicitly in what-if or Tornado runs. Use engine results for probability statements and keep invented certainty or confidence percentages out of the report.
+
+For hosted HTML, render data from `window.__EGGS77_REPORT_DATA__`. Public shares redact tenant provenance and private or unlisted pack names from that bundle. Render links only when present and keep private names, identifiers, and URLs out of the authored HTML.
 
 ## Prepare distribution
 

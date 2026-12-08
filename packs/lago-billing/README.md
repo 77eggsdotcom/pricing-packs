@@ -18,20 +18,20 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `monthly_billed_volume` | Monthly processed billings | `usd` | `0` | 0 | — | Total USD of billings processed by Lago during the modeled month. |
-| `monthly_events` | Monthly accepted production events | `event` | `0` | 0 | — | Number of accepted production events during the modeled month. |
-| `plan_tier` | Lago plan | `one` | `1` | 0 | 2 | Use 0 for self-hosted Open Source, 1 for Launch, or 2 for Scale. |
-| `remaining_free_billing_allowance` | Remaining free Launch billings | `usd` | `0` | 0 | 100000 | Remaining USD from the one-time 100,000 USD Launch billings allowance at the start of the modeled month. The default assumes the allowance has been exhausted. |
-| `remaining_free_event_allowance` | Remaining free Launch events | `event` | `0` | 0 | 5000000 | Remaining events from the one-time five million Launch event allowance at the start of the modeled month. The default assumes the allowance has been exhausted. |
-| `scale_annual_minimum` | Scale annual minimum | `usd` | `12000` | 0 | — | USD commitment for a complete contract year in annual settlement mode. The model uses the value in the final month of each contract year. |
-| `scale_billing_rate` | Scale billing volume rate | `one` | `0.006` | 0 | 1 | Contracted fraction of total billings on Scale. The 0.6% default is the advertised starting rate, which decreases with volume. |
-| `scale_event_quote_confirmed` | Scale event quote confirmed | `one` | `0` | 0 | 1 | Set to 1 when the supplied Scale event allowance and overage rate are confirmed contract terms. Set to 0 when they are reference assumptions or the quote is pending. |
-| `scale_event_rate_per_million` | Scale event rate per million | `usd` | `20` | 0 | — | Contracted USD amount per million events above the Scale allowance. The 20 USD default is a Launch rate reference. Enter the Scale rate from your agreement. |
-| `scale_included_events` | Scale included events | `event` | `0` | 0 | — | Accepted production events included by the Scale agreement in the modeled month. |
-| `scale_monthly_minimum` | Scale monthly minimum | `usd` | `1000` | 0 | — | USD floor in monthly settlement mode. The default is the monthly budget equivalent of the 12,000 USD annual commitment. Enter zero for a monthly estimate based on usage alone. |
-| `scale_settlement_mode` | Scale commitment settlement | `one` | `0` | 0 | 1 | Select 0 for a monthly floor or 1 for an annual commitment. In annual mode, start the projection in the first month of a contract year and use annual mode for all months in the year. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `monthly_billed_volume` | Monthly processed billings | `assumption` | `usd` | `0` | 0 | — | Total USD of billings processed by Lago during the modeled month. |
+| `monthly_events` | Monthly accepted production events | `assumption` | `event` | `0` | 0 | — | Number of accepted production events during the modeled month. |
+| `plan_tier` | Lago plan | `decision` | `one` | `1` | 0 | 2 | Use 0 for self-hosted Open Source, 1 for Launch, or 2 for Scale. |
+| `remaining_free_billing_allowance` | Remaining free Launch billings | `reference` | `usd` | `0` | 0 | 100000 | Remaining USD from the one-time 100,000 USD Launch billings allowance at the start of the modeled month. The default assumes the allowance has been exhausted. |
+| `remaining_free_event_allowance` | Remaining free Launch events | `reference` | `event` | `0` | 0 | 5000000 | Remaining events from the one-time five million Launch event allowance at the start of the modeled month. The default assumes the allowance has been exhausted. |
+| `scale_annual_minimum` | Scale annual minimum | `reference` | `usd` | `12000` | 0 | — | USD commitment for a complete contract year in annual settlement mode. The model uses the value in the final month of each contract year. |
+| `scale_billing_rate` | Scale billing volume rate | `reference` | `one` | `0.006` | 0 | 1 | Contracted fraction of total billings on Scale. The 0.6% default is the advertised starting rate, which decreases with volume. |
+| `scale_event_quote_confirmed` | Scale event quote confirmed | `reference` | `one` | `0` | 0 | 1 | Set to 1 when the supplied Scale event allowance and overage rate are confirmed contract terms. Set to 0 when they are reference assumptions or the quote is pending. |
+| `scale_event_rate_per_million` | Scale event rate per million | `reference` | `usd` | `20` | 0 | — | Contracted USD amount per million events above the Scale allowance. The 20 USD default is a Launch rate reference. Enter the Scale rate from your agreement. |
+| `scale_included_events` | Scale included events | `reference` | `event` | `0` | 0 | — | Accepted production events included by the Scale agreement in the modeled month. |
+| `scale_monthly_minimum` | Scale monthly minimum | `reference` | `usd` | `1000` | 0 | — | USD floor in monthly settlement mode. The default is the monthly budget equivalent of the 12,000 USD annual commitment. Enter zero for a monthly estimate based on usage alone. |
+| `scale_settlement_mode` | Scale commitment settlement | `decision` | `one` | `0` | 0 | 1 | Select 0 for a monthly floor or 1 for an annual commitment. In annual mode, start the projection in the first month of a contract year and use annual mode for all months in the year. |
 
 ### Published rates, allowances, and thresholds
 

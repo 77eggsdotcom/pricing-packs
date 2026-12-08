@@ -22,20 +22,20 @@ Version **1.1.2** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `daily_outbound_emails` | Outbound emails per day for dedicated IP eligibility | `email` | `0` | 0 | — | Daily outbound sending volume for dedicated IP eligibility. The Scale add-on requires more than 3,000 outbound emails per day. Enter zero if eligibility is unconfirmed. |
-| `dedicated_ip_count` | Dedicated IP count | `ip` | `0` | 0 | — | Number of eligible dedicated IP add-ons billed monthly. |
-| `extra_domain_packs` | Extra domain packs | `domain_pack` | `0` | 0 | — | Number of 100-domain add-ons to estimate. One self-serve pack is available on Pro and Scale. Counts above one require contacting Resend support and raise the add-on eligibility flag. |
-| `free_tier_limit` | Free monthly email limit | `email` | `3000` | 0 | — | Monthly quota for the $0 plan, which also has a 100-email daily cap. |
-| `marketing_contacts` | Marketing contacts | `contact` | `0` | 0 | — | Total billable contacts for the Marketing and Broadcasts subscription, including unsubscribed contacts that remain in the account. |
-| `monthly_emails` | Monthly transactional emails | `email` | `0` | 0 | — | Monthly quota usage counting each outbound recipient, including bounced sends, and each inbound email. |
-| `overage_per_1k_emails` | Overage per 1,000 emails | `usd` | `0.9` | 0 | — | USD per started 1,000-email bucket on the automatically selected Pro estimate. Manual catalog selections use their published rates. |
-| `peak_daily_emails` | Peak daily transactional quota usage | `email` | `0` | 0 | — | Highest daily transactional quota usage in the month. Count sent and received emails. Enter zero when the peak is unavailable. |
-| `pro_base_fee` | Paid plan base fee | `usd` | `20` | 0 | — | Subscription fee when automatic mode selects the Pro estimate. Defaults to the published 50,000-email Pro base price. |
-| `pro_included_emails` | Paid plan included emails | `email` | `50000` | 0 | — | Included email volume for the automatically selected Pro estimate. Defaults to 50,000 emails. |
-| `scale_tier_enabled` | Select Scale | `one` | `0` | 0 | 1 | In automatic mode, set to 1 to select the 100,000-email Scale tier. A manual transactional plan tier takes precedence. |
-| `transactional_plan_tier` | Transactional plan tier | `one` | `0` | 0 | 8 | Use 0 for automatic or legacy selection, 1 for Pro 50k, 2 for Pro 100k, 3 for Scale 100k, 4 for Scale 200k, 5 for Scale 500k, 6 for Scale 1M, 7 for Scale 1.5M, or 8 for Scale 2.5M. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `daily_outbound_emails` | Outbound emails per day for dedicated IP eligibility | `assumption` | `email` | `0` | 0 | — | Daily outbound sending volume for dedicated IP eligibility. The Scale add-on requires more than 3,000 outbound emails per day. Enter zero if eligibility is unconfirmed. |
+| `dedicated_ip_count` | Dedicated IP count | `decision` | `ip` | `0` | 0 | — | Number of eligible dedicated IP add-ons billed monthly. |
+| `extra_domain_packs` | Extra domain packs | `decision` | `domain_pack` | `0` | 0 | — | Number of 100-domain add-ons to estimate. One self-serve pack is available on Pro and Scale. Counts above one require contacting Resend support and raise the add-on eligibility flag. |
+| `free_tier_limit` | Free monthly email limit | `reference` | `email` | `3000` | 0 | — | Monthly quota for the $0 plan, which also has a 100-email daily cap. |
+| `marketing_contacts` | Marketing contacts | `assumption` | `contact` | `0` | 0 | — | Total billable contacts for the Marketing and Broadcasts subscription, including unsubscribed contacts that remain in the account. |
+| `monthly_emails` | Monthly transactional emails | `assumption` | `email` | `0` | 0 | — | Monthly quota usage counting each outbound recipient, including bounced sends, and each inbound email. |
+| `overage_per_1k_emails` | Overage per 1,000 emails | `reference` | `usd` | `0.9` | 0 | — | USD per started 1,000-email bucket on the automatically selected Pro estimate. Manual catalog selections use their published rates. |
+| `peak_daily_emails` | Peak daily transactional quota usage | `assumption` | `email` | `0` | 0 | — | Highest daily transactional quota usage in the month. Count sent and received emails. Enter zero when the peak is unavailable. |
+| `pro_base_fee` | Paid plan base fee | `reference` | `usd` | `20` | 0 | — | Subscription fee when automatic mode selects the Pro estimate. Defaults to the published 50,000-email Pro base price. |
+| `pro_included_emails` | Paid plan included emails | `reference` | `email` | `50000` | 0 | — | Included email volume for the automatically selected Pro estimate. Defaults to 50,000 emails. |
+| `scale_tier_enabled` | Select Scale | `decision` | `one` | `0` | 0 | 1 | In automatic mode, set to 1 to select the 100,000-email Scale tier. A manual transactional plan tier takes precedence. |
+| `transactional_plan_tier` | Transactional plan tier | `decision` | `one` | `0` | 0 | 8 | Use 0 for automatic or legacy selection, 1 for Pro 50k, 2 for Pro 100k, 3 for Scale 100k, 4 for Scale 200k, 5 for Scale 500k, 6 for Scale 1M, 7 for Scale 1.5M, or 8 for Scale 2.5M. |
 
 ### Published rates, allowances, and thresholds
 

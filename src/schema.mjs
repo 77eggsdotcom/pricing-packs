@@ -195,12 +195,25 @@ function validateGraph(fragment, path) {
   for (const id of Object.keys(nodes)) verifyNode(id);
 }
 
-export function integerSelectorIds({ inputs, nodes }) {
+export function integerSelectorIds({ units, inputs, nodes }) {
   const unsignedInteger = /^(0|[1-9]\d*)$/;
+  const one = parseDecimal('1', 'scale');
+  const unitOne = units?.one;
+  const isUnitScaleOne = !unitOne || (Object.keys(unitOne.dimension).length === 0 && compare(parseDecimal(unitOne.scale, 'units.one.scale'), one) === 0);
+  if (!isUnitScaleOne) return new Set();
+
   const candidates = new Map();
   for (const [id, input] of Object.entries(inputs)) {
-    if (input.unit === 'one' && input.minimum === '0' && input.maximum && unsignedInteger.test(input.maximum)) {
-      candidates.set(id, { maximum: BigInt(input.maximum), choices: new Set() });
+    if (
+      input.unit === 'one'
+      && input.minimum && unsignedInteger.test(input.minimum)
+      && input.maximum && unsignedInteger.test(input.maximum)
+    ) {
+      const minimum = BigInt(input.minimum);
+      const maximum = BigInt(input.maximum);
+      if (maximum >= minimum) {
+        candidates.set(id, { minimum, maximum, choices: new Set() });
+      }
     }
   }
   if (candidates.size === 0) return new Set();
@@ -213,7 +226,8 @@ export function integerSelectorIds({ inputs, nodes }) {
         : [expression.right, expression.left];
       const candidate = input.op === 'input' && candidates.get(input.input_id);
       if (candidate && literal.op === 'literal' && literal.unit === 'one' && unsignedInteger.test(literal.value)) {
-        if (BigInt(literal.value) <= candidate.maximum) candidate.choices.add(literal.value);
+        const value = BigInt(literal.value);
+        if (value >= candidate.minimum && value <= candidate.maximum) candidate.choices.add(literal.value);
         return;
       }
     }
@@ -224,7 +238,7 @@ export function integerSelectorIds({ inputs, nodes }) {
   for (const node of Object.values(nodes)) inspect(node.expression);
   // An equality chain may use its else branch for the final choice.
   return new Set([...candidates]
-    .filter(([, { maximum, choices }]) => choices.size > 0 && BigInt(choices.size) >= maximum)
+    .filter(([, { minimum, maximum, choices }]) => choices.size > 0 && BigInt(choices.size) >= maximum - minimum)
     .map(([id]) => id));
 }
 

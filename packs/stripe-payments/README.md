@@ -22,28 +22,28 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `ach_capped_transactions` | ACH payments above the cap threshold | `transaction` | `0` | 0 | — | Count of ACH Direct Debit payments greater than 625 USD. Omit these payments from the aggregate ACH revenue and count. |
-| `ach_revenue` | ACH revenue | `usd` | `0` | 0 | — | USD of ACH Direct Debit payments for which only an aggregate fee estimate is needed. Enter the matching payment count and omit payments already included in the precise ACH cohorts and gross card revenue. |
-| `ach_transactions` | ACH transactions | `transaction` | `0` | 0 | — | Count of ACH Direct Debit payments included in the aggregate ACH revenue input. Omit payments already included in the precise ACH cohorts. |
-| `ach_uncapped_revenue` | ACH volume at or below the cap threshold | `usd` | `0` | 0 | — | USD summed across ACH Direct Debit payments of 625 USD or less. Omit these payments from the aggregate ACH revenue and count. |
-| `billing_rate` | Stripe Billing percentage fee | `one` | `0.007` | 0 | 1 | Fraction of eligible volume charged for Stripe Billing on the pay-as-you-go plan. |
-| `billing_revenue` | Stripe Billing revenue | `usd` | `0` | 0 | — | USD of eligible pay-as-you-go Stripe Billing volume processed on or off Stripe. Include eligible noncard payments and exclude paid one-time invoices. |
-| `card_rate` | Card percentage fee | `one` | `0.029` | 0 | 1 | Fraction of gross card revenue charged as a processing fee. |
-| `dispute_count` | Received card disputes | `transaction` | `0` | 0 | — | Count of new card disputes received in the modeled month. |
-| `fixed_transaction_fee` | Card transaction fee | `usd_per_transaction` | `0.3` | 0 | — | USD processing fee per card transaction. |
-| `fx_conversion_revenue` | Currency conversion revenue | `usd` | `0` | 0 | — | USD gross card volume requiring currency conversion. Amounts are capped at gross card revenue. |
-| `gross_revenue` | Gross card revenue | `usd` | `0` | 0 | — | USD card payment volume before Stripe fees for the modeled month. |
-| `international_revenue` | International card revenue | `usd` | `0` | 0 | — | USD gross card volume from international cards. Amounts are capped at gross card revenue. |
-| `invoicing_plus_enabled` | Select Invoicing Plus | `one` | `0` | 0 | 1 | Set to 0 for Invoicing Starter or 1 for Invoicing Plus. |
-| `invoicing_revenue` | Paid one-time Invoicing volume | `usd` | `0` | 0 | — | USD of paid one-time Stripe Invoicing invoices, including invoices paid by card, ACH or bank transfer. Track one-time Checkout and Payment Links post-payment invoice volume separately. |
-| `post_payment_capped_invoices` | Post-payment invoices above the cap threshold | `transaction` | `0` | 0 | — | Count of one-time post-payment invoices greater than 500 USD. Omit these invoices from the aggregate post-payment invoice revenue and count. |
-| `post_payment_invoice_count` | Post-payment invoice count | `transaction` | `0` | 0 | — | Count of post-payment invoices included in the aggregate post-payment invoice revenue input. Omit invoices already included in the precise invoice cohorts. |
-| `post_payment_invoice_revenue` | Post-payment invoice volume | `usd` | `0` | 0 | — | USD of one-time Checkout and Payment Links purchases with a post-payment invoice for which only an aggregate fee estimate is needed. Omit transactions already included in the precise invoice cohorts. |
-| `post_payment_uncapped_revenue` | Post-payment invoice volume at or below the cap threshold | `usd` | `0` | 0 | — | USD summed across one-time post-payment invoices of 500 USD or less. Omit these invoices from the aggregate post-payment invoice revenue and count. |
-| `tax_revenue` | Stripe Tax revenue | `usd` | `0` | 0 | — | USD of transactions subject to the Tax Basic no-code fee in jurisdictions where you are registered to collect tax. Include eligible noncard transactions. Use the volume the Tax Basic fee applies to. |
-| `transaction_count` | Card transactions | `transaction` | `0` | 0 | — | Monthly number of successfully charged card transactions. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ach_capped_transactions` | ACH payments above the cap threshold | `assumption` | `transaction` | `0` | 0 | — | Count of ACH Direct Debit payments greater than 625 USD. Omit these payments from the aggregate ACH revenue and count. |
+| `ach_revenue` | ACH revenue | `assumption` | `usd` | `0` | 0 | — | USD of ACH Direct Debit payments for which only an aggregate fee estimate is needed. Enter the matching payment count and omit payments already included in the precise ACH cohorts and gross card revenue. |
+| `ach_transactions` | ACH transactions | `assumption` | `transaction` | `0` | 0 | — | Count of ACH Direct Debit payments included in the aggregate ACH revenue input. Omit payments already included in the precise ACH cohorts. |
+| `ach_uncapped_revenue` | ACH volume at or below the cap threshold | `assumption` | `usd` | `0` | 0 | — | USD summed across ACH Direct Debit payments of 625 USD or less. Omit these payments from the aggregate ACH revenue and count. |
+| `billing_rate` | Stripe Billing percentage fee | `reference` | `one` | `0.007` | 0 | 1 | Fraction of eligible volume charged for Stripe Billing on the pay-as-you-go plan. |
+| `billing_revenue` | Stripe Billing revenue | `assumption` | `usd` | `0` | 0 | — | USD of eligible pay-as-you-go Stripe Billing volume processed on or off Stripe. Include eligible noncard payments and exclude paid one-time invoices. |
+| `card_rate` | Card percentage fee | `reference` | `one` | `0.029` | 0 | 1 | Fraction of gross card revenue charged as a processing fee. |
+| `dispute_count` | Received card disputes | `assumption` | `transaction` | `0` | 0 | — | Count of new card disputes received in the modeled month. |
+| `fixed_transaction_fee` | Card transaction fee | `reference` | `usd_per_transaction` | `0.3` | 0 | — | USD processing fee per card transaction. |
+| `fx_conversion_revenue` | Currency conversion revenue | `assumption` | `usd` | `0` | 0 | — | USD gross card volume requiring currency conversion. Amounts are capped at gross card revenue. |
+| `gross_revenue` | Gross card revenue | `assumption` | `usd` | `0` | 0 | — | USD card payment volume before Stripe fees for the modeled month. |
+| `international_revenue` | International card revenue | `assumption` | `usd` | `0` | 0 | — | USD gross card volume from international cards. Amounts are capped at gross card revenue. |
+| `invoicing_plus_enabled` | Select Invoicing Plus | `decision` | `one` | `0` | 0 | 1 | Set to 0 for Invoicing Starter or 1 for Invoicing Plus. |
+| `invoicing_revenue` | Paid one-time Invoicing volume | `assumption` | `usd` | `0` | 0 | — | USD of paid one-time Stripe Invoicing invoices, including invoices paid by card, ACH or bank transfer. Track one-time Checkout and Payment Links post-payment invoice volume separately. |
+| `post_payment_capped_invoices` | Post-payment invoices above the cap threshold | `assumption` | `transaction` | `0` | 0 | — | Count of one-time post-payment invoices greater than 500 USD. Omit these invoices from the aggregate post-payment invoice revenue and count. |
+| `post_payment_invoice_count` | Post-payment invoice count | `assumption` | `transaction` | `0` | 0 | — | Count of post-payment invoices included in the aggregate post-payment invoice revenue input. Omit invoices already included in the precise invoice cohorts. |
+| `post_payment_invoice_revenue` | Post-payment invoice volume | `assumption` | `usd` | `0` | 0 | — | USD of one-time Checkout and Payment Links purchases with a post-payment invoice for which only an aggregate fee estimate is needed. Omit transactions already included in the precise invoice cohorts. |
+| `post_payment_uncapped_revenue` | Post-payment invoice volume at or below the cap threshold | `assumption` | `usd` | `0` | 0 | — | USD summed across one-time post-payment invoices of 500 USD or less. Omit these invoices from the aggregate post-payment invoice revenue and count. |
+| `tax_revenue` | Stripe Tax revenue | `assumption` | `usd` | `0` | 0 | — | USD of transactions subject to the Tax Basic no-code fee in jurisdictions where you are registered to collect tax. Include eligible noncard transactions. Use the volume the Tax Basic fee applies to. |
+| `transaction_count` | Card transactions | `assumption` | `transaction` | `0` | 0 | — | Monthly number of successfully charged card transactions. |
 
 ### Published rates, allowances, and thresholds
 

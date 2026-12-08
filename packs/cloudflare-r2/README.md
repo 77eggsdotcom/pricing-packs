@@ -22,14 +22,14 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `ia_class_a_operations` | R2 Infrequent Access Class A operations | `operation` | `0` | 0 | — | Monthly billed Infrequent Access Class A operations. |
-| `ia_class_b_operations` | R2 Infrequent Access Class B operations | `operation` | `0` | 0 | — | Monthly billed Infrequent Access Class B operations. |
-| `ia_storage_gb` | R2 Infrequent Access storage | `gb_month` | `0` | 0 | — | Infrequent Access GB-month after applying the 30-day minimum storage duration. |
-| `r2_class_a_operations` | R2 Standard Class A operations | `operation` | `0` | 0 | — | Monthly billed Standard Class A operations such as object writes. |
-| `r2_class_b_operations` | R2 Standard Class B operations | `operation` | `0` | 0 | — | Monthly billed Standard Class B operations such as object reads. |
-| `storage_gb` | R2 Standard storage | `gb_month` | `0` | 0 | — | Standard GB-month from measured daily peak storage. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ia_class_a_operations` | R2 Infrequent Access Class A operations | `assumption` | `operation` | `0` | 0 | — | Monthly billed Infrequent Access Class A operations. |
+| `ia_class_b_operations` | R2 Infrequent Access Class B operations | `assumption` | `operation` | `0` | 0 | — | Monthly billed Infrequent Access Class B operations. |
+| `ia_storage_gb` | R2 Infrequent Access storage | `assumption` | `gb_month` | `0` | 0 | — | Infrequent Access GB-month after applying the 30-day minimum storage duration. |
+| `r2_class_a_operations` | R2 Standard Class A operations | `assumption` | `operation` | `0` | 0 | — | Monthly billed Standard Class A operations such as object writes. |
+| `r2_class_b_operations` | R2 Standard Class B operations | `assumption` | `operation` | `0` | 0 | — | Monthly billed Standard Class B operations such as object reads. |
+| `storage_gb` | R2 Standard storage | `assumption` | `gb_month` | `0` | 0 | — | Standard GB-month from measured daily peak storage. |
 
 ### Published rates, allowances, and thresholds
 

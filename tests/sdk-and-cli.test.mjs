@@ -183,6 +183,37 @@ test('rejects fractional selector defaults and overrides while accepting decimal
   assert.throws(() => evaluatePack('vercel', { cdn_pricing_mode: ['0', '0.5'] }, { months: 2 }),
     /inputs\.cdn_pricing_mode\[1\].*whole-number selector.*Received 0\.5/);
   assert.equal(evaluatePack('stripe-payments', { billing_revenue: '1000', billing_rate: '0.0065' }).monthly_cost, '6.5');
+
+  const oneBased = chargePack();
+  oneBased.fragment.inputs = {
+    plan_tier: {
+      ...getPack(workers).fragment.inputs.workers_paid_plan,
+      title: 'Plan tier',
+      definition: '1 = Starter, 2 = Growth, 3 = Scale.',
+      default: { kind: 'scalar', value: '1' },
+      minimum: '1',
+      maximum: '3',
+    },
+  };
+  oneBased.fragment.nodes.monthly_cost.expression = {
+    op: 'if',
+    condition: { op: 'eq', left: { op: 'input', input_id: 'plan_tier' }, right: literal('1', 'one') },
+    then: literal('10', 'usd'),
+    else: {
+      op: 'if',
+      condition: { op: 'eq', left: { op: 'input', input_id: 'plan_tier' }, right: literal('2', 'one') },
+      then: literal('25', 'usd'),
+      else: literal('50', 'usd'),
+    },
+  };
+  assert.equal(evaluatePack(oneBased, { plan_tier: '1' }).monthly_cost, '10');
+  assert.equal(evaluatePack(oneBased, { plan_tier: '2' }).monthly_cost, '25');
+  assert.equal(evaluatePack(oneBased, { plan_tier: '3' }).monthly_cost, '50');
+  assert.throws(() => evaluatePack(oneBased, { plan_tier: '1.5' }),
+    /inputs\.plan_tier.*whole-number selector from 1 to 3.*Received 1\.5/);
+  oneBased.fragment.inputs.plan_tier.default.value = '2.5';
+  assert.throws(() => validatePack(oneBased),
+    /inputs\.plan_tier\.default\.value.*whole-number selector from 1 to 3.*Received 2\.5/);
 });
 
 test('diffs rate and contract changes and compares exact per-month sample outputs', () => {
@@ -276,6 +307,10 @@ test('CLI diffs package files, describes a stack, and validates every fixture', 
 
 test('documentation generation is idempotent and --check reports missing or stale files without writing', context => {
   succeed(run('scripts/build_docs.mjs', ['--check']));
+  assert.match(read(`packs/${workers}/README.md`), /\| Input \| Title \| Role \| Unit \| Default \| Minimum \| Maximum \| Description \|/);
+  assert.match(read(`packs/${workers}/README.md`), /\| `workers_paid_plan` \| Workers Paid plan \| `decision` \| `one` \|/);
+  assert.match(read('stacks/README.md'), /\| Input \| Title \| Role \| Unit \| Default \| Minimum \| Maximum \| Description \|/);
+  assert.match(read('stacks/README.md'), /\| `workers_paid_plan` \| Workers Paid plan \| `decision` \| `one` \|/);
   const tmp = temporaryDirectory(context);
   for (const entry of ['src', 'scripts', 'packs', 'stacks', 'manifest.json', 'README.md', 'llms.txt']) {
     cpSync(join(root, entry), join(tmp, entry), { recursive: true });

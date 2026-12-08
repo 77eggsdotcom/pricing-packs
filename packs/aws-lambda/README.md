@@ -22,11 +22,11 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `lambda_gb_seconds` | Lambda compute | `gib_second` | `0` | 0 | — | Monthly memory allocation in binary GB multiplied by billed invocation seconds. |
-| `monthly_requests` | Lambda requests | `request` | `0` | 0 | — | Monthly billed Lambda requests, including any additional request units from payload metering. |
-| `use_arm64` | Use ARM64 | `one` | `1` | 0 | 1 | Select 1 for ARM64 (Graviton2) or 0 for x86. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `lambda_gb_seconds` | Lambda compute | `assumption` | `gib_second` | `0` | 0 | — | Monthly memory allocation in binary GB multiplied by billed invocation seconds. |
+| `monthly_requests` | Lambda requests | `assumption` | `request` | `0` | 0 | — | Monthly billed Lambda requests, including any additional request units from payload metering. |
+| `use_arm64` | Use ARM64 | `decision` | `one` | `1` | 0 | 1 | Select 1 for ARM64 (Graviton2) or 0 for x86. |
 
 ### Published rates, allowances, and thresholds
 

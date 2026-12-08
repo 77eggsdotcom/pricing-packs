@@ -22,15 +22,15 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `cpu_core_seconds` | vCPU core-seconds | `cpu_core_second` | `0` | 0 | — | Billable vCPU equivalents multiplied by seconds. Count two vCPUs per Modal physical core and use the greater of requested or actual CPU, with the 0.125 physical core per-container minimum. |
-| `free_monthly_credit` | Monthly compute credit | `usd` | `30` | 0 | — | USD of credits available to offset this account’s monthly compute. |
-| `gpu_seconds` | GPU-seconds | `gpu_second` | `0` | 0 | — | Monthly allocation in GPU count multiplied by billable seconds. |
-| `gpu_tier` | GPU tier | `one` | `1` | 0 | 5 | Select 0 for T4, 1 for L4, 2 for A10, 3 for A100 80 GB, 4 for H100, or 5 for B200. |
-| `memory_gib_seconds` | Memory GiB-seconds | `gib_second` | `0` | 0 | — | Billable GiB multiplied by seconds. Use the greater of requested or actual RAM, with the 128 MiB per-container minimum. |
-| `region_multiplier` | Regional price multiplier | `one` | `1` | 0 | — | Factor on all three compute meters. Use 1 for unpinned, 1.15 for Broad, or 1.75 for Narrow region selection. |
-| `use_sandbox_rates` | Sandbox CPU and memory rates | `one` | `0` | 0 | 1 | Select 0 for regular Functions CPU and RAM. Select 1 for published non-preemptible Sandbox CPU and RAM. GPU pricing uses the same rate in both modes. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cpu_core_seconds` | vCPU core-seconds | `assumption` | `cpu_core_second` | `0` | 0 | — | Billable vCPU equivalents multiplied by seconds. Count two vCPUs per Modal physical core and use the greater of requested or actual CPU, with the 0.125 physical core per-container minimum. |
+| `free_monthly_credit` | Monthly compute credit | `reference` | `usd` | `30` | 0 | — | USD of credits available to offset this account’s monthly compute. |
+| `gpu_seconds` | GPU-seconds | `assumption` | `gpu_second` | `0` | 0 | — | Monthly allocation in GPU count multiplied by billable seconds. |
+| `gpu_tier` | GPU tier | `decision` | `one` | `1` | 0 | 5 | Select 0 for T4, 1 for L4, 2 for A10, 3 for A100 80 GB, 4 for H100, or 5 for B200. |
+| `memory_gib_seconds` | Memory GiB-seconds | `assumption` | `gib_second` | `0` | 0 | — | Billable GiB multiplied by seconds. Use the greater of requested or actual RAM, with the 128 MiB per-container minimum. |
+| `region_multiplier` | Regional price multiplier | `decision` | `one` | `1` | 0 | — | Factor on all three compute meters. Use 1 for unpinned, 1.15 for Broad, or 1.75 for Narrow region selection. |
+| `use_sandbox_rates` | Sandbox CPU and memory rates | `decision` | `one` | `0` | 0 | 1 | Select 0 for regular Functions CPU and RAM. Select 1 for published non-preemptible Sandbox CPU and RAM. GPU pricing uses the same rate in both modes. |
 
 ### Published rates, allowances, and thresholds
 

@@ -22,15 +22,15 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `dispute_count` | Disputes | `transaction` | `0` | 0 | — | Monthly payment disputes charged the $15 per-dispute fee. |
-| `gross_revenue` | Gross payment revenue | `usd` | `0` | 0 | — | USD gross checkout revenue subject to Polar transaction fees in the modeled month. |
-| `international_revenue` | International card revenue | `usd` | `0` | 0 | — | USD gross payment revenue from non-US cards. Amounts are capped at gross payment revenue. |
-| `legacy_subscription_revenue` | Early Member subscription revenue | `usd` | `0` | 0 | — | USD subscription revenue used for the Early Member surcharge. Amounts are capped at gross payment revenue. |
-| `payout_count` | Payouts | `transaction` | `0` | 0 | — | Monthly payout count. A positive count enables payout fees and assumes that this month’s net proceeds are paid out. |
-| `plan_tier` | Polar plan | `one` | `0` | 0 | 4 | 0 for Starter, 1 for Pro, 2 for Growth, 3 for Scale, or 4 for grandfathered Early Member pricing. |
-| `transaction_count` | Payments | `transaction` | `0` | 0 | — | Monthly count of payments charged the per-transaction fee. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dispute_count` | Disputes | `assumption` | `transaction` | `0` | 0 | — | Monthly payment disputes charged the $15 per-dispute fee. |
+| `gross_revenue` | Gross payment revenue | `assumption` | `usd` | `0` | 0 | — | USD gross checkout revenue subject to Polar transaction fees in the modeled month. |
+| `international_revenue` | International card revenue | `assumption` | `usd` | `0` | 0 | — | USD gross payment revenue from non-US cards. Amounts are capped at gross payment revenue. |
+| `legacy_subscription_revenue` | Early Member subscription revenue | `assumption` | `usd` | `0` | 0 | — | USD subscription revenue used for the Early Member surcharge. Amounts are capped at gross payment revenue. |
+| `payout_count` | Payouts | `assumption` | `transaction` | `0` | 0 | — | Monthly payout count. A positive count enables payout fees and assumes that this month’s net proceeds are paid out. |
+| `plan_tier` | Polar plan | `decision` | `one` | `0` | 0 | 4 | 0 for Starter, 1 for Pro, 2 for Growth, 3 for Scale, or 4 for grandfathered Early Member pricing. |
+| `transaction_count` | Payments | `assumption` | `transaction` | `0` | 0 | — | Monthly count of payments charged the per-transaction fee. |
 
 ### Published rates, allowances, and thresholds
 

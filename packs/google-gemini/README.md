@@ -22,15 +22,15 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `cached_input_tokens` | Cached input tokens | `token` | `0` | 0 | — | Monthly input tokens read from a context cache, billed at 10% of the selected uncached input rate before the modeled batch discount. |
-| `input_rate_per_m` | Custom input rate | `usd` | `0.75` | 0 | — | USD per million uncached input tokens in the Custom tier. The cache-read rate is 10% of this rate. |
-| `input_tokens` | Uncached input tokens | `token` | `0` | 0 | — | Monthly input tokens excluding those counted in cached input tokens. |
-| `model_tier` | Gemini model tier | `one` | `1` | 0 | 3 | Select 0 for Gemini 2.5 Flash-Lite, 1 for Gemini 3.8 Flash (December 2026 rates), 2 for Gemini 3.1 Pro Preview (prompts up to 200,000 tokens), or 3 for Custom. |
-| `output_rate_per_m` | Custom output rate | `usd` | `3.75` | 0 | — | USD per million output tokens in the Custom tier. |
-| `output_tokens` | Output tokens | `token` | `0` | 0 | — | Monthly billable output tokens including any billed thinking tokens. |
-| `use_batch_api` | Batch API | `one` | `0` | 0 | 1 | Set to 1 to halve the modeled uncached input, cached input, and output charges for eligible batch usage. Set to 0 for standard pricing. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cached_input_tokens` | Cached input tokens | `assumption` | `token` | `0` | 0 | — | Monthly input tokens read from a context cache, billed at 10% of the selected uncached input rate before the modeled batch discount. |
+| `input_rate_per_m` | Custom input rate | `reference` | `usd` | `0.75` | 0 | — | USD per million uncached input tokens in the Custom tier. The cache-read rate is 10% of this rate. |
+| `input_tokens` | Uncached input tokens | `assumption` | `token` | `0` | 0 | — | Monthly input tokens excluding those counted in cached input tokens. |
+| `model_tier` | Gemini model tier | `decision` | `one` | `1` | 0 | 3 | Select 0 for Gemini 2.5 Flash-Lite, 1 for Gemini 3.8 Flash (December 2026 rates), 2 for Gemini 3.1 Pro Preview (prompts up to 200,000 tokens), or 3 for Custom. |
+| `output_rate_per_m` | Custom output rate | `reference` | `usd` | `3.75` | 0 | — | USD per million output tokens in the Custom tier. |
+| `output_tokens` | Output tokens | `assumption` | `token` | `0` | 0 | — | Monthly billable output tokens including any billed thinking tokens. |
+| `use_batch_api` | Batch API | `decision` | `one` | `0` | 0 | 1 | Set to 1 to halve the modeled uncached input, cached input, and output charges for eligible batch usage. Set to 0 for standard pricing. |
 
 ### Published rates, allowances, and thresholds
 

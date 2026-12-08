@@ -22,20 +22,20 @@ Version **1.2.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `billable_gp3_storage_gb` | Billable gp3 disk | `gb_month` | `0` | 0 | — | Sum of provisioned gp3 primary disk above each project’s individual 8 GB-month allowance. Used when itemized gp3 pricing is selected. Enter zero when all projects remain within their allowances. |
-| `cached_egress_gb` | Cached egress | `gb` | `0` | 0 | — | Monthly outgoing traffic metered at the cached egress rate in GB. |
-| `compute_addon_cost` | Monthly compute before credit | `usd` | `10` | 0 | — | USD cost of all modeled compute instances before the Pro compute credit. The default is one Micro instance. |
-| `db_storage_gb` | Database disk usage | `gb_month` | `0` | 0 | — | Aggregate provisioned gp3 primary disk in GB-month for the equal-size Pro project estimate. For Free, supply combined logical database size only as the fallback when the per-project peak input is zero. |
-| `egress_gb` | Uncached egress | `gb` | `0` | 0 | — | Monthly outgoing traffic excluding cached egress in GB. |
-| `file_storage_gb` | File storage usage | `gb_month` | `0` | 0 | — | Monthly object storage in GB-month. |
-| `free_peak_db_size_gb` | Free peak logical database size | `gb` | `0` | 0 | — | Highest peak logical database size of any project in GB. A positive value is checked against the 500 MB per-project allowance. Zero selects the legacy combined-size check. |
-| `mau` | Monthly active users | `mau` | `0` | 0 | — | Monthly users counted by Supabase Auth. |
-| `plan_tier` | Supabase plan | `one` | `1` | 0 | 1 | Select 0 for Free or 1 for Pro. |
-| `project_count` | Primary projects | `one` | `1` | 1 | — | Number of primary projects. The aggregate Pro estimate includes 8 GB-month per project. The Free combined-size fallback includes 500 MB per project. |
-| `sso_mau` | Monthly active SSO users | `mau` | `0` | 0 | — | Monthly active users billed on the separate SAML SSO meter. Free does not include SSO. Pro includes 50 SSO MAUs per month. |
-| `use_itemized_gp3_overage` | Itemized gp3 disk overage | `one` | `0` | 0 | 1 | Select 1 to use the supplied combined billable gp3 disk for Pro. Select 0 to deduct 8 GB-month per project from the aggregate provisioned disk. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `billable_gp3_storage_gb` | Billable gp3 disk | `assumption` | `gb_month` | `0` | 0 | — | Sum of provisioned gp3 primary disk above each project’s individual 8 GB-month allowance. Used when itemized gp3 pricing is selected. Enter zero when all projects remain within their allowances. |
+| `cached_egress_gb` | Cached egress | `assumption` | `gb` | `0` | 0 | — | Monthly outgoing traffic metered at the cached egress rate in GB. |
+| `compute_addon_cost` | Monthly compute before credit | `decision` | `usd` | `10` | 0 | — | USD cost of all modeled compute instances before the Pro compute credit. The default is one Micro instance. |
+| `db_storage_gb` | Database disk usage | `assumption` | `gb_month` | `0` | 0 | — | Aggregate provisioned gp3 primary disk in GB-month for the equal-size Pro project estimate. For Free, supply combined logical database size only as the fallback when the per-project peak input is zero. |
+| `egress_gb` | Uncached egress | `assumption` | `gb` | `0` | 0 | — | Monthly outgoing traffic excluding cached egress in GB. |
+| `file_storage_gb` | File storage usage | `assumption` | `gb_month` | `0` | 0 | — | Monthly object storage in GB-month. |
+| `free_peak_db_size_gb` | Free peak logical database size | `assumption` | `gb` | `0` | 0 | — | Highest peak logical database size of any project in GB. A positive value is checked against the 500 MB per-project allowance. Zero selects the legacy combined-size check. |
+| `mau` | Monthly active users | `assumption` | `mau` | `0` | 0 | — | Monthly users counted by Supabase Auth. |
+| `plan_tier` | Supabase plan | `decision` | `one` | `1` | 0 | 1 | Select 0 for Free or 1 for Pro. |
+| `project_count` | Primary projects | `decision` | `one` | `1` | 1 | — | Number of primary projects. The aggregate Pro estimate includes 8 GB-month per project. The Free combined-size fallback includes 500 MB per project. |
+| `sso_mau` | Monthly active SSO users | `assumption` | `mau` | `0` | 0 | — | Monthly active users billed on the separate SAML SSO meter. Free does not include SSO. Pro includes 50 SSO MAUs per month. |
+| `use_itemized_gp3_overage` | Itemized gp3 disk overage | `reference` | `one` | `0` | 0 | 1 | Select 1 to use the supplied combined billable gp3 disk for Pro. Select 0 to deduct 8 GB-month per project from the aggregate provisioned disk. |
 
 ### Published rates, allowances, and thresholds
 

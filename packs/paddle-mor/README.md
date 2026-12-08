@@ -22,15 +22,15 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `dispute_count` | Disputes | `dispute` | `0` | 0 | — | Monthly USD Checkout disputes subject to a chargeback fee. |
-| `dispute_fee` | Dispute fee | `usd_per_dispute` | `20` | 0 | — | USD charged per dispute. Override for a different Paddle agreement. |
-| `fixed_fee` | Fixed Checkout fee | `usd_per_transaction` | `0.5` | 0 | — | USD fee per Checkout transaction. |
-| `gross_revenue` | Gross Checkout revenue | `usd` | `0` | 0 | — | USD monthly Checkout revenue on which Paddle charges a percentage fee. |
-| `percentage_rate` | Checkout percentage fee | `one` | `0.05` | 0 | 1 | Fraction of gross Checkout revenue charged as a merchant-of-record fee. |
-| `swift_payout_count` | SWIFT payouts | `payout` | `0` | 0 | — | Count only payouts subject to the $15 SWIFT wire fee. Local ACH and SEPA payouts add no charge. |
-| `transaction_count` | Checkout transactions | `transaction` | `0` | 0 | — | Monthly count of Checkout transactions that incur a fixed fee. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dispute_count` | Disputes | `assumption` | `dispute` | `0` | 0 | — | Monthly USD Checkout disputes subject to a chargeback fee. |
+| `dispute_fee` | Dispute fee | `reference` | `usd_per_dispute` | `20` | 0 | — | USD charged per dispute. Override for a different Paddle agreement. |
+| `fixed_fee` | Fixed Checkout fee | `reference` | `usd_per_transaction` | `0.5` | 0 | — | USD fee per Checkout transaction. |
+| `gross_revenue` | Gross Checkout revenue | `assumption` | `usd` | `0` | 0 | — | USD monthly Checkout revenue on which Paddle charges a percentage fee. |
+| `percentage_rate` | Checkout percentage fee | `reference` | `one` | `0.05` | 0 | 1 | Fraction of gross Checkout revenue charged as a merchant-of-record fee. |
+| `swift_payout_count` | SWIFT payouts | `assumption` | `payout` | `0` | 0 | — | Count only payouts subject to the $15 SWIFT wire fee. Local ACH and SEPA payouts add no charge. |
+| `transaction_count` | Checkout transactions | `assumption` | `transaction` | `0` | 0 | — | Monthly count of Checkout transactions that incur a fixed fee. |
 
 ### Published rates, allowances, and thresholds
 

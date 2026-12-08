@@ -18,14 +18,14 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `batch_mono_minutes` | Batch monolingual minutes | `audio_minute` | `0` | 0 | — | Monthly billable monolingual audio minutes processed asynchronously. |
-| `batch_multi_minutes` | Batch multilingual minutes | `audio_minute` | `0` | 0 | — | Monthly billable multilingual audio minutes processed asynchronously. |
-| `growth_discount` | Growth discount | `one` | `0` | 0 | 1 | Set to 0 for Pay As You Go or 1 for the published Growth rate on each batch and streaming meter. |
-| `streaming_mono_minutes` | Streaming monolingual minutes | `audio_minute` | `0` | 0 | — | Monthly billable audio minutes streamed in monolingual mode. |
-| `streaming_multi_minutes` | Streaming multilingual minutes | `audio_minute` | `0` | 0 | — | Monthly billable audio minutes streamed in multilingual mode. |
-| `streaming_promo_pricing` | Streaming promo pricing | `one` | `1` | 0 | 1 | Set to 1 for the streaming rates active in December 2026 through February 13, 2027, or to 0 for regular list rates. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `batch_mono_minutes` | Batch monolingual minutes | `assumption` | `audio_minute` | `0` | 0 | — | Monthly billable monolingual audio minutes processed asynchronously. |
+| `batch_multi_minutes` | Batch multilingual minutes | `assumption` | `audio_minute` | `0` | 0 | — | Monthly billable multilingual audio minutes processed asynchronously. |
+| `growth_discount` | Growth discount | `decision` | `one` | `0` | 0 | 1 | Set to 0 for Pay As You Go or 1 for the published Growth rate on each batch and streaming meter. |
+| `streaming_mono_minutes` | Streaming monolingual minutes | `assumption` | `audio_minute` | `0` | 0 | — | Monthly billable audio minutes streamed in monolingual mode. |
+| `streaming_multi_minutes` | Streaming multilingual minutes | `assumption` | `audio_minute` | `0` | 0 | — | Monthly billable audio minutes streamed in multilingual mode. |
+| `streaming_promo_pricing` | Streaming promo pricing | `reference` | `one` | `1` | 0 | 1 | Set to 1 for the streaming rates active in December 2026 through February 13, 2027, or to 0 for regular list rates. |
 
 ### Published rates, allowances, and thresholds
 

@@ -18,9 +18,9 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `input_tokens` | Monthly input tokens | `token` | `0` | 0 | — | Total billed Jev input tokens across the request state and moderation questions during the month. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `input_tokens` | Monthly input tokens | `assumption` | `token` | `0` | 0 | — | Total billed Jev input tokens across the request state and moderation questions during the month. |
 
 ### Published rates, allowances, and thresholds
 

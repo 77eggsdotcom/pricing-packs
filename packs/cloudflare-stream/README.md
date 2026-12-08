@@ -18,13 +18,13 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `included_stored_minutes` | Included storage minutes | `minute` | `0` | 0 | — | Confirmed storage allowance for the standalone paid estimate. The complimentary mode applies its own published 100-minute limit. |
-| `minutes_delivered` | Video minutes delivered | `minute` | `0` | 0 | — | Gross metered Stream delivery in complimentary mode. In standalone paid mode, enter billable delivery after any confirmed allowance. |
-| `minutes_stored` | Video minutes stored | `minute` | `0` | 0 | — | Metered storage capacity consumed before any allowance, including outstanding upload reservations. |
-| `pro_business_complimentary_mode` | Pro or Business complimentary Stream | `one` | `0` | 0 | 1 | Set to 0 for standalone paid Stream or 1 for the complimentary allocation included with eligible Pro and Business plans. |
-| `purchased_storage_blocks` | Purchased Stream storage blocks | `one` | `0` | 0 | — | Committed 1,000-minute storage blocks for standalone paid Stream. A positive value prices the stated capacity in whole blocks. Zero estimates the minimum required purchase from usage. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `included_stored_minutes` | Included storage minutes | `reference` | `minute` | `0` | 0 | — | Confirmed storage allowance for the standalone paid estimate. The complimentary mode applies its own published 100-minute limit. |
+| `minutes_delivered` | Video minutes delivered | `assumption` | `minute` | `0` | 0 | — | Gross metered Stream delivery in complimentary mode. In standalone paid mode, enter billable delivery after any confirmed allowance. |
+| `minutes_stored` | Video minutes stored | `assumption` | `minute` | `0` | 0 | — | Metered storage capacity consumed before any allowance, including outstanding upload reservations. |
+| `pro_business_complimentary_mode` | Pro or Business complimentary Stream | `decision` | `one` | `0` | 0 | 1 | Set to 0 for standalone paid Stream or 1 for the complimentary allocation included with eligible Pro and Business plans. |
+| `purchased_storage_blocks` | Purchased Stream storage blocks | `decision` | `one` | `0` | 0 | — | Committed 1,000-minute storage blocks for standalone paid Stream. A positive value prices the stated capacity in whole blocks. Zero estimates the minimum required purchase from usage. |
 
 ### Published rates, allowances, and thresholds
 

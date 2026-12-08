@@ -18,12 +18,12 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `index_count` | Vectorize indexes | `index` | `0` | 0 | — | Count of Vectorize indexes in the account. |
-| `queried_vector_dimensions` | Queried vector dimensions | `vector_dimension` | `0` | 0 | — | Account-wide metered queried dimensions across indexes queried in the month. For one queried index, use (stored vectors + queries) × dimensions per vector. |
-| `stored_vector_dimensions` | Stored vector dimensions | `vector_dimension` | `0` | 0 | — | Total metered vector dimensions stored in the account. |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `index_count` | Vectorize indexes | `decision` | `index` | `0` | 0 | — | Count of Vectorize indexes in the account. |
+| `queried_vector_dimensions` | Queried vector dimensions | `assumption` | `vector_dimension` | `0` | 0 | — | Account-wide metered queried dimensions across indexes queried in the month. For one queried index, use (stored vectors + queries) × dimensions per vector. |
+| `stored_vector_dimensions` | Stored vector dimensions | `assumption` | `vector_dimension` | `0` | 0 | — | Total metered vector dimensions stored in the account. |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
 
 ### Published rates, allowances, and thresholds
 

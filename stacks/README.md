@@ -23,9 +23,9 @@ Preset ID `cloudflare-full-stack` · Infrastructure · [Open stack presets](http
 
 ### Shared inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid across the stack. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid across the stack. |
 
 ## Next.js, Supabase, and AI
 
@@ -72,9 +72,9 @@ Preset ID `mobile-app-monetization` · Mobile application · [Open stack presets
 
 ### Shared inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid across the stack. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid across the stack. |
 
 ## AI Agent SaaS
 
@@ -121,9 +121,9 @@ Preset ID `mobile-paywall-monetization` · Mobile application · [Open stack pre
 
 ### Shared inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid across the stack. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid across the stack. |
 
 ## AI Usage Billing Stack
 
@@ -141,6 +141,6 @@ Preset ID `ai-usage-billing-stack` · AI application · [Open stack presets](htt
 
 ### Shared inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid across the stack. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid across the stack. |

@@ -22,13 +22,13 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `database_count` | Database count | `database` | `1` | 0 | — | Total databases in the modeled account. Free includes up to 100 databases. Developer and Scaler have no total database count limit. |
-| `plan_tier` | Turso plan | `one` | `0` | 0 | 2 | Select 0 for Free, 1 for Developer, or 2 for Scaler. |
-| `rows_read` | Rows read | `row` | `0` | 0 | — | Monthly metered rows read across the account. |
-| `rows_written` | Rows written | `row` | `0` | 0 | — | Monthly metered rows written across the account. |
-| `storage_gb` | Database storage | `gb_month` | `0` | 0 | — | Monthly billed database storage in GB-month. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `database_count` | Database count | `decision` | `database` | `1` | 0 | — | Total databases in the modeled account. Free includes up to 100 databases. Developer and Scaler have no total database count limit. |
+| `plan_tier` | Turso plan | `decision` | `one` | `0` | 0 | 2 | Select 0 for Free, 1 for Developer, or 2 for Scaler. |
+| `rows_read` | Rows read | `assumption` | `row` | `0` | 0 | — | Monthly metered rows read across the account. |
+| `rows_written` | Rows written | `assumption` | `row` | `0` | 0 | — | Monthly metered rows written across the account. |
+| `storage_gb` | Database storage | `assumption` | `gb_month` | `0` | 0 | — | Monthly billed database storage in GB-month. |
 
 ### Published rates, allowances, and thresholds
 

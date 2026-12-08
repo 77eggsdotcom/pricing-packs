@@ -18,12 +18,12 @@ Version **1.0.2** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `managed_disk_gib` | Standard SSD LRS capacity | `gib_month` | `32` | 0 | — | Provisioned Standard SSD LRS capacity in GiB-months. An E4 disk provisioned for a full month uses 32 GiB-months. |
-| `on_demand_hours` | Monthly on-demand VM hours | `hour` | `730` | 0 | — | Total hours for the selected East US Linux VM SKU at its on-demand rate. |
-| `spot_hours` | Monthly Spot VM hours | `hour` | `0` | 0 | — | Total hours for the selected East US Linux VM SKU at its Spot rate. B-series hours use the on-demand rate. |
-| `vm_sku` | East US Linux VM SKU | `one` | `1` | 0 | 5 | Select 0 = Standard_B1s (1 vCPU, 1 GiB), 1 = Standard_B2s (2 vCPU, 4 GiB), 2 = Standard_B2ms (2 vCPU, 8 GiB), 3 = Standard_D2s_v5 (2 vCPU, 8 GiB), 4 = Standard_D4s_v5 (4 vCPU, 16 GiB), or 5 = Standard_F2s_v2 (2 vCPU, 4 GiB). |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `managed_disk_gib` | Standard SSD LRS capacity | `assumption` | `gib_month` | `32` | 0 | — | Provisioned Standard SSD LRS capacity in GiB-months. An E4 disk provisioned for a full month uses 32 GiB-months. |
+| `on_demand_hours` | Monthly on-demand VM hours | `assumption` | `hour` | `730` | 0 | — | Total hours for the selected East US Linux VM SKU at its on-demand rate. |
+| `spot_hours` | Monthly Spot VM hours | `assumption` | `hour` | `0` | 0 | — | Total hours for the selected East US Linux VM SKU at its Spot rate. B-series hours use the on-demand rate. |
+| `vm_sku` | East US Linux VM SKU | `decision` | `one` | `1` | 0 | 5 | Select 0 = Standard_B1s (1 vCPU, 1 GiB), 1 = Standard_B2s (2 vCPU, 4 GiB), 2 = Standard_B2ms (2 vCPU, 8 GiB), 3 = Standard_D2s_v5 (2 vCPU, 8 GiB), 4 = Standard_D4s_v5 (4 vCPU, 16 GiB), or 5 = Standard_F2s_v2 (2 vCPU, 4 GiB). |
 
 ### Published rates, allowances, and thresholds
 

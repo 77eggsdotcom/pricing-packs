@@ -22,21 +22,21 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `dedicated_environment_hours` | Dedicated Plan Management | `hour` | `0` | 0 | — | Sum of monthly environment hours for the Dedicated plan management charge. Count each Dedicated environment once, and report its private endpoint and planned maintenance hours separately. |
-| `dedicated_gib_hours` | Dedicated Memory Usage | `gib_hour` | `0` | 0 | — | Monthly memory allocation in GiB multiplied by running hours across Dedicated CPU profile instances. Dedicated GPU profiles use the Dedicated GPU Usage meter for the node. |
-| `dedicated_gpu_hours` | Dedicated GPU Usage | `gpu_hour` | `0` | 0 | — | Monthly billable GPU-hours across Dedicated GPU profile instances. This meter covers the node, including its CPU and memory. |
-| `dedicated_vcpu_hours` | Dedicated vCPU Usage | `vcpu_hour` | `0` | 0 | — | Monthly vCPU allocation multiplied by running hours across Dedicated CPU profile instances. Dedicated GPU profiles use the Dedicated GPU Usage meter for the node. |
-| `gib_seconds` | Active GiB-seconds | `gib_second` | `0` | 0 | — | Monthly billable active memory allocation in GiB multiplied by active seconds across Consumption replicas. |
-| `idle_gib_seconds` | Idle GiB-seconds | `gib_second` | `0` | 0 | — | Monthly billable idle memory allocation in GiB multiplied by idle seconds across minimum Consumption replicas. |
-| `idle_vcpu_seconds` | Idle vCPU-seconds | `vcpu_second` | `0` | 0 | — | Monthly billable idle vCPU allocation multiplied by idle seconds across minimum Consumption replicas. |
-| `monthly_requests` | Monthly billable requests | `request` | `0` | 0 | — | Monthly metered external HTTP requests plus billable TCP connections for TCP-enabled apps before the free grant. Exclude health probes, requests from inside the same Container Apps environment, and jobs. |
-| `planned_maintenance_hours` | Planned maintenance hours | `hour` | `0` | 0 | — | Sum of monthly hours billed for enabled planned maintenance. These hours are separate from Dedicated plan management and private endpoints, including on Consumption. |
-| `private_endpoint_hours` | Private endpoint hours | `hour` | `0` | 0 | — | Sum of monthly hours billed for enabled private endpoints. These hours are separate from Dedicated plan management and planned maintenance, including on Consumption. |
-| `serverless_a100_gpu_seconds` | Standard NC A100 v4 GPU Usage | `gpu_second` | `0` | 0 | — | Monthly allocated A100 GPU-seconds across active Consumption replicas. Include their billable vCPU-seconds and GiB-seconds in active Consumption usage. |
-| `serverless_t4_gpu_seconds` | Standard NC T4 v3 GPU Usage | `gpu_second` | `0` | 0 | — | Monthly allocated T4 GPU-seconds across active Consumption replicas. Include their billable vCPU-seconds and GiB-seconds in active Consumption usage. |
-| `vcpu_seconds` | Active vCPU-seconds | `vcpu_second` | `0` | 0 | — | Monthly billable active vCPU allocation multiplied by active seconds across Consumption replicas. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dedicated_environment_hours` | Dedicated Plan Management | `assumption` | `hour` | `0` | 0 | — | Sum of monthly environment hours for the Dedicated plan management charge. Count each Dedicated environment once, and report its private endpoint and planned maintenance hours separately. |
+| `dedicated_gib_hours` | Dedicated Memory Usage | `assumption` | `gib_hour` | `0` | 0 | — | Monthly memory allocation in GiB multiplied by running hours across Dedicated CPU profile instances. Dedicated GPU profiles use the Dedicated GPU Usage meter for the node. |
+| `dedicated_gpu_hours` | Dedicated GPU Usage | `assumption` | `gpu_hour` | `0` | 0 | — | Monthly billable GPU-hours across Dedicated GPU profile instances. This meter covers the node, including its CPU and memory. |
+| `dedicated_vcpu_hours` | Dedicated vCPU Usage | `assumption` | `vcpu_hour` | `0` | 0 | — | Monthly vCPU allocation multiplied by running hours across Dedicated CPU profile instances. Dedicated GPU profiles use the Dedicated GPU Usage meter for the node. |
+| `gib_seconds` | Active GiB-seconds | `assumption` | `gib_second` | `0` | 0 | — | Monthly billable active memory allocation in GiB multiplied by active seconds across Consumption replicas. |
+| `idle_gib_seconds` | Idle GiB-seconds | `assumption` | `gib_second` | `0` | 0 | — | Monthly billable idle memory allocation in GiB multiplied by idle seconds across minimum Consumption replicas. |
+| `idle_vcpu_seconds` | Idle vCPU-seconds | `assumption` | `vcpu_second` | `0` | 0 | — | Monthly billable idle vCPU allocation multiplied by idle seconds across minimum Consumption replicas. |
+| `monthly_requests` | Monthly billable requests | `assumption` | `request` | `0` | 0 | — | Monthly metered external HTTP requests plus billable TCP connections for TCP-enabled apps before the free grant. Exclude health probes, requests from inside the same Container Apps environment, and jobs. |
+| `planned_maintenance_hours` | Planned maintenance hours | `assumption` | `hour` | `0` | 0 | — | Sum of monthly hours billed for enabled planned maintenance. These hours are separate from Dedicated plan management and private endpoints, including on Consumption. |
+| `private_endpoint_hours` | Private endpoint hours | `assumption` | `hour` | `0` | 0 | — | Sum of monthly hours billed for enabled private endpoints. These hours are separate from Dedicated plan management and planned maintenance, including on Consumption. |
+| `serverless_a100_gpu_seconds` | Standard NC A100 v4 GPU Usage | `assumption` | `gpu_second` | `0` | 0 | — | Monthly allocated A100 GPU-seconds across active Consumption replicas. Include their billable vCPU-seconds and GiB-seconds in active Consumption usage. |
+| `serverless_t4_gpu_seconds` | Standard NC T4 v3 GPU Usage | `assumption` | `gpu_second` | `0` | 0 | — | Monthly allocated T4 GPU-seconds across active Consumption replicas. Include their billable vCPU-seconds and GiB-seconds in active Consumption usage. |
+| `vcpu_seconds` | Active vCPU-seconds | `assumption` | `vcpu_second` | `0` | 0 | — | Monthly billable active vCPU allocation multiplied by active seconds across Consumption replicas. |
 
 ### Published rates, allowances, and thresholds
 

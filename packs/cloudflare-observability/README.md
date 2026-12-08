@@ -18,12 +18,12 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `observability_ingested_gb` | Observability ingestion | `gb` | `0` | 0 | — | Monthly uncompressed ingested GB across datasets sharing the account allowance. |
-| `observability_storage_gb` | Observability storage | `gb_month` | `0` | 0 | — | Retained data in billed GB-month across the same datasets. |
-| `peak_daily_ingested_gb` | Peak daily Observability ingestion | `gb` | `0` | 0 | — | Highest UTC-day ingested GB total in the month. |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `observability_ingested_gb` | Observability ingestion | `assumption` | `gb` | `0` | 0 | — | Monthly uncompressed ingested GB across datasets sharing the account allowance. |
+| `observability_storage_gb` | Observability storage | `assumption` | `gb_month` | `0` | 0 | — | Retained data in billed GB-month across the same datasets. |
+| `peak_daily_ingested_gb` | Peak daily Observability ingestion | `assumption` | `gb` | `0` | 0 | — | Highest UTC-day ingested GB total in the month. |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
 
 ### Published rates, allowances, and thresholds
 

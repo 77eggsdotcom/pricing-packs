@@ -22,17 +22,17 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `cdn_pricing_mode` | Pro CDN pricing | `one` | `0` | 0 | 1 | Select 0 to charge the active Flat Rate CDN tier fee. Select 1 for on-demand CDN from the first unit at base rates. |
-| `edge_requests` | CDN requests | `request` | `0` | 0 | — | Monthly requests metered by Vercel CDN. |
-| `fast_data_transfer_gb` | Fast Data Transfer | `gb` | `0` | 0 | — | Total monthly Fast Data Transfer in GB for metered HTTP requests and responses, including both transfer directions. |
-| `flat_rate_cdn_tier` | Active Flat Rate CDN tier | `one` | `0` | 0 | 3 | Select 0 for the included tier with 1 million requests and 1 TB, 1 for $20 with 10 million requests and 50 TB, 2 for $100 with 50 million requests and 50 TB, or 3 for $300 with 150 million requests and 50 TB. This pack uses 1,000 GB per TB. |
-| `fluid_active_cpu_hours` | Fluid active CPU | `cpu_hour` | `0` | 0 | — | Monthly active CPU hours used by Fluid compute functions. |
-| `fluid_memory_gb_hours` | Fluid provisioned memory | `gb_hour` | `0` | 0 | — | Monthly provisioned function memory in GB-hours. |
-| `function_invocations` | Function invocations | `request` | `0` | 0 | — | Monthly metered function invocations. |
-| `plan_tier` | Vercel plan | `one` | `1` | 0 | 1 | Select 0 for Hobby or 1 for Pro. |
-| `team_seats` | Pro deploying seats | `seat` | `1` | 0 | — | Total Pro deploying seats, including the first seat covered by the platform fee. Viewer seats are free. A Pro team has a $20 minimum platform fee and one shared $20 usage credit. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cdn_pricing_mode` | Pro CDN pricing | `decision` | `one` | `0` | 0 | 1 | Select 0 to charge the active Flat Rate CDN tier fee. Select 1 for on-demand CDN from the first unit at base rates. |
+| `edge_requests` | CDN requests | `assumption` | `request` | `0` | 0 | — | Monthly requests metered by Vercel CDN. |
+| `fast_data_transfer_gb` | Fast Data Transfer | `assumption` | `gb` | `0` | 0 | — | Total monthly Fast Data Transfer in GB for metered HTTP requests and responses, including both transfer directions. |
+| `flat_rate_cdn_tier` | Active Flat Rate CDN tier | `decision` | `one` | `0` | 0 | 3 | Select 0 for the included tier with 1 million requests and 1 TB, 1 for $20 with 10 million requests and 50 TB, 2 for $100 with 50 million requests and 50 TB, or 3 for $300 with 150 million requests and 50 TB. This pack uses 1,000 GB per TB. |
+| `fluid_active_cpu_hours` | Fluid active CPU | `assumption` | `cpu_hour` | `0` | 0 | — | Monthly active CPU hours used by Fluid compute functions. |
+| `fluid_memory_gb_hours` | Fluid provisioned memory | `assumption` | `gb_hour` | `0` | 0 | — | Monthly provisioned function memory in GB-hours. |
+| `function_invocations` | Function invocations | `assumption` | `request` | `0` | 0 | — | Monthly metered function invocations. |
+| `plan_tier` | Vercel plan | `decision` | `one` | `1` | 0 | 1 | Select 0 for Hobby or 1 for Pro. |
+| `team_seats` | Pro deploying seats | `decision` | `seat` | `1` | 0 | — | Total Pro deploying seats, including the first seat covered by the platform fee. Viewer seats are free. A Pro team has a $20 minimum platform fee and one shared $20 usage credit. |
 
 ### Published rates, allowances, and thresholds
 

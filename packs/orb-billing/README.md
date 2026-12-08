@@ -18,20 +18,20 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `base_platform_fee` | Base platform fee | `usd` | `0` | 0 | — | Fixed platform charge under the Enterprise contract for the modeled month. |
-| `billing_volume_rate` | Billing volume rate | `one` | `0.006` | 0 | 1 | Fraction of Enterprise billings above the contracted allowance. The 0.6% default is a reference. |
-| `credit_unit_price` | Orb Business credit unit price | `usd_per_credit` | `6` | 0 | — | USD per Orb Business credit. The default is the public list rate before volume discounts. |
-| `event_rate_per_million` | Event rate per million | `usd` | `0` | 0 | — | Contracted Enterprise USD charge per million events above the allowance. Supply the applicable rate to estimate ingestion cost. |
-| `exported_rows` | Monthly exported rows | `exported_row` | `0` | 0 | — | Rows exported from Orb in the modeled month. The public rate is two credits per 500,000 rows. |
-| `included_billed_volume` | Included billed volume | `usd` | `0` | 0 | — | Contracted Enterprise invoice volume allowance for the modeled month. |
-| `included_events` | Included events | `event` | `0` | 0 | — | Contracted Enterprise event ingestion allowance for the modeled month. |
-| `minimum_monthly_commit` | Minimum monthly commitment | `usd` | `0` | 0 | — | Contracted Enterprise floor for the platform fee plus modeled usage charges. |
-| `monthly_billed_volume` | Monthly billed volume | `usd` | `0` | 0 | — | Total value of invoices issued through Orb, including fixed fees, usage charges, and taxes. |
-| `monthly_events` | Monthly ingested events | `event` | `0` | 0 | — | Raw events ingested into Orb during the month, including live and test events. |
-| `pricing_mode` | Orb pricing mode | `one` | `0` | 0 | 1 | Use 0 for public Business credit pricing or 1 for Enterprise contract terms. |
-| `remaining_starter_credits` | Remaining starter credits | `credit` | `0` | 0 | — | Credit balance still available from the one-time grant of 100 credits before the modeled month. The default assumes the grant has been used. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `base_platform_fee` | Base platform fee | `reference` | `usd` | `0` | 0 | — | Fixed platform charge under the Enterprise contract for the modeled month. |
+| `billing_volume_rate` | Billing volume rate | `reference` | `one` | `0.006` | 0 | 1 | Fraction of Enterprise billings above the contracted allowance. The 0.6% default is a reference. |
+| `credit_unit_price` | Orb Business credit unit price | `reference` | `usd_per_credit` | `6` | 0 | — | USD per Orb Business credit. The default is the public list rate before volume discounts. |
+| `event_rate_per_million` | Event rate per million | `reference` | `usd` | `0` | 0 | — | Contracted Enterprise USD charge per million events above the allowance. Supply the applicable rate to estimate ingestion cost. |
+| `exported_rows` | Monthly exported rows | `assumption` | `exported_row` | `0` | 0 | — | Rows exported from Orb in the modeled month. The public rate is two credits per 500,000 rows. |
+| `included_billed_volume` | Included billed volume | `reference` | `usd` | `0` | 0 | — | Contracted Enterprise invoice volume allowance for the modeled month. |
+| `included_events` | Included events | `reference` | `event` | `0` | 0 | — | Contracted Enterprise event ingestion allowance for the modeled month. |
+| `minimum_monthly_commit` | Minimum monthly commitment | `reference` | `usd` | `0` | 0 | — | Contracted Enterprise floor for the platform fee plus modeled usage charges. |
+| `monthly_billed_volume` | Monthly billed volume | `assumption` | `usd` | `0` | 0 | — | Total value of invoices issued through Orb, including fixed fees, usage charges, and taxes. |
+| `monthly_events` | Monthly ingested events | `assumption` | `event` | `0` | 0 | — | Raw events ingested into Orb during the month, including live and test events. |
+| `pricing_mode` | Orb pricing mode | `decision` | `one` | `0` | 0 | 1 | Use 0 for public Business credit pricing or 1 for Enterprise contract terms. |
+| `remaining_starter_credits` | Remaining starter credits | `reference` | `credit` | `0` | 0 | — | Credit balance still available from the one-time grant of 100 credits before the modeled month. The default assumes the grant has been used. |
 
 ### Published rates, allowances, and thresholds
 

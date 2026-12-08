@@ -9,7 +9,7 @@ The `fragment` contains five keyed maps.
 | Map | Contents |
 | --- | --- |
 | `units` | Each unit has a `dimension` map of base dimensions to integer exponents, a positive decimal `scale`, and a display `label`. |
-| `inputs` | Each meter has a `unit`, title, definition, and a shared scalar contract. Use `{ "kind": "scalar", "value": "0" }` for a default or `null` for an input that requires a value when used. Optional minimum, maximum, and locked settings constrain overrides. |
+| `inputs` | Each meter has a `unit`, title, definition, `role` (`decision`, `assumption`, or `reference`), and a shared scalar contract. Use `{ "kind": "scalar", "value": "0" }` for a default or `null` for an input that requires a value when used. Optional minimum, maximum, and locked settings constrain overrides. |
 | `nodes` | Each node has a title, unit, `value_type` of `quantity` or `boolean`, tags, and an `expression` tree. |
 | `output_ports` | Maps public names to node IDs. Each pack exposes a `monthly_cost` quantity. |
 | `node_ports` | Use an empty object so the standalone evaluator can resolve every node in the pack. |
@@ -20,7 +20,7 @@ Multiply a quantity by its scale to get its value in base units. Additions and c
 
 `literal` reads `value` and `unit`, `input` reads `input_id`, and `ref` reads `node_id`. A formula can combine quantities with arithmetic, `min`, `max`, `ceil`, and `floor` or branch with comparisons and `if`. Same-month node references must form an acyclic graph. Each month uses its input overrides and the pack defaults. A scalar override applies to every month, and an array supplies one value per month.
 
-A zero-based `one` input with a whole-number maximum is a selector when used exclusively in equality tests that enumerate its options. The last option may be the fallback branch. The standalone evaluator requires a whole number for selector defaults and overrides.
+A unit-scale `one` input with nonnegative whole-number minimum and maximum bounds is a selector when used exclusively in equality tests that enumerate its options. The last option may be the fallback branch. The standalone evaluator requires a whole number for selector defaults and overrides.
 
 ### Charge bands
 

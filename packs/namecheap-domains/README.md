@@ -18,14 +18,14 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `active_domains` | Active domains | `domain` | `0` | 0 | — | Total active domains whose annual costs are represented in the month. |
-| `annual_ssl_dns_add_on` | Annual SSL or DNS add-on | `usd_per_domain` | `0` | 0 | — | Combined annual USD cost of optional SSL and DNS services per active domain. Use an average for a mixed portfolio. |
-| `first_year_domains` | First-year domains | `domain` | `0` | 0 | — | Subset of active domains in their initial registration year. Amounts are capped at active domains. |
-| `icann_fee` | Annual ICANN fee | `usd_per_domain` | `0.2` | 0 | — | USD annual ICANN fee per domain. Set to zero for a TLD without this fee or a price that already includes it. |
-| `registration_price` | Annual registration price | `usd_per_domain` | `15.98` | 0 | — | Regular first-year USD registration price per domain, before the ICANN fee. |
-| `renewal_price` | Annual renewal price | `usd_per_domain` | `19.98` | 0 | — | Regular annual USD renewal price per domain, before the ICANN fee. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `active_domains` | Active domains | `decision` | `domain` | `0` | 0 | — | Total active domains whose annual costs are represented in the month. |
+| `annual_ssl_dns_add_on` | Annual SSL or DNS add-on | `reference` | `usd_per_domain` | `0` | 0 | — | Combined annual USD cost of optional SSL and DNS services per active domain. Use an average for a mixed portfolio. |
+| `first_year_domains` | First-year domains | `assumption` | `domain` | `0` | 0 | — | Subset of active domains in their initial registration year. Amounts are capped at active domains. |
+| `icann_fee` | Annual ICANN fee | `reference` | `usd_per_domain` | `0.2` | 0 | — | USD annual ICANN fee per domain. Set to zero for a TLD without this fee or a price that already includes it. |
+| `registration_price` | Annual registration price | `reference` | `usd_per_domain` | `15.98` | 0 | — | Regular first-year USD registration price per domain, before the ICANN fee. |
+| `renewal_price` | Annual renewal price | `reference` | `usd_per_domain` | `19.98` | 0 | — | Regular annual USD renewal price per domain, before the ICANN fee. |
 
 ### Published rates, allowances, and thresholds
 

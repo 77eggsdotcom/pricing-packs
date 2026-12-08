@@ -22,22 +22,22 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `active_wall_clock_seconds` | Billable wall-clock seconds | `second` | `0` | 0 | — | Additional monthly seconds of active or non-hibernatable idle Durable Object time, separate from GB-seconds already entered in do_duration_gb_s. |
-| `do_duration_gb_s` | Durable Object duration | `gb_second` | `0` | 0 | — | Monthly billable GB-seconds based on allocated memory and non-hibernating wall-clock time. |
-| `do_requests` | Durable Object requests | `request` | `0` | 0 | — | Monthly metered requests, including relevant HTTP, RPC, alarm, and WebSocket events. |
-| `do_rows_read` | Durable Object SQLite rows read | `row` | `0` | 0 | — | Monthly billed SQLite row reads. |
-| `do_rows_written` | Durable Object SQLite rows written | `row` | `0` | 0 | — | Monthly billed SQLite row writes. |
-| `do_storage_gb` | Durable Object SQLite storage | `gb_month` | `0` | 0 | — | Billed account-level SQLite storage in GB-months. More than 5 GB-months also indicates that the Free account storage limit was exceeded. |
-| `peak_account_storage_gb` | Peak account SQLite storage | `gb` | `0` | 0 | — | Highest combined SQLite storage across the account during the modeled month in decimal GB. Workers Free is limited to 5 GB. |
-| `peak_daily_duration_gb_s` | Peak daily Durable Object duration | `gb_second` | `0` | 0 | — | Highest UTC-day metered GB-second total in the month. |
-| `peak_daily_requests` | Peak daily Durable Object requests | `request` | `0` | 0 | — | Highest UTC-day metered request total in the month. |
-| `peak_daily_rows_read` | Peak daily Durable Object SQLite rows read | `row` | `0` | 0 | — | Highest UTC-day SQLite rows-read total in the month. |
-| `peak_daily_rows_written` | Peak daily Durable Object SQLite rows written | `row` | `0` | 0 | — | Highest UTC-day SQLite rows-written total in the month. |
-| `peak_single_object_storage_gb` | Peak single-object SQLite storage | `gb` | `0` | 0 | — | Highest SQLite storage reached by any one Durable Object during the modeled month in decimal GB. Workers Free is limited to 1 GB per object. |
-| `websocket_incoming_messages` | Incoming WebSocket messages | `message` | `0` | 0 | — | Monthly billable incoming WebSocket messages to convert and add to do_requests. Count eligible messages separately from connection requests already in do_requests. |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `active_wall_clock_seconds` | Billable wall-clock seconds | `assumption` | `second` | `0` | 0 | — | Additional monthly seconds of active or non-hibernatable idle Durable Object time, separate from GB-seconds already entered in do_duration_gb_s. |
+| `do_duration_gb_s` | Durable Object duration | `assumption` | `gb_second` | `0` | 0 | — | Monthly billable GB-seconds based on allocated memory and non-hibernating wall-clock time. |
+| `do_requests` | Durable Object requests | `assumption` | `request` | `0` | 0 | — | Monthly metered requests, including relevant HTTP, RPC, alarm, and WebSocket events. |
+| `do_rows_read` | Durable Object SQLite rows read | `assumption` | `row` | `0` | 0 | — | Monthly billed SQLite row reads. |
+| `do_rows_written` | Durable Object SQLite rows written | `assumption` | `row` | `0` | 0 | — | Monthly billed SQLite row writes. |
+| `do_storage_gb` | Durable Object SQLite storage | `assumption` | `gb_month` | `0` | 0 | — | Billed account-level SQLite storage in GB-months. More than 5 GB-months also indicates that the Free account storage limit was exceeded. |
+| `peak_account_storage_gb` | Peak account SQLite storage | `assumption` | `gb` | `0` | 0 | — | Highest combined SQLite storage across the account during the modeled month in decimal GB. Workers Free is limited to 5 GB. |
+| `peak_daily_duration_gb_s` | Peak daily Durable Object duration | `assumption` | `gb_second` | `0` | 0 | — | Highest UTC-day metered GB-second total in the month. |
+| `peak_daily_requests` | Peak daily Durable Object requests | `assumption` | `request` | `0` | 0 | — | Highest UTC-day metered request total in the month. |
+| `peak_daily_rows_read` | Peak daily Durable Object SQLite rows read | `assumption` | `row` | `0` | 0 | — | Highest UTC-day SQLite rows-read total in the month. |
+| `peak_daily_rows_written` | Peak daily Durable Object SQLite rows written | `assumption` | `row` | `0` | 0 | — | Highest UTC-day SQLite rows-written total in the month. |
+| `peak_single_object_storage_gb` | Peak single-object SQLite storage | `assumption` | `gb` | `0` | 0 | — | Highest SQLite storage reached by any one Durable Object during the modeled month in decimal GB. Workers Free is limited to 1 GB per object. |
+| `websocket_incoming_messages` | Incoming WebSocket messages | `assumption` | `message` | `0` | 0 | — | Monthly billable incoming WebSocket messages to convert and add to do_requests. Count eligible messages separately from connection requests already in do_requests. |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
 
 ### Published rates, allowances, and thresholds
 

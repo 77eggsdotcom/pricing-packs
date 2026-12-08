@@ -22,17 +22,17 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `dedicated_ipv4_count` | Dedicated IPv4 addresses | `ipv4` | `0` | 0 | — | Number of dedicated IPv4 addresses billed for the month. |
-| `egress_gb` | Public egress | `gb` | `0` | 0 | — | Monthly outgoing internet data from the modeled North American or European region in GB. |
-| `extra_ram_gb` | Additional RAM | `gb_month` | `0` | 0 | — | GB-month of RAM added above the selected Machine presets. |
-| `performance_1x_2gb_hours` | Performance 1x 2 GB hours | `hour` | `0` | 0 | — | Monthly runtime hours across performance-1x Machines with 2 GB RAM. |
-| `performance_2x_4gb_hours` | Performance 2x 4 GB hours | `hour` | `0` | 0 | — | Monthly runtime hours across performance-2x Machines with 4 GB RAM. |
-| `shared_1x_1gb_hours` | Shared 1x 1 GB hours | `hour` | `0` | 0 | — | Monthly runtime hours across shared-cpu-1x Machines with 1 GB RAM. |
-| `shared_1x_256_hours` | Shared 1x 256 MB hours | `hour` | `0` | 0 | — | Monthly runtime hours across shared-cpu-1x Machines with 256 MB RAM. |
-| `snapshot_gb` | Volume snapshot storage | `gb_month` | `0` | 0 | — | Monthly size of retained volume snapshots in GB-month. |
-| `volume_gb` | Provisioned volume storage | `gb_month` | `0` | 0 | — | Monthly provisioned volume storage in GB-month. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `dedicated_ipv4_count` | Dedicated IPv4 addresses | `decision` | `ipv4` | `0` | 0 | — | Number of dedicated IPv4 addresses billed for the month. |
+| `egress_gb` | Public egress | `assumption` | `gb` | `0` | 0 | — | Monthly outgoing internet data from the modeled North American or European region in GB. |
+| `extra_ram_gb` | Additional RAM | `assumption` | `gb_month` | `0` | 0 | — | GB-month of RAM added above the selected Machine presets. |
+| `performance_1x_2gb_hours` | Performance 1x 2 GB hours | `assumption` | `hour` | `0` | 0 | — | Monthly runtime hours across performance-1x Machines with 2 GB RAM. |
+| `performance_2x_4gb_hours` | Performance 2x 4 GB hours | `assumption` | `hour` | `0` | 0 | — | Monthly runtime hours across performance-2x Machines with 4 GB RAM. |
+| `shared_1x_1gb_hours` | Shared 1x 1 GB hours | `assumption` | `hour` | `0` | 0 | — | Monthly runtime hours across shared-cpu-1x Machines with 1 GB RAM. |
+| `shared_1x_256_hours` | Shared 1x 256 MB hours | `assumption` | `hour` | `0` | 0 | — | Monthly runtime hours across shared-cpu-1x Machines with 256 MB RAM. |
+| `snapshot_gb` | Volume snapshot storage | `assumption` | `gb_month` | `0` | 0 | — | Monthly size of retained volume snapshots in GB-month. |
+| `volume_gb` | Provisioned volume storage | `assumption` | `gb_month` | `0` | 0 | — | Monthly provisioned volume storage in GB-month. |
 
 ### Published rates, allowances, and thresholds
 

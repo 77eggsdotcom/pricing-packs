@@ -18,10 +18,10 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `monthly_attributed_revenue` | Monthly attributed revenue | `usd` | `0` | 0 | — | USD attributable to Superwall-rendered paywalls. Exclude revenue from imported subscribers and revenue earned without those paywalls. |
-| `plan_tier` | Superwall plan | `one` | `0` | 0 | 2 | Use 0 for Indie, 1 for Startup, or 2 for Scale. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `monthly_attributed_revenue` | Monthly attributed revenue | `assumption` | `usd` | `0` | 0 | — | USD attributable to Superwall-rendered paywalls. Exclude revenue from imported subscribers and revenue earned without those paywalls. |
+| `plan_tier` | Superwall plan | `decision` | `one` | `0` | 0 | 2 | Use 0 for Indie, 1 for Startup, or 2 for Scale. |
 
 ### Published rates, allowances, and thresholds
 

@@ -22,13 +22,13 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `cpu_ms` | Workers CPU time | `cpu_ms` | `0` | 0 | — | Monthly billable CPU milliseconds. |
-| `monthly_requests` | Workers requests | `request` | `0` | 0 | — | Monthly invocations metered as Workers requests. Exclude static asset requests that are exempt from the meter. |
-| `peak_cpu_ms_per_request` | Peak CPU time per request | `cpu_ms` | `0` | 0 | — | Highest CPU milliseconds used by any single invocation in the month. |
-| `peak_daily_requests` | Peak daily Workers requests | `request` | `0` | 0 | — | Highest UTC-day request total in the month. Supply this to check the Free daily cap. |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cpu_ms` | Workers CPU time | `assumption` | `cpu_ms` | `0` | 0 | — | Monthly billable CPU milliseconds. |
+| `monthly_requests` | Workers requests | `assumption` | `request` | `0` | 0 | — | Monthly invocations metered as Workers requests. Exclude static asset requests that are exempt from the meter. |
+| `peak_cpu_ms_per_request` | Peak CPU time per request | `assumption` | `cpu_ms` | `0` | 0 | — | Highest CPU milliseconds used by any single invocation in the month. |
+| `peak_daily_requests` | Peak daily Workers requests | `assumption` | `request` | `0` | 0 | — | Highest UTC-day request total in the month. Supply this to check the Free daily cap. |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
 
 ### Published rates, allowances, and thresholds
 

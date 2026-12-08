@@ -18,12 +18,12 @@ Version **1.0.2** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `eligible_gross_revenue` | Eligible gross app revenue | `usd` | `0` | 0 | — | Subset classified for the reduced fee in the modeled month. Use zero for revenue entirely subject to the standard rate. |
-| `gross_revenue` | Gross app revenue | `usd` | `0` | 0 | — | Monthly USD revenue before the store deducts its commission. Enter only revenue in the store’s commission basis. |
-| `small_business_rate` | Reduced commission rate | `one` | `0.15` | 0 | 1 | Fraction charged against eligible gross revenue. |
-| `standard_commission_rate` | Standard commission rate | `one` | `0.3` | 0 | 1 | Fraction charged against the rest of gross revenue. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `eligible_gross_revenue` | Eligible gross app revenue | `assumption` | `usd` | `0` | 0 | — | Subset classified for the reduced fee in the modeled month. Use zero for revenue entirely subject to the standard rate. |
+| `gross_revenue` | Gross app revenue | `assumption` | `usd` | `0` | 0 | — | Monthly USD revenue before the store deducts its commission. Enter only revenue in the store’s commission basis. |
+| `small_business_rate` | Reduced commission rate | `reference` | `one` | `0.15` | 0 | 1 | Fraction charged against eligible gross revenue. |
+| `standard_commission_rate` | Standard commission rate | `reference` | `one` | `0.3` | 0 | 1 | Fraction charged against the rest of gross revenue. |
 
 ### Published rates, allowances, and thresholds
 

@@ -22,12 +22,12 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `peak_daily_operations` | Peak daily Queue operations | `operation` | `0` | 0 | — | Highest UTC-day billed operation total in the month. |
-| `queue_count` | Queue count | `queue` | `1` | 0 | — | Number of queues held for the billing month. |
-| `queues_operations` | Queue operations | `operation` | `0` | 0 | — | Monthly billed operations including retries and usage from message chunks. |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `peak_daily_operations` | Peak daily Queue operations | `assumption` | `operation` | `0` | 0 | — | Highest UTC-day billed operation total in the month. |
+| `queue_count` | Queue count | `decision` | `queue` | `1` | 0 | — | Number of queues held for the billing month. |
+| `queues_operations` | Queue operations | `assumption` | `operation` | `0` | 0 | — | Monthly billed operations including retries and usage from message chunks. |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
 
 ### Published rates, allowances, and thresholds
 

@@ -89,14 +89,14 @@ function rateLiterals(expression) {
 }
 
 const inputHeadings = [
-  '| Input | Title | Unit | Default | Minimum | Maximum | Description |',
-  '| --- | --- | --- | --- | --- | --- | --- |',
+  '| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- |',
 ];
 
 function inputRows(inputs) {
   return Object.entries(inputs).map(([id, input]) => {
     const initial = input.default === null ? 'Required' : code(input.default.value);
-    return `| ${code(id)} | ${tableCell(input.title)} | ${code(input.unit)} | ${initial} | ${input.minimum ?? '—'} | ${input.maximum ?? '—'} | ${tableCell(input.definition)} |`;
+    return `| ${code(id)} | ${tableCell(input.title)} | ${code(input.role)} | ${code(input.unit)} | ${initial} | ${input.minimum ?? '—'} | ${input.maximum ?? '—'} | ${tableCell(input.definition)} |`;
   });
 }
 

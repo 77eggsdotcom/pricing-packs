@@ -22,16 +22,16 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `byok_free_inference_usd` | BYOK free platform-fee allowance | `usd` | `25000` | 0 | — | Monthly list-price USD inference volume exempt from the BYOK platform fee. |
-| `cached_input_tokens` | Cached input tokens | `token` | `0` | 0 | — | Monthly cache-hit input tokens billed at the configured cached rate. |
-| `cached_rate_per_m` | Cached input rate | `usd` | `0.5` | 0 | — | USD per million cache-hit tokens for the modeled model and provider. |
-| `input_rate_per_m` | Input rate | `usd` | `2` | 0 | — | USD per million uncached input tokens for the modeled model and provider. |
-| `input_tokens` | Uncached input tokens | `token` | `0` | 0 | — | Monthly input tokens excluding those counted in cached input tokens. |
-| `output_rate_per_m` | Output rate | `usd` | `8` | 0 | — | USD per million output tokens for the modeled model and provider. |
-| `output_tokens` | Output tokens | `token` | `0` | 0 | — | Monthly billable output tokens. |
-| `payment_mode` | Payment mode | `one` | `0` | 0 | 2 | Select 0 for credit card, 1 for crypto, or 2 for bring-your-own-key provider billing. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `byok_free_inference_usd` | BYOK free platform-fee allowance | `reference` | `usd` | `25000` | 0 | — | Monthly list-price USD inference volume exempt from the BYOK platform fee. |
+| `cached_input_tokens` | Cached input tokens | `assumption` | `token` | `0` | 0 | — | Monthly cache-hit input tokens billed at the configured cached rate. |
+| `cached_rate_per_m` | Cached input rate | `reference` | `usd` | `0.5` | 0 | — | USD per million cache-hit tokens for the modeled model and provider. |
+| `input_rate_per_m` | Input rate | `reference` | `usd` | `2` | 0 | — | USD per million uncached input tokens for the modeled model and provider. |
+| `input_tokens` | Uncached input tokens | `assumption` | `token` | `0` | 0 | — | Monthly input tokens excluding those counted in cached input tokens. |
+| `output_rate_per_m` | Output rate | `reference` | `usd` | `8` | 0 | — | USD per million output tokens for the modeled model and provider. |
+| `output_tokens` | Output tokens | `assumption` | `token` | `0` | 0 | — | Monthly billable output tokens. |
+| `payment_mode` | Payment mode | `decision` | `one` | `0` | 0 | 2 | Select 0 for credit card, 1 for crypto, or 2 for bring-your-own-key provider billing. |
 
 ### Published rates, allowances, and thresholds
 

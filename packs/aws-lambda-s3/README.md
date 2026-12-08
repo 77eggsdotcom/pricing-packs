@@ -18,12 +18,12 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `egress_gb` | Internet data transfer out | `gib` | `0` | 0 | — | Monthly transfer to the public internet from the modeled AWS billing pool in binary GB. |
-| `lambda_gb_seconds` | Lambda compute | `gib_second` | `0` | 0 | — | Monthly x86 on-demand Lambda duration in billed GB-seconds. Sum memory in binary GB times billed invocation duration. |
-| `monthly_requests` | Lambda requests | `request` | `0` | 0 | — | Monthly x86 on-demand Lambda billed requests. Include payload units where AWS counts additional requests. |
-| `storage_gb` | S3 Standard storage | `gib_month` | `0` | 0 | — | S3 Standard storage in average billed binary GB-month. One TB equals 1,024 billing GB. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `egress_gb` | Internet data transfer out | `assumption` | `gib` | `0` | 0 | — | Monthly transfer to the public internet from the modeled AWS billing pool in binary GB. |
+| `lambda_gb_seconds` | Lambda compute | `assumption` | `gib_second` | `0` | 0 | — | Monthly x86 on-demand Lambda duration in billed GB-seconds. Sum memory in binary GB times billed invocation duration. |
+| `monthly_requests` | Lambda requests | `assumption` | `request` | `0` | 0 | — | Monthly x86 on-demand Lambda billed requests. Include payload units where AWS counts additional requests. |
+| `storage_gb` | S3 Standard storage | `assumption` | `gib_month` | `0` | 0 | — | S3 Standard storage in average billed binary GB-month. One TB equals 1,024 billing GB. |
 
 ### Published rates, allowances, and thresholds
 

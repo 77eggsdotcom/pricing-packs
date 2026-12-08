@@ -18,15 +18,15 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `annual_billing` | Annual zone billing | `one` | `1` | 0 | 1 | Set to 0 for monthly billing or 1 for the monthly equivalent of annual billing. |
-| `argo_enabled` | Argo Smart Routing enabled | `one` | `0` | 0 | 1 | Set to 0 for disabled or 1 for Smart Shield + Argo Basic on all modeled zones. |
-| `argo_traffic_gb` | Argo accelerated traffic | `gb` | `0` | 0 | — | Provider-metered accelerated Argo traffic in GB before allowances, excluding mitigated attack traffic. Use for a single zone or a pooled lower-bound estimate. |
-| `billable_argo_overage_gb` | Argo overage after zone allowances | `gb` | `0` | 0 | — | Total billed Argo gigabytes after subtracting the first 1 GB from each enabled zone with a floor of zero. A positive value overrides aggregate traffic. |
-| `use_billable_argo_overage` | Use Argo overage input including zero | `one` | `0` | 0 | 1 | Set to 1 to use billable_argo_overage_gb including a confirmed zero. Set to 0 to use a positive billable_argo_overage_gb when provided or otherwise estimate from aggregate traffic. |
-| `zone_count` | Zones on the selected plan | `zone` | `1` | 0 | — | Count of zones with the selected plan, billing cadence, and Argo configuration. |
-| `zone_plan_tier` | Zone plan tier | `one` | `0` | 0 | 2 | Set to 0 for Free, 1 for Pro, or 2 for Business. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `annual_billing` | Annual zone billing | `decision` | `one` | `1` | 0 | 1 | Set to 0 for monthly billing or 1 for the monthly equivalent of annual billing. |
+| `argo_enabled` | Argo Smart Routing enabled | `decision` | `one` | `0` | 0 | 1 | Set to 0 for disabled or 1 for Smart Shield + Argo Basic on all modeled zones. |
+| `argo_traffic_gb` | Argo accelerated traffic | `assumption` | `gb` | `0` | 0 | — | Provider-metered accelerated Argo traffic in GB before allowances, excluding mitigated attack traffic. Use for a single zone or a pooled lower-bound estimate. |
+| `billable_argo_overage_gb` | Argo overage after zone allowances | `assumption` | `gb` | `0` | 0 | — | Total billed Argo gigabytes after subtracting the first 1 GB from each enabled zone with a floor of zero. A positive value overrides aggregate traffic. |
+| `use_billable_argo_overage` | Use Argo overage input including zero | `reference` | `one` | `0` | 0 | 1 | Set to 1 to use billable_argo_overage_gb including a confirmed zero. Set to 0 to use a positive billable_argo_overage_gb when provided or otherwise estimate from aggregate traffic. |
+| `zone_count` | Zones on the selected plan | `decision` | `zone` | `1` | 0 | — | Count of zones with the selected plan, billing cadence, and Argo configuration. |
+| `zone_plan_tier` | Zone plan tier | `decision` | `one` | `0` | 0 | 2 | Set to 0 for Free, 1 for Pro, or 2 for Business. |
 
 ### Published rates, allowances, and thresholds
 

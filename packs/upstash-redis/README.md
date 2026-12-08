@@ -18,13 +18,13 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `bandwidth_gb` | Bandwidth | `gb` | `0` | 0 | — | Monthly metered data transfer in GB. |
-| `database_count` | Database count | `database` | `1` | 0 | — | Number of Redis databases billed in the account. |
-| `monthly_commands` | Redis commands | `command` | `0` | 0 | — | Monthly commands metered by Upstash. |
-| `plan_tier` | Upstash Redis plan | `one` | `1` | 0 | 1 | Select 0 for Free or 1 for Pay as You Go. |
-| `storage_gb` | Database storage | `gb_month` | `0` | 0 | — | Monthly Redis storage in GB-month. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bandwidth_gb` | Bandwidth | `assumption` | `gb` | `0` | 0 | — | Monthly metered data transfer in GB. |
+| `database_count` | Database count | `decision` | `database` | `1` | 0 | — | Number of Redis databases billed in the account. |
+| `monthly_commands` | Redis commands | `assumption` | `command` | `0` | 0 | — | Monthly commands metered by Upstash. |
+| `plan_tier` | Upstash Redis plan | `decision` | `one` | `1` | 0 | 1 | Select 0 for Free or 1 for Pay as You Go. |
+| `storage_gb` | Database storage | `assumption` | `gb_month` | `0` | 0 | — | Monthly Redis storage in GB-month. |
 
 ### Published rates, allowances, and thresholds
 

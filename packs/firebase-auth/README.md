@@ -18,13 +18,13 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `identity_platform_enabled` | Identity Platform billing plan | `one` | `1` | 0 | 1 | Select 0 for Spark without Identity Platform or 1 for Blaze with Identity Platform pay-as-you-go billing. |
-| `monthly_active_users` | Standard monthly active users | `mau` | `0` | 0 | — | Monthly active users of standard Identity Platform sign-in providers. Count enterprise SAML and OIDC users separately. |
-| `phone_sms_verifications` | Phone and multi-factor SMS | `sms` | `0` | 0 | — | Number of SMS messages sent for phone verification or multi-factor authentication during the month. |
-| `saml_oidc_mau` | SAML and OIDC monthly active users | `mau` | `0` | 0 | — | Monthly active users of enterprise SAML or OIDC identity providers. |
-| `sms_rate_usd` | SMS destination rate | `usd_per_sms` | `0.01` | 0 | — | Average USD per billable SMS across the modeled destination mix. The default is $0.01 per SMS. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `identity_platform_enabled` | Identity Platform billing plan | `decision` | `one` | `1` | 0 | 1 | Select 0 for Spark without Identity Platform or 1 for Blaze with Identity Platform pay-as-you-go billing. |
+| `monthly_active_users` | Standard monthly active users | `assumption` | `mau` | `0` | 0 | — | Monthly active users of standard Identity Platform sign-in providers. Count enterprise SAML and OIDC users separately. |
+| `phone_sms_verifications` | Phone and multi-factor SMS | `assumption` | `sms` | `0` | 0 | — | Number of SMS messages sent for phone verification or multi-factor authentication during the month. |
+| `saml_oidc_mau` | SAML and OIDC monthly active users | `assumption` | `mau` | `0` | 0 | — | Monthly active users of enterprise SAML or OIDC identity providers. |
+| `sms_rate_usd` | SMS destination rate | `reference` | `usd_per_sms` | `0.01` | 0 | — | Average USD per billable SMS across the modeled destination mix. The default is $0.01 per SMS. |
 
 ### Published rates, allowances, and thresholds
 

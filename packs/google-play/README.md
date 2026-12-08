@@ -22,15 +22,15 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `billing_fee_discount` | Billing fee discount | `one` | `0.05` | 0 | 1 | Fraction removed from applicable rates when alternative billing is enabled. |
-| `enrolled_15_percent` | 15% service-fee enrollment | `one` | `1` | 0 | 1 | Set to 1 to apply the reduced rate to qualifying in-app purchases, or 0 to use only the standard rate on those purchases. |
-| `iap_gross_revenue` | In-app purchase revenue | `usd` | `0` | 0 | — | USD gross revenue from in-app purchases excluding auto-renewing subscriptions. |
-| `iap_standard_rate` | Standard in-app purchase rate | `one` | `0.25` | 0 | 1 | Fraction charged on one-time purchases outside the reduced tier. Default 0.25 models new installs in rolled-out markets at a 20% service fee plus 5% Google Play Billing. Set 0.30 for existing installs or markets on the previous schedule, or 0.20 for eligible Play Games Level Up or Apps Experience new installs. |
-| `reduced_rate` | Reduced service-fee rate | `one` | `0.15` | 0 | 1 | Fraction charged on eligible in-app purchases and on subscriptions, including the billing component. |
-| `subscription_gross_revenue` | Auto-renewing subscription revenue | `usd` | `0` | 0 | — | USD gross subscription revenue in the modeled month. |
-| `use_alternative_billing` | Alternative billing | `one` | `0` | 0 | 1 | Set to 1 to remove the configured Google Play billing charge from modeled rates, or 0 to include it. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `billing_fee_discount` | Billing fee discount | `reference` | `one` | `0.05` | 0 | 1 | Fraction removed from applicable rates when alternative billing is enabled. |
+| `enrolled_15_percent` | 15% service-fee enrollment | `decision` | `one` | `1` | 0 | 1 | Set to 1 to apply the reduced rate to qualifying in-app purchases, or 0 to use only the standard rate on those purchases. |
+| `iap_gross_revenue` | In-app purchase revenue | `assumption` | `usd` | `0` | 0 | — | USD gross revenue from in-app purchases excluding auto-renewing subscriptions. |
+| `iap_standard_rate` | Standard in-app purchase rate | `reference` | `one` | `0.25` | 0 | 1 | Fraction charged on one-time purchases outside the reduced tier. Default 0.25 models new installs in rolled-out markets at a 20% service fee plus 5% Google Play Billing. Set 0.30 for existing installs or markets on the previous schedule, or 0.20 for eligible Play Games Level Up or Apps Experience new installs. |
+| `reduced_rate` | Reduced service-fee rate | `reference` | `one` | `0.15` | 0 | 1 | Fraction charged on eligible in-app purchases and on subscriptions, including the billing component. |
+| `subscription_gross_revenue` | Auto-renewing subscription revenue | `assumption` | `usd` | `0` | 0 | — | USD gross subscription revenue in the modeled month. |
+| `use_alternative_billing` | Alternative billing | `decision` | `one` | `0` | 0 | 1 | Set to 1 to remove the configured Google Play billing charge from modeled rates, or 0 to include it. |
 
 ### Published rates, allowances, and thresholds
 

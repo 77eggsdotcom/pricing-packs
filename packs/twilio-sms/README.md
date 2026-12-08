@@ -18,12 +18,12 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `carrier_fee_per_segment` | Outbound carrier fee | `usd_per_segment` | `0.004` | 0 | — | Estimated average A2P 10DLC carrier pass-through in USD per outbound segment. |
-| `inbound_segments` | Inbound SMS segments | `segment` | `0` | 0 | — | Monthly billed inbound segment count after message encoding and segmentation. |
-| `local_numbers` | US local phone numbers | `phone_number` | `0` | 0 | — | Number of US local phone numbers rented throughout the month. |
-| `outbound_segments` | Outbound SMS segments | `segment` | `0` | 0 | — | Monthly billed outbound segment count after message encoding and segmentation. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `carrier_fee_per_segment` | Outbound carrier fee | `reference` | `usd_per_segment` | `0.004` | 0 | — | Estimated average A2P 10DLC carrier pass-through in USD per outbound segment. |
+| `inbound_segments` | Inbound SMS segments | `assumption` | `segment` | `0` | 0 | — | Monthly billed inbound segment count after message encoding and segmentation. |
+| `local_numbers` | US local phone numbers | `decision` | `phone_number` | `0` | 0 | — | Number of US local phone numbers rented throughout the month. |
+| `outbound_segments` | Outbound SMS segments | `assumption` | `segment` | `0` | 0 | — | Monthly billed outbound segment count after message encoding and segmentation. |
 
 ### Published rates, allowances, and thresholds
 

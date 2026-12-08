@@ -22,15 +22,15 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `backup_storage_gb` | RDS backup storage | `gib_month` | `0` | 0 | — | Total monthly billed backup storage in binary GB-months before the primary storage allowance. |
-| `custom_hourly_rate` | Custom hourly rate | `usd` | `0.065` | 0 | — | USD per primary instance-hour when the custom instance tier is selected. |
-| `hours_per_month` | Hours per instance | `hour` | `730` | 0 | — | Monthly billable runtime for each primary instance in hours. |
-| `instance_count` | Primary RDS instances | `instance` | `1` | 0 | — | Number of primary instances with the same instance type and running hours. |
-| `instance_tier` | RDS instance type | `one` | `1` | 0 | 3 | Select 0 for db.t4g.micro, 1 for db.t4g.medium, 2 for db.m7g.large, or 3 for the custom hourly rate. |
-| `multi_az` | Multi-AZ standby | `one` | `0` | 0 | 1 | Select 1 to model one standby per primary or 0 for Single-AZ. |
-| `storage_gb` | RDS gp3 storage | `gib_month` | `0` | 0 | — | Total monthly primary fleet gp3 storage in binary GB-months before adding any standby storage. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `backup_storage_gb` | RDS backup storage | `assumption` | `gib_month` | `0` | 0 | — | Total monthly billed backup storage in binary GB-months before the primary storage allowance. |
+| `custom_hourly_rate` | Custom hourly rate | `reference` | `usd` | `0.065` | 0 | — | USD per primary instance-hour when the custom instance tier is selected. |
+| `hours_per_month` | Hours per instance | `assumption` | `hour` | `730` | 0 | — | Monthly billable runtime for each primary instance in hours. |
+| `instance_count` | Primary RDS instances | `decision` | `instance` | `1` | 0 | — | Number of primary instances with the same instance type and running hours. |
+| `instance_tier` | RDS instance type | `decision` | `one` | `1` | 0 | 3 | Select 0 for db.t4g.micro, 1 for db.t4g.medium, 2 for db.m7g.large, or 3 for the custom hourly rate. |
+| `multi_az` | Multi-AZ standby | `decision` | `one` | `0` | 0 | 1 | Select 1 to model one standby per primary or 0 for Single-AZ. |
+| `storage_gb` | RDS gp3 storage | `assumption` | `gib_month` | `0` | 0 | — | Total monthly primary fleet gp3 storage in binary GB-months before adding any standby storage. |
 
 ### Published rates, allowances, and thresholds
 

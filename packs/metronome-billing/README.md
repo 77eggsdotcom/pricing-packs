@@ -18,14 +18,14 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `custom_billing_rate` | Custom billing volume rate | `one` | `0.008` | 0 | 1 | Negotiated fraction of billed volume under Custom. The default is a Starter rate reference. |
-| `custom_event_rate_per_1k` | Custom event rate per thousand | `usd` | `0.04` | 0 | — | Negotiated USD per 1,000 ingested events under Custom. The default is a Starter rate reference. |
-| `custom_minimum_commit` | Custom minimum commitment | `usd` | `0` | 0 | — | Negotiated monthly floor on combined billed-volume and event costs under Custom. |
-| `monthly_billed_volume` | Monthly billed volume | `usd` | `0` | 0 | — | USD of billings processed by Metronome in the modeled month. |
-| `monthly_events` | Monthly ingested events | `event` | `0` | 0 | — | Total events ingested by Metronome in the modeled month. |
-| `plan_tier` | Metronome plan | `one` | `0` | 0 | 1 | Use 0 for Starter or 1 for Custom. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `custom_billing_rate` | Custom billing volume rate | `reference` | `one` | `0.008` | 0 | 1 | Negotiated fraction of billed volume under Custom. The default is a Starter rate reference. |
+| `custom_event_rate_per_1k` | Custom event rate per thousand | `reference` | `usd` | `0.04` | 0 | — | Negotiated USD per 1,000 ingested events under Custom. The default is a Starter rate reference. |
+| `custom_minimum_commit` | Custom minimum commitment | `reference` | `usd` | `0` | 0 | — | Negotiated monthly floor on combined billed-volume and event costs under Custom. |
+| `monthly_billed_volume` | Monthly billed volume | `assumption` | `usd` | `0` | 0 | — | USD of billings processed by Metronome in the modeled month. |
+| `monthly_events` | Monthly ingested events | `assumption` | `event` | `0` | 0 | — | Total events ingested by Metronome in the modeled month. |
+| `plan_tier` | Metronome plan | `decision` | `one` | `0` | 0 | 1 | Use 0 for Starter or 1 for Custom. |
 
 ### Published rates, allowances, and thresholds
 

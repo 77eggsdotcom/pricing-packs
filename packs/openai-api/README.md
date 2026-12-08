@@ -22,30 +22,30 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `cache_write_12h_tokens` | Short-context 12-hour cache writes | `token` | `0` | 0 | — | Monthly 12-hour cache-write tokens in requests up to 272,000 input tokens. Keep separate from ordinary input and cache hits. |
-| `cache_write_30m_tokens` | Short-context 30-minute cache writes | `token` | `0` | 0 | — | Monthly 30-minute cache-write tokens in requests up to 272,000 input tokens. Keep separate from ordinary input and cache hits. |
-| `cached_input_tokens` | Cached input tokens | `token` | `0` | 0 | — | Monthly cache-hit input tokens in requests up to 272,000 input tokens. Exclude cache writes. |
-| `cached_rate_per_m` | Custom cached input rate | `usd` | `0.5` | 0 | — | Legacy Custom USD rate per million cache-hit input tokens. Used when the corresponding alias is zero and the alias set is disabled. |
-| `custom_cached_input_rate` | Custom cache-hit rate | `usd` | `0` | 0 | — | Custom USD rate per million cache-hit input tokens. A positive value overrides the legacy input. An explicit zero requires enabling the Custom alias set. |
-| `custom_input_rate` | Custom ordinary input rate | `usd` | `0` | 0 | — | Custom USD rate per million ordinary input tokens. A positive value overrides the legacy input. An explicit zero requires enabling the Custom alias set. |
-| `custom_output_rate` | Custom output token rate | `usd` | `0` | 0 | — | Custom USD rate per million output tokens. A positive value overrides the legacy input. An explicit zero requires enabling the Custom alias set. |
-| `custom_regional_eligible` | Custom regional processing eligibility confirmed | `one` | `0` | 0 | 1 | Set to 1 after confirming that the Custom model, processing region, and service tier qualify for the regional pricing uplift. Set to 0 when eligibility is unconfirmed or the uplift is inapplicable. |
-| `data_residency_uplift` | Data residency uplift | `one` | `0` | 0 | 1 | Legacy alias for regional_residency. Either flag set to 1 requests the uplift, subject to the same Custom eligibility check. |
-| `input_rate_per_m` | Custom input rate | `usd` | `2` | 0 | — | Legacy Custom USD rate per million ordinary input tokens. Used when the corresponding alias is zero and the alias set is disabled. |
-| `input_tokens` | Uncached input tokens | `token` | `0` | 0 | — | Monthly ordinary input tokens in requests up to 272,000 input tokens. Exclude all cache-hit and cache-write tokens. |
-| `long_context_cache_write_12h_tokens` | Long-context 12-hour cache writes | `token` | `0` | 0 | — | Monthly 12-hour cache-write tokens in requests above 272,000 input tokens. Include all matching writes from each qualifying request. |
-| `long_context_cache_write_30m_tokens` | Long-context 30-minute cache writes | `token` | `0` | 0 | — | Monthly 30-minute cache-write tokens in requests above 272,000 input tokens. Include all matching writes from each qualifying request. |
-| `long_context_cached_input_tokens` | Long-context cache hits | `token` | `0` | 0 | — | Monthly cache-hit input from requests above 272,000 input tokens. Include all cache hits from each qualifying request. |
-| `long_context_input_tokens` | Long-context ordinary input | `token` | `0` | 0 | — | Monthly ordinary input from requests above 272,000 input tokens. Include all ordinary input from each qualifying request and keep cache hits and writes separate. |
-| `long_context_output_tokens` | Long-context output | `token` | `0` | 0 | — | Monthly billable output from requests above 272,000 input tokens. Include all billable output from each qualifying request. |
-| `model_tier` | OpenAI model tier | `one` | `1` | 0 | 3 | Select 0 for GPT-6 Luna, 1 for GPT-6.2 Sol, 2 for GPT-6.2 Astra, or 3 for Custom. |
-| `output_rate_per_m` | Custom output rate | `usd` | `8` | 0 | — | Legacy Custom USD rate per million output tokens. Used when the corresponding alias is zero and the alias set is disabled. |
-| `output_tokens` | Output tokens | `token` | `0` | 0 | — | Monthly billable output tokens, including billed reasoning tokens, for requests up to 272,000 input tokens. |
-| `regional_residency` | Regional processing | `one` | `0` | 0 | 1 | Set to 1 to request the 10% regional processing uplift for an eligible endpoint and model. Confirm eligibility for Custom using custom_regional_eligible. |
-| `use_batch_api` | Batch API | `one` | `0` | 0 | 1 | Select 1 to apply the 50% discount for eligible Batch API usage. Meter usage with the same processing settings within this scenario. |
-| `use_custom_rate_aliases` | Custom rate alias set | `one` | `0` | 0 | 1 | Select 1 to use all three Custom aliases as entered, including zero. Select 0 to use individual positive aliases and fall back to the legacy rate for each zero alias. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cache_write_12h_tokens` | Short-context 12-hour cache writes | `assumption` | `token` | `0` | 0 | — | Monthly 12-hour cache-write tokens in requests up to 272,000 input tokens. Keep separate from ordinary input and cache hits. |
+| `cache_write_30m_tokens` | Short-context 30-minute cache writes | `assumption` | `token` | `0` | 0 | — | Monthly 30-minute cache-write tokens in requests up to 272,000 input tokens. Keep separate from ordinary input and cache hits. |
+| `cached_input_tokens` | Cached input tokens | `assumption` | `token` | `0` | 0 | — | Monthly cache-hit input tokens in requests up to 272,000 input tokens. Exclude cache writes. |
+| `cached_rate_per_m` | Custom cached input rate | `reference` | `usd` | `0.5` | 0 | — | Legacy Custom USD rate per million cache-hit input tokens. Used when the corresponding alias is zero and the alias set is disabled. |
+| `custom_cached_input_rate` | Custom cache-hit rate | `reference` | `usd` | `0` | 0 | — | Custom USD rate per million cache-hit input tokens. A positive value overrides the legacy input. An explicit zero requires enabling the Custom alias set. |
+| `custom_input_rate` | Custom ordinary input rate | `reference` | `usd` | `0` | 0 | — | Custom USD rate per million ordinary input tokens. A positive value overrides the legacy input. An explicit zero requires enabling the Custom alias set. |
+| `custom_output_rate` | Custom output token rate | `reference` | `usd` | `0` | 0 | — | Custom USD rate per million output tokens. A positive value overrides the legacy input. An explicit zero requires enabling the Custom alias set. |
+| `custom_regional_eligible` | Custom regional processing eligibility confirmed | `reference` | `one` | `0` | 0 | 1 | Set to 1 after confirming that the Custom model, processing region, and service tier qualify for the regional pricing uplift. Set to 0 when eligibility is unconfirmed or the uplift is inapplicable. |
+| `data_residency_uplift` | Data residency uplift | `reference` | `one` | `0` | 0 | 1 | Legacy alias for regional_residency. Either flag set to 1 requests the uplift, subject to the same Custom eligibility check. |
+| `input_rate_per_m` | Custom input rate | `reference` | `usd` | `2` | 0 | — | Legacy Custom USD rate per million ordinary input tokens. Used when the corresponding alias is zero and the alias set is disabled. |
+| `input_tokens` | Uncached input tokens | `assumption` | `token` | `0` | 0 | — | Monthly ordinary input tokens in requests up to 272,000 input tokens. Exclude all cache-hit and cache-write tokens. |
+| `long_context_cache_write_12h_tokens` | Long-context 12-hour cache writes | `assumption` | `token` | `0` | 0 | — | Monthly 12-hour cache-write tokens in requests above 272,000 input tokens. Include all matching writes from each qualifying request. |
+| `long_context_cache_write_30m_tokens` | Long-context 30-minute cache writes | `assumption` | `token` | `0` | 0 | — | Monthly 30-minute cache-write tokens in requests above 272,000 input tokens. Include all matching writes from each qualifying request. |
+| `long_context_cached_input_tokens` | Long-context cache hits | `assumption` | `token` | `0` | 0 | — | Monthly cache-hit input from requests above 272,000 input tokens. Include all cache hits from each qualifying request. |
+| `long_context_input_tokens` | Long-context ordinary input | `assumption` | `token` | `0` | 0 | — | Monthly ordinary input from requests above 272,000 input tokens. Include all ordinary input from each qualifying request and keep cache hits and writes separate. |
+| `long_context_output_tokens` | Long-context output | `assumption` | `token` | `0` | 0 | — | Monthly billable output from requests above 272,000 input tokens. Include all billable output from each qualifying request. |
+| `model_tier` | OpenAI model tier | `decision` | `one` | `1` | 0 | 3 | Select 0 for GPT-6 Luna, 1 for GPT-6.2 Sol, 2 for GPT-6.2 Astra, or 3 for Custom. |
+| `output_rate_per_m` | Custom output rate | `reference` | `usd` | `8` | 0 | — | Legacy Custom USD rate per million output tokens. Used when the corresponding alias is zero and the alias set is disabled. |
+| `output_tokens` | Output tokens | `assumption` | `token` | `0` | 0 | — | Monthly billable output tokens, including billed reasoning tokens, for requests up to 272,000 input tokens. |
+| `regional_residency` | Regional processing | `decision` | `one` | `0` | 0 | 1 | Set to 1 to request the 10% regional processing uplift for an eligible endpoint and model. Confirm eligibility for Custom using custom_regional_eligible. |
+| `use_batch_api` | Batch API | `decision` | `one` | `0` | 0 | 1 | Select 1 to apply the 50% discount for eligible Batch API usage. Meter usage with the same processing settings within this scenario. |
+| `use_custom_rate_aliases` | Custom rate alias set | `reference` | `one` | `0` | 0 | 1 | Select 1 to use all three Custom aliases as entered, including zero. Select 0 to use individual positive aliases and fall back to the legacy rate for each zero alias. |
 
 ### Published rates, allowances, and thresholds
 

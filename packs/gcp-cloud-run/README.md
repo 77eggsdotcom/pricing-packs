@@ -22,13 +22,13 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `gib_seconds` | Active GiB-seconds | `gib_second` | `0` | 0 | — | Monthly allocated GiB of memory multiplied by billable active seconds across the modeled instances. |
-| `idle_gib_seconds` | Idle GiB-seconds | `gib_second` | `0` | 0 | — | Monthly allocated GiB of memory multiplied by billable idle seconds across warm minimum instances. |
-| `idle_vcpu_seconds` | Idle vCPU-seconds | `vcpu_second` | `0` | 0 | — | Monthly allocated vCPUs multiplied by billable idle seconds across warm minimum instances. |
-| `monthly_requests` | Cloud Run requests | `request` | `0` | 0 | — | Monthly billable requests served by Cloud Run. |
-| `vcpu_seconds` | Active vCPU-seconds | `vcpu_second` | `0` | 0 | — | Monthly allocated vCPUs multiplied by billable active seconds across the modeled instances. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `gib_seconds` | Active GiB-seconds | `assumption` | `gib_second` | `0` | 0 | — | Monthly allocated GiB of memory multiplied by billable active seconds across the modeled instances. |
+| `idle_gib_seconds` | Idle GiB-seconds | `assumption` | `gib_second` | `0` | 0 | — | Monthly allocated GiB of memory multiplied by billable idle seconds across warm minimum instances. |
+| `idle_vcpu_seconds` | Idle vCPU-seconds | `assumption` | `vcpu_second` | `0` | 0 | — | Monthly allocated vCPUs multiplied by billable idle seconds across warm minimum instances. |
+| `monthly_requests` | Cloud Run requests | `assumption` | `request` | `0` | 0 | — | Monthly billable requests served by Cloud Run. |
+| `vcpu_seconds` | Active vCPU-seconds | `assumption` | `vcpu_second` | `0` | 0 | — | Monthly allocated vCPUs multiplied by billable active seconds across the modeled instances. |
 
 ### Published rates, allowances, and thresholds
 

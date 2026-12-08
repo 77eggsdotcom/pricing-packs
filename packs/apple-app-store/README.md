@@ -22,14 +22,14 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `prior_year_proceeds` | Prior-year proceeds | `usd` | `0` | 0 | — | USD net proceeds from the prior year outside the modeled revenue history, including associated accounts when applicable. |
-| `reduced_rate` | Small Business commission rate | `one` | `0.15` | 0 | 1 | Fraction charged on eligible first-year revenue. The same rate estimates net proceeds for the eligibility check. |
-| `small_business_enrolled` | Small Business enrollment | `one` | `1` | 0 | 1 | Set to 1 to model an enrolled publisher, or 0 for the standard first-year rate. |
-| `standard_rate` | Standard commission rate | `one` | `0.3` | 0 | 1 | Fraction charged on first-year revenue when the publisher is ineligible or unenrolled. |
-| `year1_gross_revenue` | First-year gross revenue | `usd` | `0` | 0 | — | USD gross revenue subject to the first-year or standard App Store commission during the modeled month. |
-| `year2_plus_sub_revenue` | Year-2-and-later subscription revenue | `usd` | `0` | 0 | — | USD gross revenue from auto-renewals after the subscriber’s first paid year. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `prior_year_proceeds` | Prior-year proceeds | `assumption` | `usd` | `0` | 0 | — | USD net proceeds from the prior year outside the modeled revenue history, including associated accounts when applicable. |
+| `reduced_rate` | Small Business commission rate | `reference` | `one` | `0.15` | 0 | 1 | Fraction charged on eligible first-year revenue. The same rate estimates net proceeds for the eligibility check. |
+| `small_business_enrolled` | Small Business enrollment | `decision` | `one` | `1` | 0 | 1 | Set to 1 to model an enrolled publisher, or 0 for the standard first-year rate. |
+| `standard_rate` | Standard commission rate | `reference` | `one` | `0.3` | 0 | 1 | Fraction charged on first-year revenue when the publisher is ineligible or unenrolled. |
+| `year1_gross_revenue` | First-year gross revenue | `assumption` | `usd` | `0` | 0 | — | USD gross revenue subject to the first-year or standard App Store commission during the modeled month. |
+| `year2_plus_sub_revenue` | Year-2-and-later subscription revenue | `assumption` | `usd` | `0` | 0 | — | USD gross revenue from auto-renewals after the subscriber’s first paid year. |
 
 ### Published rates, allowances, and thresholds
 

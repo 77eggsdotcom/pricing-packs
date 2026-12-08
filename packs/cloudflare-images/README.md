@@ -18,12 +18,12 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `delivered_images` | Delivered images | `image` | `0` | 0 | — | Monthly Cloudflare-hosted image deliveries with an HTTP 200 status and a response strictly larger than 1,024 bytes. |
-| `images_paid_plan` | Images Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Images Free or 1 for Images Paid. |
-| `stored_images` | Stored images | `image` | `0` | 0 | — | Peak original images needing Cloudflare Images storage during the modeled month. Variants share their original image’s storage capacity. |
-| `unique_transformations` | Unique image transformations | `transformation` | `0` | 0 | — | Monthly metered transformations for external images or the Images binding. Count each source image and parameter combination once per calendar month. Cloudflare excludes format and quality when determining uniqueness. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `delivered_images` | Delivered images | `assumption` | `image` | `0` | 0 | — | Monthly Cloudflare-hosted image deliveries with an HTTP 200 status and a response strictly larger than 1,024 bytes. |
+| `images_paid_plan` | Images Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Images Free or 1 for Images Paid. |
+| `stored_images` | Stored images | `assumption` | `image` | `0` | 0 | — | Peak original images needing Cloudflare Images storage during the modeled month. Variants share their original image’s storage capacity. |
+| `unique_transformations` | Unique image transformations | `assumption` | `transformation` | `0` | 0 | — | Monthly metered transformations for external images or the Images binding. Count each source image and parameter combination once per calendar month. Cloudflare excludes format and quality when determining uniqueness. |
 
 ### Published rates, allowances, and thresholds
 

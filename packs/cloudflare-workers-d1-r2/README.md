@@ -18,24 +18,24 @@ Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `cpu_ms` | Workers CPU time | `cpu_ms` | `0` | 0 | — | Monthly billable CPU milliseconds used by Workers. |
-| `d1_rows_read` | D1 rows read | `row` | `0` | 0 | — | Monthly rows scanned by D1 queries, including rows read from indexes. |
-| `d1_rows_written` | D1 rows written | `row` | `0` | 0 | — | Monthly billable row writes, including writes to affected indexes. |
-| `d1_storage_gb` | D1 storage | `gb_month` | `0` | 0 | — | D1 storage in billed GB-month across all databases in the account. |
-| `do_duration_gb_s` | Durable Object duration | `gb_second` | `0` | 0 | — | Monthly metered GB-seconds based on allocated memory and billable wall-clock time. |
-| `do_requests` | Durable Object requests | `request` | `0` | 0 | — | Monthly billable Durable Object requests across HTTP, RPC, alarms, and metered WebSocket messages. |
-| `do_rows_read` | Durable Object SQLite rows read | `row` | `0` | 0 | — | Monthly billable SQLite rows read across Durable Objects. |
-| `do_rows_written` | Durable Object SQLite rows written | `row` | `0` | 0 | — | Monthly billable SQLite rows written across Durable Objects. |
-| `do_storage_gb` | Durable Object SQLite storage | `gb_month` | `0` | 0 | — | Monthly SQLite storage across Durable Objects in billed GB-month. |
-| `monthly_requests` | Workers dynamic requests | `request` | `0` | 0 | — | Monthly billable Worker invocations. Exclude requests served solely by static assets. |
-| `observability_ingested_gb` | Observability ingestion | `gb` | `0` | 0 | — | Monthly ingested Workers Logs and Traces in GB. Include other datasets that share the account allowance. |
-| `observability_storage_gb` | Observability storage | `gb_month` | `0` | 0 | — | Monthly retained Observability data in billed GB-month across datasets that share the account allowance. |
-| `queues_operations` | Queue operations | `operation` | `0` | 0 | — | Monthly billed writes, reads, and deletes across queues, including retries and any extra operations for larger messages. |
-| `r2_class_a_operations` | R2 Standard Class A operations | `operation` | `0` | 0 | — | Monthly billed Class A operations, such as object writes and listings. |
-| `r2_class_b_operations` | R2 Standard Class B operations | `operation` | `0` | 0 | — | Monthly billed Class B operations, such as object reads. |
-| `storage_gb` | R2 Standard storage | `gb_month` | `0` | 0 | — | R2 Standard GB-month, calculated from the average of daily peak storage. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cpu_ms` | Workers CPU time | `assumption` | `cpu_ms` | `0` | 0 | — | Monthly billable CPU milliseconds used by Workers. |
+| `d1_rows_read` | D1 rows read | `assumption` | `row` | `0` | 0 | — | Monthly rows scanned by D1 queries, including rows read from indexes. |
+| `d1_rows_written` | D1 rows written | `assumption` | `row` | `0` | 0 | — | Monthly billable row writes, including writes to affected indexes. |
+| `d1_storage_gb` | D1 storage | `assumption` | `gb_month` | `0` | 0 | — | D1 storage in billed GB-month across all databases in the account. |
+| `do_duration_gb_s` | Durable Object duration | `assumption` | `gb_second` | `0` | 0 | — | Monthly metered GB-seconds based on allocated memory and billable wall-clock time. |
+| `do_requests` | Durable Object requests | `assumption` | `request` | `0` | 0 | — | Monthly billable Durable Object requests across HTTP, RPC, alarms, and metered WebSocket messages. |
+| `do_rows_read` | Durable Object SQLite rows read | `assumption` | `row` | `0` | 0 | — | Monthly billable SQLite rows read across Durable Objects. |
+| `do_rows_written` | Durable Object SQLite rows written | `assumption` | `row` | `0` | 0 | — | Monthly billable SQLite rows written across Durable Objects. |
+| `do_storage_gb` | Durable Object SQLite storage | `assumption` | `gb_month` | `0` | 0 | — | Monthly SQLite storage across Durable Objects in billed GB-month. |
+| `monthly_requests` | Workers dynamic requests | `assumption` | `request` | `0` | 0 | — | Monthly billable Worker invocations. Exclude requests served solely by static assets. |
+| `observability_ingested_gb` | Observability ingestion | `assumption` | `gb` | `0` | 0 | — | Monthly ingested Workers Logs and Traces in GB. Include other datasets that share the account allowance. |
+| `observability_storage_gb` | Observability storage | `assumption` | `gb_month` | `0` | 0 | — | Monthly retained Observability data in billed GB-month across datasets that share the account allowance. |
+| `queues_operations` | Queue operations | `assumption` | `operation` | `0` | 0 | — | Monthly billed writes, reads, and deletes across queues, including retries and any extra operations for larger messages. |
+| `r2_class_a_operations` | R2 Standard Class A operations | `assumption` | `operation` | `0` | 0 | — | Monthly billed Class A operations, such as object writes and listings. |
+| `r2_class_b_operations` | R2 Standard Class B operations | `assumption` | `operation` | `0` | 0 | — | Monthly billed Class B operations, such as object reads. |
+| `storage_gb` | R2 Standard storage | `assumption` | `gb_month` | `0` | 0 | — | R2 Standard GB-month, calculated from the average of daily peak storage. |
 
 ### Published rates, allowances, and thresholds
 

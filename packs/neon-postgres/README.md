@@ -22,16 +22,16 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `cu_hours` | Compute unit hours | `cu_hour` | `0` | 0 | — | Monthly billed CU-hours summed across the project. |
-| `egress_gb` | Data transfer | `gb` | `0` | 0 | — | Gross monthly metered public network egress before the project allowance, including all products sharing that allowance. |
-| `extra_branches` | Additional branches | `branch` | `0` | 0 | — | Monthly billable branch equivalents beyond the included allowance for Launch, prorated hourly. The Free eligibility flag also checks whether this legacy input is positive. |
-| `free_peak_storage_gb` | Free peak Postgres storage | `gb` | `0` | 0 | — | Peak Postgres storage for the Free project in GB. Its continuous project cap is 1 GB. |
-| `history_gb` | History storage | `gb_month` | `0` | 0 | — | Monthly retained change history in GB-month. |
-| `peak_concurrent_branches` | Free peak concurrent branches | `branch` | `0` | 0 | — | Peak concurrent branches in the Free project including the root. Free allows 10. |
-| `plan_tier` | Neon plan | `one` | `1` | 0 | 1 | Select 0 for Free or 1 for usage-based Launch. |
-| `storage_gb` | Database storage | `gb_month` | `0` | 0 | — | Hour-weighted database storage in GB-month for Launch. The legacy meter also feeds the Free eligibility check. Use the Free peak input to check a temporary rise in storage. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cu_hours` | Compute unit hours | `assumption` | `cu_hour` | `0` | 0 | — | Monthly billed CU-hours summed across the project. |
+| `egress_gb` | Data transfer | `assumption` | `gb` | `0` | 0 | — | Gross monthly metered public network egress before the project allowance, including all products sharing that allowance. |
+| `extra_branches` | Additional branches | `assumption` | `branch` | `0` | 0 | — | Monthly billable branch equivalents beyond the included allowance for Launch, prorated hourly. The Free eligibility flag also checks whether this legacy input is positive. |
+| `free_peak_storage_gb` | Free peak Postgres storage | `assumption` | `gb` | `0` | 0 | — | Peak Postgres storage for the Free project in GB. Its continuous project cap is 1 GB. |
+| `history_gb` | History storage | `assumption` | `gb_month` | `0` | 0 | — | Monthly retained change history in GB-month. |
+| `peak_concurrent_branches` | Free peak concurrent branches | `assumption` | `branch` | `0` | 0 | — | Peak concurrent branches in the Free project including the root. Free allows 10. |
+| `plan_tier` | Neon plan | `decision` | `one` | `1` | 0 | 1 | Select 0 for Free or 1 for usage-based Launch. |
+| `storage_gb` | Database storage | `assumption` | `gb_month` | `0` | 0 | — | Hour-weighted database storage in GB-month for Launch. The legacy meter also feeds the Free eligibility check. Use the Free peak input to check a temporary rise in storage. |
 
 ### Published rates, allowances, and thresholds
 

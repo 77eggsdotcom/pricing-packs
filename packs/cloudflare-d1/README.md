@@ -22,15 +22,15 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `d1_databases` | D1 databases | `database` | `1` | 0 | — | Number of databases held for the billing month, including empty databases. |
-| `d1_rows_read` | D1 rows read | `row` | `0` | 0 | — | Monthly rows scanned, including index scans billed by D1. |
-| `d1_rows_written` | D1 rows written | `row` | `0` | 0 | — | Monthly billable row writes, including affected indexes. |
-| `d1_storage_gb` | D1 storage | `gb_month` | `0` | 0 | — | Account-level storage in GB-month. |
-| `peak_daily_reads` | Peak daily D1 reads | `row` | `0` | 0 | — | Highest UTC-day row-read total in the month. |
-| `peak_daily_writes` | Peak daily D1 writes | `row` | `0` | 0 | — | Highest UTC-day row-write total in the month. |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `d1_databases` | D1 databases | `decision` | `database` | `1` | 0 | — | Number of databases held for the billing month, including empty databases. |
+| `d1_rows_read` | D1 rows read | `assumption` | `row` | `0` | 0 | — | Monthly rows scanned, including index scans billed by D1. |
+| `d1_rows_written` | D1 rows written | `assumption` | `row` | `0` | 0 | — | Monthly billable row writes, including affected indexes. |
+| `d1_storage_gb` | D1 storage | `assumption` | `gb_month` | `0` | 0 | — | Account-level storage in GB-month. |
+| `peak_daily_reads` | Peak daily D1 reads | `assumption` | `row` | `0` | 0 | — | Highest UTC-day row-read total in the month. |
+| `peak_daily_writes` | Peak daily D1 writes | `assumption` | `row` | `0` | 0 | — | Highest UTC-day row-write total in the month. |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
 
 ### Published rates, allowances, and thresholds
 

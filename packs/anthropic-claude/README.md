@@ -22,24 +22,24 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `cache_read_tokens` | Cache-read tokens | `token` | `0` | 0 | — | Monthly cache-hit tokens excluding usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
-| `cache_write_tokens` | Cache-write tokens | `token` | `0` | 0 | — | Monthly five-minute cache-write tokens excluding usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
-| `custom_cache_read_rate` | Custom cache-hit rate | `usd` | `0` | 0 | — | USD per million cache-hit tokens on Custom. A positive rate overrides the derived 10% rate. Enable explicit Custom cache-hit pricing to use zero. |
-| `custom_us_inference_eligible` | Custom US-only processing eligibility confirmed | `one` | `0` | 0 | 1 | Set to 1 after confirming the Custom model supports first-party US-only processing. Set to 0 when support is unconfirmed or unavailable. |
-| `input_rate_per_m` | Custom input rate | `usd` | `3` | 0 | — | USD per million ordinary input tokens on Custom. Five-minute writes use 1.25 times this rate. Cache hits default to 10% of this rate and can be overridden. |
-| `input_tokens` | Regular input tokens | `token` | `0` | 0 | — | Monthly ordinary input tokens excluding cache writes, cache reads, and usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
-| `long_prompt_cache_read_tokens` | Long-prompt cache hits | `token` | `0` | 0 | — | Monthly cache hit tokens from requests above 100,000 prompt tokens. Include all hits from each qualifying request. |
-| `long_prompt_cache_write_tokens` | Long-prompt five-minute cache writes | `token` | `0` | 0 | — | Monthly five-minute cache write tokens from requests above 100,000 prompt tokens. Include all writes from each qualifying request. |
-| `long_prompt_input_tokens` | Long-prompt ordinary input | `token` | `0` | 0 | — | Monthly ordinary input from requests above 100,000 prompt tokens. Include the entire request’s ordinary input with cache writes and reads entered separately. |
-| `long_prompt_output_tokens` | Long-prompt output | `token` | `0` | 0 | — | Monthly billable output from requests above 100,000 prompt tokens. Include all output from each qualifying request. |
-| `model_tier` | Claude model tier | `one` | `1` | 0 | 3 | Select 0 for Claude Haiku 5.5, 1 for Claude Sonnet 5.5, 2 for Claude Opus 5.5, or 3 for Custom. |
-| `output_rate_per_m` | Custom output rate | `usd` | `15` | 0 | — | USD per million output tokens in the Custom tier. |
-| `output_tokens` | Output tokens | `token` | `0` | 0 | — | Monthly billable output tokens excluding usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
-| `us_inference_only` | US-only inference | `one` | `0` | 0 | 1 | Set to 1 for eligible first-party US-only processing on Claude 4.6 or later. This applies a 1.1 multiplier across all token meters for named presets and confirmed eligible Custom models. |
-| `use_batch_api` | Batch API | `one` | `0` | 0 | 1 | Select 1 to halve all token charges for eligible Batch requests in this scenario. |
-| `use_custom_cache_read_rate` | Explicit Custom cache-hit rate | `one` | `0` | 0 | 1 | Select 1 to apply the supplied Custom cache-hit rate including zero. When set to 0, a positive rate overrides the derived price and zero leaves the legacy 10% derivation in effect. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `cache_read_tokens` | Cache-read tokens | `assumption` | `token` | `0` | 0 | — | Monthly cache-hit tokens excluding usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
+| `cache_write_tokens` | Cache-write tokens | `assumption` | `token` | `0` | 0 | — | Monthly five-minute cache-write tokens excluding usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
+| `custom_cache_read_rate` | Custom cache-hit rate | `reference` | `usd` | `0` | 0 | — | USD per million cache-hit tokens on Custom. A positive rate overrides the derived 10% rate. Enable explicit Custom cache-hit pricing to use zero. |
+| `custom_us_inference_eligible` | Custom US-only processing eligibility confirmed | `reference` | `one` | `0` | 0 | 1 | Set to 1 after confirming the Custom model supports first-party US-only processing. Set to 0 when support is unconfirmed or unavailable. |
+| `input_rate_per_m` | Custom input rate | `reference` | `usd` | `3` | 0 | — | USD per million ordinary input tokens on Custom. Five-minute writes use 1.25 times this rate. Cache hits default to 10% of this rate and can be overridden. |
+| `input_tokens` | Regular input tokens | `assumption` | `token` | `0` | 0 | — | Monthly ordinary input tokens excluding cache writes, cache reads, and usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
+| `long_prompt_cache_read_tokens` | Long-prompt cache hits | `assumption` | `token` | `0` | 0 | — | Monthly cache hit tokens from requests above 100,000 prompt tokens. Include all hits from each qualifying request. |
+| `long_prompt_cache_write_tokens` | Long-prompt five-minute cache writes | `assumption` | `token` | `0` | 0 | — | Monthly five-minute cache write tokens from requests above 100,000 prompt tokens. Include all writes from each qualifying request. |
+| `long_prompt_input_tokens` | Long-prompt ordinary input | `assumption` | `token` | `0` | 0 | — | Monthly ordinary input from requests above 100,000 prompt tokens. Include the entire request’s ordinary input with cache writes and reads entered separately. |
+| `long_prompt_output_tokens` | Long-prompt output | `assumption` | `token` | `0` | 0 | — | Monthly billable output from requests above 100,000 prompt tokens. Include all output from each qualifying request. |
+| `model_tier` | Claude model tier | `decision` | `one` | `1` | 0 | 3 | Select 0 for Claude Haiku 5.5, 1 for Claude Sonnet 5.5, 2 for Claude Opus 5.5, or 3 for Custom. |
+| `output_rate_per_m` | Custom output rate | `reference` | `usd` | `15` | 0 | — | USD per million output tokens in the Custom tier. |
+| `output_tokens` | Output tokens | `assumption` | `token` | `0` | 0 | — | Monthly billable output tokens excluding usage already entered in the long-prompt meters. For Haiku 5.5, use this input for requests up to 100,000 prompt tokens. |
+| `us_inference_only` | US-only inference | `decision` | `one` | `0` | 0 | 1 | Set to 1 for eligible first-party US-only processing on Claude 4.6 or later. This applies a 1.1 multiplier across all token meters for named presets and confirmed eligible Custom models. |
+| `use_batch_api` | Batch API | `decision` | `one` | `0` | 0 | 1 | Select 1 to halve all token charges for eligible Batch requests in this scenario. |
+| `use_custom_cache_read_rate` | Explicit Custom cache-hit rate | `reference` | `one` | `0` | 0 | 1 | Select 1 to apply the supplied Custom cache-hit rate including zero. When set to 0, a positive rate overrides the derived price and zero leaves the legacy 10% derivation in effect. |
 
 ### Published rates, allowances, and thresholds
 

@@ -22,12 +22,12 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `attachment_gb` | Outgoing attachments | `gib` | `0` | 0 | — | Monthly billable attachment traffic in GB. Supply billed outbound message data if modeling the full data charge. |
-| `dedicated_ip_count` | Standard dedicated IPs | `ip` | `0` | 0 | — | Number of standard dedicated IP addresses billed for the month. |
-| `monthly_emails` | Outbound emails | `message` | `0` | 0 | — | Monthly billable outbound emails, counted separately per recipient. |
-| `plan_tier` | SES send plan | `one` | `1` | 0 | 1 | Select 0 for À la Carte or 1 for Essentials. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `attachment_gb` | Outgoing attachments | `assumption` | `gib` | `0` | 0 | — | Monthly billable attachment traffic in GB. Supply billed outbound message data if modeling the full data charge. |
+| `dedicated_ip_count` | Standard dedicated IPs | `decision` | `ip` | `0` | 0 | — | Number of standard dedicated IP addresses billed for the month. |
+| `monthly_emails` | Outbound emails | `assumption` | `message` | `0` | 0 | — | Monthly billable outbound emails, counted separately per recipient. |
+| `plan_tier` | SES send plan | `decision` | `one` | `1` | 0 | 1 | Select 0 for À la Carte or 1 for Essentials. |
 
 ### Published rates, allowances, and thresholds
 

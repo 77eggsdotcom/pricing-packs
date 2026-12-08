@@ -22,11 +22,11 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `egress_gb` | CloudFront viewer egress | `gib` | `0` | 0 | — | Monthly transfer to viewers in binary GB, with 1,024 GB per TB. |
-| `https_requests` | CloudFront HTTPS requests | `request` | `0` | 0 | — | Monthly HTTPS requests to this distribution. |
-| `plan_tier` | CloudFront plan | `one` | `0` | 0 | 2 | Select 0 for pay-as-you-go, 1 for flat-rate Pro, or 2 for flat-rate Business. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `egress_gb` | CloudFront viewer egress | `assumption` | `gib` | `0` | 0 | — | Monthly transfer to viewers in binary GB, with 1,024 GB per TB. |
+| `https_requests` | CloudFront HTTPS requests | `assumption` | `request` | `0` | 0 | — | Monthly HTTPS requests to this distribution. |
+| `plan_tier` | CloudFront plan | `decision` | `one` | `0` | 0 | 2 | Select 0 for pay-as-you-go, 1 for flat-rate Pro, or 2 for flat-rate Business. |
 
 ### Published rates, allowances, and thresholds
 

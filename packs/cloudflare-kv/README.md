@@ -22,19 +22,19 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `kv_deletes` | KV deletes | `operation` | `0` | 0 | — | Monthly billable keys deleted. |
-| `kv_lists` | KV list requests | `operation` | `0` | 0 | — | Monthly billable list requests. |
-| `kv_namespaces` | KV namespaces | `namespace` | `1` | 0 | — | Number of namespaces held for the billing month. |
-| `kv_reads` | KV reads | `operation` | `0` | 0 | — | Monthly billable keys read, including individual keys in bulk requests. |
-| `kv_storage_gb` | KV storage | `gb_month` | `0` | 0 | — | Account-level stored data in GB-month. |
-| `kv_writes` | KV writes | `operation` | `0` | 0 | — | Monthly billable keys written. |
-| `peak_daily_deletes` | Peak daily KV deletes | `operation` | `0` | 0 | — | Highest UTC-day key-deletion total in the month. |
-| `peak_daily_lists` | Peak daily KV lists | `operation` | `0` | 0 | — | Highest UTC-day list-request total in the month. |
-| `peak_daily_reads` | Peak daily KV reads | `operation` | `0` | 0 | — | Highest UTC-day key-read total in the month. |
-| `peak_daily_writes` | Peak daily KV writes | `operation` | `0` | 0 | — | Highest UTC-day key-write total in the month. |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `kv_deletes` | KV deletes | `assumption` | `operation` | `0` | 0 | — | Monthly billable keys deleted. |
+| `kv_lists` | KV list requests | `assumption` | `operation` | `0` | 0 | — | Monthly billable list requests. |
+| `kv_namespaces` | KV namespaces | `decision` | `namespace` | `1` | 0 | — | Number of namespaces held for the billing month. |
+| `kv_reads` | KV reads | `assumption` | `operation` | `0` | 0 | — | Monthly billable keys read, including individual keys in bulk requests. |
+| `kv_storage_gb` | KV storage | `assumption` | `gb_month` | `0` | 0 | — | Account-level stored data in GB-month. |
+| `kv_writes` | KV writes | `assumption` | `operation` | `0` | 0 | — | Monthly billable keys written. |
+| `peak_daily_deletes` | Peak daily KV deletes | `assumption` | `operation` | `0` | 0 | — | Highest UTC-day key-deletion total in the month. |
+| `peak_daily_lists` | Peak daily KV lists | `assumption` | `operation` | `0` | 0 | — | Highest UTC-day list-request total in the month. |
+| `peak_daily_reads` | Peak daily KV reads | `assumption` | `operation` | `0` | 0 | — | Highest UTC-day key-read total in the month. |
+| `peak_daily_writes` | Peak daily KV writes | `assumption` | `operation` | `0` | 0 | — | Highest UTC-day key-write total in the month. |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Set to 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
 
 ### Published rates, allowances, and thresholds
 

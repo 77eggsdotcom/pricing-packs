@@ -18,13 +18,13 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `data_points_written` | Monthly data points written | `data_point` | `0` | 0 | — | Monthly Analytics Engine writes. Count each writeDataPoint call once. |
-| `peak_daily_data_points` | Peak daily data points | `data_point` | `0` | 0 | — | Highest UTC-day write count during the month for the Workers Free check. |
-| `peak_daily_read_queries` | Peak daily read queries | `query` | `0` | 0 | — | Highest UTC-day read query count during the month for the Workers Free check. |
-| `read_queries` | Monthly read queries | `query` | `0` | 0 | — | Monthly queries submitted through the Analytics Engine SQL API. |
-| `workers_paid_plan` | Workers Paid plan | `one` | `1` | 0 | 1 | Select 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `data_points_written` | Monthly data points written | `assumption` | `data_point` | `0` | 0 | — | Monthly Analytics Engine writes. Count each writeDataPoint call once. |
+| `peak_daily_data_points` | Peak daily data points | `assumption` | `data_point` | `0` | 0 | — | Highest UTC-day write count during the month for the Workers Free check. |
+| `peak_daily_read_queries` | Peak daily read queries | `assumption` | `query` | `0` | 0 | — | Highest UTC-day read query count during the month for the Workers Free check. |
+| `read_queries` | Monthly read queries | `assumption` | `query` | `0` | 0 | — | Monthly queries submitted through the Analytics Engine SQL API. |
+| `workers_paid_plan` | Workers Paid plan | `decision` | `one` | `1` | 0 | 1 | Select 0 for Workers Free or 1 for Workers Paid. Bind the same account plan across Workers services. |
 
 ### Published rates, allowances, and thresholds
 

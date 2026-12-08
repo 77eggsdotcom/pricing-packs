@@ -18,11 +18,11 @@ Version **1.0.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `free_mtr_limit` | Free tracked revenue limit | `usd` | `2500` | 0 | — | Highest USD monthly tracked revenue with a zero RevenueCat fee. |
-| `monthly_tracked_revenue` | Monthly tracked revenue | `usd` | `0` | 0 | — | USD tracked revenue before store commissions and taxes in the modeled month. |
-| `paid_rate` | Paid tracked revenue rate | `one` | `0.01` | 0 | 1 | Fraction charged on all monthly tracked revenue once it crosses the free limit. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `free_mtr_limit` | Free tracked revenue limit | `reference` | `usd` | `2500` | 0 | — | Highest USD monthly tracked revenue with a zero RevenueCat fee. |
+| `monthly_tracked_revenue` | Monthly tracked revenue | `assumption` | `usd` | `0` | 0 | — | USD tracked revenue before store commissions and taxes in the modeled month. |
+| `paid_rate` | Paid tracked revenue rate | `reference` | `one` | `0.01` | 0 | 1 | Fraction charged on all monthly tracked revenue once it crosses the free limit. |
 
 ### Published rates, allowances, and thresholds
 

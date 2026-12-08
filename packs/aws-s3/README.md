@@ -22,14 +22,14 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `egress_gb` | S3 internet egress | `gib` | `0` | 0 | — | Monthly billed transfer to the public internet in binary GB before the shared allowance. |
-| `get_requests` | S3 Standard GET requests | `request` | `0` | 0 | — | Total billed GET requests for Standard storage. |
-| `glacier_ir_storage_gb` | S3 Glacier Instant Retrieval storage | `gib_month` | `0` | 0 | — | Monthly billed Glacier Instant Retrieval storage in binary GB-months. |
-| `ia_storage_gb` | S3 Standard-IA storage | `gib_month` | `0` | 0 | — | Monthly billed Standard-Infrequent Access storage in binary GB-months. |
-| `put_requests` | S3 Standard PUT-class requests | `request` | `0` | 0 | — | Total billed PUT, COPY, POST, and LIST requests for Standard storage. |
-| `storage_gb` | S3 Standard storage | `gib_month` | `0` | 0 | — | Monthly billed Standard storage in binary GB-months. One TB equals 1,024 billing GB. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `egress_gb` | S3 internet egress | `assumption` | `gib` | `0` | 0 | — | Monthly billed transfer to the public internet in binary GB before the shared allowance. |
+| `get_requests` | S3 Standard GET requests | `assumption` | `request` | `0` | 0 | — | Total billed GET requests for Standard storage. |
+| `glacier_ir_storage_gb` | S3 Glacier Instant Retrieval storage | `assumption` | `gib_month` | `0` | 0 | — | Monthly billed Glacier Instant Retrieval storage in binary GB-months. |
+| `ia_storage_gb` | S3 Standard-IA storage | `assumption` | `gib_month` | `0` | 0 | — | Monthly billed Standard-Infrequent Access storage in binary GB-months. |
+| `put_requests` | S3 Standard PUT-class requests | `assumption` | `request` | `0` | 0 | — | Total billed PUT, COPY, POST, and LIST requests for Standard storage. |
+| `storage_gb` | S3 Standard storage | `assumption` | `gib_month` | `0` | 0 | — | Monthly billed Standard storage in binary GB-months. One TB equals 1,024 billing GB. |
 
 ### Published rates, allowances, and thresholds
 

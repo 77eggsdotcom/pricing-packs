@@ -22,11 +22,11 @@ Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `read_request_units` | Read request units | `rru` | `0` | 0 | — | Monthly billed read request units after accounting for item size and read consistency. |
-| `storage_gb` | DynamoDB Standard storage | `gib_month` | `0` | 0 | — | Monthly billed Standard storage in binary GB-months across the eligible billing pool. |
-| `write_request_units` | Write request units | `wru` | `0` | 0 | — | Monthly billed write request units after accounting for item size and transactional writes. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `read_request_units` | Read request units | `assumption` | `rru` | `0` | 0 | — | Monthly billed read request units after accounting for item size and read consistency. |
+| `storage_gb` | DynamoDB Standard storage | `assumption` | `gib_month` | `0` | 0 | — | Monthly billed Standard storage in binary GB-months across the eligible billing pool. |
+| `write_request_units` | Write request units | `assumption` | `wru` | `0` | 0 | — | Monthly billed write request units after accounting for item size and transactional writes. |
 
 ### Published rates, allowances, and thresholds
 

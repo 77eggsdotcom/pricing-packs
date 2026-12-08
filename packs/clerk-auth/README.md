@@ -22,12 +22,12 @@ Version **1.1.1** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 ### Inputs
 
-| Input | Title | Unit | Default | Minimum | Maximum | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| `extra_sso_connections` | Additional SSO connections | `sso_connection` | `0` | 0 | — | Legacy paid connection count above the one included SSO connection. Paid billing uses this value when the new total production connection input is zero. |
-| `monthly_retained_users` | Monthly retained users | `mru` | `0` | 0 | — | Monthly users who return at least 24 hours after signing up, per Clerk’s retention rule. |
-| `plan_tier` | Clerk plan | `one` | `1` | 0 | 2 | Select 0 for Hobby, 1 for Pro at $25 billed monthly, or 2 for Business at $300 billed monthly. |
-| `production_sso_connections` | Production enterprise SSO connections | `sso_connection` | `0` | 0 | — | Total production SAML, OIDC, or EASIE connections for the application. Hobby requires an upgrade at the first. Pro and Business include one per app. A positive value takes precedence over the legacy extra-connection count for paid billing. |
+| Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `extra_sso_connections` | Additional SSO connections | `assumption` | `sso_connection` | `0` | 0 | — | Legacy paid connection count above the one included SSO connection. Paid billing uses this value when the new total production connection input is zero. |
+| `monthly_retained_users` | Monthly retained users | `assumption` | `mru` | `0` | 0 | — | Monthly users who return at least 24 hours after signing up, per Clerk’s retention rule. |
+| `plan_tier` | Clerk plan | `decision` | `one` | `1` | 0 | 2 | Select 0 for Hobby, 1 for Pro at $25 billed monthly, or 2 for Business at $300 billed monthly. |
+| `production_sso_connections` | Production enterprise SSO connections | `assumption` | `sso_connection` | `0` | 0 | — | Total production SAML, OIDC, or EASIE connections for the application. Hobby requires an upgrade at the first. Pro and Business include one per app. A positive value takes precedence over the legacy extra-connection count for paid billing. |
 
 ### Published rates, allowances, and thresholds
 
