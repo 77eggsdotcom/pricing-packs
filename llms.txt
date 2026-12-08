@@ -53,7 +53,7 @@
 - [@77eggs/cloudflare-observability README](packs/cloudflare-observability/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/cloudflare-queues JSON](packs/cloudflare-queues/pack.json) — Canonical package v1.0.1.
 - [@77eggs/cloudflare-queues README](packs/cloudflare-queues/README.md) — Pricing summary, formulas, and provider references.
-- [@77eggs/cloudflare-r2 JSON](packs/cloudflare-r2/pack.json) — Canonical package v1.0.0.
+- [@77eggs/cloudflare-r2 JSON](packs/cloudflare-r2/pack.json) — Canonical package v1.1.0.
 - [@77eggs/cloudflare-r2 README](packs/cloudflare-r2/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/cloudflare-stream JSON](packs/cloudflare-stream/pack.json) — Canonical package v1.0.1.
 - [@77eggs/cloudflare-stream README](packs/cloudflare-stream/README.md) — Pricing summary, formulas, and provider references.

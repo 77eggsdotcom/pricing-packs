@@ -1,6 +1,6 @@
 import { add, compare, formatDecimal, negate, parseDecimal } from './decimal.mjs';
 import { canonicalJson, evaluatePeriods, hashPack, validatePack } from './engine.mjs';
-import { boundedText, integer, shape, values } from './schema.mjs';
+import { boundedText, integer, isoDate, shape, values } from './schema.mjs';
 
 function changedFields(before, after) {
   const fields = [...new Set([...Object.keys(before), ...Object.keys(after)])].sort();
@@ -65,9 +65,9 @@ function metadata({ fragment, source_references, ...fields }) {
   return fields;
 }
 
-function tryEvaluate(pack, inputs, months, path) {
+function tryEvaluate(pack, inputs, months, path, start) {
   try {
-    return { outputs: evaluatePeriods(pack, inputs, months, path) };
+    return { outputs: evaluatePeriods(pack, inputs, months, path, start) };
   } catch (error) {
     return { error: error instanceof Error ? error.message : String(error) };
   }
@@ -75,16 +75,20 @@ function tryEvaluate(pack, inputs, months, path) {
 
 function sampleDifferences(samples, before, after, incompatible) {
   values(samples, 'diff options.samples', (sample, path) => {
-    shape(sample, path, [], ['id', 'description', 'inputs', 'months']);
+    shape(sample, path, [], ['id', 'description', 'inputs', 'months', 'start']);
     if (sample.id !== undefined) boundedText(sample.id, path + '.id', 96);
     if (sample.description !== undefined) boundedText(sample.description, path + '.description');
     if (sample.months !== undefined) integer(sample.months, path + '.months', 1, 366);
+    if (sample.start !== undefined) isoDate(sample.start, path + '.start');
   });
-  return samples.map(({ id, description, inputs = {}, months = 1 }, index) => {
+  return samples.map(({ id, description, inputs = {}, months = 1, start }, index) => {
     const sampleId = id ?? `sample-${index + 1}`;
-    const previous = tryEvaluate(before, inputs, months, `before (${sampleId})`);
-    const next = tryEvaluate(after, inputs, months, `after (${sampleId})`);
-    const sample = { id: sampleId, ...(description === undefined ? {} : { description }), inputs, months };
+    const previous = tryEvaluate(before, inputs, months, `before (${sampleId})`, start);
+    const next = tryEvaluate(after, inputs, months, `after (${sampleId})`, start);
+    const sample = {
+      id: sampleId, ...(description === undefined ? {} : { description }), inputs, months,
+      ...(start === undefined ? {} : { start }),
+    };
     if (!previous.outputs || !next.outputs) return { ...sample, before: previous, after: next };
     const periods = previous.outputs.map((beforePorts, month) => {
       const afterPorts = next.outputs[month];

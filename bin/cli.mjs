@@ -5,15 +5,18 @@ import { formatValidationSummary, validateCatalog } from '../src/engine.mjs';
 import { formatFormula } from '../src/formula.mjs';
 import { readJson } from '../src/json.mjs';
 
+const evalUsage = 'eval <slug-or-name> [--<input>=<value> ...] [--months=N] [--start=YYYY-MM-DD] [--json]';
+
 const usage = `Usage: 77eggs-pricing-packs <command>
 
   list [--json]
-  eval <slug-or-name> [--<input>=<value> ...] [--months=N] [--json]
+  ${evalUsage}
   diff <before.json> <after.json> [--json]
   stack <preset-id> [--json]
   validate
 
-Pass decimal strings as input values. Use comma-separated values for one input per month.`;
+Pass decimal strings as input values. Use comma-separated values for one input per month.
+Evaluation starts on the first day of the current UTC month unless --start is supplied.`;
 
 function parseArgs(args, acceptsInputs) {
   const positionals = [];
@@ -125,15 +128,17 @@ function main([command, ...args]) {
       print(listPacks(), printList);
       return;
     case 'eval': {
-      assert(positionals.length === 1, 'Usage: 77eggs-pricing-packs eval <slug-or-name> [--<input>=<value> ...] [--months=N] [--json]');
+      assert(positionals.length === 1, `Usage: 77eggs-pricing-packs ${evalUsage}`);
       const [name] = positionals;
       const pack = getPack(name);
       assert(pack, `Unknown pricing pack ${JSON.stringify(name)}`);
       const months = values.get('months') ?? '1';
+      const start = values.get('start');
       assert(/^[1-9][0-9]*$/.test(months), '--months must be an integer from 1 to 366');
       values.delete('months');
+      values.delete('start');
       const inputs = Object.fromEntries([...values].map(([key, value]) => [key, value.includes(',') ? value.split(',') : value]));
-      print(evaluatePack(pack, inputs, { months: Number(months) }), result => printEvaluation(pack, result));
+      print(evaluatePack(pack, inputs, { months: Number(months), ...(start ? { start } : {}) }), result => printEvaluation(pack, result));
       return;
     }
     case 'diff': {

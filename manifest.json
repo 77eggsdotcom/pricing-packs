@@ -124,8 +124,8 @@
     {
       "slug": "cloudflare-r2",
       "name": "@77eggs/cloudflare-r2",
-      "version": "1.0.0",
-      "package_hash": "sha256:84f1c7cfc84312b6507a2082e9feefc58c660ca5c25e278ad7e9962d0a0480f6"
+      "version": "1.1.0",
+      "package_hash": "sha256:3da5751331a3cfc8ff64daa1d1be58bae0882287652f6014121cf5498b233b73"
     },
     {
       "slug": "cloudflare-stream",

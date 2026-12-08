@@ -74,18 +74,29 @@ const flagshipCalculators = {
 
 function rateLiterals(expression) {
   const rates = new Set();
-  function visit(value) {
+  const schedules = [];
+  function visit(value, conditions) {
     if (value === null || typeof value !== 'object') return;
     if (value.op === 'literal' && value.value !== '0') rates.add(code(`${value.value} [${value.unit}]`));
+    if (value.op === 'rate_schedule') {
+      for (const entry of value.entries) rates.add(code(`${entry.value} [${value.unit}] from ${entry.effective_from}`));
+      schedules.push({ expression: value, conditions });
+      return;
+    }
     if (value.op === 'charge') {
       for (const band of value.bands) {
         if (band.up_to !== null) rates.add(code(`${band.up_to} [${value.quantity_unit}]`));
       }
     }
-    for (const child of Object.values(value)) visit(child);
+    for (const [key, child] of Object.entries(value)) {
+      if (value.op === 'if' && (key === 'then' || key === 'else')) {
+        const condition = key === 'then' ? value.condition : { op: 'not', arg: value.condition };
+        visit(child, [...conditions, condition]);
+      } else visit(child, conditions);
+    }
   }
-  visit(expression);
-  return [...rates];
+  visit(expression, []);
+  return { rates: [...rates], schedules };
 }
 
 const inputHeadings = [
@@ -105,6 +116,14 @@ function packReadme(pack, slug, hash, cases) {
   const fixtureLabel = cases.length === 1 ? 'executable fixture' : 'executable fixtures';
   const comparisons = Object.entries(flagshipCalculators).filter(([, calculator]) => calculator.packs.includes(slug));
   const links = comparisons.map(([id, { title }]) => `[${title}](${site}/calculators/${id})`);
+  const formulaRates = Object.entries(nodes).map(([id, node]) => ({ id, title: node.title, ...rateLiterals(node.expression) }));
+  const transitions = formulaRates.flatMap(({ id, schedules }) => schedules.flatMap(({ expression, conditions }) => {
+    const condition = conditions.length > 1 ? { op: 'and', args: conditions } : conditions[0];
+    const branch = condition ? code(formatFormula(condition)) : '—';
+    return expression.entries.map(({ effective_from, value }) =>
+      `| ${code(id)} | ${branch} | ${effective_from} | ${code(value)} | ${code(expression.unit)} | ${code(expression.prorate ?? 'days')} |`);
+  }));
+  const showStarts = cases.some(sample => sample.start !== undefined);
   return [
     generated, '', `# ${pack.name}`, '',
     `[**Try Live Calculator**](${site}/packs/${pack.name}) · [**Embed Widget**](${site}/embed/packs/${pack.name}) · [**Before-vs-After Drift Diff**](${site}/packs?tab=drift)`, '',
@@ -118,10 +137,14 @@ function packReadme(pack, slug, hash, cases) {
     '### Published rates, allowances, and thresholds', '',
     'Nonzero constants in the published formulas include rates, allowances, thresholds, and tier selectors. Adjustable rates are listed among the inputs.',
     '', '| Formula node | Title | Values and units |', '| --- | --- | --- |',
-    ...Object.entries(nodes).flatMap(([id, node]) => {
-      const rates = rateLiterals(node.expression);
-      return rates.length ? [`| ${code(id)} | ${tableCell(node.title)} | ${rates.join(', ')} |`] : [];
-    }),
+    ...formulaRates.filter(({ rates }) => rates.length).map(({ id, title, rates }) =>
+      `| ${code(id)} | ${tableCell(title)} | ${rates.join(', ')} |`),
+    ...(transitions.length ? [
+      '', '### Scheduled rate transitions', '',
+      '`days` weights scheduled rates by the days they cover. `none` uses the rate at the start of the period.', '',
+      '| Formula node | Formula branch | Effective date | Rate | Unit | Proration |',
+      '| --- | --- | --- | ---: | --- | --- |', ...transitions,
+    ] : []),
     '', '### Output ports', '', '| Port | Title | Unit | Type | Formula node |', '| --- | --- | --- | --- | --- |',
     ...Object.entries(output_ports).map(([port, id]) => {
       const { title, unit, value_type } = nodes[id];
@@ -130,8 +153,10 @@ function packReadme(pack, slug, hash, cases) {
     '', '## Formulas', '', '| Node | Infix formula |', '| --- | --- |',
     ...Object.entries(nodes).map(([id, node]) => `| ${code(id)} | ${code(formatFormula(node.expression))} |`),
     '', '## Conformance cases in the package', '', ...pack.conformance_cases.map(description => `- ${description}`),
-    '', '## Executable conformance fixtures', '', '| Case | Months | Description |', '| --- | ---: | --- |',
-    ...cases.map(({ id, periods, description }) => `| ${code(id)} | ${periods} | ${tableCell(description)} |`),
+    '', '## Executable conformance fixtures', '',
+    `| Case |${showStarts ? ' Start |' : ''} Months | Description |`, `| --- |${showStarts ? ' --- |' : ''} ---: | --- |`,
+    ...cases.map(({ id, start, periods, description }) =>
+      `| ${code(id)} |${showStarts ? ` ${start ?? 'Default'} |` : ''} ${periods} | ${tableCell(description)} |`),
     '', '## Provider sources', '', ...pack.source_references.map(reference => `- <${reference}>`), '',
   ].join('\n');
 }
@@ -147,15 +172,16 @@ function rootReadme(packs, presets) {
     'npx @77eggs/pricing-packs eval cloudflare-workers --monthly_requests=10500000 --cpu_ms 30500000',
     '```', '',
     'The estimate is `5.16 USD` for one month under the pack’s reference rates. Append `--json` for exact decimal strings and boolean output flags. Use `list`, `diff <before.json> <after.json>`, `stack <preset-id>`, or `validate` to inspect the catalog. In a checkout, run the same commands with `node bin/cli.mjs`.', '',
+    'Evaluation starts on the first day of the current UTC month. Use `--start=YYYY-MM-DD` to fix the date for a historical estimate or forecast.', '',
     '### JavaScript and TypeScript', '',
     '```js',
     "import { evaluatePack } from '@77eggs/pricing-packs';",
     '',
-    "const result = evaluatePack('cloudflare-workers', { monthly_requests: ['10000000', '11000000'] }, { months: 2 });",
+    "const result = evaluatePack('cloudflare-workers', { monthly_requests: ['10000000', '11000000'] }, { months: 2, start: '2026-12-01' });",
     "console.log(result.monthly_cost); // ['5', '5.3']",
     '```', '',
-    '`evaluatePack` returns the pack name, version, canonical hash, and an `outputs` array with one output map per month. Its `monthly_cost` is a decimal string for one month or an array for multiple months. Pass a full package document to evaluate a custom pack.', '',
-    'Use `listPacks()` for catalog summaries, `getPack(slugOrName)` for a package document, and `listStacks()` or `getStack(id)` for presets. `diffPacks(before, after, { samples })` compares structure and can evaluate each sample’s `inputs` and `months` against both versions. `validatePack(doc)` returns the validated document or throws with the failing field.', '',
+    '`evaluatePack` returns the pack name, version, canonical hash, start date, and an `outputs` array with one output map per month. Its `monthly_cost` is a decimal string for one month or an array for multiple months. Pass a full package document to evaluate a custom pack.', '',
+    'Use `listPacks()` for catalog summaries, `getPack(slugOrName)` for a package document, and `listStacks()` or `getStack(id)` for presets. `diffPacks(before, after, { samples })` compares structure and can evaluate each sample’s `inputs`, `months`, and optional `start` against both versions. `validatePack(doc)` returns the validated document or throws with the failing field.', '',
     '## JSON and format references', '',
     'Fetch the public manifest and its `pack_json_url` entries without credentials. The manifest also links to live calculators, embeds, and stack presets. [Official Pricing Packs JSON Manifest](https://77eggs.com/packs/manifest.json)', '',
     '- [Pack specification](PACK_SPEC.md) — Format, operators, canonical hashes, and fixtures.',

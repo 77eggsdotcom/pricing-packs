@@ -22,6 +22,26 @@ Multiply a quantity by its scale to get its value in base units. Additions and c
 
 A unit-scale `one` input with nonnegative whole-number minimum and maximum bounds is a selector when used exclusively in equality tests that enumerate its options. The last option may be the fallback branch. The standalone evaluator requires a whole number for selector defaults and overrides.
 
+### Calendar periods and scheduled rates
+
+Use a real `YYYY-MM-DD` date as the SDK's `options.start` or the CLI's `--start` to choose the first period. The first period starts on that date and ends at the first day of the following UTC month. Later periods cover full calendar months. SDK and CLI evaluations start on the first day of the current UTC month by default. `year()` (`{ "op": "year" }` in JSON) returns the UTC year of the period start as a dimensionless quantity.
+
+`rate_schedule` takes a `unit` and 1–64 `entries` with strictly increasing `effective_from` dates and canonical decimal strings for `value`. A rate applies on its effective date and carries forward until the next rate. The first rate also applies before its effective date.
+
+```json
+{
+  "op": "rate_schedule",
+  "unit": "usd",
+  "prorate": "days",
+  "entries": [
+    { "effective_from": "2026-12-01", "value": "0.015" },
+    { "effective_from": "2027-03-15", "value": "0.0185" }
+  ]
+}
+```
+
+`prorate: "days"` is the default. For each segment of a period, multiply the rate by the number of UTC days it covers, then add those values and divide by the total days in the period. Each operation uses 40 significant digits and half-even rounding. The evaluator applies the unit scale to the resulting average. When there is no effective date inside the period, the period uses the rate active at its start without averaging. Use `prorate: "none"` to apply the period-start rate even when a new rate takes effect mid-period.
+
 ### Charge bands
 
 A `charge` expression provides `quantity`, `included`, `base`, and `minimum` expressions, along with `quantity_unit`, `mode`, `bands`, and a unique `billing_key`. The billable amount is `max(0, quantity − included)`. The band `up_to` values measure billable quantity in `quantity_unit`. Use positive, strictly increasing finite bounds and one final `up_to: null` band. Each band’s `rate` expression has dimensions of money per unit of usage.
@@ -40,4 +60,4 @@ Add `base` to the variable charge, then apply the `minimum` as a floor. Reuse a 
 
 Serialize `pack.json` with keys sorted recursively, array order preserved, and no whitespace outside strings or trailing newline. Hash the resulting UTF-8 bytes with SHA-256 and prefix the lowercase hexadecimal digest with `sha256:`. Use `canonicalJson` and `hashPack` to reproduce the manifest hash. Publish a new package version when the package bytes change.
 
-In `conformance.json`, identify the pack and version and provide `cases` with `id`, `description`, monthly `periods`, `inputs`, and `expected`. Each expected map contains every output port for that month. Use decimal strings for quantities and JSON booleans for flags. Exercise defaults, boundaries, and any change in eligibility as observations enter or leave a window. Run `npm test` in the checkout. [Conformance example](packs/google-play/conformance.json)
+In `conformance.json`, identify the pack and version and provide `cases` with `id`, `description`, monthly `periods`, `inputs`, and `expected`. Each expected map contains every output port for that month. Use decimal strings for quantities and JSON booleans for flags. Set an optional `start` date to test a scheduled change. Conformance cases and SDK diff samples default to `2026-12-01` so their results are reproducible. Exercise defaults, rate transitions, and any change in eligibility as observations enter or leave a window. Run `npm test` in the checkout. [Scheduled-rate conformance example](packs/cloudflare-r2/conformance.json)

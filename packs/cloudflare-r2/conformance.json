@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "pack": "@77eggs/cloudflare-r2",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "cases": [
     {
       "id": "defaults",
@@ -52,6 +52,72 @@
           "monthly_cost": "14.785",
           "standard_cost": "4.875",
           "ia_cost": "9.91",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "new-payg-2027-transition",
+      "description": "New pay-as-you-go subscriptions switch to the higher Standard rate at the start of January 2027.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "storage_gb": "1010",
+        "existing_payg_subscription": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "15",
+          "standard_cost": "15",
+          "ia_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "monthly_cost": "18.5",
+          "standard_cost": "18.5",
+          "ia_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "existing-payg-march-2027-prorated",
+      "description": "Existing pay-as-you-go subscriptions switch on March 15, with 14 days at the old rate and 17 days at the new rate.",
+      "start": "2026-12-01",
+      "periods": 5,
+      "inputs": {
+        "storage_gb": "1010",
+        "existing_payg_subscription": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "15",
+          "standard_cost": "15",
+          "ia_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "monthly_cost": "15",
+          "standard_cost": "15",
+          "ia_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "monthly_cost": "15",
+          "standard_cost": "15",
+          "ia_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "monthly_cost": "16.91935483870967741935483870967741935484",
+          "standard_cost": "16.91935483870967741935483870967741935484",
+          "ia_cost": "0",
+          "exceeds_free_tier": true
+        },
+        {
+          "monthly_cost": "18.5",
+          "standard_cost": "18.5",
+          "ia_cost": "0",
           "exceeds_free_tier": true
         }
       ]

@@ -32,10 +32,16 @@ export function boundedText(value, path, max = 4096) {
   assert(typeof value === 'string' && value.length <= max, path + ' must be text of at most ' + max + ' characters');
 }
 
-function isoDate(value, path) {
-  const date = new Date(value);
-  assert(typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(date.valueOf())
-    && date.toISOString().slice(0, 10) === value, path + ' must be a real YYYY-MM-DD date');
+export function isoCalendarDay(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return;
+  const time = Date.parse(`${value}T00:00:00Z`);
+  if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== value) return;
+  return Math.floor(time / 86_400_000);
+}
+
+export function isoDate(value, path) {
+  const received = typeof value === 'string' ? JSON.stringify(value) : typeof value;
+  assert(isoCalendarDay(value) !== undefined, `${path} must be a real YYYY-MM-DD date. Received ${received}.`);
 }
 
 export function integer(value, path, min, max) {
@@ -112,6 +118,26 @@ function validateGraph(fragment, path) {
         shape(expression, field, ['op', 'value', 'unit']);
         parseDecimal(expression.value, field + '.value');
         return dimension(expression.unit, field + '.unit');
+      case 'year':
+        shape(expression, field, ['op']);
+        return {};
+      case 'rate_schedule': {
+        shape(expression, field, ['op', 'unit', 'entries'], ['prorate']);
+        const { entries, prorate, unit } = expression;
+        if (prorate !== undefined) {
+          assert(prorate === 'days' || prorate === 'none', `${field}.prorate must be "days" or "none". Received ${JSON.stringify(prorate)}.`);
+        }
+        let previous;
+        values(entries, field + '.entries', (entry, slot) => {
+          shape(entry, slot, ['effective_from', 'value']);
+          isoDate(entry.effective_from, slot + '.effective_from');
+          parseDecimal(entry.value, slot + '.value');
+          assert(previous === undefined || entry.effective_from > previous,
+            `${slot}.effective_from must be strictly increasing. Received ${entry.effective_from} after ${previous}.`);
+          previous = entry.effective_from;
+        }, 1, 64);
+        return dimension(unit, field + '.unit');
+      }
       case 'boolean':
         shape(expression, field, ['op', 'value']);
         assert(typeof expression.value === 'boolean', field + '.value must be boolean');

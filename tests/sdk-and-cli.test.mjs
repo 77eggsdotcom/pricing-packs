@@ -7,11 +7,16 @@ import { fileURLToPath } from 'node:url';
 import {
   canonicalJson, diffPacks, evaluatePack, getPack, getStack, hashPack, listPacks, listStacks, validatePack,
 } from '@77eggs/pricing-packs';
+import { monthPeriodInfo } from '../src/engine.mjs';
+import { formatFormula } from '../src/formula.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(join(root, file), 'utf8');
 const workers = 'cloudflare-workers';
 const workersHash = 'sha256:c4187505405da2ca63edc67ed55ed99b5042c8c5e6d9304a09d55c3cef55b973';
+const r2 = 'cloudflare-r2';
+const marchRate = '0.01691935483870967741935483870967741935484';
+const marchCost = '16.91935483870967741935483870967741935484';
 
 function run(script, args, cwd = root) {
   const result = spawnSync(process.execPath, [join(cwd, script), ...args], { cwd, encoding: 'utf8' });
@@ -56,9 +61,10 @@ test('lists all 53 packs and reproduces their canonical bytes and manifest hashe
 });
 
 test('evaluates a scoped name or custom document and reports each monthly output exactly', () => {
-  const result = evaluatePack('@77eggs/cloudflare-workers', { monthly_requests: '10500000', cpu_ms: '30500000' });
+  const start = '2026-12-01';
+  const result = evaluatePack('@77eggs/cloudflare-workers', { monthly_requests: '10500000', cpu_ms: '30500000' }, { start });
   assert.deepEqual(result, {
-    pack: '@77eggs/cloudflare-workers', version: '1.0.1', package_hash: workersHash, months: 1,
+    pack: '@77eggs/cloudflare-workers', version: '1.0.1', package_hash: workersHash, start, months: 1,
     outputs: [{ base_cost: '5', exceeds_free_tier: true, monthly_cost: '5.16', overage_cost: '0.16' }],
     monthly_cost: '5.16',
   });
@@ -70,6 +76,144 @@ test('evaluates a scoped name or custom document and reports each monthly output
 });
 
 const literal = (value, unit) => ({ op: 'literal', value, unit });
+
+function schedulePack({ entries = [
+  { effective_from: '2027-01-01', value: '0.015' },
+  { effective_from: '2027-03-15', value: '0.0185' },
+], prorate, scale = '1' } = {}) {
+  const pack = getPack(workers);
+  pack.name = '@example/scheduled-rate';
+  pack.fragment = {
+    units: {
+      usd: { dimension: { currency: 1 }, scale: '1', label: 'USD' },
+      rate: { dimension: { currency: 1 }, scale, label: 'Rate' },
+      one: { dimension: {}, scale: '1', label: 'Number' },
+    },
+    inputs: {},
+    nodes: {
+      monthly_cost: { title: 'Cost', unit: 'usd', value_type: 'quantity', tags: [], expression: {
+        op: 'rate_schedule', unit: 'rate', entries, ...(prorate === undefined ? {} : { prorate }),
+      } },
+      calendar_year: { title: 'Year', unit: 'one', value_type: 'quantity', tags: [], expression: { op: 'year' } },
+    },
+    output_ports: { monthly_cost: 'monthly_cost', calendar_year: 'calendar_year' },
+    node_ports: {},
+  };
+  return pack;
+}
+
+test('defaults SDK evaluation to the current UTC month and rolls the start date forward at year-end', context => {
+  context.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-31T23:59:59.999Z') });
+  const inputs = { storage_gb: '1010' };
+  const december = evaluatePack(r2, inputs);
+  assert.equal(december.start, '2026-12-01');
+  assert.equal(december.monthly_cost, '15');
+  context.mock.timers.setTime(Date.parse('2027-01-01T00:00:00Z'));
+  const january = evaluatePack(r2, inputs);
+  assert.equal(january.start, '2027-01-01');
+  assert.equal(january.monthly_cost, '18.5');
+});
+
+test('derives year and UTC day counts for partial and full calendar months', () => {
+  const start = '2026-12-01';
+  assert.deepEqual([0, 1, 2, 3, 4].map(index => monthPeriodInfo(start, index)), [
+    { period_start: '2026-12-01', days: 31 }, { period_start: '2027-01-01', days: 31 },
+    { period_start: '2027-02-01', days: 28 }, { period_start: '2027-03-01', days: 31 },
+    { period_start: '2027-04-01', days: 30 },
+  ]);
+  assert.deepEqual(monthPeriodInfo('2028-02-10', 0), { period_start: '2028-02-10', days: 20 });
+  assert.deepEqual(monthPeriodInfo('2028-02-10', 1), { period_start: '2028-03-01', days: 31 });
+  const result = evaluatePack(schedulePack(), {}, { start: '2026-12-31', months: 14 });
+  assert.equal(result.start, '2026-12-31');
+  assert.deepEqual(result.outputs.map(output => output.calendar_year), ['2026', ...Array(12).fill('2027'), '2028']);
+});
+
+test('clamps the first rate, keeps period boundaries exact, and weights mid-month changes by days', () => {
+  const options = { start: '2026-12-01', months: 5 };
+  const rounded = ['0.015', '0.015', '0.015', marchRate, '0.0185'];
+  assert.deepEqual(evaluatePack(schedulePack(), {}, options).monthly_cost, rounded);
+  assert.deepEqual(evaluatePack(schedulePack({ prorate: 'days' }), {}, options).monthly_cost, rounded);
+  assert.deepEqual(evaluatePack(schedulePack({ prorate: 'none' }), {}, options).monthly_cost,
+    ['0.015', '0.015', '0.015', '0.015', '0.0185']);
+  assert.equal(evaluatePack(schedulePack({ scale: '100' }), {}, { start: '2027-03-01' }).monthly_cost,
+    '1.691935483870967741935483870967741935484');
+
+  const value = '0.9876543210123456789012345678901234567891';
+  const first = schedulePack({ entries: [{ effective_from: '2027-03-15', value }] });
+  assert.equal(evaluatePack(first, {}, { start: '2027-03-15' }).monthly_cost, value);
+  assert.equal(evaluatePack(first, {}, { start: '2027-01-01' }).monthly_cost, value);
+  // Thonglo rounds each weighted segment when the first effective date is inside the period.
+  assert.equal(evaluatePack(first, {}, { start: '2027-03-01' }).monthly_cost, '0.987654321012345678901234567890123456789');
+});
+
+test('prorates multiple transitions, shortened opening months, and leap months', () => {
+  const pack = schedulePack({ entries: [
+    { effective_from: '2027-01-01', value: '1' }, { effective_from: '2027-03-11', value: '2' },
+    { effective_from: '2027-03-21', value: '4' },
+  ] });
+  assert.equal(evaluatePack(pack, {}, { start: '2027-03-01' }).monthly_cost, '2.387096774193548387096774193548387096774');
+  assert.equal(evaluatePack(pack, {}, { start: '2027-03-10' }).monthly_cost, '2.954545454545454545454545454545454545455');
+  const leapMonth = schedulePack({ entries: [
+    { effective_from: '2028-02-01', value: '1' }, { effective_from: '2028-02-15', value: '2' },
+    { effective_from: '2028-02-29', value: '2' },
+  ] });
+  assert.equal(evaluatePack(leapMonth, {}, { start: '2028-02-01' }).monthly_cost, '1.517241379310344827586206896551724137931');
+});
+
+test('formats calendar and rate expressions in the canonical formula syntax', () => {
+  assert.equal(formatFormula({ op: 'year' }), 'year()');
+  const expression = schedulePack().fragment.nodes.monthly_cost.expression;
+  const canonical = 'rate_schedule(unit: rate, entries: [{effective_from: "2027-01-01", value: 0.015}, {effective_from: "2027-03-15", value: 0.0185}]';
+  assert.equal(formatFormula(expression), canonical + ')');
+  for (const prorate of ['days', 'none']) {
+    assert.equal(formatFormula({ ...expression, prorate }), `${canonical}, prorate: ${prorate})`);
+  }
+});
+
+test('rejects invalid calendar fields and schedule entries with their field paths', () => {
+  assert.throws(() => evaluatePack(r2, {}, { start: '2027-02-30' }), /start.*real YYYY-MM-DD.*2027-02-30/);
+  assert.throws(() => evaluatePack(r2, {}, { start: '2027-02-01T00:00:00Z' }), /start.*real YYYY-MM-DD/);
+  const pack = schedulePack();
+  const node = pack.fragment.nodes.monthly_cost;
+  const expression = node.expression;
+  for (const [override, error] of [
+    [{ unit: 'unknown' }, /expression\.unit.*unknown ID/],
+    [{ prorate: 'hours' }, /expression\.prorate.*days.*none/],
+    [{ entries: [] }, /expression\.entries.*1 to 64 items/],
+    [{ entries: Array(65).fill({ effective_from: '2027-01-01', value: '1' }) }, /expression\.entries.*1 to 64 items/],
+    [{ entries: [{ effective_from: '2027-02-29', value: '1' }] }, /entries\[0\]\.effective_from.*real YYYY-MM-DD/],
+    [{ entries: [{ effective_from: '2027-01-01', value: '1.00' }] }, /entries\[0\]\.value.*canonical decimal/],
+    [{ entries: [{ effective_from: '2027-01-01', value: '1', units: 'usd' }] }, /entries\[0\]\.units is not supported/],
+    [{ entries: [expression.entries[0], expression.entries[0]] }, /entries\[1\]\.effective_from.*strictly increasing/],
+    [{ entries: [...expression.entries].reverse() }, /entries\[1\]\.effective_from.*2027-01-01 after 2027-03-15/],
+  ]) {
+    node.expression = { ...expression, ...override };
+    assert.throws(() => validatePack(pack), error);
+  }
+  node.expression = expression;
+  pack.fragment.nodes.calendar_year.expression = { op: 'year', unit: 'one' };
+  assert.throws(() => validatePack(pack), /calendar_year\.expression\.unit is not supported/);
+  pack.fragment.nodes.calendar_year.expression = { op: 'year' };
+  pack.fragment.nodes.calendar_year.unit = 'usd';
+  assert.throws(() => validatePack(pack), /calendar_year.*mismatched dimensions/);
+});
+
+test('evaluates both Cloudflare R2 v1.1.0 subscription schedules and preserves the December whole-block fixtures', () => {
+  const pack = getPack(r2);
+  assert.equal(pack.version, '1.1.0');
+  assert.equal(pack.effective_until, '2028-01-01');
+  const options = { start: '2026-12-01', months: 5 };
+  const inputs = { storage_gb: '1010' };
+  assert.deepEqual(evaluatePack(pack, inputs, options).monthly_cost, ['15', '18.5', '18.5', '18.5', '18.5']);
+  assert.deepEqual(evaluatePack(pack, { ...inputs, existing_payg_subscription: '1' }, options).monthly_cost,
+    ['15', '15', '15', marchCost, '18.5']);
+  const fixtures = JSON.parse(read('packs/cloudflare-r2/conformance.json'));
+  for (const sample of fixtures.cases) {
+    assert.deepEqual(evaluatePack(pack, sample.inputs, { start: sample.start ?? options.start, months: sample.periods }).outputs,
+      sample.expected, sample.id);
+  }
+  assert.throws(() => evaluatePack(pack, { existing_payg_subscription: '0.5' }), /existing_payg_subscription.*whole-number selector/);
+});
 
 function chargePack() {
   const pack = getPack(workers);
@@ -243,6 +387,22 @@ test('diffs rate and contract changes and compares exact per-month sample output
   assert.match(breaking.samples[0].after.error, /maximum 0/);
 });
 
+test('compares both versions at the requested sample start and keeps the default reproducible', () => {
+  const after = getPack(r2);
+  const before = structuredClone(after);
+  before.fragment.nodes.standard_storage_rate.expression = literal('0.015', 'usd');
+  const inputs = { storage_gb: '1010', existing_payg_subscription: '1' };
+  const start = '2027-03-01';
+  const diff = diffPacks(before, after, { samples: [{ inputs, start, months: 2 }, { inputs }] });
+  assert.equal(diff.samples[0].start, start);
+  assert.deepEqual(diff.samples[0].periods.map(period => period.monthly_cost), [
+    { before: '15', after: marchCost, delta: '1.91935483870967741935483870967741935484' },
+    { before: '15', after: '18.5', delta: '3.5' },
+  ]);
+  assert.deepEqual(diff.samples[1].periods[0].monthly_cost, { before: '15', after: '15', delta: '0' });
+  assert.throws(() => diffPacks(before, after, { samples: [{ start: '2027-02-30' }] }), /samples\[0\]\.start.*real YYYY-MM-DD/);
+});
+
 test('reads all eight stack presets with their package membership and shared input contracts', () => {
   assert.deepEqual(listStacks(), JSON.parse(read('stacks/presets.json')));
   assert.equal(listStacks().length, 8);
@@ -274,6 +434,14 @@ test('CLI lists and evaluates packs in text and JSON using both flag syntaxes', 
   assert.match(succeed(cli('eval', workers, '--workers_paid_plan=0')), /monthly_cost  0 USD/);
   const months = JSON.parse(succeed(cli('eval', workers, '--months=2', '--monthly_requests', '10000000,11000000', '--json')));
   assert.deepEqual(months.monthly_cost, ['5', '5.3']);
+  assert.match(succeed(cli('eval', '--help')), /--start=YYYY-MM-DD/);
+  const dated = JSON.parse(succeed(cli('eval', r2, '--start=2027-03-01', '--months', '2',
+    '--storage_gb=1010', '--existing_payg_subscription', '1', '--json')));
+  assert.equal(dated.start, '2027-03-01');
+  assert.deepEqual(dated.monthly_cost, [marchCost, '18.5']);
+  const invalidDate = cli('eval', r2, '--start', '2027-02-30');
+  assert.equal(invalidDate.status, 1);
+  assert.match(invalidDate.stderr, /start.*real YYYY-MM-DD.*2027-02-30/);
   const invalid = cli('eval', workers, '--cpu_ms', '--json');
   assert.equal(invalid.status, 1);
   assert.match(invalid.stderr, /--cpu_ms requires a value/);
@@ -309,6 +477,11 @@ test('documentation generation is idempotent and --check reports missing or stal
   succeed(run('scripts/build_docs.mjs', ['--check']));
   assert.match(read(`packs/${workers}/README.md`), /\| Input \| Title \| Role \| Unit \| Default \| Minimum \| Maximum \| Description \|/);
   assert.match(read(`packs/${workers}/README.md`), /\| `workers_paid_plan` \| Workers Paid plan \| `decision` \| `one` \|/);
+  const r2Readme = read(`packs/${r2}/README.md`);
+  assert.match(r2Readme, /### Scheduled rate transitions/);
+  assert.match(r2Readme, /`0\.0185 \[usd\] from 2027-01-01`/);
+  assert.match(r2Readme, /2027-03-15 \| `0\.0185` \| `usd` \| `days`/);
+  assert.match(r2Readme, /\| `existing-payg-march-2027-prorated` \| 2026-12-01 \| 5 \|/);
   assert.match(read('stacks/README.md'), /\| Input \| Title \| Role \| Unit \| Default \| Minimum \| Maximum \| Description \|/);
   assert.match(read('stacks/README.md'), /\| `workers_paid_plan` \| Workers Paid plan \| `decision` \| `one` \|/);
   const tmp = temporaryDirectory(context);

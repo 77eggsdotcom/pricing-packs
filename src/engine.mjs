@@ -3,11 +3,52 @@ import { readdirSync } from 'node:fs';
 import { catalogRoot, getPack, readCatalogJson, readManifest, readManifestPack, readStackPresets } from './catalog.mjs';
 import { canonicalJson, hashPack } from './json.mjs';
 import { add, aggregate, compare, divide, formatDecimal, integerRound, multiply, negate, parseDecimal, zero } from './decimal.mjs';
-import { boundedText, inputBounds, integer, integerSelectorIds, member, record, shape, slugPattern, validatePack, values } from './schema.mjs';
+import { boundedText, inputBounds, integer, integerSelectorIds, isoCalendarDay, isoDate, member, record, shape, slugPattern, validatePack, values } from './schema.mjs';
 
 export { canonicalJson, hashPack, validatePack };
 
 const fromBase = (value, scale) => scale.coefficient === 1n && scale.scale === 0 ? value : divide(value, scale);
+
+export function monthPeriodInfo(startIso, index) {
+  const [year, month, day] = startIso.split('-').map(Number);
+  const initial = new Date(Date.UTC(year, month - 1, day));
+  const period = index === 0 ? initial : new Date(Date.UTC(initial.getUTCFullYear(), initial.getUTCMonth() + index, 1));
+  const end = Date.UTC(period.getUTCFullYear(), period.getUTCMonth() + 1, 1);
+  return { period_start: period.toISOString().slice(0, 10), days: (end - period.getTime()) / 86_400_000 };
+}
+
+function currentUtcMonthStart() {
+  return `${new Date().toISOString().slice(0, 7)}-01`;
+}
+
+function evaluateRateSchedule({ entries, prorate }, periodStart, periodDays, scale, path) {
+  const startDay = isoCalendarDay(periodStart);
+  assert(startDay !== undefined, `${path} requires a valid period start. Received ${periodStart}.`);
+  let active = entries[0];
+  let index = 0;
+  for (; index < entries.length && entries[index].effective_from <= periodStart; index++) active = entries[index];
+
+  const rate = () => parseDecimal(active.value, path + '.value');
+  if (prorate === 'none' || periodDays <= 1 || index === entries.length) return multiply(rate(), scale);
+
+  const endDay = startDay + periodDays;
+  let segmentStart = startDay;
+  let weightedSum = zero;
+  // Match Thonglo's rounding order, including a first effective date inside the period.
+  for (; index < entries.length; index++) {
+    const entry = entries[index];
+    const boundary = isoCalendarDay(entry.effective_from);
+    if (boundary >= endDay) break;
+    weightedSum = add(weightedSum, multiply(parseDecimal(String(boundary - segmentStart), path + '.segment_days'), rate()));
+    segmentStart = boundary;
+    active = entry;
+  }
+  if (segmentStart === startDay) return multiply(rate(), scale);
+
+  weightedSum = add(weightedSum, multiply(parseDecimal(String(endDay - segmentStart), path + '.segment_days'), rate()));
+  const avgDisplay = divide(weightedSum, parseDecimal(String(periodDays), path + '.period_days'));
+  return multiply(avgDisplay, scale);
+}
 
 function evaluateCharge(expression, evaluate, scale) {
   const { quantity, included, base, minimum, bands, mode } = expression;
@@ -33,8 +74,9 @@ function evaluateCharge(expression, evaluate, scale) {
   return aggregate('max', [minimumCharge, add(baseCharge, variableCharge)]);
 }
 
-export function evaluatePeriods(pack, inputsById, months, path) {
+export function evaluatePeriods(pack, inputsById, months, path, start = '2026-12-01') {
   integer(months, path + '.months', 1, 366);
+  isoDate(start, path + '.start');
   record(inputsById, path + '.inputs');
   const { units, inputs, nodes, output_ports } = pack.fragment;
   const selectors = integerSelectorIds(pack.fragment);
@@ -60,6 +102,7 @@ export function evaluatePeriods(pack, inputsById, months, path) {
   }
 
   for (let index = 0; index < months; index += 1) {
+    const { period_start: periodStart, days: periodDays } = monthPeriodInfo(start, index);
     const cache = new Map();
     const evaluateNode = id => {
       if (!cache.has(id)) cache.set(id, evaluate(nodes[id].expression));
@@ -69,6 +112,8 @@ export function evaluatePeriods(pack, inputsById, months, path) {
       const { op } = expression;
       switch (op) {
         case 'literal': return scaled(parseDecimal(expression.value, path + '.literal'), expression.unit);
+        case 'year': return parseDecimal(periodStart.slice(0, 4), path + '.year');
+        case 'rate_schedule': return evaluateRateSchedule(expression, periodStart, periodDays, scales[expression.unit], path + '.rate_schedule');
         case 'boolean': return expression.value;
         case 'input': {
           const id = expression.input_id;
@@ -132,15 +177,17 @@ export function evaluatePeriods(pack, inputsById, months, path) {
 }
 
 export function evaluatePack(packOrSlug, inputs = {}, options = {}) {
-  shape(options, 'evaluation options', [], ['months']);
+  shape(options, 'evaluation options', [], ['months', 'start']);
   const months = options.months === undefined ? 1 : options.months;
+  const start = options.start === undefined ? currentUtcMonthStart() : options.start;
   const pack = typeof packOrSlug === 'string' ? getPack(packOrSlug) : validatePack(packOrSlug);
   assert(pack, `Unknown pricing pack ${JSON.stringify(packOrSlug)}`);
-  const outputs = evaluatePeriods(pack, inputs, months, pack.name);
+  const outputs = evaluatePeriods(pack, inputs, months, pack.name, start);
   return {
     pack: pack.name,
     version: pack.version,
     package_hash: hashPack(pack),
+    start,
     months,
     outputs,
     monthly_cost: months === 1 ? outputs[0].monthly_cost : outputs.map(period => period.monthly_cost),
@@ -154,13 +201,13 @@ export function validateConformance(pack, fixtures, file = 'conformance.json') {
   const seen = new Set();
   let periods = 0;
   values(fixtures.cases, file + '.cases', (sample, path) => {
-    shape(sample, path, ['id', 'description', 'periods', 'inputs', 'expected']);
+    shape(sample, path, ['id', 'description', 'periods', 'inputs', 'expected'], ['start']);
     assert(typeof sample.id === 'string' && slugPattern.test(sample.id) && !seen.has(sample.id), path + '.id must be unique and use lowercase letters, numbers and hyphens');
     seen.add(sample.id);
     boundedText(sample.description, path + '.description');
     integer(sample.periods, path + '.periods', 1, 366);
     values(sample.expected, path + '.expected', record, sample.periods, sample.periods);
-    const actual = evaluatePeriods(pack, sample.inputs, sample.periods, path + ' (' + sample.id + ')');
+    const actual = evaluatePeriods(pack, sample.inputs, sample.periods, path + ' (' + sample.id + ')', sample.start);
     for (const [index, output] of actual.entries()) {
       const expected = sample.expected[index];
       assert(canonicalJson(output) === canonicalJson(expected),

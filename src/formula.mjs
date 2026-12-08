@@ -20,6 +20,12 @@ export function formatFormula(expression, minimumPrecedence = 0) {
 
   switch (op) {
     case 'literal': return group(`${expression.value} [${expression.unit}]`, expression.value.startsWith('-') ? 7 : 9);
+    case 'year': return 'year()';
+    case 'rate_schedule': {
+      const entries = expression.entries.map(entry => `{effective_from: ${JSON.stringify(entry.effective_from)}, value: ${entry.value}}`);
+      const mode = expression.prorate === undefined ? '' : `, prorate: ${expression.prorate}`;
+      return `rate_schedule(unit: ${expression.unit}, entries: [${entries.join(', ')}]${mode})`;
+    }
     case 'boolean': return String(expression.value);
     case 'input': return `input(${expression.input_id})`;
     case 'ref': return `ref(${expression.node_id})`;

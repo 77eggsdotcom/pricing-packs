@@ -14,18 +14,20 @@ npx @77eggs/pricing-packs eval cloudflare-workers --monthly_requests=10500000 --
 
 The estimate is `5.16 USD` for one month under the pack’s reference rates. Append `--json` for exact decimal strings and boolean output flags. Use `list`, `diff <before.json> <after.json>`, `stack <preset-id>`, or `validate` to inspect the catalog. In a checkout, run the same commands with `node bin/cli.mjs`.
 
+Evaluation starts on the first day of the current UTC month. Use `--start=YYYY-MM-DD` to fix the date for a historical estimate or forecast.
+
 ### JavaScript and TypeScript
 
 ```js
 import { evaluatePack } from '@77eggs/pricing-packs';
 
-const result = evaluatePack('cloudflare-workers', { monthly_requests: ['10000000', '11000000'] }, { months: 2 });
+const result = evaluatePack('cloudflare-workers', { monthly_requests: ['10000000', '11000000'] }, { months: 2, start: '2026-12-01' });
 console.log(result.monthly_cost); // ['5', '5.3']
 ```
 
-`evaluatePack` returns the pack name, version, canonical hash, and an `outputs` array with one output map per month. Its `monthly_cost` is a decimal string for one month or an array for multiple months. Pass a full package document to evaluate a custom pack.
+`evaluatePack` returns the pack name, version, canonical hash, start date, and an `outputs` array with one output map per month. Its `monthly_cost` is a decimal string for one month or an array for multiple months. Pass a full package document to evaluate a custom pack.
 
-Use `listPacks()` for catalog summaries, `getPack(slugOrName)` for a package document, and `listStacks()` or `getStack(id)` for presets. `diffPacks(before, after, { samples })` compares structure and can evaluate each sample’s `inputs` and `months` against both versions. `validatePack(doc)` returns the validated document or throws with the failing field.
+Use `listPacks()` for catalog summaries, `getPack(slugOrName)` for a package document, and `listStacks()` or `getStack(id)` for presets. `diffPacks(before, after, { samples })` compares structure and can evaluate each sample’s `inputs`, `months`, and optional `start` against both versions. `validatePack(doc)` returns the validated document or throws with the failing field.
 
 ## JSON and format references
 
@@ -69,7 +71,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/cloudflare-kv](packs/cloudflare-kv/README.md) | 1.0.1 | [Pack](packs/cloudflare-kv/pack.json) | [Fixtures](packs/cloudflare-kv/conformance.json) |
 | [@77eggs/cloudflare-observability](packs/cloudflare-observability/README.md) | 1.0.1 | [Pack](packs/cloudflare-observability/pack.json) | [Fixtures](packs/cloudflare-observability/conformance.json) |
 | [@77eggs/cloudflare-queues](packs/cloudflare-queues/README.md) | 1.0.1 | [Pack](packs/cloudflare-queues/pack.json) | [Fixtures](packs/cloudflare-queues/conformance.json) |
-| [@77eggs/cloudflare-r2](packs/cloudflare-r2/README.md) | 1.0.0 | [Pack](packs/cloudflare-r2/pack.json) | [Fixtures](packs/cloudflare-r2/conformance.json) |
+| [@77eggs/cloudflare-r2](packs/cloudflare-r2/README.md) | 1.1.0 | [Pack](packs/cloudflare-r2/pack.json) | [Fixtures](packs/cloudflare-r2/conformance.json) |
 | [@77eggs/cloudflare-stream](packs/cloudflare-stream/README.md) | 1.0.1 | [Pack](packs/cloudflare-stream/pack.json) | [Fixtures](packs/cloudflare-stream/conformance.json) |
 | [@77eggs/cloudflare-vectorize](packs/cloudflare-vectorize/README.md) | 1.0.1 | [Pack](packs/cloudflare-vectorize/pack.json) | [Fixtures](packs/cloudflare-vectorize/conformance.json) |
 | [@77eggs/cloudflare-workers](packs/cloudflare-workers/README.md) | 1.0.1 | [Pack](packs/cloudflare-workers/pack.json) | [Fixtures](packs/cloudflare-workers/conformance.json) |

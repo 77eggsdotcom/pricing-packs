@@ -41,8 +41,16 @@ export interface ChargeExpression {
   quantity_unit: string;
 }
 
+export interface RateScheduleExpression {
+  op: 'rate_schedule';
+  unit: string;
+  prorate?: 'days' | 'none';
+  entries: Array<{ effective_from: string; value: DecimalString }>;
+}
+
 export type Expression =
   | { op: 'literal'; value: DecimalString; unit: string }
+  | { op: 'year' }
   | { op: 'boolean'; value: boolean }
   | { op: 'input'; input_id: string }
   | { op: 'ref'; node_id: string }
@@ -51,7 +59,8 @@ export type Expression =
   | { op: 'abs' | 'ceil' | 'floor' | 'negate' | 'not'; arg: Expression }
   | { op: 'if'; condition: Expression; then: Expression; else: Expression }
   | { op: 'window_aggregate'; node_id: string; kind: 'sum' | 'avg' | 'min' | 'max'; window?: number }
-  | ChargeExpression;
+  | ChargeExpression
+  | RateScheduleExpression;
 
 export interface FormulaNode {
   title: string;
@@ -123,12 +132,16 @@ export interface StackPreset {
 export interface EvaluationOptions {
   /** Number of modeled calendar months, from 1 through 366. Defaults to 1. */
   months?: number;
+  /** YYYY-MM-DD. Evaluation defaults to the first day of the current UTC month. */
+  start?: string;
 }
 
 export interface EvaluationResult<Months extends number = number> {
   pack: string;
   version: string;
   package_hash: PackageHash;
+  /** Calendar date on which the first modeled period begins. */
+  start?: string;
   months: Months;
   /** One output map per month, ordered from the first month. */
   outputs: Months extends 1 ? [PackOutputs] : PackOutputs[];
@@ -168,7 +181,7 @@ export interface PortDelta {
 
 export type SampleEvaluation = { outputs: PackOutputs[] } | { error: string };
 
-export type SampleComparison = { id: string; description?: string; inputs: PackInputs; months: number } & (
+export type SampleComparison = { id: string; description?: string; inputs: PackInputs; months: number; start?: string } & (
   | { periods: Array<Record<string, PortDelta>> }
   | { before: SampleEvaluation; after: SampleEvaluation }
 );
@@ -187,8 +200,8 @@ export interface PackDiff {
 }
 
 /** Evaluate a catalog pack or a validated package document. Invalid inputs throw an error. */
-export function evaluatePack(packOrSlug: PackDocument | string, inputs?: PackInputs, options?: { months?: 1 }): EvaluationResult<1>;
-export function evaluatePack<Months extends number>(packOrSlug: PackDocument | string, inputs: PackInputs | undefined, options: { months: Months }): EvaluationResult<Months>;
+export function evaluatePack(packOrSlug: PackDocument | string, inputs?: PackInputs, options?: { months?: 1; start?: string }): EvaluationResult<1>;
+export function evaluatePack<Months extends number>(packOrSlug: PackDocument | string, inputs: PackInputs | undefined, options: { months: Months; start?: string }): EvaluationResult<Months>;
 export function evaluatePack(packOrSlug: PackDocument | string, inputs?: PackInputs, options?: EvaluationOptions): EvaluationResult;
 export function listPacks(): PackSummary[];
 /** Looks up a bundled package document by slug or scoped name. */

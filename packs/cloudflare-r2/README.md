@@ -12,11 +12,11 @@
 npx @77eggs/pricing-packs eval cloudflare-r2
 ```
 
-Monthly USD estimate for account-level R2 Standard and Infrequent Access storage and Class A and B operations. Standard receives the account allowances. Each class rounds billable usage up to whole GB-months or million-operation blocks. Direct egress is free. Infrequent Access data retrieval, bucket-count charges, taxes, and negotiated pricing are excluded. Enter Infrequent Access GB-months after applying any minimum storage duration.
+Monthly USD estimate for account-level R2 Standard and Infrequent Access storage and Class A and B operations. The Standard storage rate rises from $0.015 to $0.0185 per GB-month on January 1, 2027 for new pay-as-you-go subscriptions and March 15, 2027 for existing pay-as-you-go subscriptions. The pack prorates mid-month changes by calendar days. Standard receives the account allowances. Each class rounds billable usage up to whole GB-months or million-operation blocks. Direct egress is free. Infrequent Access data retrieval, bucket-count charges, taxes, and negotiated pricing are excluded. Enter Infrequent Access GB-months after applying any minimum storage duration.
 
-Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
+Version **1.1.0** · **MIT** · Reference dates 2026-12-01 to 2028-01-01.
 
-[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-r2.json) · [3 executable fixtures](conformance.json) · `sha256:84f1c7cfc84312b6507a2082e9feefc58c660ca5c25e278ad7e9962d0a0480f6`
+[Canonical package](pack.json) · [Live JSON](https://77eggs.com/packs/@77eggs/cloudflare-r2.json) · [5 executable fixtures](conformance.json) · `sha256:3da5751331a3cfc8ff64daa1d1be58bae0882287652f6014121cf5498b233b73`
 
 ## Pricing & Allowance Summary
 
@@ -24,6 +24,7 @@ Version **1.0.0** · **MIT** · Reference dates 2026-12-01 to 2027-12-01.
 
 | Input | Title | Role | Unit | Default | Minimum | Maximum | Description |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `existing_payg_subscription` | Existing R2 PAYG subscription (before Jan 1, 2027) | `decision` | `one` | `0` | 0 | 1 | Set to 0 for new pay-as-you-go subscriptions starting on or after January 1, 2027 ($0.0185/GB-month effective January 1, 2027), or 1 for existing pay-as-you-go subscriptions started before January 1, 2027 ($0.015/GB-month through March 14, 2027, then $0.0185/GB-month starting March 15, 2027). |
 | `ia_class_a_operations` | R2 Infrequent Access Class A operations | `assumption` | `operation` | `0` | 0 | — | Monthly billed Infrequent Access Class A operations. |
 | `ia_class_b_operations` | R2 Infrequent Access Class B operations | `assumption` | `operation` | `0` | 0 | — | Monthly billed Infrequent Access Class B operations. |
 | `ia_storage_gb` | R2 Infrequent Access storage | `assumption` | `gb_month` | `0` | 0 | — | Infrequent Access GB-month after applying the 30-day minimum storage duration. |
@@ -39,7 +40,19 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | --- | --- | --- |
 | `exceeds_free_tier` | Exceeds R2 Free allowances | `10 [gb_month]`, `1000000 [operation]`, `10000000 [operation]` |
 | `ia_cost` | R2 Infrequent Access cost | `1 [gb_month]`, `0.01 [usd]`, `1000000 [operation]`, `9 [usd]`, `0.9 [usd]` |
-| `standard_cost` | R2 Standard cost | `10 [gb_month]`, `1 [gb_month]`, `0.015 [usd]`, `1000000 [operation]`, `4.5 [usd]`, `10000000 [operation]`, `0.36 [usd]` |
+| `standard_cost` | R2 Standard cost | `10 [gb_month]`, `1 [gb_month]`, `1000000 [operation]`, `4.5 [usd]`, `10000000 [operation]`, `0.36 [usd]` |
+| `standard_storage_rate` | R2 Standard storage rate per GB-month | `1 [one]`, `0.015 [usd] from 2026-12-01`, `0.0185 [usd] from 2027-01-01`, `0.0185 [usd] from 2027-03-15` |
+
+### Scheduled rate transitions
+
+`days` weights scheduled rates by the days they cover. `none` uses the rate at the start of the period.
+
+| Formula node | Formula branch | Effective date | Rate | Unit | Proration |
+| --- | --- | --- | ---: | --- | --- |
+| `standard_storage_rate` | `NOT input(existing_payg_subscription) = 1 [one]` | 2026-12-01 | `0.015` | `usd` | `days` |
+| `standard_storage_rate` | `NOT input(existing_payg_subscription) = 1 [one]` | 2027-01-01 | `0.0185` | `usd` | `days` |
+| `standard_storage_rate` | `input(existing_payg_subscription) = 1 [one]` | 2026-12-01 | `0.015` | `usd` | `days` |
+| `standard_storage_rate` | `input(existing_payg_subscription) = 1 [one]` | 2027-03-15 | `0.0185` | `usd` | `days` |
 
 ### Output ports
 
@@ -57,21 +70,26 @@ Nonzero constants in the published formulas include rates, allowances, threshold
 | `exceeds_free_tier` | `input(storage_gb) > 10 [gb_month] OR input(r2_class_a_operations) > 1000000 [operation] OR input(r2_class_b_operations) > 10000000 [operation] OR input(ia_storage_gb) > 0 [gb_month] OR input(ia_class_a_operations) > 0 [operation] OR input(ia_class_b_operations) > 0 [operation]` |
 | `ia_cost` | `ceil(input(ia_storage_gb) / 1 [gb_month]) * 0.01 [usd] + ceil(input(ia_class_a_operations) / 1000000 [operation]) * 9 [usd] + ceil(input(ia_class_b_operations) / 1000000 [operation]) * 0.9 [usd]` |
 | `monthly_cost` | `ref(standard_cost) + ref(ia_cost)` |
-| `standard_cost` | `ceil(max(0 [gb_month], input(storage_gb) - 10 [gb_month]) / 1 [gb_month]) * 0.015 [usd] + ceil(max(0 [operation], input(r2_class_a_operations) - 1000000 [operation]) / 1000000 [operation]) * 4.5 [usd] + ceil(max(0 [operation], input(r2_class_b_operations) - 10000000 [operation]) / 1000000 [operation]) * 0.36 [usd]` |
+| `standard_cost` | `ceil(max(0 [gb_month], input(storage_gb) - 10 [gb_month]) / 1 [gb_month]) * ref(standard_storage_rate) + ceil(max(0 [operation], input(r2_class_a_operations) - 1000000 [operation]) / 1000000 [operation]) * 4.5 [usd] + ceil(max(0 [operation], input(r2_class_b_operations) - 10000000 [operation]) / 1000000 [operation]) * 0.36 [usd]` |
+| `standard_storage_rate` | `if(input(existing_payg_subscription) = 1 [one], rate_schedule(unit: usd, entries: [{effective_from: "2026-12-01", value: 0.015}, {effective_from: "2027-03-15", value: 0.0185}], prorate: days), rate_schedule(unit: usd, entries: [{effective_from: "2026-12-01", value: 0.015}, {effective_from: "2027-01-01", value: 0.0185}], prorate: days))` |
 
 ## Conformance cases in the package
 
 - Standard usage at its three allowance boundaries is free.
 - A fraction of a paid block in any Standard or Infrequent Access meter incurs the whole block charge.
 - Any metered Infrequent Access usage exceeds the Standard-only Free tier.
+- New pay-as-you-go subscriptions use the higher Standard storage rate starting January 1, 2027.
+- Existing pay-as-you-go subscriptions prorate March 2027 across 14 days at the old Standard storage rate and 17 days at the new rate.
 
 ## Executable conformance fixtures
 
-| Case | Months | Description |
-| --- | ---: | --- |
-| `defaults` | 1 | One month at the published default inputs. |
-| `standard-grants` | 1 | Standard storage, Class A, and Class B each fit an allowance. |
-| `whole-block-overages` | 1 | Fractional usage past the Standard grants rounds up and IA has separate charges. |
+| Case | Start | Months | Description |
+| --- | --- | ---: | --- |
+| `defaults` | Default | 1 | One month at the published default inputs. |
+| `standard-grants` | Default | 1 | Standard storage, Class A, and Class B each fit an allowance. |
+| `whole-block-overages` | Default | 1 | Fractional usage past the Standard grants rounds up and IA has separate charges. |
+| `new-payg-2027-transition` | 2026-12-01 | 2 | New pay-as-you-go subscriptions switch to the higher Standard rate at the start of January 2027. |
+| `existing-payg-march-2027-prorated` | 2026-12-01 | 5 | Existing pay-as-you-go subscriptions switch on March 15, with 14 days at the old rate and 17 days at the new rate. |
 
 ## Provider sources
 
