@@ -147,7 +147,7 @@ test('clamps the first rate, keeps period boundaries exact, and weights mid-mont
   const first = schedulePack({ entries: [{ effective_from: '2027-03-15', value }] });
   assert.equal(evaluatePack(first, {}, { start: '2027-03-15' }).monthly_cost, value);
   assert.equal(evaluatePack(first, {}, { start: '2027-01-01' }).monthly_cost, value);
-  // Thonglo rounds each weighted segment when the first effective date is inside the period.
+  // The 77eggs engine rounds each weighted segment when the first effective date is inside the period.
   assert.equal(evaluatePack(first, {}, { start: '2027-03-01' }).monthly_cost, '0.987654321012345678901234567890123456789');
 });
 

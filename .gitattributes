@@ -1,0 +1,5 @@
+# Keep GitHub Linguist focused on the JavaScript CLI/SDK rather than data fixtures.
+packs/** linguist-vendored
+stacks/** linguist-vendored
+manifest.json linguist-generated=true
+llms.txt linguist-documentation

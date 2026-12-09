@@ -34,7 +34,7 @@ function evaluateRateSchedule({ entries, prorate }, periodStart, periodDays, sca
   const endDay = startDay + periodDays;
   let segmentStart = startDay;
   let weightedSum = zero;
-  // Match Thonglo's rounding order, including a first effective date inside the period.
+  // Match the 77eggs engine's rounding order, including a first effective date inside the period.
   for (; index < entries.length; index++) {
     const entry = entries[index];
     const boundary = isoCalendarDay(entry.effective_from);
