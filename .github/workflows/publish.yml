@@ -1,0 +1,74 @@
+name: Publish pricing packs to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions: {}
+
+concurrency:
+  group: npm-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: npm-publish
+      url: https://www.npmjs.com/package/@77eggs/pricing-packs
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Verify tag matches package.json version
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const expected = `v${pkg.version}`;
+            if (process.env.TAG_NAME !== expected) {
+              console.error(`Tag "${process.env.TAG_NAME}" does not match package.json version "${expected}"`);
+              process.exit(1);
+            }
+            console.log(`Verified tag ${process.env.TAG_NAME} matches ${pkg.name}@${pkg.version}`);
+          '
+
+      - name: Validate packs and run tests
+        run: |
+          node scripts/validate.mjs
+          node --test tests/*.test.mjs
+
+      - name: Check generated docs
+        run: |
+          node scripts/build_docs.mjs
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
+
+      - name: Ensure npm >= 11.5.1 for OIDC Trusted Publishing
+        run: |
+          node -e '
+            const { execSync } = require("node:child_process");
+            const ver = execSync("npm --version", { encoding: "utf8" }).trim();
+            const [maj, min, pat] = ver.split(".").map(Number);
+            const ok = maj > 11 || (maj === 11 && (min > 5 || (min === 5 && pat >= 1)));
+            console.log(`Detected npm ${ver} (OIDC compatible: ${ok})`);
+            if (!ok) {
+              console.log("Upgrading npm to latest for OIDC Trusted Publishing...");
+              execSync("npm install -g npm@latest", { stdio: "inherit" });
+            }
+          '
+          npm --version
+
+      - name: Publish to npm via OIDC Trusted Publishing
+        run: npm publish --provenance --access public
