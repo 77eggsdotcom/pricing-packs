@@ -2,6 +2,8 @@
 
 # 77eggs Pricing Packs
 
+[![npm version](https://img.shields.io/npm/v/%4077eggs%2Fpricing-packs)](https://www.npmjs.com/package/@77eggs/pricing-packs) [![Validate pricing packs](https://github.com/77eggsdotcom/pricing-packs/actions/workflows/validate.yml/badge.svg)](https://github.com/77eggsdotcom/pricing-packs/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Versioned declarative pricing models with exact decimal conformance fixtures and links to the provider pricing sources. Each pack defines the usage meters, allowances, rates, formulas, and output ports for its reference interval.
 
 ## Run a pricing pack
@@ -168,6 +170,12 @@ For one pack, you can instead return the raw package document or an envelope wit
 To sign a pack, compute the SHA-256 digest of its canonical JSON and prefix the lowercase hexadecimal digest with `sha256:`. Sign the UTF-8 bytes of that full string with the Ed25519 key registered to the verified publisher of the pack namespace. Encode the 64-byte signature as unpadded base64url. In a multi-pack manifest use the canonical hash as the key in `signatures`.
 
 A signature tied to a verified publisher establishes the signer of the exact package. Each pack includes the provider source links and the reference interval for checking the modeled rates.
+
+## Links
+
+- Website & Calculators: [77eggs.com](https://77eggs.com) · [Packs](https://77eggs.com/packs) · [Calculators](https://77eggs.com/calculators) · [Agents & MCP](https://77eggs.com/agents)
+- Package: [@77eggs/pricing-packs on npm](https://www.npmjs.com/package/@77eggs/pricing-packs)
+- Updates: [X (@77eggsdotcom)](https://x.com/77eggsdotcom) · [Bluesky (@77eggs.com)](https://bsky.app/profile/77eggs.com) · [YouTube (@77eggs)](https://www.youtube.com/@77eggs)
 
 ## License
 

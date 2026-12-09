@@ -1,11 +1,28 @@
 {
   "name": "@77eggs/pricing-packs",
-  "version": "1.3.0",
+  "version": "1.3.1",
+  "description": "Versioned declarative SaaS, AI, and cloud pricing models with exact decimal conformance fixtures, CLI, and TypeScript SDK.",
+  "keywords": [
+    "pricing",
+    "finops",
+    "cloud-pricing",
+    "unit-economics",
+    "saas-pricing",
+    "ai-pricing",
+    "mcp",
+    "cloudflare",
+    "aws",
+    "stripe",
+    "77eggs"
+  ],
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/77eggsdotcom/pricing-packs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/77eggsdotcom/pricing-packs/issues"
   },
   "homepage": "https://77eggs.com/packs",
   "publishConfig": {
