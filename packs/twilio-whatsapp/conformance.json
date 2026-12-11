@@ -1,0 +1,719 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/twilio-whatsapp",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Defaults produce zero cost and no blocked US marketing attempts.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "twilio_platform_cost": "0",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "0",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "inbound-first-message",
+      "description": "One inbound WhatsApp message adds the Twilio fee. Meta charges zero.",
+      "periods": 1,
+      "inputs": {
+        "inbound_messages": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.005",
+          "twilio_platform_cost": "0.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "1",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "ordinary-customer-service-window",
+      "description": "Utility templates incur the same Meta rate inside and outside the ordinary 24-hour customer service window.",
+      "periods": 1,
+      "inputs": {
+        "utility_messages_inside_window": "2",
+        "utility_messages_outside_window": "3",
+        "authentication_messages": "5",
+        "inbound_messages": "4"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.104",
+          "twilio_platform_cost": "0.07",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0.017",
+          "meta_authentication_cost": "0.017",
+          "meta_service_cost": "0",
+          "total_messages": "14",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "service-allowance",
+      "description": "Meta charges from the 1,001st service message per number. An unused allowance resets each month.",
+      "periods": 4,
+      "inputs": {
+        "service_messages": [
+          "999",
+          "1000",
+          "1001",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "4.995",
+          "twilio_platform_cost": "4.995",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "999",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "5",
+          "twilio_platform_cost": "5",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "1000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "5.0084",
+          "twilio_platform_cost": "5.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0.0034",
+          "total_messages": "1001",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "0.005",
+          "twilio_platform_cost": "0.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "1",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "service-allowance-with-free-entry",
+      "description": "The model applies the ordinary Service allowance after setting aside 100 Free Entry Point replies. The 1,001st ordinary reply incurs the Meta charge.",
+      "periods": 2,
+      "inputs": {
+        "service_messages": [
+          "1100",
+          "1101"
+        ],
+        "service_free_entry_messages": "100"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.5",
+          "twilio_platform_cost": "5.5",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "1100",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "5.5084",
+          "twilio_platform_cost": "5.505",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0.0034",
+          "total_messages": "1101",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "utility-graduated-bands",
+      "description": "Every Utility breakpoint and first message in the next band use the rate for that band alone.",
+      "periods": 10,
+      "inputs": {
+        "utility_messages_outside_window": [
+          "80000",
+          "80001",
+          "750000",
+          "750001",
+          "2250000",
+          "2250001",
+          "3000000",
+          "3000001",
+          "6000000",
+          "6000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "672",
+          "twilio_platform_cost": "400",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "272",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "80000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "672.0082",
+          "twilio_platform_cost": "400.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "272.0032",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "80001",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "6166",
+          "twilio_platform_cost": "3750",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "2416",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "750000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "6166.0081",
+          "twilio_platform_cost": "3750.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "2416.0031",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "750001",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "18316",
+          "twilio_platform_cost": "11250",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "7066",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "2250000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "18316.0079",
+          "twilio_platform_cost": "11250.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "7066.0029",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "2250001",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "24241",
+          "twilio_platform_cost": "15000",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "9241",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "3000000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "24241.0077",
+          "twilio_platform_cost": "15000.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "9241.0027",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "3000001",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "47341",
+          "twilio_platform_cost": "30000",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "17341",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "6000000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "47341.0076",
+          "twilio_platform_cost": "30000.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "17341.0026",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "6000001",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "authentication-graduated-bands",
+      "description": "Every Authentication breakpoint and first message in the next band use the rate for that band alone.",
+      "periods": 10,
+      "inputs": {
+        "authentication_messages": [
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "2000000",
+          "2000001",
+          "5000000",
+          "5000001",
+          "10000000",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "840",
+          "twilio_platform_cost": "500",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "340",
+          "meta_service_cost": "0",
+          "total_messages": "100000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "840.0082",
+          "twilio_platform_cost": "500.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "340.0032",
+          "meta_service_cost": "0",
+          "total_messages": "100001",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "4120",
+          "twilio_platform_cost": "2500",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "1620",
+          "meta_service_cost": "0",
+          "total_messages": "500000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "4120.0081",
+          "twilio_platform_cost": "2500.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "1620.0031",
+          "meta_service_cost": "0",
+          "total_messages": "500001",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "16270",
+          "twilio_platform_cost": "10000",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "6270",
+          "meta_service_cost": "0",
+          "total_messages": "2000000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "16270.0079",
+          "twilio_platform_cost": "10000.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "6270.0029",
+          "meta_service_cost": "0",
+          "total_messages": "2000001",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "39970",
+          "twilio_platform_cost": "25000",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "14970",
+          "meta_service_cost": "0",
+          "total_messages": "5000000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "39970.0077",
+          "twilio_platform_cost": "25000.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "14970.0027",
+          "meta_service_cost": "0",
+          "total_messages": "5000001",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "78470",
+          "twilio_platform_cost": "50000",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "28470",
+          "meta_service_cost": "0",
+          "total_messages": "10000000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "78470.0076",
+          "twilio_platform_cost": "50000.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "28470.0026",
+          "meta_service_cost": "0",
+          "total_messages": "10000001",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "free-entry-volume-tier-boundary",
+      "description": "One Free Entry Point message in each category leaves the first paid band unchanged.",
+      "periods": 2,
+      "inputs": {
+        "utility_messages_inside_window": [
+          "80001",
+          "80002"
+        ],
+        "utility_free_entry_messages": "1",
+        "authentication_messages": [
+          "100001",
+          "100002"
+        ],
+        "authentication_free_entry_messages": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1512.01",
+          "twilio_platform_cost": "900.01",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "272",
+          "meta_authentication_cost": "340",
+          "meta_service_cost": "0",
+          "total_messages": "180002",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "1512.0264",
+          "twilio_platform_cost": "900.02",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "272.0032",
+          "meta_authentication_cost": "340.0032",
+          "meta_service_cost": "0",
+          "total_messages": "180004",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "engagement-suite-off",
+      "description": "Engagement Suite contributes zero when omitted even with eligible usage above the allowance.",
+      "periods": 1,
+      "inputs": {
+        "engagement_suite_enabled": "0",
+        "engagement_messages": "1200",
+        "utility_messages_outside_window": "1200"
+      },
+      "expected": [
+        {
+          "monthly_cost": "10.08",
+          "twilio_platform_cost": "6",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "4.08",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "1200",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "engagement-suite-allowance",
+      "description": "The 1,001st eligible outbound message adds one Engagement Suite fee. Engagement usage is capped by successful outbound volume.",
+      "periods": 3,
+      "inputs": {
+        "engagement_suite_enabled": "1",
+        "engagement_messages": [
+          "1000",
+          "1001",
+          "1001"
+        ],
+        "utility_messages_outside_window": [
+          "1000",
+          "1001",
+          "1000"
+        ],
+        "inbound_messages": [
+          "0",
+          "0",
+          "10"
+        ],
+        "twilio_only_outbound_messages": [
+          "0",
+          "0",
+          "10"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "8.4",
+          "twilio_platform_cost": "5",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "3.4",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "1000",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "8.4234",
+          "twilio_platform_cost": "5.005",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0.015",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "3.4034",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "1001",
+          "us_marketing_blocked": false
+        },
+        {
+          "monthly_cost": "8.5",
+          "twilio_platform_cost": "5.1",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "3.4",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "1020",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "twilio-failed-and-undelivered",
+      "description": "Eligible Failed prechecks incur the processing fee. Billed undelivered attempts carry only the standard Twilio fee.",
+      "periods": 1,
+      "inputs": {
+        "chargeable_failed_messages": "6",
+        "twilio_only_outbound_messages": "4",
+        "inbound_messages": "7"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.061",
+          "twilio_platform_cost": "0.055",
+          "twilio_failed_message_cost": "0.006",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "17",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "us-marketing-blocked",
+      "description": "Meta blocks US marketing attempts. Twilio exempts error 63049 from the failed processing fee.",
+      "periods": 1,
+      "inputs": {
+        "us_marketing_attempts": "1000",
+        "engagement_suite_enabled": "1",
+        "engagement_messages": "1000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "twilio_platform_cost": "0",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "1000",
+          "us_marketing_blocked": true
+        }
+      ]
+    },
+    {
+      "id": "twilio-fixed-marketing-example",
+      "description": "Twilio illustrates $25,000 in Meta charges for one million deliveries at the fixed $0.025 rate. Canadian deliveries add $5,000 in Twilio fees.",
+      "periods": 1,
+      "inputs": {
+        "canada_marketing_messages": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "30000",
+          "twilio_platform_cost": "5000",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "25000",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "1000000",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "meta-free-entry-point-example",
+      "description": "Meta illustrates two inbound messages and one each of Marketing, Service, and Utility in a Free Entry Point flow. Only Twilio fees apply for this Canadian recipient.",
+      "periods": 1,
+      "inputs": {
+        "inbound_messages": "2",
+        "canada_marketing_messages": "1",
+        "marketing_free_entry_messages": "1",
+        "service_messages": "1",
+        "service_free_entry_messages": "1",
+        "utility_messages_inside_window": "1",
+        "utility_free_entry_messages": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.025",
+          "twilio_platform_cost": "0.025",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "5",
+          "us_marketing_blocked": false
+        }
+      ]
+    },
+    {
+      "id": "free-entry-subset-caps",
+      "description": "Free Entry Point inputs above their parent volumes are capped for each category.",
+      "periods": 1,
+      "inputs": {
+        "canada_marketing_messages": "10",
+        "marketing_free_entry_messages": "20",
+        "utility_messages_inside_window": "10",
+        "utility_messages_outside_window": "10",
+        "utility_free_entry_messages": "30",
+        "authentication_messages": "10",
+        "authentication_free_entry_messages": "20",
+        "service_messages": "10",
+        "service_free_entry_messages": "20",
+        "service_included_messages": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.25",
+          "twilio_platform_cost": "0.25",
+          "twilio_failed_message_cost": "0",
+          "twilio_engagement_suite_cost": "0",
+          "meta_marketing_cost": "0",
+          "meta_utility_cost": "0",
+          "meta_authentication_cost": "0",
+          "meta_service_cost": "0",
+          "total_messages": "50",
+          "us_marketing_blocked": false
+        }
+      ]
+    }
+  ]
+}

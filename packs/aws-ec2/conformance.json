@@ -1,0 +1,912 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/aws-ec2",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "The default t4g.micro instance runs for 730 hours at USD 0.0084 per hour and costs USD 6.132.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "6.132",
+          "compute_cost": "6.132",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "on-demand-skus",
+      "description": "One billable hour per instance type verifies all thirteen Linux On-Demand SKU rates in US East (N. Virginia).",
+      "periods": 13,
+      "inputs": {
+        "instance_sku": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "hours_per_instance": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0084",
+          "compute_cost": "0.0084",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0168",
+          "compute_cost": "0.0168",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0336",
+          "compute_cost": "0.0336",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0672",
+          "compute_cost": "0.0672",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0104",
+          "compute_cost": "0.0104",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0208",
+          "compute_cost": "0.0208",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0416",
+          "compute_cost": "0.0416",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0832",
+          "compute_cost": "0.0832",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0816",
+          "compute_cost": "0.0816",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.1632",
+          "compute_cost": "0.1632",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.096",
+          "compute_cost": "0.096",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0725",
+          "compute_cost": "0.0725",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.1071",
+          "compute_cost": "0.1071",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "quoted-compute",
+      "description": "Two m6i.large instances with 100 hours each use their On-Demand rate, a quoted USD 0.03 rate, or a quoted zero rate according to the override.",
+      "periods": 3,
+      "inputs": {
+        "instance_sku": "10",
+        "instance_count": "2",
+        "hours_per_instance": "100",
+        "use_custom_hourly_rate": [
+          "0",
+          "1",
+          "1"
+        ],
+        "custom_hourly_rate": [
+          "0.03",
+          "0.03",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "19.2",
+          "compute_cost": "19.2",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "6",
+          "compute_cost": "6",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "adjacent-skus-at-default-runtime",
+      "description": "The adjacent SKU choices around t4g.small and t3.micro use their own rates for 730 hours, including the lowest SKU boundary.",
+      "periods": 6,
+      "inputs": {
+        "instance_sku": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "6.132",
+          "compute_cost": "6.132",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "12.264",
+          "compute_cost": "12.264",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "24.528",
+          "compute_cost": "24.528",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "49.056",
+          "compute_cost": "49.056",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "7.592",
+          "compute_cost": "7.592",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "15.184",
+          "compute_cost": "15.184",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "custom-quote-with-zero-instances",
+      "description": "With custom pricing enabled and no quote supplied, zero instances produce zero compute cost.",
+      "periods": 1,
+      "inputs": {
+        "use_custom_hourly_rate": "1",
+        "instance_count": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "custom-quote-with-zero-runtime",
+      "description": "With custom pricing enabled and no quote supplied, two instances with zero billable hours per instance produce zero compute cost.",
+      "periods": 1,
+      "inputs": {
+        "use_custom_hourly_rate": "1",
+        "hours_per_instance": "0",
+        "instance_count": "2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "custom-quote-default-toggled",
+      "description": "A running t4g.micro costs USD 6.132 at the list rate and USD 0 when the custom quote is enabled at its default.",
+      "periods": 2,
+      "inputs": {
+        "use_custom_hourly_rate": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "6.132",
+          "compute_cost": "6.132",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "maximum-monthly-instance-runtime",
+      "description": "A t4g.micro running for 744 hours in a 31-day billing month costs USD 6.2496.",
+      "periods": 1,
+      "inputs": {
+        "hours_per_instance": "744"
+      },
+      "expected": [
+        {
+          "monthly_cost": "6.2496",
+          "compute_cost": "6.2496",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "gp3-baseline-and-cliffs",
+      "description": "Two 8 GiB gp3 volumes each receive 3,000 IOPS and 125 MiB/s before an extra IOPS or MiB/s is charged for each volume.",
+      "periods": 4,
+      "inputs": {
+        "instance_count": "0",
+        "gp3_volume_count": "2",
+        "gp3_iops_per_volume": [
+          "3000",
+          "3001",
+          "3000",
+          "3001"
+        ],
+        "gp3_throughput_mibps_per_volume": [
+          "125",
+          "125",
+          "126",
+          "126"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.28",
+          "compute_cost": "0",
+          "ebs_storage_cost": "1.28",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "1.29",
+          "compute_cost": "0",
+          "ebs_storage_cost": "1.28",
+          "ebs_performance_cost": "0.01",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "1.36",
+          "compute_cost": "0",
+          "ebs_storage_cost": "1.28",
+          "ebs_performance_cost": "0.08",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "1.37",
+          "compute_cost": "0",
+          "ebs_storage_cost": "1.28",
+          "ebs_performance_cost": "0.09",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "gp3-no-provisioning",
+      "description": "Zero gp3 volumes or zero billable provisioning duration leave capacity and performance charges at zero.",
+      "periods": 2,
+      "inputs": {
+        "instance_count": "0",
+        "gp3_volume_count": [
+          "0",
+          "1"
+        ],
+        "gp3_provisioned_month_percent": [
+          "100",
+          "0"
+        ],
+        "gp3_gib_per_volume": "50",
+        "gp3_iops_per_volume": "6000",
+        "gp3_throughput_mibps_per_volume": "250"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "gp3-half-month-capacity",
+      "description": "One 2,000 GiB gp3 volume provisioned for half the month uses 1,000 GiB-months and costs USD 80 at baseline performance.",
+      "periods": 1,
+      "inputs": {
+        "instance_count": "0",
+        "gp3_volume_count": "1",
+        "gp3_gib_per_volume": "2000",
+        "gp3_provisioned_month_percent": "50"
+      },
+      "expected": [
+        {
+          "monthly_cost": "80",
+          "compute_cost": "0",
+          "ebs_storage_cost": "80",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "gp3-performance-applies-per-volume",
+      "description": "Two 16 GiB volumes each use the gp3 performance baseline. Per-volume IOPS below the included amount cost zero, and 5,000 IOPS and 225 MiB/s cost USD 28 in total overages.",
+      "periods": 2,
+      "inputs": {
+        "instance_count": "0",
+        "gp3_volume_count": "2",
+        "gp3_gib_per_volume": "16",
+        "gp3_iops_per_volume": [
+          "2500",
+          "5000"
+        ],
+        "gp3_throughput_mibps_per_volume": [
+          "125",
+          "225"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.56",
+          "compute_cost": "0",
+          "ebs_storage_cost": "2.56",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "30.56",
+          "compute_cost": "0",
+          "ebs_storage_cost": "2.56",
+          "ebs_performance_cost": "28",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "gp3-documented-capacity-and-performance",
+      "description": "A 1 GiB gp3 volume at baseline costs USD 0.08. A 160 GiB volume provisioned at 80,000 IOPS and 2,000 MiB/s costs USD 472.80.",
+      "periods": 2,
+      "inputs": {
+        "instance_count": "0",
+        "gp3_volume_count": "1",
+        "gp3_gib_per_volume": [
+          "1",
+          "160"
+        ],
+        "gp3_iops_per_volume": [
+          "3000",
+          "80000"
+        ],
+        "gp3_throughput_mibps_per_volume": [
+          "125",
+          "2000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.08",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0.08",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "472.8",
+          "compute_cost": "0",
+          "ebs_storage_cost": "12.8",
+          "ebs_performance_cost": "460",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "aws-gp3-hourly-proration-example",
+      "description": "AWS EBS pricing example 1 totals USD 3.625 for a 2,000 GiB gp3 volume with 10,000 IOPS and 500 MiB/s for 12 hours of a 30-day month, using its example USD 0.06 throughput rate.",
+      "periods": 1,
+      "inputs": {
+        "instance_count": "0",
+        "gp3_volume_count": "1",
+        "gp3_gib_per_volume": "2000",
+        "gp3_iops_per_volume": "10000",
+        "gp3_throughput_mibps_per_volume": "500",
+        "gp3_throughput_rate": "0.06",
+        "gp3_provisioned_month_percent": "1.666666666666666666666666666666666666667"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.625",
+          "compute_cost": "0",
+          "ebs_storage_cost": "2.666666666666666666666666666666666666667",
+          "ebs_performance_cost": "0.9583333333333333333333333333333333333335",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "aws-gp3-migration-example",
+      "description": "AWS Prescriptive Guidance prices a full-month 2,000 GiB gp3 volume with 6,000 IOPS and 250 MiB/s at USD 180.",
+      "periods": 1,
+      "inputs": {
+        "instance_count": "0",
+        "gp3_volume_count": "1",
+        "gp3_gib_per_volume": "2000",
+        "gp3_iops_per_volume": "6000",
+        "gp3_throughput_mibps_per_volume": "250"
+      },
+      "expected": [
+        {
+          "monthly_cost": "180",
+          "compute_cost": "0",
+          "ebs_storage_cost": "160",
+          "ebs_performance_cost": "20",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "aws-standard-snapshot-example",
+      "description": "AWS EBS pricing example 10 prices 200 GiB of standard snapshot storage for 15 days of a 30-day month at USD 5.",
+      "periods": 1,
+      "inputs": {
+        "instance_count": "0",
+        "standard_snapshot_gib_months": "100"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "5",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "aws-public-ipv4-example",
+      "description": "AWS VPC pricing example 1 charges USD 36 for six in-use and four idle public IPv4 addresses over 30 days, totaling 7,200 address-hours.",
+      "periods": 1,
+      "inputs": {
+        "instance_count": "0",
+        "public_ipv4_address_hours": "7200"
+      },
+      "expected": [
+        {
+          "monthly_cost": "36",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "36",
+          "data_transfer_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "internet-egress-boundaries",
+      "description": "With the full 100 GB allowance, internet egress tiers end at 10,340, 51,300, and 153,700 raw GB. Each following GB costs the next graduated rate.",
+      "periods": 9,
+      "inputs": {
+        "instance_count": "0",
+        "internet_egress_gib": [
+          "99",
+          "100",
+          "101",
+          "10340",
+          "10341",
+          "51300",
+          "51301",
+          "153700",
+          "153701"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.09",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0.09"
+        },
+        {
+          "monthly_cost": "921.6",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "921.6"
+        },
+        {
+          "monthly_cost": "921.685",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "921.685"
+        },
+        {
+          "monthly_cost": "4403.2",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "4403.2"
+        },
+        {
+          "monthly_cost": "4403.27",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "4403.27"
+        },
+        {
+          "monthly_cost": "11571.2",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "11571.2"
+        },
+        {
+          "monthly_cost": "11571.25",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "11571.25"
+        }
+      ]
+    },
+    {
+      "id": "shared-internet-egress-allowance",
+      "description": "Internet egress uses only the remaining allowance. A depleted allowance leaves the first paid band at 10,240 GB.",
+      "periods": 5,
+      "inputs": {
+        "instance_count": "0",
+        "internet_egress_included_gib": [
+          "35",
+          "35",
+          "0",
+          "0",
+          "0"
+        ],
+        "internet_egress_gib": [
+          "35",
+          "36",
+          "1",
+          "10240",
+          "10241"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.09",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0.09"
+        },
+        {
+          "monthly_cost": "0.09",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0.09"
+        },
+        {
+          "monthly_cost": "921.6",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "921.6"
+        },
+        {
+          "monthly_cost": "921.685",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "921.685"
+        }
+      ]
+    },
+    {
+      "id": "regional-transfer-allowance-and-sides",
+      "description": "The separate 1 GB regional allowance applies once across metered endpoint sides. Two sides for one GiB cost USD 0.02 after that allowance is consumed.",
+      "periods": 3,
+      "inputs": {
+        "instance_count": "0",
+        "regional_transfer_included_gib": [
+          "1",
+          "1",
+          "0"
+        ],
+        "regional_transfer_gib": [
+          "1",
+          "2",
+          "2"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0"
+        },
+        {
+          "monthly_cost": "0.01",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0.01"
+        },
+        {
+          "monthly_cost": "0.02",
+          "compute_cost": "0",
+          "ebs_storage_cost": "0",
+          "ebs_performance_cost": "0",
+          "ebs_snapshot_cost": "0",
+          "public_ipv4_cost": "0",
+          "data_transfer_cost": "0.02"
+        }
+      ]
+    },
+    {
+      "id": "combined-monthly-cost",
+      "description": "The total combines compute, half-month gp3 capacity and performance for two volumes, standard snapshots, public IPv4, and both transfer meters.",
+      "periods": 1,
+      "inputs": {
+        "instance_sku": "5",
+        "instance_count": "3",
+        "hours_per_instance": "200",
+        "gp3_volume_count": "2",
+        "gp3_provisioned_month_percent": "50",
+        "gp3_gib_per_volume": "30",
+        "gp3_iops_per_volume": "4000",
+        "gp3_throughput_mibps_per_volume": "200",
+        "standard_snapshot_gib_months": "12",
+        "public_ipv4_address_hours": "10",
+        "internet_egress_gib": "140",
+        "regional_transfer_gib": "22"
+      },
+      "expected": [
+        {
+          "monthly_cost": "27.34",
+          "compute_cost": "12.48",
+          "ebs_storage_cost": "2.4",
+          "ebs_performance_cost": "8",
+          "ebs_snapshot_cost": "0.6",
+          "public_ipv4_cost": "0.05",
+          "data_transfer_cost": "3.81"
+        }
+      ]
+    }
+  ]
+}

@@ -44,10 +44,10 @@ function temporaryDirectory(context) {
   return directory;
 }
 
-test('lists all 61 packs and reproduces their canonical bytes and manifest hashes', () => {
+test('lists all 65 packs and reproduces their canonical bytes and manifest hashes', () => {
   const manifest = JSON.parse(read('manifest.json'));
   const entries = listPacks();
-  assert.equal(entries.length, 61);
+  assert.equal(entries.length, 65);
   assert.deepEqual(entries.map(({ slug, name, version, package_hash }) => ({ slug, name, version, package_hash })), manifest.packs);
   for (const { slug, name, package_hash, description, output_ports } of entries) {
     const pack = getPack(name);

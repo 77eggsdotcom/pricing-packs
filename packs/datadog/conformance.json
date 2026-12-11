@@ -1,0 +1,2192 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/datadog",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Default Free Infrastructure with zero usage is eligible and costs zero.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "free-host-limit",
+      "description": "Free covers five Basic Infrastructure hosts. The sixth host changes eligibility while the Free cost stays zero.",
+      "periods": 3,
+      "inputs": {
+        "infrastructure_hosts": [
+          "4",
+          "5",
+          "6"
+        ],
+        "billing_cadence": [
+          "0",
+          "1",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "free-paid-requests",
+      "description": "Each container, custom metric, log, APM, and RUM request changes Free eligibility while its cost stays zero on either cadence.",
+      "periods": 10,
+      "inputs": {
+        "infrastructure_hosts": "5",
+        "billing_cadence": [
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "containers": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "70"
+        ],
+        "container_overage_hours": [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "100"
+        ],
+        "custom_metrics": [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1001"
+        ],
+        "ingested_custom_metrics": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1001"
+        ],
+        "logs_ingested_gb": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "10"
+        ],
+        "logs_indexed_events": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1000000"
+        ],
+        "apm_plan": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "2",
+          "0",
+          "0",
+          "3"
+        ],
+        "apm_hosts": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "5"
+        ],
+        "apm_ingested_gb": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1000"
+        ],
+        "apm_indexed_spans": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "6000000"
+        ],
+        "rum_mode": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "2",
+          "2"
+        ],
+        "rum_sessions": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1000"
+        ],
+        "rum_retained_sessions": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1000"
+        ],
+        "rum_replay_sessions": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1000"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "infrastructure-list-rates",
+      "description": "Two Infrastructure hosts use the published Pro and Enterprise rates for the selected cadence.",
+      "periods": 4,
+      "inputs": {
+        "infrastructure_hosts": "2",
+        "infrastructure_plan": [
+          "1",
+          "1",
+          "2",
+          "2"
+        ],
+        "billing_cadence": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "36",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "36",
+          "exceeds_free_tier": false,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "30",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "30",
+          "exceeds_free_tier": false,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "54",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "54",
+          "exceeds_free_tier": false,
+          "monthly_custom_metrics_allowance": "400",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "46",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "46",
+          "exceeds_free_tier": false,
+          "monthly_custom_metrics_allowance": "400",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "inactive-apm-and-rum",
+      "description": "APM Off and RUM Off gate their costs and Free eligibility even when their usage inputs have values.",
+      "periods": 2,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "1",
+        "billing_cadence": [
+          "0",
+          "1"
+        ],
+        "apm_plan": "0",
+        "apm_span_metering": [
+          "0",
+          "1"
+        ],
+        "apm_hosts": "3",
+        "apm_ingested_gb": "1000",
+        "apm_indexed_spans": "3000000",
+        "metered_apm_ingested_gb_overage": "2",
+        "metered_apm_indexed_spans_overage": "100000",
+        "rum_mode": "0",
+        "rum_sessions": "1000",
+        "rum_retained_sessions": "500",
+        "rum_replay_sessions": "100"
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "18",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "18",
+          "exceeds_free_tier": false,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "15",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "15",
+          "exceeds_free_tier": false,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "prepaid-container-allowances",
+      "description": "Five Pro or ten Enterprise containers per host are included. The next container is one dollar prepaid per month, with measured excess hours charged separately.",
+      "periods": 5,
+      "inputs": {
+        "infrastructure_plan": [
+          "1",
+          "1",
+          "2",
+          "2",
+          "1"
+        ],
+        "infrastructure_hosts": "2",
+        "billing_cadence": "1",
+        "containers": [
+          "10",
+          "11",
+          "20",
+          "21",
+          "11"
+        ],
+        "container_monitoring_hours": "12",
+        "container_overage_hours": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "25"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "30",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "30",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "30",
+          "containers_cost": "1",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "31",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "1"
+        },
+        {
+          "infrastructure_cost": "46",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "46",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "400",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "46",
+          "containers_cost": "1",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "47",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "400",
+          "extra_containers": "1"
+        },
+        {
+          "infrastructure_cost": "30",
+          "containers_cost": "1.05",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "31.05",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "1"
+        }
+      ]
+    },
+    {
+      "id": "hourly-container-allowances",
+      "description": "The stable on-demand fleet uses the pooled hourly allowance. One extra container costs 0.024 USD for 12 hours or 0.001 USD for half an hour.",
+      "periods": 5,
+      "inputs": {
+        "infrastructure_plan": [
+          "1",
+          "1",
+          "2",
+          "2",
+          "2"
+        ],
+        "infrastructure_hosts": "2",
+        "containers": [
+          "10",
+          "11",
+          "20",
+          "21",
+          "21"
+        ],
+        "container_monitoring_hours": [
+          "12",
+          "12",
+          "12",
+          "12",
+          "0.5"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "36",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "36",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "36",
+          "containers_cost": "0.024",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "36.024",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "1"
+        },
+        {
+          "infrastructure_cost": "54",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "54",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "400",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "54",
+          "containers_cost": "0.024",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "54.024",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "400",
+          "extra_containers": "1"
+        },
+        {
+          "infrastructure_cost": "54",
+          "containers_cost": "0.001",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "54.001",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "400",
+          "extra_containers": "1"
+        }
+      ]
+    },
+    {
+      "id": "container-five-minute-vendor-example",
+      "description": "Datadog’s example of 1,200 excess containers for one five-minute interval gives 100 container-hours and 0.20 USD. An extra half container-hour adds 0.001 USD.",
+      "periods": 2,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "1",
+        "container_overage_hours": [
+          "100",
+          "100.5"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "18",
+          "containers_cost": "0.2",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "18.2",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "18",
+          "containers_cost": "0.201",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "18.201",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "pro-custom-metrics-unit-pricing",
+      "description": "Infrastructure Pro includes 100 indexed custom metrics per host. Each fractional or whole metric above the allotment uses the same proportional list rate on either cadence.",
+      "periods": 7,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "1",
+        "billing_cadence": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        "custom_metrics": [
+          "99",
+          "100",
+          "101",
+          "199",
+          "200",
+          "201",
+          "200.5"
+        ],
+        "metered_custom_metrics_overage": "250"
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "18",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "18",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "18",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "18",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "18",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0.05",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "18.05",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "15",
+          "containers_cost": "0",
+          "custom_metrics_cost": "4.95",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "19.95",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "18",
+          "containers_cost": "0",
+          "custom_metrics_cost": "5",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "23",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "15",
+          "containers_cost": "0",
+          "custom_metrics_cost": "5.05",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "20.05",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "15",
+          "containers_cost": "0",
+          "custom_metrics_cost": "5.025",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "20.025",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "enterprise-custom-metrics-allowances",
+      "description": "Enterprise includes 200 indexed and 200 configured ingested custom metrics per host. Each meter charges separately above its own allotment.",
+      "periods": 3,
+      "inputs": {
+        "infrastructure_plan": "2",
+        "infrastructure_hosts": "1",
+        "billing_cadence": [
+          "0",
+          "1",
+          "0"
+        ],
+        "custom_metrics": [
+          "200",
+          "201",
+          "200"
+        ],
+        "ingested_custom_metrics": [
+          "200",
+          "201",
+          "300"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "27",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "27",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "23",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0.051",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "23.051",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "27",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0.1",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "27.1",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "reported-custom-metrics-excess",
+      "description": "The reported excess basis prices the 166 indexed metrics shown in Datadog’s hourly allotments example. A separate fractional ingested excess is also priced proportionally.",
+      "periods": 2,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "5",
+        "billing_cadence": [
+          "0",
+          "1"
+        ],
+        "custom_metrics_metering": "1",
+        "custom_metrics": "10000",
+        "ingested_custom_metrics": "10000",
+        "metered_custom_metrics_overage": [
+          "166",
+          "0"
+        ],
+        "metered_ingested_custom_metrics_overage": [
+          "0",
+          "0.5"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "90",
+          "containers_cost": "0",
+          "custom_metrics_cost": "8.3",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "98.3",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "500",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "75",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0.0005",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "75.0005",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "500",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "apm-add-on-rates",
+      "description": "APM Pro and APM Enterprise add per-APM-host charges to paid Infrastructure on either cadence. Two out of three hosts have APM.",
+      "periods": 4,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "3",
+        "apm_hosts": "2",
+        "billing_cadence": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "apm_plan": [
+          "2",
+          "2",
+          "3",
+          "3"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "54",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "84",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "138",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "300",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "45",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "70",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "115",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "300",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "54",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "96",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "150",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "300",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "45",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "80",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "125",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "300",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "apm-monthly-pooled-allowances",
+      "description": "Datadog’s two-host examples pool 300 GB and two million indexed spans. A GB or one 15-day indexed span above the pool adds the proportional charge.",
+      "periods": 5,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "2",
+        "apm_plan": "2",
+        "apm_hosts": "2",
+        "billing_cadence": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "0"
+        ],
+        "apm_span_metering": "0",
+        "apm_ingested_gb": [
+          "299",
+          "300",
+          "301",
+          "300",
+          "300"
+        ],
+        "apm_indexed_spans": [
+          "1999999",
+          "2000000",
+          "2000000",
+          "2000001",
+          "2000001"
+        ],
+        "metered_apm_ingested_gb_overage": "1",
+        "metered_apm_indexed_spans_overage": "1000000"
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "30",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "70",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "100",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "30",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "70",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "100",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "30",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "70.1",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "100.1",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "30",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "70.0000017",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "100.0000017",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "36",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "84.00000255",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "120.00000255",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "apm-pro-vendor-example",
+      "description": "Datadog’s APM Pro example of five hosts, 900 GB of ingested spans, and 30 million indexed spans produces 232.50 USD in APM costs.",
+      "periods": 1,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "5",
+        "billing_cadence": "1",
+        "apm_plan": "2",
+        "apm_hosts": "5",
+        "apm_ingested_gb": "900",
+        "apm_indexed_spans": "30000000"
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "75",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "232.5",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "307.5",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "500",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "apm-enterprise-vendor-example",
+      "description": "Datadog’s example of one APM Enterprise host and 20 million indexed spans produces 72.30 USD in APM costs with the two profiled containers within allowance.",
+      "periods": 1,
+      "inputs": {
+        "infrastructure_plan": "2",
+        "infrastructure_hosts": "1",
+        "billing_cadence": "1",
+        "containers": "2",
+        "apm_plan": "3",
+        "apm_hosts": "1",
+        "apm_indexed_spans": "20000000"
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "23",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "72.3",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "95.3",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "200",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "apm-reported-excess-and-host-pairing",
+      "description": "Datadog’s hourly example reports 0.246 GB of excess span ingestion. Reported span excess uses on-demand prices on either cadence. Four attached APM hosts require four paid Infrastructure hosts.",
+      "periods": 3,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": [
+          "5",
+          "1",
+          "1"
+        ],
+        "apm_hosts": [
+          "5",
+          "4",
+          "1"
+        ],
+        "apm_plan": "2",
+        "billing_cadence": [
+          "0",
+          "1",
+          "0"
+        ],
+        "apm_span_metering": "1",
+        "apm_ingested_gb": "30000",
+        "apm_indexed_spans": "100000000",
+        "metered_apm_ingested_gb_overage": [
+          "0.246",
+          "1",
+          "0"
+        ],
+        "metered_apm_indexed_spans_overage": [
+          "0",
+          "1000000",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "90",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "210.0246",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "300.0246",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "500",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "60",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "142.65",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "202.65",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "400",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "18",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "42.00000255",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "60.00000255",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "100",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "all-standard-log-retentions",
+      "description": "Each Standard Indexing retention uses its exact annual and on-demand rate. Ingestion of half a GB adds 0.05 USD on either cadence.",
+      "periods": 8,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "log_retention": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "billing_cadence": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "logs_ingested_gb": "0.5",
+        "logs_indexed_events": "1000000"
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "1.64",
+          "rum_cost": "0",
+          "monthly_cost": "1.64",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "1.96",
+          "rum_cost": "0",
+          "monthly_cost": "1.96",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "2.6",
+          "rum_cost": "0",
+          "monthly_cost": "2.6",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "3.8",
+          "rum_cost": "0",
+          "monthly_cost": "3.8",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "1.11",
+          "rum_cost": "0",
+          "monthly_cost": "1.11",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "1.32",
+          "rum_cost": "0",
+          "monthly_cost": "1.32",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "1.75",
+          "rum_cost": "0",
+          "monthly_cost": "1.75",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "2.55",
+          "rum_cost": "0",
+          "monthly_cost": "2.55",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "log-usage-and-fractional-pricing-unit",
+      "description": "Log ingestion can be billed without indexing. The on-demand 15-day price scales proportionally from one event through the million-event boundary.",
+      "periods": 4,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "logs_ingested_gb": [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "logs_indexed_events": [
+          "0",
+          "1",
+          "999999",
+          "1000001"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0.1",
+          "rum_cost": "0",
+          "monthly_cost": "0.1",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0.00000255",
+          "rum_cost": "0",
+          "monthly_cost": "0.00000255",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "2.54999745",
+          "rum_cost": "0",
+          "monthly_cost": "2.54999745",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "2.55000255",
+          "rum_cost": "0",
+          "monthly_cost": "2.55000255",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "rum-current-rates-with-and-without-replay",
+      "description": "RUM Measure and Investigate bill separate session volumes under both cadences. Session Replay adds its own price only in the Replay mode.",
+      "periods": 4,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "rum_mode": [
+          "1",
+          "1",
+          "2",
+          "2"
+        ],
+        "billing_cadence": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "rum_sessions": "10000",
+        "rum_retained_sessions": "2000",
+        "rum_replay_sessions": "1000"
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "11.2",
+          "monthly_cost": "11.2",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "7.5",
+          "monthly_cost": "7.5",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "14.8",
+          "monthly_cost": "14.8",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "10",
+          "monthly_cost": "10",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "rum-session-subset-and-proration",
+      "description": "Investigate sessions are capped at ingested sessions and Replay sessions at retained sessions. Both cadences prorate quantities around the 1,000-session pricing unit.",
+      "periods": 5,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "rum_mode": "2",
+        "billing_cadence": [
+          "1",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "rum_sessions": [
+          "0",
+          "1",
+          "999",
+          "1001",
+          "1000"
+        ],
+        "rum_retained_sessions": [
+          "1000",
+          "1",
+          "1000",
+          "2000",
+          "0"
+        ],
+        "rum_replay_sessions": [
+          "1000",
+          "1",
+          "3000",
+          "500",
+          "1000"
+        ]
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0.00565",
+          "monthly_cost": "0.00565",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "5.64435",
+          "monthly_cost": "5.64435",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "6.52472",
+          "monthly_cost": "6.52472",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0.22",
+          "monthly_cost": "0.22",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "all-products-monthly-total",
+      "description": "The monthly total sums all six product costs for on-demand and annual scenarios. Switching the same workload to Free zeros every cost.",
+      "periods": 3,
+      "inputs": {
+        "infrastructure_plan": [
+          "2",
+          "2",
+          "0"
+        ],
+        "billing_cadence": [
+          "0",
+          "1",
+          "0"
+        ],
+        "infrastructure_hosts": "3",
+        "containers": "31",
+        "container_monitoring_hours": "100",
+        "container_overage_hours": "25",
+        "custom_metrics": "610",
+        "ingested_custom_metrics": "650",
+        "apm_plan": "3",
+        "apm_hosts": "2",
+        "apm_ingested_gb": "301",
+        "apm_indexed_spans": "2100000",
+        "log_retention": "0",
+        "logs_ingested_gb": "14.5",
+        "logs_indexed_events": "2500000",
+        "rum_mode": "2",
+        "rum_sessions": "50000",
+        "rum_retained_sessions": "35000",
+        "rum_replay_sessions": "7500"
+      },
+      "expected": [
+        {
+          "infrastructure_cost": "81",
+          "containers_cost": "0.25",
+          "custom_metrics_cost": "0.55",
+          "apm_cost": "96.355",
+          "logs_cost": "5.425",
+          "rum_cost": "195.5",
+          "monthly_cost": "379.08",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "600",
+          "extra_containers": "1"
+        },
+        {
+          "infrastructure_cost": "69",
+          "containers_cost": "1.05",
+          "custom_metrics_cost": "0.55",
+          "apm_cost": "80.27",
+          "logs_cost": "4.1",
+          "rum_cost": "131.25",
+          "monthly_cost": "286.22",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "600",
+          "extra_containers": "1"
+        },
+        {
+          "infrastructure_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "apm_cost": "0",
+          "logs_cost": "0",
+          "rum_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "on-demand-container-default-hours",
+      "description": "Ten Pro hosts and 150 containers generate 100 excess containers. The default 730 on-demand hours cost 146 USD for containers and 326 USD overall.",
+      "periods": 1,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "10",
+        "containers": "150",
+        "billing_cadence": "0"
+      },
+      "expected": [
+        {
+          "apm_cost": "0",
+          "containers_cost": "146",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "180",
+          "logs_cost": "0",
+          "monthly_cost": "326",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "1000",
+          "extra_containers": "100"
+        }
+      ]
+    },
+    {
+      "id": "annual-container-fleet-comparison",
+      "description": "The same ten-host Pro fleet has 100 prepaid excess containers. Annual billing costs 250 USD per month.",
+      "periods": 1,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "10",
+        "containers": "150",
+        "billing_cadence": "1"
+      },
+      "expected": [
+        {
+          "apm_cost": "0",
+          "containers_cost": "100",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "150",
+          "logs_cost": "0",
+          "monthly_cost": "250",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "1000",
+          "extra_containers": "100"
+        }
+      ]
+    },
+    {
+      "id": "apm-pro-hosts-require-infrastructure",
+      "description": "Five attached APM Pro hosts require five paid Infrastructure hosts even when the entered Infrastructure count is zero.",
+      "periods": 1,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "0",
+        "billing_cadence": "1",
+        "apm_plan": "2",
+        "apm_hosts": "5"
+      },
+      "expected": [
+        {
+          "apm_cost": "175",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "75",
+          "logs_cost": "0",
+          "monthly_cost": "250",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "500",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "apm-pro-hosts-expand-coverage",
+      "description": "Ten attached APM Pro hosts require ten paid Infrastructure hosts. Their span allowance covers 1,500 GB and ten million indexed spans.",
+      "periods": 1,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "2",
+        "billing_cadence": "1",
+        "apm_plan": "2",
+        "apm_hosts": "10",
+        "apm_ingested_gb": "1500",
+        "apm_indexed_spans": "10000000"
+      },
+      "expected": [
+        {
+          "apm_cost": "350",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "150",
+          "logs_cost": "0",
+          "monthly_cost": "500",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "1000",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "apm-pro-zero-infrastructure-span-coverage",
+      "description": "Five attached APM Pro hosts cover 500 GB and five million indexed spans. Their required Infrastructure hosts are included in the cost.",
+      "periods": 1,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "0",
+        "billing_cadence": "1",
+        "apm_plan": "2",
+        "apm_hosts": "5",
+        "apm_ingested_gb": "500",
+        "apm_indexed_spans": "5000000"
+      },
+      "expected": [
+        {
+          "apm_cost": "175",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "75",
+          "logs_cost": "0",
+          "monthly_cost": "250",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "500",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "apm-pairing-expands-infrastructure-allowances",
+      "description": "Ten APM hosts expand the Infrastructure host allowance to 50 containers and 1,000 time series per metric meter. Each meter incurs one unit of excess.",
+      "periods": 1,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "2",
+        "billing_cadence": "1",
+        "apm_plan": "2",
+        "apm_hosts": "10",
+        "apm_ingested_gb": "1500",
+        "apm_indexed_spans": "10000000",
+        "containers": "51",
+        "custom_metrics": "1001",
+        "ingested_custom_metrics": "1001"
+      },
+      "expected": [
+        {
+          "apm_cost": "350",
+          "containers_cost": "1",
+          "custom_metrics_cost": "0.051",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "150",
+          "logs_cost": "0",
+          "monthly_cost": "501.051",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "1000",
+          "extra_containers": "1"
+        }
+      ]
+    },
+    {
+      "id": "standard-apm-add-on-list-rates",
+      "description": "Five attached Standard APM hosts cost 155 USD annually or 180 USD on demand per billing month, plus the applicable Infrastructure charge.",
+      "periods": 2,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "5",
+        "billing_cadence": [
+          "1",
+          "0"
+        ],
+        "apm_plan": "1",
+        "apm_hosts": "5"
+      },
+      "expected": [
+        {
+          "apm_cost": "155",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "75",
+          "logs_cost": "0",
+          "monthly_cost": "230",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "500",
+          "extra_containers": "0"
+        },
+        {
+          "apm_cost": "180",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "90",
+          "logs_cost": "0",
+          "monthly_cost": "270",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "500",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "standard-apm-vendor-example",
+      "description": "Datadog’s Standard APM example uses five hosts, 900 GB ingested, and 30 million indexed spans. APM costs 212.50 USD before the Infrastructure charge.",
+      "periods": 1,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "5",
+        "billing_cadence": "1",
+        "apm_plan": "1",
+        "apm_hosts": "5",
+        "apm_ingested_gb": "900",
+        "apm_indexed_spans": "30000000"
+      },
+      "expected": [
+        {
+          "apm_cost": "212.5",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "75",
+          "logs_cost": "0",
+          "monthly_cost": "287.5",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "500",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "zero-host-annual-container-monitoring",
+      "description": "Host-based Container Monitoring charges zero for a prepaid fleet when there are no paid Infrastructure hosts.",
+      "periods": 1,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "0",
+        "billing_cadence": "1",
+        "containers": "20"
+      },
+      "expected": [
+        {
+          "apm_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "0",
+          "logs_cost": "0",
+          "monthly_cost": "0",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "zero-host-on-demand-container-monitoring",
+      "description": "Host-based Container Monitoring charges zero without paid Infrastructure hosts, including when measured excess container-hours are supplied.",
+      "periods": 2,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "infrastructure_hosts": "0",
+        "billing_cadence": "0",
+        "containers": "20",
+        "container_monitoring_hours": "730",
+        "container_overage_hours": [
+          "0",
+          "100"
+        ]
+      },
+      "expected": [
+        {
+          "apm_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "0",
+          "logs_cost": "0",
+          "monthly_cost": "0",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "apm_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "0",
+          "logs_cost": "0",
+          "monthly_cost": "0",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "free-custom-metrics-active-basis",
+      "description": "Free eligibility uses only the active custom metric basis. Stale gross or metered values leave eligibility unchanged.",
+      "periods": 4,
+      "inputs": {
+        "infrastructure_plan": "0",
+        "infrastructure_hosts": "3",
+        "custom_metrics_metering": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "custom_metrics": [
+          "0",
+          "50",
+          "50",
+          "0"
+        ],
+        "metered_custom_metrics_overage": [
+          "50",
+          "0",
+          "0",
+          "50"
+        ]
+      },
+      "expected": [
+        {
+          "apm_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": false,
+          "infrastructure_cost": "0",
+          "logs_cost": "0",
+          "monthly_cost": "0",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "apm_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": false,
+          "infrastructure_cost": "0",
+          "logs_cost": "0",
+          "monthly_cost": "0",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "apm_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "0",
+          "logs_cost": "0",
+          "monthly_cost": "0",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "apm_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "0",
+          "logs_cost": "0",
+          "monthly_cost": "0",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "free-container-and-metric-allowance-quantities",
+      "description": "Free exposes zero custom metric allowance and zero billable excess containers, even when entered usage exceeds the paid-plan container allowance.",
+      "periods": 2,
+      "inputs": {
+        "infrastructure_plan": "0",
+        "infrastructure_hosts": "5",
+        "containers": [
+          "20",
+          "70"
+        ],
+        "apm_plan": "0",
+        "apm_hosts": "3"
+      },
+      "expected": [
+        {
+          "apm_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "0",
+          "logs_cost": "0",
+          "monthly_cost": "0",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "apm_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "0",
+          "logs_cost": "0",
+          "monthly_cost": "0",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "apm-enterprise-profiler-priced-separately",
+      "description": "Five APM Enterprise hosts price the host bundle. Continuous Profiler overage for 30 profiled containers is estimated separately from Infrastructure Container Monitoring.",
+      "periods": 1,
+      "inputs": {
+        "infrastructure_plan": "2",
+        "infrastructure_hosts": "5",
+        "billing_cadence": "1",
+        "containers": "30",
+        "apm_plan": "3",
+        "apm_hosts": "5"
+      },
+      "expected": [
+        {
+          "apm_cost": "200",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "115",
+          "logs_cost": "0",
+          "monthly_cost": "315",
+          "rum_cost": "0",
+          "monthly_custom_metrics_allowance": "1000",
+          "extra_containers": "0"
+        }
+      ]
+    },
+    {
+      "id": "rum-replay-retained-session-requirement",
+      "description": "With 100,000 ingested sessions and 10,000 recordings, zero retained sessions bills Measure only. Including 10,000 retained sessions bills Measure, Investigate, and Replay.",
+      "periods": 2,
+      "inputs": {
+        "infrastructure_plan": "1",
+        "billing_cadence": "1",
+        "rum_mode": "2",
+        "rum_sessions": "100000",
+        "rum_retained_sessions": [
+          "0",
+          "10000"
+        ],
+        "rum_replay_sessions": "10000"
+      },
+      "expected": [
+        {
+          "apm_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "0",
+          "logs_cost": "0",
+          "monthly_cost": "15",
+          "rum_cost": "15",
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        },
+        {
+          "apm_cost": "0",
+          "containers_cost": "0",
+          "custom_metrics_cost": "0",
+          "exceeds_free_tier": true,
+          "infrastructure_cost": "0",
+          "logs_cost": "0",
+          "monthly_cost": "70",
+          "rum_cost": "70",
+          "monthly_custom_metrics_allowance": "0",
+          "extra_containers": "0"
+        }
+      ]
+    }
+  ]
+}

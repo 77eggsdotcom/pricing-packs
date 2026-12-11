@@ -38,6 +38,12 @@
       "package_hash": "sha256:7313cf9650400a54ea7c865a7017d6f58ef0e9089b62133f8f65f4e51ac84dcf"
     },
     {
+      "slug": "aws-ec2",
+      "name": "@77eggs/aws-ec2",
+      "version": "1.0.0",
+      "package_hash": "sha256:9a71e807bf87986f36acf8b95a5ded82d8b81a457206b3275ad06183c31b9a1f"
+    },
+    {
       "slug": "aws-lambda",
       "name": "@77eggs/aws-lambda",
       "version": "1.0.1",
@@ -168,6 +174,18 @@
       "name": "@77eggs/cloudflare-zone-plans",
       "version": "1.0.1",
       "package_hash": "sha256:3a86b86b79cde1bc0db530e879afe26b5a6ede0d79dbbb5a1dff20ce01d8767f"
+    },
+    {
+      "slug": "cloudinary",
+      "name": "@77eggs/cloudinary",
+      "version": "1.0.0",
+      "package_hash": "sha256:8d046aec7c89f789f5d81e0eca13581b4303e88efcb4311a28d3135829618cb6"
+    },
+    {
+      "slug": "datadog",
+      "name": "@77eggs/datadog",
+      "version": "1.0.0",
+      "package_hash": "sha256:856cf71152dd20edced5986aa7c4c0d613d769a4cb01baf9b1febc8cca862af9"
     },
     {
       "slug": "deepgram-speech",
@@ -348,6 +366,12 @@
       "name": "@77eggs/twilio-sms",
       "version": "1.0.1",
       "package_hash": "sha256:8b6adf85cc596894f514857cbfc3a708e1592a372ea0790defe1bb7a2c978bc6"
+    },
+    {
+      "slug": "twilio-whatsapp",
+      "name": "@77eggs/twilio-whatsapp",
+      "version": "1.0.0",
+      "package_hash": "sha256:f7aa756c7f3e1f4990570ed6e42aeaa1577f565b1150fa06af1990b92aa996ee"
     },
     {
       "slug": "typesafe-moderation",

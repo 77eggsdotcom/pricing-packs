@@ -1,0 +1,1061 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/cloudinary",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "The default Free plan has zero cost and zero usage.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "0",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "free-credit-boundary",
+      "description": "The Free credit limit includes exactly 25 credits and flags the first excess transformation.",
+      "periods": 4,
+      "inputs": {
+        "transformations": [
+          "24999",
+          "25000",
+          "25001",
+          "26000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "24.999",
+          "transformation_credits": "24.999",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "25",
+          "transformation_credits": "25",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "25.001",
+          "transformation_credits": "25.001",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "26",
+          "transformation_credits": "26",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "plus-credit-boundary",
+      "description": "Plus includes 225 credits and keeps its monthly subscription price when usage exceeds the quota.",
+      "periods": 3,
+      "inputs": {
+        "cloudinary_plan": "1",
+        "managed_storage_gb": [
+          "224",
+          "225",
+          "226"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "99",
+          "base_plan_cost": "99",
+          "overage_cost": "0",
+          "total_credits_used": "224",
+          "transformation_credits": "0",
+          "storage_credits": "224",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "99",
+          "base_plan_cost": "99",
+          "overage_cost": "0",
+          "total_credits_used": "225",
+          "transformation_credits": "0",
+          "storage_credits": "225",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "99",
+          "base_plan_cost": "99",
+          "overage_cost": "0",
+          "total_credits_used": "226",
+          "transformation_credits": "0",
+          "storage_credits": "226",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "advanced-credit-boundary",
+      "description": "Advanced includes 600 credits and flags the first excess credit at its fixed subscription price.",
+      "periods": 3,
+      "inputs": {
+        "cloudinary_plan": "2",
+        "image_bandwidth_gb": [
+          "599",
+          "600",
+          "601"
+        ],
+        "pro_payg_overage_rate": "2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "249",
+          "base_plan_cost": "249",
+          "overage_cost": "0",
+          "total_credits_used": "599",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "599",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "249",
+          "base_plan_cost": "249",
+          "overage_cost": "0",
+          "total_credits_used": "600",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "600",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "249",
+          "base_plan_cost": "249",
+          "overage_cost": "0",
+          "total_credits_used": "601",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "601",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "advanced-extra-credit-boundary",
+      "description": "Advanced Extra includes 1,350 credits and converts 2 GB of video delivery to one credit.",
+      "periods": 3,
+      "inputs": {
+        "cloudinary_plan": "3",
+        "video_bandwidth_gb": [
+          "2698",
+          "2700",
+          "2702"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "549",
+          "base_plan_cost": "549",
+          "overage_cost": "0",
+          "total_credits_used": "1349",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "1349",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "549",
+          "base_plan_cost": "549",
+          "overage_cost": "0",
+          "total_credits_used": "1350",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "1350",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "549",
+          "base_plan_cost": "549",
+          "overage_cost": "0",
+          "total_credits_used": "1351",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "1351",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "pro-payg-credit-boundary",
+      "description": "Pro PAYG charges for credits above 2,750, including fractional and whole-credit overages.",
+      "periods": 5,
+      "inputs": {
+        "cloudinary_plan": "4",
+        "transformations": [
+          "2749000",
+          "2750000",
+          "2750001",
+          "2751000",
+          "3000000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1099",
+          "base_plan_cost": "1099",
+          "overage_cost": "0",
+          "total_credits_used": "2749",
+          "transformation_credits": "2749",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1099",
+          "base_plan_cost": "1099",
+          "overage_cost": "0",
+          "total_credits_used": "2750",
+          "transformation_credits": "2750",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1099.00045",
+          "base_plan_cost": "1099",
+          "overage_cost": "0.00045",
+          "total_credits_used": "2750.001",
+          "transformation_credits": "2750.001",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1099.45",
+          "base_plan_cost": "1099",
+          "overage_cost": "0.45",
+          "total_credits_used": "2751",
+          "transformation_credits": "2751",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1211.5",
+          "base_plan_cost": "1099",
+          "overage_cost": "112.5",
+          "total_credits_used": "3000",
+          "transformation_credits": "3000",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "annual-base-prices",
+      "description": "All annual plan prices are effective monthly amounts, including zero on Free.",
+      "periods": 5,
+      "inputs": {
+        "cloudinary_plan": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "billing_cadence": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "0",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "89",
+          "base_plan_cost": "89",
+          "overage_cost": "0",
+          "total_credits_used": "0",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "224",
+          "base_plan_cost": "224",
+          "overage_cost": "0",
+          "total_credits_used": "0",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "494",
+          "base_plan_cost": "494",
+          "overage_cost": "0",
+          "total_credits_used": "0",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "989",
+          "base_plan_cost": "989",
+          "overage_cost": "0",
+          "total_credits_used": "0",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "annual-pro-payg-overage",
+      "description": "Annual Pro PAYG retains the 2,750-credit allowance. The modeled overage uses the configurable reference estimate.",
+      "periods": 2,
+      "inputs": {
+        "cloudinary_plan": "4",
+        "billing_cadence": "1",
+        "image_bandwidth_gb": [
+          "2750",
+          "3000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "989",
+          "base_plan_cost": "989",
+          "overage_cost": "0",
+          "total_credits_used": "2750",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "2750",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1101.5",
+          "base_plan_cost": "989",
+          "overage_cost": "112.5",
+          "total_credits_used": "3000",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "3000",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "free-and-paid-video-delivery",
+      "description": "Free eligibility uses the Free video conversion even when the selected paid plan uses half as many video delivery credits.",
+      "periods": 4,
+      "inputs": {
+        "cloudinary_plan": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "image_bandwidth_gb": "9",
+        "video_bandwidth_gb": [
+          "16",
+          "16",
+          "17",
+          "17"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "25",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "25",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "99",
+          "base_plan_cost": "99",
+          "overage_cost": "0",
+          "total_credits_used": "17",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "17",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "26",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "26",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "99",
+          "base_plan_cost": "99",
+          "overage_cost": "0",
+          "total_credits_used": "17.5",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "17.5",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "video-processing-credit-conversions",
+      "description": "Standard SD and HD video processing accumulate proportionally below, at, and above their one-credit conversion points.",
+      "periods": 6,
+      "inputs": {
+        "sd_video_processing_seconds": [
+          "499",
+          "500",
+          "501",
+          "0",
+          "0",
+          "0"
+        ],
+        "hd_video_processing_seconds": [
+          "0",
+          "0",
+          "0",
+          "249",
+          "250",
+          "251"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "0.998",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0.998",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "1",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "1",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "1.002",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "1.002",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "0.996",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0.996",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "1",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "1",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "1.004",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "1.004",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-video-duration-rounding",
+      "description": "Each single 6.3-second rendition rounds to seven billable seconds for 0.042 pooled video processing credits. A pre-rounded total remains unchanged.",
+      "periods": 3,
+      "inputs": {
+        "sd_video_processing_seconds": [
+          "6",
+          "6.3",
+          "14"
+        ],
+        "hd_video_processing_seconds": [
+          "6",
+          "6.3",
+          "14"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "0.036",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0.036",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "0.042",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0.042",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "0.084",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0.084",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-free-example",
+      "description": "The comparison-page example combines 4,000 transformations, 2 GB of storage, and 4 GB of image delivery for ten credits.",
+      "periods": 1,
+      "inputs": {
+        "transformations": "4000",
+        "managed_storage_gb": "2",
+        "image_bandwidth_gb": "4"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "10",
+          "transformation_credits": "4",
+          "storage_credits": "2",
+          "bandwidth_credits": "4",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-billing-example",
+      "description": "The billing guide combines 250,000 transformations, 25 GB of storage, and 50 GB of image delivery for 325 credits.",
+      "periods": 1,
+      "inputs": {
+        "cloudinary_plan": "2",
+        "transformations": "250000",
+        "managed_storage_gb": "25",
+        "image_bandwidth_gb": "50"
+      },
+      "expected": [
+        {
+          "monthly_cost": "249",
+          "base_plan_cost": "249",
+          "overage_cost": "0",
+          "total_credits_used": "325",
+          "transformation_credits": "250",
+          "storage_credits": "25",
+          "bandwidth_credits": "50",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-image-gallery-example",
+      "description": "Cloudinary’s gallery example uses 5,600 credits. The modeled Pro PAYG USD results apply the pack’s configurable $0.45 reference estimate to 2,850 excess credits.",
+      "periods": 1,
+      "inputs": {
+        "cloudinary_plan": "4",
+        "transformations": "5000000",
+        "managed_storage_gb": "100",
+        "image_bandwidth_gb": "500"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2381.5",
+          "base_plan_cost": "1099",
+          "overage_cost": "1282.5",
+          "total_credits_used": "5600",
+          "transformation_credits": "5000",
+          "storage_credits": "100",
+          "bandwidth_credits": "500",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "image-origin-metering",
+      "description": "Origin-metered images use two credits per GB. Ten origin-metered image GB plus five raw GB use 25 credits when entered as GB-equivalents.",
+      "periods": 3,
+      "inputs": {
+        "image_bandwidth_credit_rate": [
+          "2",
+          "2",
+          "1"
+        ],
+        "image_bandwidth_gb": [
+          "12.5",
+          "13",
+          "25"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "25",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "25",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "26",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "26",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "25",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "25",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-features",
+      "description": "An Enterprise feature requirement raises the quote flag while USD outputs retain the selected self-service plan price.",
+      "periods": 2,
+      "inputs": {
+        "cloudinary_plan": "4",
+        "enterprise_features_required": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1099",
+          "base_plan_cost": "1099",
+          "overage_cost": "0",
+          "total_credits_used": "0",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1099",
+          "base_plan_cost": "1099",
+          "overage_cost": "0",
+          "total_credits_used": "0",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "0",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": false,
+          "exceeds_plan_credits": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "gallery-overage-rate-override",
+      "description": "Account rates of $0.40 and $0.50 per credit change the gallery estimate. The override applies to both monthly and annual subscriptions.",
+      "periods": 3,
+      "inputs": {
+        "cloudinary_plan": "4",
+        "transformations": "5000000",
+        "managed_storage_gb": "100",
+        "image_bandwidth_gb": "500",
+        "pro_payg_overage_rate": [
+          "0.4",
+          "0.5",
+          "0.5"
+        ],
+        "billing_cadence": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "2239",
+          "base_plan_cost": "1099",
+          "overage_cost": "1140",
+          "total_credits_used": "5600",
+          "transformation_credits": "5000",
+          "storage_credits": "100",
+          "bandwidth_credits": "500",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "2524",
+          "base_plan_cost": "1099",
+          "overage_cost": "1425",
+          "total_credits_used": "5600",
+          "transformation_credits": "5000",
+          "storage_credits": "100",
+          "bandwidth_credits": "500",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "2414",
+          "base_plan_cost": "989",
+          "overage_cost": "1425",
+          "total_credits_used": "5600",
+          "transformation_credits": "5000",
+          "storage_credits": "100",
+          "bandwidth_credits": "500",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "raw-file-delivery-bandwidth",
+      "description": "Image and raw delivery share a credit meter. Ten image GB plus twenty raw GB exceed Free. One hundred raw GB above the Pro PAYG allowance cost an estimated $45.",
+      "periods": 2,
+      "inputs": {
+        "cloudinary_plan": [
+          "0",
+          "4"
+        ],
+        "image_bandwidth_gb": [
+          "30",
+          "2850"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "30",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "30",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1144",
+          "base_plan_cost": "1099",
+          "overage_cost": "45",
+          "total_credits_used": "2850",
+          "transformation_credits": "0",
+          "storage_credits": "0",
+          "bandwidth_credits": "2850",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "plan-branches-under-excess-usage",
+      "description": "The same workload across all five plans uses each plan’s base cost, allowance and video conversion. Only Pro PAYG bills overage.",
+      "periods": 5,
+      "inputs": {
+        "cloudinary_plan": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "managed_storage_gb": "2980",
+        "video_bandwidth_gb": "40"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_plan_cost": "0",
+          "overage_cost": "0",
+          "total_credits_used": "3020",
+          "transformation_credits": "0",
+          "storage_credits": "2980",
+          "bandwidth_credits": "40",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "99",
+          "base_plan_cost": "99",
+          "overage_cost": "0",
+          "total_credits_used": "3000",
+          "transformation_credits": "0",
+          "storage_credits": "2980",
+          "bandwidth_credits": "20",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "249",
+          "base_plan_cost": "249",
+          "overage_cost": "0",
+          "total_credits_used": "3000",
+          "transformation_credits": "0",
+          "storage_credits": "2980",
+          "bandwidth_credits": "20",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "549",
+          "base_plan_cost": "549",
+          "overage_cost": "0",
+          "total_credits_used": "3000",
+          "transformation_credits": "0",
+          "storage_credits": "2980",
+          "bandwidth_credits": "20",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1211.5",
+          "base_plan_cost": "1099",
+          "overage_cost": "112.5",
+          "total_credits_used": "3000",
+          "transformation_credits": "0",
+          "storage_credits": "2980",
+          "bandwidth_credits": "20",
+          "video_processing_credits": "0",
+          "exceeds_free_tier": true,
+          "exceeds_plan_credits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    }
+  ]
+}
