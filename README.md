@@ -59,7 +59,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (73)
+## Official packs (77)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -98,7 +98,9 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/datadog](packs/datadog/README.md) | 1.0.0 | [Pack](packs/datadog/pack.json) | [Fixtures](packs/datadog/conformance.json) |
 | [@77eggs/deepgram-speech](packs/deepgram-speech/README.md) | 1.1.1 | [Pack](packs/deepgram-speech/pack.json) | [Fixtures](packs/deepgram-speech/conformance.json) |
 | [@77eggs/digitalocean](packs/digitalocean/README.md) | 1.0.0 | [Pack](packs/digitalocean/pack.json) | [Fixtures](packs/digitalocean/conformance.json) |
+| [@77eggs/ebay-seller-fees](packs/ebay-seller-fees/README.md) | 1.0.0 | [Pack](packs/ebay-seller-fees/pack.json) | [Fixtures](packs/ebay-seller-fees/conformance.json) |
 | [@77eggs/elevenlabs](packs/elevenlabs/README.md) | 1.0.0 | [Pack](packs/elevenlabs/pack.json) | [Fixtures](packs/elevenlabs/conformance.json) |
+| [@77eggs/etsy-seller-fees](packs/etsy-seller-fees/README.md) | 1.0.0 | [Pack](packs/etsy-seller-fees/pack.json) | [Fixtures](packs/etsy-seller-fees/conformance.json) |
 | [@77eggs/firebase-auth](packs/firebase-auth/README.md) | 1.1.1 | [Pack](packs/firebase-auth/pack.json) | [Fixtures](packs/firebase-auth/conformance.json) |
 | [@77eggs/fly-io](packs/fly-io/README.md) | 1.0.1 | [Pack](packs/fly-io/pack.json) | [Fixtures](packs/fly-io/conformance.json) |
 | [@77eggs/gcp-bigquery](packs/gcp-bigquery/README.md) | 1.0.0 | [Pack](packs/gcp-bigquery/pack.json) | [Fixtures](packs/gcp-bigquery/conformance.json) |
@@ -107,6 +109,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/google-gemini](packs/google-gemini/README.md) | 1.2.0 | [Pack](packs/google-gemini/pack.json) | [Fixtures](packs/google-gemini/conformance.json) |
 | [@77eggs/google-maps-platform](packs/google-maps-platform/README.md) | 1.0.0 | [Pack](packs/google-maps-platform/pack.json) | [Fixtures](packs/google-maps-platform/conformance.json) |
 | [@77eggs/google-play](packs/google-play/README.md) | 1.1.1 | [Pack](packs/google-play/pack.json) | [Fixtures](packs/google-play/conformance.json) |
+| [@77eggs/intercom](packs/intercom/README.md) | 1.0.0 | [Pack](packs/intercom/pack.json) | [Fixtures](packs/intercom/conformance.json) |
 | [@77eggs/lago-billing](packs/lago-billing/README.md) | 1.0.1 | [Pack](packs/lago-billing/pack.json) | [Fixtures](packs/lago-billing/conformance.json) |
 | [@77eggs/metronome-billing](packs/metronome-billing/README.md) | 1.0.1 | [Pack](packs/metronome-billing/pack.json) | [Fixtures](packs/metronome-billing/conformance.json) |
 | [@77eggs/modal-gpu](packs/modal-gpu/README.md) | 1.1.1 | [Pack](packs/modal-gpu/pack.json) | [Fixtures](packs/modal-gpu/conformance.json) |
@@ -136,6 +139,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/upstash-redis](packs/upstash-redis/README.md) | 1.0.1 | [Pack](packs/upstash-redis/pack.json) | [Fixtures](packs/upstash-redis/conformance.json) |
 | [@77eggs/vercel](packs/vercel/README.md) | 1.1.1 | [Pack](packs/vercel/pack.json) | [Fixtures](packs/vercel/conformance.json) |
 | [@77eggs/workos-auth](packs/workos-auth/README.md) | 1.0.0 | [Pack](packs/workos-auth/pack.json) | [Fixtures](packs/workos-auth/conformance.json) |
+| [@77eggs/zendesk](packs/zendesk/README.md) | 1.0.0 | [Pack](packs/zendesk/pack.json) | [Fixtures](packs/zendesk/conformance.json) |
 
 ## Stack presets (8)
 

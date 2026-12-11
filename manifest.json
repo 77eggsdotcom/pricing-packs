@@ -212,10 +212,22 @@
       "package_hash": "sha256:ee51473f48bedb5d43cff8a5953bf671cdc854d6f592584b9fca8d7811a2d83d"
     },
     {
+      "slug": "ebay-seller-fees",
+      "name": "@77eggs/ebay-seller-fees",
+      "version": "1.0.0",
+      "package_hash": "sha256:88b697756503025a1533461a03c469e120bbf905b7aaae33bac587d37cd0217a"
+    },
+    {
       "slug": "elevenlabs",
       "name": "@77eggs/elevenlabs",
       "version": "1.0.0",
       "package_hash": "sha256:74f7aa2e18357e24f599ce2c1bf43755436d7597d65a66f07e9ad33418e12681"
+    },
+    {
+      "slug": "etsy-seller-fees",
+      "name": "@77eggs/etsy-seller-fees",
+      "version": "1.0.0",
+      "package_hash": "sha256:fa31170b05fb3c15989b5735cdb27f3420f7e1dde749f5e61b30c3ca00156360"
     },
     {
       "slug": "firebase-auth",
@@ -264,6 +276,12 @@
       "name": "@77eggs/google-play",
       "version": "1.1.1",
       "package_hash": "sha256:fef2b4bdd3f0c87625c4f3ea4ab6bff9751a8375a7051ef35f788eb474c56d48"
+    },
+    {
+      "slug": "intercom",
+      "name": "@77eggs/intercom",
+      "version": "1.0.0",
+      "package_hash": "sha256:1624060abec1e8746c34a2f51300052e5db5f498113245a0a5a403e292688482"
     },
     {
       "slug": "lago-billing",
@@ -438,6 +456,12 @@
       "name": "@77eggs/workos-auth",
       "version": "1.0.0",
       "package_hash": "sha256:4fcba2ef29d188a8ad6299e047e8e01728a911dc084c6989fae4f59730c88814"
+    },
+    {
+      "slug": "zendesk",
+      "name": "@77eggs/zendesk",
+      "version": "1.0.0",
+      "package_hash": "sha256:d09ba378a8d2afd9fee2bcf5fe4c82b0ee222c13d13330ef4c7363a43c39b647"
     }
   ]
 }
