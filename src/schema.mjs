@@ -147,6 +147,18 @@ function validateGraph(fragment, path) {
         const input = member(inputs, expression.input_id, field + '.input_id');
         return dimension(input.unit, field + '.input_id');
       }
+      case 'previous': {
+        shape(expression, field, ['op', 'node_id', 'lag', 'initial']);
+        const { node_id, lag, initial } = expression;
+        const type = declaredType(node_id, field + '.node_id');
+        assert(type !== null, field + '.node_id must reference a quantity node');
+        integer(lag, field + '.lag', 1, 120);
+        shape(initial, field + '.initial', ['value', 'unit']);
+        parseDecimal(initial.value, field + '.initial.value');
+        matchingType(dimension(initial.unit, field + '.initial.unit'), type, field + '.initial');
+        // The target is evaluated in an earlier period and adds no same-period dependency.
+        return type;
+      }
       case 'ref':
       case 'window_aggregate': {
         const { node_id, kind, window } = expression;

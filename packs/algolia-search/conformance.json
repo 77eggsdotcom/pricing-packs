@@ -1,0 +1,1840 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/algolia-search",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Free (Build) is selected by default and zero usage costs $0.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-exact-allowances",
+      "description": "Free includes 10,000 searches, 50,000 combined records, 5,000 Recommend requests, 5,000 crawls and the first Guide.",
+      "periods": 1,
+      "inputs": {
+        "monthly_search_requests": "10000",
+        "primary_records": "25000",
+        "standard_replica_records": "25000",
+        "monthly_recommend_requests": "5000",
+        "monthly_crawl_requests": "5000",
+        "monthly_generated_guides": "1"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "50000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-search-cliff",
+      "description": "The 10,001st Free Search request breaches the quota.",
+      "periods": 1,
+      "inputs": {
+        "monthly_search_requests": "10001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-record-cliff",
+      "description": "Standard replicas can push Free over its 50,000-record allowance.",
+      "periods": 1,
+      "inputs": {
+        "primary_records": "25000",
+        "standard_replica_records": "25001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "50001",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-recommend-cliff",
+      "description": "The 5,001st Free Recommend request breaches the quota.",
+      "periods": 1,
+      "inputs": {
+        "monthly_recommend_requests": "5001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-crawl-cliff",
+      "description": "The 5,001st Free crawl breaches the quota.",
+      "periods": 1,
+      "inputs": {
+        "monthly_crawl_requests": "5001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-guide-cliff",
+      "description": "Only the first generated Guide fits on Free.",
+      "periods": 1,
+      "inputs": {
+        "monthly_generated_guides": "2"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-infrastructure-boundary",
+      "description": "Free fits at 20 indices, 1 GB and 10 KB for both the average and largest record.",
+      "periods": 1,
+      "inputs": {
+        "peak_index_count": "20",
+        "peak_application_size": "1",
+        "largest_record_size": "10",
+        "peak_average_record_size": "10"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-index-cliff",
+      "description": "The 21st index exceeds the Free infrastructure limit and still fits a paid self-service plan.",
+      "periods": 1,
+      "inputs": {
+        "peak_index_count": "21"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-application-size-cliff",
+      "description": "An application just above 1 GB exceeds Free infrastructure capacity.",
+      "periods": 1,
+      "inputs": {
+        "peak_application_size": "1.001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-record-size-cliff",
+      "description": "An individual Free record just above 10 KB exceeds the Free size limit.",
+      "periods": 1,
+      "inputs": {
+        "largest_record_size": "10.001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-zero-usage",
+      "description": "Grow has no fixed fee and costs $0 at zero usage.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-exact-allowances",
+      "description": "Grow includes 10,000 Search and Recommend requests, 100,000 records, 10,000 crawls and the first Guide.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_search_requests": "10000",
+        "primary_records": "100000",
+        "monthly_recommend_requests": "10000",
+        "monthly_crawl_requests": "10000",
+        "monthly_generated_guides": "1"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "100000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-search-cliff",
+      "description": "The first Search request above the Grow allowance costs $0.0005.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_search_requests": "10001"
+      },
+      "expected": [
+        {
+          "search_cost": "0.0005",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0.0005",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-record-cliff",
+      "description": "One standard replica record above the Grow allowance costs $0.0004.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "primary_records": "100000",
+        "standard_replica_records": "1"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0.0004",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0.0004",
+          "total_billable_records": "100001",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-exact-thousands",
+      "description": "On Grow, 1,000 units over each of the four monthly allowances cost $2.30.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_search_requests": "11000",
+        "primary_records": "101000",
+        "monthly_recommend_requests": "11000",
+        "monthly_crawl_requests": "11000"
+      },
+      "expected": [
+        {
+          "search_cost": "0.5",
+          "records_cost": "0.4",
+          "recommend_cost": "0.6",
+          "crawler_cost": "0.8",
+          "guides_cost": "0",
+          "monthly_cost": "2.3",
+          "total_billable_records": "101000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-past-one-thousand",
+      "description": "On Grow, the 1,001st unit of each overage adds a proportional charge.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_search_requests": "11001",
+        "primary_records": "101001",
+        "monthly_recommend_requests": "11001",
+        "monthly_crawl_requests": "11001"
+      },
+      "expected": [
+        {
+          "search_cost": "0.5005",
+          "records_cost": "0.4004",
+          "recommend_cost": "0.6006",
+          "crawler_cost": "0.8008",
+          "guides_cost": "0",
+          "monthly_cost": "2.3023",
+          "total_billable_records": "101001",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-vendor-calculator",
+      "description": "Compare Grow at 100,000 Search requests and 250,000 records with Algolia’s calculator before display rounding.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_search_requests": "100000",
+        "primary_records": "250000"
+      },
+      "expected": [
+        {
+          "search_cost": "45",
+          "records_cost": "60",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "105",
+          "total_billable_records": "250000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-recommend-cliff",
+      "description": "The 10,001st Recommend request on Grow incurs a $0.0006 charge.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_recommend_requests": "10001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0.0006",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0.0006",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-crawler-cliff",
+      "description": "The 10,001st crawl request on Grow incurs a $0.0008 charge.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_crawl_requests": "10001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0.0008",
+          "guides_cost": "0",
+          "monthly_cost": "0.0008",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-guide-overage",
+      "description": "The second Guide generated for a Grow application costs $3.50.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_generated_guides": "2"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "3.5",
+          "monthly_cost": "3.5",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-plus-zero-usage",
+      "description": "Grow Plus has no fixed fee and costs $0 at zero usage.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-plus-exact-allowances",
+      "description": "Grow Plus includes 10,000 Search and Recommend requests, 100,000 records, 10,000 crawls and the first Guide.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "monthly_search_requests": "10000",
+        "primary_records": "100000",
+        "monthly_recommend_requests": "10000",
+        "monthly_crawl_requests": "10000",
+        "monthly_generated_guides": "1"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "100000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-plus-search-cliff",
+      "description": "The first Search request above the Grow Plus allowance costs $0.00175.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "monthly_search_requests": "10001"
+      },
+      "expected": [
+        {
+          "search_cost": "0.00175",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0.00175",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-plus-record-cliff",
+      "description": "One standard replica record above the Grow Plus allowance costs $0.0004.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "primary_records": "100000",
+        "standard_replica_records": "1"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0.0004",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0.0004",
+          "total_billable_records": "100001",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-plus-exact-thousands",
+      "description": "On Grow Plus, 1,000 units over each of the four monthly allowances cost $3.55.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "monthly_search_requests": "11000",
+        "primary_records": "101000",
+        "monthly_recommend_requests": "11000",
+        "monthly_crawl_requests": "11000"
+      },
+      "expected": [
+        {
+          "search_cost": "1.75",
+          "records_cost": "0.4",
+          "recommend_cost": "0.6",
+          "crawler_cost": "0.8",
+          "guides_cost": "0",
+          "monthly_cost": "3.55",
+          "total_billable_records": "101000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-plus-past-one-thousand",
+      "description": "On Grow Plus, the 1,001st unit of each overage adds a proportional charge.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "monthly_search_requests": "11001",
+        "primary_records": "101001",
+        "monthly_recommend_requests": "11001",
+        "monthly_crawl_requests": "11001"
+      },
+      "expected": [
+        {
+          "search_cost": "1.75175",
+          "records_cost": "0.4004",
+          "recommend_cost": "0.6006",
+          "crawler_cost": "0.8008",
+          "guides_cost": "0",
+          "monthly_cost": "3.55355",
+          "total_billable_records": "101001",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-plus-vendor-calculator",
+      "description": "Compare Grow Plus at 100,000 Search requests and 250,000 records with Algolia’s calculator before display rounding.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "monthly_search_requests": "100000",
+        "primary_records": "250000"
+      },
+      "expected": [
+        {
+          "search_cost": "157.5",
+          "records_cost": "60",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "217.5",
+          "total_billable_records": "250000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-plus-recommend-cliff",
+      "description": "The 10,001st Recommend request on Grow Plus incurs a $0.0006 charge.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "monthly_recommend_requests": "10001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0.0006",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0.0006",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-plus-crawler-cliff",
+      "description": "The 10,001st crawl request on Grow Plus incurs a $0.0008 charge.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "monthly_crawl_requests": "10001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0.0008",
+          "guides_cost": "0",
+          "monthly_cost": "0.0008",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-plus-guide-overage",
+      "description": "The second Guide generated for a Grow Plus application costs $3.50.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "monthly_generated_guides": "2"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "3.5",
+          "monthly_cost": "3.5",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-standard-replica-example",
+      "description": "Algolia’s metering example counts 5,000 primary records and three standard replicas as 20,000 total records.",
+      "periods": 1,
+      "inputs": {
+        "primary_records": "5000",
+        "standard_replica_records": "15000"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "20000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-paid-replica-example",
+      "description": "Algolia’s Grow billing example counts 10,000 primary records and two standard replicas as 30,000 total records.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "primary_records": "10000",
+        "standard_replica_records": "20000"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "30000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-ecommerce",
+      "description": "An online retailer incurs independent Search, replica record, Recommend, Crawler and Guide charges.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_search_requests": "250000",
+        "primary_records": "85000",
+        "standard_replica_records": "170000",
+        "monthly_recommend_requests": "38500",
+        "monthly_crawl_requests": "17500",
+        "monthly_generated_guides": "3"
+      },
+      "expected": [
+        {
+          "search_cost": "120",
+          "records_cost": "62",
+          "recommend_cost": "17.1",
+          "crawler_cost": "6",
+          "guides_cost": "7",
+          "monthly_cost": "212.1",
+          "total_billable_records": "255000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-plus-saas",
+      "description": "A SaaS search deployment with an extra standard replica pays for Search requests and total indexed records.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "monthly_search_requests": "410000",
+        "primary_records": "80000",
+        "standard_replica_records": "40000"
+      },
+      "expected": [
+        {
+          "search_cost": "700",
+          "records_cost": "8",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "708",
+          "total_billable_records": "120000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "guide-no-monthly-reset",
+      "description": "The first Guide is free across the application lifetime, including through an upgrade to Grow.",
+      "start": "2026-12-01",
+      "periods": 4,
+      "inputs": {
+        "search_plan": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "monthly_generated_guides": [
+          "1",
+          "1",
+          "1",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "3.5",
+          "monthly_cost": "3.5",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "guide-opening-usage",
+      "description": "An existing Grow application with its free Guide already generated pays for its next Guide.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "guides_generated_before_start": "1",
+        "monthly_generated_guides": "1"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "3.5",
+          "monthly_cost": "3.5",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "monthly-usage-resets",
+      "description": "Unused Search, Recommend, Crawler and record allowances do not carry into the next month.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_search_requests": [
+          "0",
+          "11000"
+        ],
+        "primary_records": [
+          "0",
+          "101000"
+        ],
+        "monthly_recommend_requests": [
+          "0",
+          "11000"
+        ],
+        "monthly_crawl_requests": [
+          "0",
+          "11000"
+        ]
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0.5",
+          "records_cost": "0.4",
+          "recommend_cost": "0.6",
+          "crawler_cost": "0.8",
+          "guides_cost": "0",
+          "monthly_cost": "2.3",
+          "total_billable_records": "101000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "paid-infrastructure-boundary",
+      "description": "Grow Plus fits at 50 indices, 100 GB application size, 100 KB for one record and 10 KB average record size.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "peak_index_count": "50",
+        "peak_application_size": "100",
+        "largest_record_size": "100",
+        "peak_average_record_size": "10"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "paid-index-cliff",
+      "description": "A single application with 51 indices exceeds the paid self-service index cap and falls into quoted Elevate capacity.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "peak_index_count": "51"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": true,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "paid-application-size-cliff",
+      "description": "More than 100 GB exceeds the published application size on the paid self-service plans.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "peak_application_size": "100.001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "paid-record-size-cliff",
+      "description": "An individual record above 100 KB exceeds the paid self-service limit.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "largest_record_size": "100.001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "paid-average-record-size-cliff",
+      "description": "On Grow Plus, the average record size can exceed 10 KB while every individual record fits below 100 KB.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "largest_record_size": "12",
+        "peak_average_record_size": "10.001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "neural-search-needs-elevate",
+      "description": "NeuralSearch requires an Elevate quote. The modeled dollar total remains the Grow Plus usage estimate.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "neural_search_required": "1",
+        "monthly_search_requests": "11000"
+      },
+      "expected": [
+        {
+          "search_cost": "1.75",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "1.75",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": true,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "volume-suggestion-grow-check",
+      "description": "A high Grow Plus quote alone does not trigger the calculator’s Elevate suggestion, which uses the equivalent Grow subtotal.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "2",
+        "monthly_search_requests": "1000000",
+        "primary_records": "1000000"
+      },
+      "expected": [
+        {
+          "search_cost": "1732.5",
+          "records_cost": "360",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "2092.5",
+          "total_billable_records": "1000000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "volume-suggestion-exact-dollars",
+      "description": "A Grow estimate of exactly $1,250 does not trigger the official calculator’s sales prompt.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_search_requests": "2510000"
+      },
+      "expected": [
+        {
+          "search_cost": "1250",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "1250",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "volume-suggestion-before-display-cliff",
+      "description": "A Grow estimate just below $1,250.50 still rounds to $1,250 in the official calculator.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_search_requests": "2510999"
+      },
+      "expected": [
+        {
+          "search_cost": "1250.4995",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "1250.4995",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "volume-suggestion-display-cliff",
+      "description": "A Grow estimate of $1,250.50 rounds to $1,251 and triggers the official calculator’s advisory sales prompt.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_search_requests": "2511000"
+      },
+      "expected": [
+        {
+          "search_cost": "1250.5",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "1250.5",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": true
+        }
+      ]
+    },
+    {
+      "id": "free-average-record-size-cliff",
+      "description": "A 10.001 KB average record size exceeds the Free maximum implied by its individual record limit and also exceeds the paid average ceiling.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "0",
+        "peak_average_record_size": "10.001"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "average-record-size-across-plans",
+      "description": "A 12 KB average breaches the self-service limit on Free, Grow and Grow Plus even when the largest record size is left blank.",
+      "periods": 3,
+      "inputs": {
+        "search_plan": [
+          "0",
+          "1",
+          "2"
+        ],
+        "peak_average_record_size": "12"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-average-record-size-12-kb",
+      "description": "Free flags the 12 KB average record size with a zero largest-record input.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "0",
+        "peak_average_record_size": "12"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-neural-search-quote",
+      "description": "NeuralSearch alone puts a zero-usage Free workload beyond every self-service plan and requires an Elevate quote.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "0",
+        "neural_search_required": "1"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": true,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "grow-neural-search-quote",
+      "description": "Grow also flags NeuralSearch as beyond self-service and requiring a quote.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "neural_search_required": "1"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": true,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "free-vs-self-serve-size-distinction",
+      "description": "A 2 GB Free application still fits Grow and Grow Plus, while a 100.001 GB application exceeds both paid size ceilings.",
+      "periods": 2,
+      "inputs": {
+        "search_plan": "0",
+        "peak_application_size": [
+          "2",
+          "100.001"
+        ]
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "self-serve-index-limit-across-plans",
+      "description": "An application with 51 indices exceeds all self-service plans and requires an Elevate quote regardless of the selected plan.",
+      "periods": 3,
+      "inputs": {
+        "search_plan": [
+          "0",
+          "1",
+          "2"
+        ],
+        "peak_index_count": "51"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": true,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": true,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": true,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "self-serve-application-size-across-plans",
+      "description": "A 101 GB application exceeds self-service capacity on Free, Grow and Grow Plus.",
+      "periods": 3,
+      "inputs": {
+        "search_plan": [
+          "0",
+          "1",
+          "2"
+        ],
+        "peak_application_size": "101"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": true,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": true,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "replica-sorting-plan-costs",
+      "description": "At 500,000 searches, Grow with 200,000 primary records costs $285 before adding replicas. Three standard replicas raise Grow to $525, while Grow Plus with virtual replicas costs $897.50.",
+      "periods": 3,
+      "inputs": {
+        "search_plan": [
+          "1",
+          "1",
+          "2"
+        ],
+        "monthly_search_requests": "500000",
+        "primary_records": "200000",
+        "standard_replica_records": [
+          "0",
+          "600000",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "search_cost": "245",
+          "records_cost": "40",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "285",
+          "total_billable_records": "200000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "245",
+          "records_cost": "280",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "525",
+          "total_billable_records": "800000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "857.5",
+          "records_cost": "40",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "897.5",
+          "total_billable_records": "200000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "volume-suggestion-records-before-cliff",
+      "description": "Grow with 3,226,249 records and no searches costs $1,250.4996, just below the volume pricing prompt.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "primary_records": "3226249"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "1250.4996",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "1250.4996",
+          "total_billable_records": "3226249",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "volume-suggestion-records-cliff",
+      "description": "Grow with 3,226,250 records and no searches reaches the $1,250.50 volume pricing prompt.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "primary_records": "3226250"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "1250.5",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "1250.5",
+          "total_billable_records": "3226250",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": true
+        }
+      ]
+    },
+    {
+      "id": "guide-delayed-first-generation",
+      "description": "A zero-Guide month preserves the first Guide allowance into month two. The third month’s Guide costs $3.50.",
+      "periods": 3,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_generated_guides": [
+          "0",
+          "1",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "0",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "3.5",
+          "monthly_cost": "3.5",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "one-over-all-paid-meter-allowances",
+      "description": "One unit over each of the four paid allowances costs $0.0023 on Grow and $0.00355 on Grow Plus.",
+      "periods": 2,
+      "inputs": {
+        "search_plan": [
+          "1",
+          "2"
+        ],
+        "monthly_search_requests": "10001",
+        "primary_records": "100001",
+        "monthly_recommend_requests": "10001",
+        "monthly_crawl_requests": "10001"
+      },
+      "expected": [
+        {
+          "search_cost": "0.0005",
+          "records_cost": "0.0004",
+          "recommend_cost": "0.0006",
+          "crawler_cost": "0.0008",
+          "guides_cost": "0",
+          "monthly_cost": "0.0023",
+          "total_billable_records": "100001",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        },
+        {
+          "search_cost": "0.00175",
+          "records_cost": "0.0004",
+          "recommend_cost": "0.0006",
+          "crawler_cost": "0.0008",
+          "guides_cost": "0",
+          "monthly_cost": "0.00355",
+          "total_billable_records": "100001",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-calculator-max-markers",
+      "description": "At the calculator’s five-million Search and record markers, Grow costs $4,455 and Grow Plus costs $10,692.50. Both trigger the volume advisory.",
+      "periods": 2,
+      "inputs": {
+        "search_plan": [
+          "1",
+          "2"
+        ],
+        "monthly_search_requests": "5000000",
+        "primary_records": "5000000"
+      },
+      "expected": [
+        {
+          "search_cost": "2495",
+          "records_cost": "1960",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "4455",
+          "total_billable_records": "5000000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": true
+        },
+        {
+          "search_cost": "8732.5",
+          "records_cost": "1960",
+          "recommend_cost": "0",
+          "crawler_cost": "0",
+          "guides_cost": "0",
+          "monthly_cost": "10692.5",
+          "total_billable_records": "5000000",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": true
+        }
+      ]
+    },
+    {
+      "id": "volume-suggestion-excludes-recommend-and-crawler",
+      "description": "Five million Recommend requests and five million crawls cost $6,986 on Grow without triggering the Search and Records volume advisory.",
+      "periods": 1,
+      "inputs": {
+        "search_plan": "1",
+        "monthly_recommend_requests": "5000000",
+        "monthly_crawl_requests": "5000000"
+      },
+      "expected": [
+        {
+          "search_cost": "0",
+          "records_cost": "0",
+          "recommend_cost": "2994",
+          "crawler_cost": "3992",
+          "guides_cost": "0",
+          "monthly_cost": "6986",
+          "total_billable_records": "0",
+          "exceeds_build_free_tier": false,
+          "exceeds_self_serve_limit": false,
+          "requires_enterprise_quote": false,
+          "volume_quote_recommended": false
+        }
+      ]
+    }
+  ]
+}

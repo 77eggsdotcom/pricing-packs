@@ -54,6 +54,7 @@ export type Expression =
   | { op: 'boolean'; value: boolean }
   | { op: 'input'; input_id: string }
   | { op: 'ref'; node_id: string }
+  | { op: 'previous'; node_id: string; lag: number; initial: { value: DecimalString; unit: string } }
   | { op: 'add' | 'multiply' | 'min' | 'max' | 'and' | 'or'; args: Expression[] }
   | { op: 'subtract' | 'divide' | 'eq' | 'gt' | 'gte' | 'lt' | 'lte'; left: Expression; right: Expression }
   | { op: 'abs' | 'ceil' | 'floor' | 'negate' | 'not'; arg: Expression }

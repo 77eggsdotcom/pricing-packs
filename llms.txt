@@ -13,6 +13,8 @@
 
 ## Pack documents
 
+- [@77eggs/algolia-search JSON](packs/algolia-search/pack.json) — Canonical package v1.0.0.
+- [@77eggs/algolia-search README](packs/algolia-search/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/amazon-marketplace-fba JSON](packs/amazon-marketplace-fba/pack.json) — Canonical package v1.0.0.
 - [@77eggs/amazon-marketplace-fba README](packs/amazon-marketplace-fba/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/anthropic-claude JSON](packs/anthropic-claude/pack.json) — Canonical package v1.1.1.
@@ -77,6 +79,8 @@
 - [@77eggs/datadog README](packs/datadog/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/deepgram-speech JSON](packs/deepgram-speech/pack.json) — Canonical package v1.1.1.
 - [@77eggs/deepgram-speech README](packs/deepgram-speech/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/elevenlabs JSON](packs/elevenlabs/pack.json) — Canonical package v1.0.0.
+- [@77eggs/elevenlabs README](packs/elevenlabs/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/firebase-auth JSON](packs/firebase-auth/pack.json) — Canonical package v1.1.1.
 - [@77eggs/firebase-auth README](packs/firebase-auth/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/fly-io JSON](packs/fly-io/pack.json) — Canonical package v1.0.1.
@@ -85,6 +89,8 @@
 - [@77eggs/gcp-cloud-run README](packs/gcp-cloud-run/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-gemini JSON](packs/google-gemini/pack.json) — Canonical package v1.2.0.
 - [@77eggs/google-gemini README](packs/google-gemini/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/google-maps-platform JSON](packs/google-maps-platform/pack.json) — Canonical package v1.0.0.
+- [@77eggs/google-maps-platform README](packs/google-maps-platform/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-play JSON](packs/google-play/pack.json) — Canonical package v1.1.1.
 - [@77eggs/google-play README](packs/google-play/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/lago-billing JSON](packs/lago-billing/pack.json) — Canonical package v1.0.1.
@@ -143,3 +149,5 @@
 - [@77eggs/upstash-redis README](packs/upstash-redis/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/vercel JSON](packs/vercel/pack.json) — Canonical package v1.1.1.
 - [@77eggs/vercel README](packs/vercel/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/workos-auth JSON](packs/workos-auth/pack.json) — Canonical package v1.0.0.
+- [@77eggs/workos-auth README](packs/workos-auth/README.md) — Pricing summary, formulas, and provider references.

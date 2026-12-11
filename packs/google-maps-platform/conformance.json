@@ -1,0 +1,2931 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/google-maps-platform",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Default Pay-As-You-Go has no usage, fee, or usage flags.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "zero-usage-all-plans",
+      "description": "An idle month costs zero on Pay-As-You-Go and the full monthly fee on each subscription.",
+      "start": "2026-12-01",
+      "periods": 4,
+      "inputs": {
+        "billing_mode": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "100",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "275",
+          "monthly_cost": "275",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "1200",
+          "monthly_cost": "1200",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "dynamic-maps-payg-bands",
+      "description": "Dynamic Maps uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "dynamic_maps_events": [
+          "10000",
+          "10001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0.007",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0.007",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "630",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "630",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "630.0056",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "630.0056",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "2870",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "2870",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "2870.0042",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "2870.0042",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "4970",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "4970",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "4970.0021",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "4970.0021",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "13370",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "13370",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "13370.00053",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "13370.00053",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "geocoding-payg-bands",
+      "description": "Geocoding uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "geocoding_events": [
+          "10000",
+          "10001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0.005",
+          "subscription_cost": "0",
+          "monthly_cost": "0.005",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "450",
+          "subscription_cost": "0",
+          "monthly_cost": "450",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "450.004",
+          "subscription_cost": "0",
+          "monthly_cost": "450.004",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "2050",
+          "subscription_cost": "0",
+          "monthly_cost": "2050",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "2050.003",
+          "subscription_cost": "0",
+          "monthly_cost": "2050.003",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "3550",
+          "subscription_cost": "0",
+          "monthly_cost": "3550",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "3550.0015",
+          "subscription_cost": "0",
+          "monthly_cost": "3550.0015",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "9550",
+          "subscription_cost": "0",
+          "monthly_cost": "9550",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "9550.00038",
+          "subscription_cost": "0",
+          "monthly_cost": "9550.00038",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "static-maps-payg-bands",
+      "description": "Static Maps uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "static_maps_events": [
+          "10000",
+          "10001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0.002",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0.002",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "180",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "180",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "180.0016",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "180.0016",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "820",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "820",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "820.0012",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "820.0012",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "1420",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "1420",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "1420.0006",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "1420.0006",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "3820",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "3820",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "3820.00015",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "3820.00015",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "compute-routes-essentials-payg-bands",
+      "description": "Compute Routes Essentials uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "compute_routes_essentials_events": [
+          "10000",
+          "10001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0.005",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0.005",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "450",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "450",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "450.004",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "450.004",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "2050",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "2050",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "2050.003",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "2050.003",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "3550",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "3550",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "3550.0015",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "3550.0015",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "9550",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "9550",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "9550.00038",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "9550.00038",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "autocomplete-requests-payg-bands",
+      "description": "Autocomplete Requests uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "autocomplete_requests_events": [
+          "10000",
+          "10001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0.00283",
+          "subscription_cost": "0",
+          "monthly_cost": "0.00283",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "254.7",
+          "subscription_cost": "0",
+          "monthly_cost": "254.7",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "254.70227",
+          "subscription_cost": "0",
+          "monthly_cost": "254.70227",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "1162.7",
+          "subscription_cost": "0",
+          "monthly_cost": "1162.7",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "1162.7017",
+          "subscription_cost": "0",
+          "monthly_cost": "1162.7017",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "2012.7",
+          "subscription_cost": "0",
+          "monthly_cost": "2012.7",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "2012.70085",
+          "subscription_cost": "0",
+          "monthly_cost": "2012.70085",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "5412.7",
+          "subscription_cost": "0",
+          "monthly_cost": "5412.7",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "5412.70021",
+          "subscription_cost": "0",
+          "monthly_cost": "5412.70021",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "place-details-essentials-payg-bands",
+      "description": "Place Details Essentials uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "place_details_essentials_events": [
+          "10000",
+          "10001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0.005",
+          "subscription_cost": "0",
+          "monthly_cost": "0.005",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "450",
+          "subscription_cost": "0",
+          "monthly_cost": "450",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "450.004",
+          "subscription_cost": "0",
+          "monthly_cost": "450.004",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "2050",
+          "subscription_cost": "0",
+          "monthly_cost": "2050",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "2050.003",
+          "subscription_cost": "0",
+          "monthly_cost": "2050.003",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "3550",
+          "subscription_cost": "0",
+          "monthly_cost": "3550",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "3550.0015",
+          "subscription_cost": "0",
+          "monthly_cost": "3550.0015",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "9550",
+          "subscription_cost": "0",
+          "monthly_cost": "9550",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "9550.00038",
+          "subscription_cost": "0",
+          "monthly_cost": "9550.00038",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "dynamic-street-view-payg-bands",
+      "description": "Dynamic Street View uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "dynamic_street_view_events": [
+          "5000",
+          "5001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0.014",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0.014",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "1330",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "1330",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "1330.0112",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "1330.0112",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "5810",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "5810",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "5810.0084",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "5810.0084",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "10010",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "10010",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "10010.0042",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "10010.0042",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "26810",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "26810",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "26810.00105",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "26810.00105",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "compute-routes-pro-payg-bands",
+      "description": "Compute Routes Pro uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "compute_routes_pro_events": [
+          "5000",
+          "5001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0.01",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0.01",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "950",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "950",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "950.008",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "950.008",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "4150",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "4150",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "4150.006",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "4150.006",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "7150",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "7150",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "7150.003",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "7150.003",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "19150",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "19150",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "19150.00075",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "19150.00075",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "place-details-pro-payg-bands",
+      "description": "Place Details Pro uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "place_details_pro_events": [
+          "5000",
+          "5001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0.017",
+          "subscription_cost": "0",
+          "monthly_cost": "0.017",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "1615",
+          "subscription_cost": "0",
+          "monthly_cost": "1615",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "1615.0136",
+          "subscription_cost": "0",
+          "monthly_cost": "1615.0136",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "7055",
+          "subscription_cost": "0",
+          "monthly_cost": "7055",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "7055.0102",
+          "subscription_cost": "0",
+          "monthly_cost": "7055.0102",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "12155",
+          "subscription_cost": "0",
+          "monthly_cost": "12155",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "12155.0051",
+          "subscription_cost": "0",
+          "monthly_cost": "12155.0051",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "32555",
+          "subscription_cost": "0",
+          "monthly_cost": "32555",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "32555.00128",
+          "subscription_cost": "0",
+          "monthly_cost": "32555.00128",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "text-search-pro-payg-bands",
+      "description": "Text Search Pro uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "text_search_pro_events": [
+          "5000",
+          "5001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0.032",
+          "subscription_cost": "0",
+          "monthly_cost": "0.032",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "3040",
+          "subscription_cost": "0",
+          "monthly_cost": "3040",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "3040.0256",
+          "subscription_cost": "0",
+          "monthly_cost": "3040.0256",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "13280",
+          "subscription_cost": "0",
+          "monthly_cost": "13280",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "13280.0192",
+          "subscription_cost": "0",
+          "monthly_cost": "13280.0192",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "22880",
+          "subscription_cost": "0",
+          "monthly_cost": "22880",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "22880.0096",
+          "subscription_cost": "0",
+          "monthly_cost": "22880.0096",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "61280",
+          "subscription_cost": "0",
+          "monthly_cost": "61280",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "61280.0024",
+          "subscription_cost": "0",
+          "monthly_cost": "61280.0024",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "nearby-search-pro-payg-bands",
+      "description": "Nearby Search Pro uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "nearby_search_pro_events": [
+          "5000",
+          "5001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0.032",
+          "subscription_cost": "0",
+          "monthly_cost": "0.032",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "3040",
+          "subscription_cost": "0",
+          "monthly_cost": "3040",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "3040.0256",
+          "subscription_cost": "0",
+          "monthly_cost": "3040.0256",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "13280",
+          "subscription_cost": "0",
+          "monthly_cost": "13280",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "13280.0192",
+          "subscription_cost": "0",
+          "monthly_cost": "13280.0192",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "22880",
+          "subscription_cost": "0",
+          "monthly_cost": "22880",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "22880.0096",
+          "subscription_cost": "0",
+          "monthly_cost": "22880.0096",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "61280",
+          "subscription_cost": "0",
+          "monthly_cost": "61280",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "61280.0024",
+          "subscription_cost": "0",
+          "monthly_cost": "61280.0024",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "address-validation-pro-payg-bands",
+      "description": "Address Validation Pro uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "address_validation_pro_events": [
+          "5000",
+          "5001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0.017",
+          "subscription_cost": "0",
+          "monthly_cost": "0.017",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "1615",
+          "subscription_cost": "0",
+          "monthly_cost": "1615",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "1615.0136",
+          "subscription_cost": "0",
+          "monthly_cost": "1615.0136",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "7055",
+          "subscription_cost": "0",
+          "monthly_cost": "7055",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "7055.0102",
+          "subscription_cost": "0",
+          "monthly_cost": "7055.0102",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "12155",
+          "subscription_cost": "0",
+          "monthly_cost": "12155",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "12155.0051",
+          "subscription_cost": "0",
+          "monthly_cost": "12155.0051",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "32555",
+          "subscription_cost": "0",
+          "monthly_cost": "32555",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "32555.00128",
+          "subscription_cost": "0",
+          "monthly_cost": "32555.00128",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "compute-routes-enterprise-payg-bands",
+      "description": "Compute Routes Enterprise uses its own free cap and graduated rates. Each pair tests one exact upper boundary and the first event in the next band.",
+      "start": "2026-12-01",
+      "periods": 10,
+      "inputs": {
+        "compute_routes_enterprise_events": [
+          "1000",
+          "1001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0.015",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0.015",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "1485",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "1485",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "1485.012",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "1485.012",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "6285",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "6285",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "6285.009",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "6285.009",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "10785",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "10785",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "10785.0045",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "10785.0045",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "28785",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "28785",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "28785.00114",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "28785.00114",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "independent-free-caps",
+      "description": "Every SKU has its own monthly free allowance. One extra event on each SKU is charged at that SKU’s first-band rate.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "dynamic_maps_events": [
+          "10000",
+          "10001"
+        ],
+        "geocoding_events": [
+          "10000",
+          "10001"
+        ],
+        "static_maps_events": [
+          "10000",
+          "10001"
+        ],
+        "compute_routes_essentials_events": [
+          "10000",
+          "10001"
+        ],
+        "autocomplete_requests_events": [
+          "10000",
+          "10001"
+        ],
+        "place_details_essentials_events": [
+          "10000",
+          "10001"
+        ],
+        "dynamic_street_view_events": [
+          "5000",
+          "5001"
+        ],
+        "compute_routes_pro_events": [
+          "5000",
+          "5001"
+        ],
+        "place_details_pro_events": [
+          "5000",
+          "5001"
+        ],
+        "text_search_pro_events": [
+          "5000",
+          "5001"
+        ],
+        "nearby_search_pro_events": [
+          "5000",
+          "5001"
+        ],
+        "address_validation_pro_events": [
+          "5000",
+          "5001"
+        ],
+        "compute_routes_enterprise_events": [
+          "1000",
+          "1001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0.023",
+          "routes_cost": "0.03",
+          "places_cost": "0.11083",
+          "subscription_cost": "0",
+          "monthly_cost": "0.16383",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "subscription-sku-membership",
+      "description": "The same 12,000 events per SKU use each plan’s published eligible SKU list. Compute Routes Enterprise remains Pay-As-You-Go on every subscription.",
+      "start": "2026-12-01",
+      "periods": 4,
+      "inputs": {
+        "billing_mode": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "dynamic_maps_events": "12000",
+        "geocoding_events": "12000",
+        "static_maps_events": "12000",
+        "compute_routes_essentials_events": "12000",
+        "autocomplete_requests_events": "12000",
+        "place_details_essentials_events": "12000",
+        "dynamic_street_view_events": "12000",
+        "compute_routes_pro_events": "12000",
+        "place_details_pro_events": "12000",
+        "text_search_pro_events": "12000",
+        "nearby_search_pro_events": "12000",
+        "address_validation_pro_events": "12000",
+        "compute_routes_enterprise_events": "12000"
+      },
+      "expected": [
+        {
+          "maps_cost": "116",
+          "routes_cost": "245",
+          "places_cost": "711.66",
+          "subscription_cost": "0",
+          "monthly_cost": "1072.66",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "102",
+          "routes_cost": "245",
+          "places_cost": "701.66",
+          "subscription_cost": "100",
+          "monthly_cost": "1148.66",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "98",
+          "routes_cost": "235",
+          "places_cost": "686",
+          "subscription_cost": "275",
+          "monthly_cost": "1294",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "165",
+          "places_cost": "0",
+          "subscription_cost": "1200",
+          "monthly_cost": "1365",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "starter-shared-quota",
+      "description": "Starter covers 50,000 combined Dynamic Maps and Geocoding calls. The first late Dynamic Maps call costs 0.007 USD.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "billing_mode": "1",
+        "dynamic_maps_events": [
+          "30000",
+          "30001"
+        ],
+        "geocoding_events": "20000",
+        "dynamic_maps_events_before_subscription_limit": [
+          "0",
+          "30000"
+        ],
+        "geocoding_events_before_subscription_limit": [
+          "0",
+          "20000"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "100",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0.007",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "100.007",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "1",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "essentials-shared-quota",
+      "description": "Essentials covers 100,000 calls. A Static Maps call after quota costs 0.002 USD even when its SKU has made only one call.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "billing_mode": "2",
+        "dynamic_maps_events": "100000",
+        "static_maps_events": [
+          "0",
+          "1"
+        ],
+        "dynamic_maps_events_before_subscription_limit": [
+          "0",
+          "100000"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "275",
+          "monthly_cost": "275",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0.002",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "275",
+          "monthly_cost": "275.002",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "1",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "pro-shared-quota",
+      "description": "Pro covers 250,000 Address Validation Pro calls. The next call uses the tier reached by the SKU’s full monthly volume.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "billing_mode": "3",
+        "address_validation_pro_events": [
+          "250000",
+          "250001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "1200",
+          "monthly_cost": "1200",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0.0136",
+          "subscription_cost": "1200",
+          "monthly_cost": "1200.0136",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "1",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "subscription-overage-crosses-bands",
+      "description": "Starter overage spans three price bands. The first 50,000 covered calls still advance the Dynamic Maps volume bands.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "billing_mode": "1",
+        "dynamic_maps_events": "500001"
+      },
+      "expected": [
+        {
+          "maps_cost": "2590.0042",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "2690.0042",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "450001",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "subscription-mixed-sku-allocation",
+      "description": "Mixed Starter overage depends on which calls occur after the quota. Recorded coverage overrides the default order when its breakdown accounts for the full quota.",
+      "start": "2026-12-01",
+      "periods": 4,
+      "inputs": {
+        "billing_mode": "1",
+        "dynamic_maps_events": "40000",
+        "geocoding_events": "30000",
+        "dynamic_maps_events_before_subscription_limit": [
+          "0",
+          "20000",
+          "20000",
+          "90000"
+        ],
+        "geocoding_events_before_subscription_limit": [
+          "0",
+          "0",
+          "30000",
+          "10000"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "100",
+          "subscription_cost": "100",
+          "monthly_cost": "200",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "20000",
+          "subscription_allocation_estimated": true,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "100",
+          "subscription_cost": "100",
+          "monthly_cost": "200",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "20000",
+          "subscription_allocation_estimated": true,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "140",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "240",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "20000",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "100",
+          "subscription_cost": "100",
+          "monthly_cost": "200",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "20000",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "other-covered-calls",
+      "description": "Covered calls from other eligible paid SKUs consume quota up to its limit. Entered coverage has no effect on noncovered SKUs or on Pay-As-You-Go.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "billing_mode": [
+          "2",
+          "2",
+          "0"
+        ],
+        "other_subscription_calls_covered": [
+          "10000",
+          "100001",
+          "100001"
+        ],
+        "dynamic_maps_events": [
+          "90001",
+          "1",
+          "10001"
+        ],
+        "text_search_pro_events": [
+          "5001",
+          "0",
+          "0"
+        ],
+        "text_search_pro_events_before_subscription_limit": [
+          "5001",
+          "0",
+          "0"
+        ],
+        "dynamic_maps_events_before_subscription_limit": [
+          "0",
+          "0",
+          "10001"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0.007",
+          "routes_cost": "0",
+          "places_cost": "0.032",
+          "subscription_cost": "275",
+          "monthly_cost": "275.039",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "1",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0.007",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "275",
+          "monthly_cost": "275.007",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "1",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0.007",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0.007",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "discretionary-volume-discount",
+      "description": "The 5M+ band remains publicly priced. The published example for additional discounts applies at 10 million events on one SKU, with no compulsory quote.",
+      "start": "2026-12-01",
+      "periods": 4,
+      "inputs": {
+        "dynamic_maps_events": [
+          "5000000",
+          "5000001",
+          "9999999",
+          "10000000"
+        ],
+        "geocoding_events": [
+          "5000000",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "13370",
+          "routes_cost": "0",
+          "places_cost": "9550",
+          "subscription_cost": "0",
+          "monthly_cost": "22920",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "13370.00053",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "13370.00053",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "16019.99947",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "16019.99947",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "16020",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "16020",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": true
+        }
+      ]
+    },
+    {
+      "id": "google-autocomplete-example",
+      "description": "Google’s pricing-list example totals 481.70 USD for 200,000 Autocomplete Requests.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "autocomplete_requests_events": "200000"
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "481.7",
+          "subscription_cost": "0",
+          "monthly_cost": "481.7",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "google-small-store-locator",
+      "description": "Google’s small store locator example incurs no cost for 8,000 Dynamic Maps and 4,000 Geocoding calls.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "dynamic_maps_events": "8000",
+        "geocoding_events": "4000"
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "google-medium-store-and-route-app",
+      "description": "Google’s 95,000-call example costs 385 USD on Pay-As-You-Go and 275 USD on Essentials.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "dynamic_maps_events": "40000",
+        "compute_routes_essentials_events": "30000",
+        "place_details_essentials_events": "25000",
+        "billing_mode": [
+          "0",
+          "2"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "210",
+          "routes_cost": "100",
+          "places_cost": "75",
+          "subscription_cost": "0",
+          "monthly_cost": "385",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "275",
+          "monthly_cost": "275",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "google-high-traffic-map",
+      "description": "Google’s high-traffic map example incurs 910 USD of Pay-As-You-Go usage for 150,000 Dynamic Maps events.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "dynamic_maps_events": "150000"
+      },
+      "expected": [
+        {
+          "maps_cost": "910",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "0",
+          "monthly_cost": "910",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "google-pro-address-validation-overage",
+      "description": "Google’s Pro overage example costs 1,880 USD for 300,000 Address Validation Pro calls. The final 50,000 use the 13.60 USD per 1,000 band.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "billing_mode": "3",
+        "address_validation_pro_events": "300000"
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "680",
+          "subscription_cost": "1200",
+          "monthly_cost": "1880",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "50000",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "subscription-quota-resets-monthly",
+      "description": "Starter’s unused calls expire at the end of the billing month. The next month’s first 50,000 calls are covered and a single overrun leaves the next month’s quota intact.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_mode": "1",
+        "dynamic_maps_events": [
+          "49999",
+          "50001",
+          "50000"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "100",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0.007",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "100.007",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "1",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "100",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "starter-ignores-other-covered-calls",
+      "description": "Starter covers 30,000 Dynamic Maps and 20,000 Geocoding calls for 100 USD. Entering 30,000 or 50,000 calls from other SKUs leaves the Starter quota intact.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "billing_mode": "1",
+        "dynamic_maps_events": "30000",
+        "geocoding_events": "20000",
+        "other_subscription_calls_covered": [
+          "30000",
+          "50000"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "100",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "100",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "starter-recorded-allocation-fallback",
+      "description": "Recorded Starter allocations totaling 46,000, 54,000 or 60,000 use the default order. A complete 50,000-call breakdown stays valid when one non-Starter call is entered.",
+      "start": "2026-12-01",
+      "periods": 5,
+      "inputs": {
+        "billing_mode": "1",
+        "dynamic_maps_events": "40000",
+        "geocoding_events": "30000",
+        "dynamic_maps_events_before_subscription_limit": [
+          "16000",
+          "20000",
+          "24000",
+          "30000",
+          "20000"
+        ],
+        "geocoding_events_before_subscription_limit": "30000",
+        "other_subscription_calls_covered": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "100",
+          "subscription_cost": "100",
+          "monthly_cost": "200",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "20000",
+          "subscription_allocation_estimated": true,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "140",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "240",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "20000",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "100",
+          "subscription_cost": "100",
+          "monthly_cost": "200",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "20000",
+          "subscription_allocation_estimated": true,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "100",
+          "subscription_cost": "100",
+          "monthly_cost": "200",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "20000",
+          "subscription_allocation_estimated": true,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "140",
+          "routes_cost": "0",
+          "places_cost": "0",
+          "subscription_cost": "100",
+          "monthly_cost": "240",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "20000",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "mixed-essentials-pro-overage-bands",
+      "description": "With 550,000 Dynamic Maps and Text Search Pro calls each, Essentials gives Text Search its Pay-As-You-Go free cap. Pro prices both SKUs through the 100k and 500k bands and honors complete recorded coverage.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "billing_mode": [
+          "2",
+          "3",
+          "3"
+        ],
+        "dynamic_maps_events": "550000",
+        "text_search_pro_events": "550000",
+        "dynamic_maps_events_before_subscription_limit": [
+          "0",
+          "0",
+          "80000"
+        ],
+        "text_search_pro_events_before_subscription_limit": [
+          "0",
+          "0",
+          "170000"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "2450",
+          "routes_cost": "0",
+          "places_cost": "14240",
+          "subscription_cost": "275",
+          "monthly_cost": "16965",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "450000",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "1610",
+          "routes_cost": "0",
+          "places_cost": "14400",
+          "subscription_cost": "1200",
+          "monthly_cost": "17210",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "850000",
+          "subscription_allocation_estimated": true,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "2590",
+          "routes_cost": "0",
+          "places_cost": "9408",
+          "subscription_cost": "1200",
+          "monthly_cost": "13198",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "850000",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-coverage-requires-positive-allowance",
+      "description": "With a zero-call Starter quota override and usage on both eligible SKUs, an empty breakdown falls back to the default order.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "billing_mode": "1",
+        "starter_subscription_calls": "0",
+        "dynamic_maps_events": "10000",
+        "geocoding_events": "10000"
+      },
+      "expected": [
+        {
+          "maps_cost": "70",
+          "routes_cost": "0",
+          "places_cost": "50",
+          "subscription_cost": "100",
+          "monthly_cost": "220",
+          "exceeds_free_caps": false,
+          "exceeds_subscription_quota": true,
+          "subscription_overage_calls": "20000",
+          "subscription_allocation_estimated": true,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    },
+    {
+      "id": "text-search-pro-sensitivity-workload",
+      "description": "At 200,000 monthly Text Search Pro events, Pay-As-You-Go costs 5,600 USD. The 20% lower and higher usage cases cost 4,576 and 6,624 USD.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "text_search_pro_events": [
+          "160000",
+          "200000",
+          "240000"
+        ]
+      },
+      "expected": [
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "4576",
+          "subscription_cost": "0",
+          "monthly_cost": "4576",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "5600",
+          "subscription_cost": "0",
+          "monthly_cost": "5600",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        },
+        {
+          "maps_cost": "0",
+          "routes_cost": "0",
+          "places_cost": "6624",
+          "subscription_cost": "0",
+          "monthly_cost": "6624",
+          "exceeds_free_caps": true,
+          "exceeds_subscription_quota": false,
+          "subscription_overage_calls": "0",
+          "subscription_allocation_estimated": false,
+          "may_qualify_for_volume_discount": false
+        }
+      ]
+    }
+  ]
+}

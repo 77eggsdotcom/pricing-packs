@@ -44,10 +44,10 @@ function temporaryDirectory(context) {
   return directory;
 }
 
-test('lists all 65 packs and reproduces their canonical bytes and manifest hashes', () => {
+test('lists all 69 packs and reproduces their canonical bytes and manifest hashes', () => {
   const manifest = JSON.parse(read('manifest.json'));
   const entries = listPacks();
-  assert.equal(entries.length, 65);
+  assert.equal(entries.length, 69);
   assert.deepEqual(entries.map(({ slug, name, version, package_hash }) => ({ slug, name, version, package_hash })), manifest.packs);
   for (const { slug, name, package_hash, description, output_ports } of entries) {
     const pack = getPack(name);
@@ -634,4 +634,38 @@ test('documentation generation is idempotent and --check reports missing or stal
   assert.match(succeed(run('scripts/build_docs.mjs', [], tmp)), /2 files updated/);
   assert.match(succeed(run('scripts/build_docs.mjs', [], tmp)), /0 files updated/);
   succeed(run('scripts/build_docs.mjs', ['--check'], tmp));
+});
+
+test('evaluates, formats, and validates previous-period recurrences across months', () => {
+  const doc = getPack(workers);
+  doc.name = '@example/previous-carryover';
+  doc.fragment.units.cents = { label: 'US cents', dimension: { currency: 1 }, scale: '0.01' };
+  doc.fragment.nodes.balance = {
+    title: 'Carried balance',
+    value_type: 'quantity',
+    unit: 'usd',
+    tags: ['cost'],
+    expression: {
+      op: 'add',
+      args: [
+        { op: 'previous', node_id: 'balance', lag: 2, initial: { value: '500', unit: 'cents' } },
+        literal('10', 'usd'),
+      ],
+    },
+  };
+  doc.fragment.output_ports.balance = 'balance';
+  assert.equal(
+    formatFormula(doc.fragment.nodes.balance.expression),
+    'previous(balance, lag: 2, initial: 500 [cents]) + 10 [usd]',
+  );
+  const res = evaluatePack(doc, {}, { months: 5, start: '2026-12-01' });
+  assert.deepEqual(res.outputs.map(month => month.balance), ['15', '15', '25', '25', '35']);
+
+  const badLag = structuredClone(doc);
+  badLag.fragment.nodes.balance.expression.args[0].lag = 0;
+  assert.throws(() => validatePack(badLag), /lag/);
+
+  const badUnit = structuredClone(doc);
+  badUnit.fragment.nodes.balance.expression.args[0].initial.unit = 'one';
+  assert.throws(() => validatePack(badUnit), /dimension|unit|type/i);
 });

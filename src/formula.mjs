@@ -29,6 +29,10 @@ export function formatFormula(expression, minimumPrecedence = 0) {
     case 'boolean': return String(expression.value);
     case 'input': return `input(${expression.input_id})`;
     case 'ref': return `ref(${expression.node_id})`;
+    case 'previous': {
+      const { node_id, lag, initial } = expression;
+      return `previous(${node_id}, lag: ${lag}, initial: ${formatFormula({ op: 'literal', ...initial })})`;
+    }
     case 'negate': {
       const term = expression.arg.op === 'literal' ? `(${formatFormula(expression.arg)})` : formatFormula(expression.arg, 8);
       return group(`-${term}`, 7);

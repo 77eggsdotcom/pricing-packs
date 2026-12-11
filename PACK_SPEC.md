@@ -58,6 +58,10 @@ Add `base` to the variable charge, then apply the `minimum` as a floor. Reuse a 
 
 `window_aggregate` reads one quantity `node_id` with `kind` set to `sum`, `avg`, `min`, or `max`. Set `window` to the number of months including the current one. Early months use the observations available so far. Omit `window` to include every observation from month one through the current month. Use a 12-month sum for a rolling annual eligibility threshold.
 
+### Previous-period values
+
+`previous` reads a quantity node `lag` months earlier. Set `lag` to an integer from 1 to 120 and provide an `initial` quantity with `value` and `unit` for months before that history is available. The initial unit must match the target node’s dimensions. Use this operator for balances and allowances that carry across billing periods.
+
 ## Hashes and conformance
 
 Serialize `pack.json` with keys sorted recursively, array order preserved, and no whitespace outside strings or trailing newline. Hash the resulting UTF-8 bytes with SHA-256 and prefix the lowercase hexadecimal digest with `sha256:`. Use `canonicalJson` and `hashPack` to reproduce the manifest hash. Publish a new package version when the package bytes change.

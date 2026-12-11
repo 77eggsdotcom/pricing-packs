@@ -2,6 +2,12 @@
   "schema_version": "1.0.0",
   "packs": [
     {
+      "slug": "algolia-search",
+      "name": "@77eggs/algolia-search",
+      "version": "1.0.0",
+      "package_hash": "sha256:660204d6134abde96911d9db2bf69ad5ce57bbb92edab8d56e12113e89f6ce16"
+    },
+    {
       "slug": "amazon-marketplace-fba",
       "name": "@77eggs/amazon-marketplace-fba",
       "version": "1.0.0",
@@ -194,6 +200,12 @@
       "package_hash": "sha256:33b04f53cfb52fb54b1eb8caf449f2708935f70bb969471e706476a9f1137e70"
     },
     {
+      "slug": "elevenlabs",
+      "name": "@77eggs/elevenlabs",
+      "version": "1.0.0",
+      "package_hash": "sha256:74f7aa2e18357e24f599ce2c1bf43755436d7597d65a66f07e9ad33418e12681"
+    },
+    {
       "slug": "firebase-auth",
       "name": "@77eggs/firebase-auth",
       "version": "1.1.1",
@@ -216,6 +228,12 @@
       "name": "@77eggs/google-gemini",
       "version": "1.2.0",
       "package_hash": "sha256:3ae6c9cbf6052d5bfed28badcda55bd134397769a185586a1cd56597c553fc1a"
+    },
+    {
+      "slug": "google-maps-platform",
+      "name": "@77eggs/google-maps-platform",
+      "version": "1.0.0",
+      "package_hash": "sha256:179de99d145f00051e810359293b023d7cb6814c21de8355ecc4a25b709cb4cd"
     },
     {
       "slug": "google-play",
@@ -390,6 +408,12 @@
       "name": "@77eggs/vercel",
       "version": "1.1.1",
       "package_hash": "sha256:98d2c4c99258e0ea8d02bc70748a5bc80fd5d7f78b3416653e8c5233d122ebfb"
+    },
+    {
+      "slug": "workos-auth",
+      "name": "@77eggs/workos-auth",
+      "version": "1.0.0",
+      "package_hash": "sha256:4fcba2ef29d188a8ad6299e047e8e01728a911dc084c6989fae4f59730c88814"
     }
   ]
 }

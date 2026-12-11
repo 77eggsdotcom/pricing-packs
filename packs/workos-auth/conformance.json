@@ -1,0 +1,1713 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/workos-auth",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Default WorkOS account with Standard support and no active usage or add-ons.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zero-usage",
+      "description": "All metered production usage is explicitly zero.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_active_users": "0",
+        "sso_connections": "0",
+        "directory_sync_connections": "0",
+        "siem_connections": "0",
+        "retained_audit_events": "0",
+        "monthly_radar_checks": "0",
+        "custom_domain_enabled": "0",
+        "support_plan": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "authkit-free-boundary",
+      "description": "Exactly one million monthly active users are free.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_active_users": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "authkit-free-plus-one",
+      "description": "The first user above the free allowance starts the first paid million-user block.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_active_users": "1000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2500",
+          "authkit_cost": "2500",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "authkit-first-paid-block-boundary",
+      "description": "Two million active users consume exactly one paid block.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_active_users": "2000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2500",
+          "authkit_cost": "2500",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "authkit-second-paid-block-cliff",
+      "description": "The first user past two million starts the second paid block.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_active_users": "2000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5000",
+          "authkit_cost": "5000",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "authkit-monthly-reset",
+      "description": "AuthKit counts monthly active users separately in three months around the paid threshold.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_active_users": [
+          "1000000",
+          "1000001",
+          "1000000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "2500",
+          "authkit_cost": "2500",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "connections-1",
+      "description": "The first connection is billed independently for SSO and Directory Sync.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "1",
+        "directory_sync_connections": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "250",
+          "authkit_cost": "0",
+          "sso_cost": "125",
+          "directory_sync_cost": "125",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "connections-15",
+      "description": "Fifteen connections per service stay in the first graduated band.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "15",
+        "directory_sync_connections": "15"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3750",
+          "authkit_cost": "0",
+          "sso_cost": "1875",
+          "directory_sync_cost": "1875",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "connections-16",
+      "description": "Only the sixteenth connection per service receives the 100 USD rate.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "16",
+        "directory_sync_connections": "16"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3950",
+          "authkit_cost": "0",
+          "sso_cost": "1975",
+          "directory_sync_cost": "1975",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "connections-30",
+      "description": "Thirty connections per service fill the second graduated band.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "30",
+        "directory_sync_connections": "30"
+      },
+      "expected": [
+        {
+          "monthly_cost": "6750",
+          "authkit_cost": "0",
+          "sso_cost": "3375",
+          "directory_sync_cost": "3375",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "connections-31",
+      "description": "Only the thirty-first connection per service receives the 80 USD rate.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "31",
+        "directory_sync_connections": "31"
+      },
+      "expected": [
+        {
+          "monthly_cost": "6910",
+          "authkit_cost": "0",
+          "sso_cost": "3455",
+          "directory_sync_cost": "3455",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "connections-50",
+      "description": "Fifty connections per service fill the third graduated band.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "50",
+        "directory_sync_connections": "50"
+      },
+      "expected": [
+        {
+          "monthly_cost": "9950",
+          "authkit_cost": "0",
+          "sso_cost": "4975",
+          "directory_sync_cost": "4975",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "connections-51",
+      "description": "Only the fifty-first connection per service receives the 65 USD rate.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "51",
+        "directory_sync_connections": "51"
+      },
+      "expected": [
+        {
+          "monthly_cost": "10080",
+          "authkit_cost": "0",
+          "sso_cost": "5040",
+          "directory_sync_cost": "5040",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "connections-100",
+      "description": "Each service can use all 100 publicly priced connections without a quote.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "100",
+        "directory_sync_connections": "100"
+      },
+      "expected": [
+        {
+          "monthly_cost": "16450",
+          "authkit_cost": "0",
+          "sso_cost": "8225",
+          "directory_sync_cost": "8225",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "sso-above-published-bands",
+      "description": "The 101st SSO connection adds 65 USD at the default planning rate and requires a quote.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "101",
+        "directory_sync_connections": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "8415",
+          "authkit_cost": "0",
+          "sso_cost": "8290",
+          "directory_sync_cost": "125",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "directory-above-published-bands",
+      "description": "The 101st Directory Sync connection adds 65 USD at the default planning rate and requires a quote.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "directory_sync_connections": "101"
+      },
+      "expected": [
+        {
+          "monthly_cost": "8290",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "8290",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "sso-200-connections",
+      "description": "Two hundred SSO connections total 14,725 USD at the default planning rate and require a quote.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "200"
+      },
+      "expected": [
+        {
+          "monthly_cost": "14725",
+          "authkit_cost": "0",
+          "sso_cost": "14725",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "directory-150-connections",
+      "description": "One hundred fifty Directory Sync connections total 11,475 USD at the default planning rate and require a quote.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "directory_sync_connections": "150"
+      },
+      "expected": [
+        {
+          "monthly_cost": "11475",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "11475",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "directory-200-connections",
+      "description": "Two hundred Directory Sync connections total 14,725 USD at the default planning rate and require a quote.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "directory_sync_connections": "200"
+      },
+      "expected": [
+        {
+          "monthly_cost": "14725",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "14725",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "quoted-connection-rate",
+      "description": "The quoted 50 USD marginal rate applies to connections beyond 100 for each service. The first 100 use published rates.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "connections_above_100_rate": "50",
+        "sso_connections": [
+          "100",
+          "200",
+          "0"
+        ],
+        "directory_sync_connections": [
+          "100",
+          "0",
+          "150"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "16450",
+          "authkit_cost": "0",
+          "sso_cost": "8225",
+          "directory_sync_cost": "8225",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "13225",
+          "authkit_cost": "0",
+          "sso_cost": "13225",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "10725",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "10725",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "above-100-connection-sensitivity",
+      "description": "At a baseline of 150 of each connection, moving from 120 to 180 connections changes the monthly total by 3,900 USD per service.",
+      "periods": 5,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": [
+          "150",
+          "120",
+          "180",
+          "150",
+          "150"
+        ],
+        "directory_sync_connections": [
+          "150",
+          "150",
+          "150",
+          "120",
+          "180"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "22950",
+          "authkit_cost": "0",
+          "sso_cost": "11475",
+          "directory_sync_cost": "11475",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "21000",
+          "authkit_cost": "0",
+          "sso_cost": "9525",
+          "directory_sync_cost": "11475",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "24900",
+          "authkit_cost": "0",
+          "sso_cost": "13425",
+          "directory_sync_cost": "11475",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "21000",
+          "authkit_cost": "0",
+          "sso_cost": "11475",
+          "directory_sync_cost": "9525",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "24900",
+          "authkit_cost": "0",
+          "sso_cost": "11475",
+          "directory_sync_cost": "13425",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "whole-connections",
+      "description": "Fractional planning quantities round up to whole billable connection counts.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "15.1",
+        "directory_sync_connections": "0.1",
+        "siem_connections": "0.1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2225",
+          "authkit_cost": "0",
+          "sso_cost": "1975",
+          "directory_sync_cost": "125",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "125",
+          "audit_logs_cost": "125",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "workos-example-5-customers",
+      "description": "WorkOS B2B worksheet at 5 customers, 60 percent SCIM adoption and 500 users per customer.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "5",
+        "directory_sync_connections": "3",
+        "monthly_active_users": "2500"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1000",
+          "authkit_cost": "0",
+          "sso_cost": "625",
+          "directory_sync_cost": "375",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "workos-example-25-customers",
+      "description": "WorkOS B2B worksheet at 25 customers, 60 percent SCIM adoption and 500 users per customer.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "25",
+        "directory_sync_connections": "15",
+        "monthly_active_users": "12500"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4750",
+          "authkit_cost": "0",
+          "sso_cost": "2875",
+          "directory_sync_cost": "1875",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "workos-25-customer-adoption",
+      "description": "The 25-customer worksheet budget varies with SSO and SCIM adoption while AuthKit usage stays in its free tier.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_active_users": [
+          "10000",
+          "12500",
+          "15000"
+        ],
+        "sso_connections": [
+          "20",
+          "25",
+          "30"
+        ],
+        "directory_sync_connections": [
+          "12",
+          "15",
+          "18"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "3875",
+          "authkit_cost": "0",
+          "sso_cost": "2375",
+          "directory_sync_cost": "1500",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "4750",
+          "authkit_cost": "0",
+          "sso_cost": "2875",
+          "directory_sync_cost": "1875",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "5550",
+          "authkit_cost": "0",
+          "sso_cost": "3375",
+          "directory_sync_cost": "2175",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "workos-example-100-customers",
+      "description": "WorkOS B2B worksheet at 100 customers, 60 percent SCIM adoption and 500 users per customer.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "sso_connections": "100",
+        "directory_sync_connections": "60",
+        "monthly_active_users": "50000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "13850",
+          "authkit_cost": "0",
+          "sso_cost": "8225",
+          "directory_sync_cost": "5625",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "retention-one-event",
+      "description": "One stored Audit Log event is billed at the proportional event-retention rate.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "retained_audit_events": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.000099",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0.000099",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0.000099",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "retention-one-million",
+      "description": "One million stored Audit Log events incur 99 USD.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "retained_audit_events": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "99",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "99",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "99",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "retention-one-million-plus-one",
+      "description": "The first stored event above one million adds a fractional charge.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "retained_audit_events": "1000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "99.000099",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "99.000099",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "99.000099",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "siem-without-retained-events",
+      "description": "One SIEM stream incurs the connection fee even with zero retained events.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "siem_connections": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "125",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "125",
+          "audit_logs_cost": "125",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "retention-and-streaming",
+      "description": "Two SIEM streams are billed independently from the 1.5 million stored events.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "siem_connections": "2",
+        "retained_audit_events": "1500000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "398.5",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "148.5",
+          "siem_streaming_cost": "250",
+          "audit_logs_cost": "398.5",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "radar-free-boundary",
+      "description": "The first thousand monthly Radar checks are free.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_radar_checks": "1000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "radar-first-paid-check",
+      "description": "One check above the published free threshold starts the first paid band.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_radar_checks": "1001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "100",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "100",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "100",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "radar-estimator-10000-checks",
+      "description": "The pricing estimator charges for one block at ten thousand Radar checks.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_radar_checks": "10000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "100",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "100",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "100",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "radar-first-band-boundary",
+      "description": "Fifty thousand total checks consume one Radar block.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_radar_checks": "50000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "100",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "100",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "100",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "radar-first-band-plus-one",
+      "description": "The first check above fifty thousand total checks consumes a second Radar block.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_radar_checks": "50001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "200",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "200",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "200",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "radar-second-band-boundary",
+      "description": "One hundred thousand total checks consume two Radar blocks.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_radar_checks": "100000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "200",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "200",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "200",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "radar-second-band-plus-one",
+      "description": "The first check above one hundred thousand total checks consumes a third Radar block.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_radar_checks": "100001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "300",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "300",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "300",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "radar-custom-free-threshold",
+      "description": "With a 60,000-check threshold, 60,000 checks are free and 60,001 checks are billed as two total-volume blocks.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "radar_included_checks": "60000",
+        "monthly_radar_checks": [
+          "60000",
+          "60001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "200",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "200",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "200",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "custom-domain-enabled",
+      "description": "A configured billable Custom Domain incurs its monthly fee at zero traffic.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "custom_domain_enabled": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "99",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "99",
+          "support_cost": "0",
+          "addons_and_support_cost": "99",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "custom-domain-disabled",
+      "description": "Active AuthKit users do not incur a Custom Domain fee when the add-on is disabled.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_active_users": "2000000",
+        "custom_domain_enabled": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2500",
+          "authkit_cost": "2500",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "0",
+          "addons_and_support_cost": "0",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "scale-support",
+      "description": "Scale support carries a fixed monthly fee even at zero usage.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "support_plan": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1000",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "1000",
+          "addons_and_support_cost": "1000",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-support-quote",
+      "description": "Scale and unquoted Enterprise support both charge 1,000 USD with one 125 USD SSO connection. Enterprise requires a quote.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "support_plan": [
+          "1",
+          "2"
+        ],
+        "sso_connections": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1125",
+          "authkit_cost": "0",
+          "sso_cost": "125",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "1000",
+          "addons_and_support_cost": "1000",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1125",
+          "authkit_cost": "0",
+          "sso_cost": "125",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "1000",
+          "addons_and_support_cost": "1000",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "enterprise-support-quoted-fee",
+      "description": "A 2,500 USD monthly Enterprise support quote sets the support charge and keeps the quote flag on.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "support_plan": "2",
+        "enterprise_support_monthly_fee": "2500"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2500",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "2500",
+          "addons_and_support_cost": "2500",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "enterprise-support-scale-floor",
+      "description": "An Enterprise quote below the edited Scale fee uses the Scale fee as the minimum charge.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "support_plan": "2",
+        "enterprise_support_monthly_fee": "1100",
+        "scale_support_monthly_fee": "1200"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1200",
+          "authkit_cost": "0",
+          "sso_cost": "0",
+          "directory_sync_cost": "0",
+          "audit_log_retention_cost": "0",
+          "siem_streaming_cost": "0",
+          "audit_logs_cost": "0",
+          "radar_cost": "0",
+          "custom_domain_cost": "0",
+          "support_cost": "1200",
+          "addons_and_support_cost": "1200",
+          "exceeds_authkit_free_tier": false,
+          "exceeds_radar_free_tier": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "growth-stage-saas",
+      "description": "A B2B SaaS workload combines AuthKit overage, independent connection bands, retention, streaming, Radar, Custom Domain, and Scale support.",
+      "periods": 1,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_active_users": "1200000",
+        "sso_connections": "25",
+        "directory_sync_connections": "18",
+        "siem_connections": "2",
+        "retained_audit_events": "1500000",
+        "monthly_radar_checks": "250000",
+        "custom_domain_enabled": "1",
+        "support_plan": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "9547.5",
+          "authkit_cost": "2500",
+          "sso_cost": "2875",
+          "directory_sync_cost": "2175",
+          "audit_log_retention_cost": "148.5",
+          "siem_streaming_cost": "250",
+          "audit_logs_cost": "398.5",
+          "radar_cost": "500",
+          "custom_domain_cost": "99",
+          "support_cost": "1000",
+          "addons_and_support_cost": "1599",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "growth-stage-support-sensitivity",
+      "description": "Standard, Scale and unquoted Enterprise support yield growth-stage totals of 8,547.50, 9,547.50 and 9,547.50 USD respectively.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_active_users": "1200000",
+        "sso_connections": "25",
+        "directory_sync_connections": "18",
+        "siem_connections": "2",
+        "retained_audit_events": "1500000",
+        "monthly_radar_checks": "250000",
+        "custom_domain_enabled": "1",
+        "support_plan": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "8547.5",
+          "authkit_cost": "2500",
+          "sso_cost": "2875",
+          "directory_sync_cost": "2175",
+          "audit_log_retention_cost": "148.5",
+          "siem_streaming_cost": "250",
+          "audit_logs_cost": "398.5",
+          "radar_cost": "500",
+          "custom_domain_cost": "99",
+          "support_cost": "0",
+          "addons_and_support_cost": "599",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "9547.5",
+          "authkit_cost": "2500",
+          "sso_cost": "2875",
+          "directory_sync_cost": "2175",
+          "audit_log_retention_cost": "148.5",
+          "siem_streaming_cost": "250",
+          "audit_logs_cost": "398.5",
+          "radar_cost": "500",
+          "custom_domain_cost": "99",
+          "support_cost": "1000",
+          "addons_and_support_cost": "1599",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "9547.5",
+          "authkit_cost": "2500",
+          "sso_cost": "2875",
+          "directory_sync_cost": "2175",
+          "audit_log_retention_cost": "148.5",
+          "siem_streaming_cost": "250",
+          "audit_logs_cost": "398.5",
+          "radar_cost": "500",
+          "custom_domain_cost": "99",
+          "support_cost": "1000",
+          "addons_and_support_cost": "1599",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "above-100-connection-risk-range",
+      "description": "Growth-stage costs increase across the audited risk ranges of 100 to 250 SSO and 100 to 200 Directory Sync connections.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "monthly_active_users": "1200000",
+        "sso_connections": [
+          "100",
+          "250",
+          "100",
+          "250"
+        ],
+        "directory_sync_connections": [
+          "100",
+          "100",
+          "200",
+          "200"
+        ],
+        "siem_connections": "2",
+        "retained_audit_events": "1500000",
+        "monthly_radar_checks": "250000",
+        "custom_domain_enabled": "1",
+        "support_plan": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "20947.5",
+          "authkit_cost": "2500",
+          "sso_cost": "8225",
+          "directory_sync_cost": "8225",
+          "audit_log_retention_cost": "148.5",
+          "siem_streaming_cost": "250",
+          "audit_logs_cost": "398.5",
+          "radar_cost": "500",
+          "custom_domain_cost": "99",
+          "support_cost": "1000",
+          "addons_and_support_cost": "1599",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "30697.5",
+          "authkit_cost": "2500",
+          "sso_cost": "17975",
+          "directory_sync_cost": "8225",
+          "audit_log_retention_cost": "148.5",
+          "siem_streaming_cost": "250",
+          "audit_logs_cost": "398.5",
+          "radar_cost": "500",
+          "custom_domain_cost": "99",
+          "support_cost": "1000",
+          "addons_and_support_cost": "1599",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "27447.5",
+          "authkit_cost": "2500",
+          "sso_cost": "8225",
+          "directory_sync_cost": "14725",
+          "audit_log_retention_cost": "148.5",
+          "siem_streaming_cost": "250",
+          "audit_logs_cost": "398.5",
+          "radar_cost": "500",
+          "custom_domain_cost": "99",
+          "support_cost": "1000",
+          "addons_and_support_cost": "1599",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "37197.5",
+          "authkit_cost": "2500",
+          "sso_cost": "17975",
+          "directory_sync_cost": "14725",
+          "audit_log_retention_cost": "148.5",
+          "siem_streaming_cost": "250",
+          "audit_logs_cost": "398.5",
+          "radar_cost": "500",
+          "custom_domain_cost": "99",
+          "support_cost": "1000",
+          "addons_and_support_cost": "1599",
+          "exceeds_authkit_free_tier": true,
+          "exceeds_radar_free_tier": true,
+          "requires_enterprise_quote": true
+        }
+      ]
+    }
+  ]
+}

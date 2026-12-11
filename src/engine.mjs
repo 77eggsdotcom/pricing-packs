@@ -124,6 +124,11 @@ export function evaluatePeriods(pack, inputsById, months, path, start = '2026-12
           return scaled(parseDecimal(input.default.value, path + '.inputs.' + id + '.default'), input.unit);
         }
         case 'ref': return evaluateNode(expression.node_id);
+        case 'previous': {
+          const { node_id, lag, initial } = expression;
+          if (index < lag) return scaled(parseDecimal(initial.value, path + '.previous.initial.value'), initial.unit);
+          return history[index - lag].get(node_id);
+        }
         case 'if': return evaluate(evaluate(expression.condition) ? expression.then : expression.else);
         case 'and': return expression.args.every(evaluate);
         case 'or': return expression.args.some(evaluate);

@@ -59,10 +59,11 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (65)
+## Official packs (69)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
+| [@77eggs/algolia-search](packs/algolia-search/README.md) | 1.0.0 | [Pack](packs/algolia-search/pack.json) | [Fixtures](packs/algolia-search/conformance.json) |
 | [@77eggs/amazon-marketplace-fba](packs/amazon-marketplace-fba/README.md) | 1.0.0 | [Pack](packs/amazon-marketplace-fba/pack.json) | [Fixtures](packs/amazon-marketplace-fba/conformance.json) |
 | [@77eggs/anthropic-claude](packs/anthropic-claude/README.md) | 1.1.1 | [Pack](packs/anthropic-claude/pack.json) | [Fixtures](packs/anthropic-claude/conformance.json) |
 | [@77eggs/apple-app-store](packs/apple-app-store/README.md) | 1.0.1 | [Pack](packs/apple-app-store/pack.json) | [Fixtures](packs/apple-app-store/conformance.json) |
@@ -95,10 +96,12 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/cloudinary](packs/cloudinary/README.md) | 1.0.0 | [Pack](packs/cloudinary/pack.json) | [Fixtures](packs/cloudinary/conformance.json) |
 | [@77eggs/datadog](packs/datadog/README.md) | 1.0.0 | [Pack](packs/datadog/pack.json) | [Fixtures](packs/datadog/conformance.json) |
 | [@77eggs/deepgram-speech](packs/deepgram-speech/README.md) | 1.1.1 | [Pack](packs/deepgram-speech/pack.json) | [Fixtures](packs/deepgram-speech/conformance.json) |
+| [@77eggs/elevenlabs](packs/elevenlabs/README.md) | 1.0.0 | [Pack](packs/elevenlabs/pack.json) | [Fixtures](packs/elevenlabs/conformance.json) |
 | [@77eggs/firebase-auth](packs/firebase-auth/README.md) | 1.1.1 | [Pack](packs/firebase-auth/pack.json) | [Fixtures](packs/firebase-auth/conformance.json) |
 | [@77eggs/fly-io](packs/fly-io/README.md) | 1.0.1 | [Pack](packs/fly-io/pack.json) | [Fixtures](packs/fly-io/conformance.json) |
 | [@77eggs/gcp-cloud-run](packs/gcp-cloud-run/README.md) | 1.0.0 | [Pack](packs/gcp-cloud-run/pack.json) | [Fixtures](packs/gcp-cloud-run/conformance.json) |
 | [@77eggs/google-gemini](packs/google-gemini/README.md) | 1.2.0 | [Pack](packs/google-gemini/pack.json) | [Fixtures](packs/google-gemini/conformance.json) |
+| [@77eggs/google-maps-platform](packs/google-maps-platform/README.md) | 1.0.0 | [Pack](packs/google-maps-platform/pack.json) | [Fixtures](packs/google-maps-platform/conformance.json) |
 | [@77eggs/google-play](packs/google-play/README.md) | 1.1.1 | [Pack](packs/google-play/pack.json) | [Fixtures](packs/google-play/conformance.json) |
 | [@77eggs/lago-billing](packs/lago-billing/README.md) | 1.0.1 | [Pack](packs/lago-billing/pack.json) | [Fixtures](packs/lago-billing/conformance.json) |
 | [@77eggs/metronome-billing](packs/metronome-billing/README.md) | 1.0.1 | [Pack](packs/metronome-billing/pack.json) | [Fixtures](packs/metronome-billing/conformance.json) |
@@ -128,6 +131,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/typesafe-moderation](packs/typesafe-moderation/README.md) | 1.0.1 | [Pack](packs/typesafe-moderation/pack.json) | [Fixtures](packs/typesafe-moderation/conformance.json) |
 | [@77eggs/upstash-redis](packs/upstash-redis/README.md) | 1.0.1 | [Pack](packs/upstash-redis/pack.json) | [Fixtures](packs/upstash-redis/conformance.json) |
 | [@77eggs/vercel](packs/vercel/README.md) | 1.1.1 | [Pack](packs/vercel/pack.json) | [Fixtures](packs/vercel/conformance.json) |
+| [@77eggs/workos-auth](packs/workos-auth/README.md) | 1.0.0 | [Pack](packs/workos-auth/pack.json) | [Fixtures](packs/workos-auth/conformance.json) |
 
 ## Stack presets (8)
 
