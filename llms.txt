@@ -45,6 +45,8 @@
 - [@77eggs/azure-vm README](packs/azure-vm/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/clerk-auth JSON](packs/clerk-auth/pack.json) — Canonical package v1.1.1.
 - [@77eggs/clerk-auth README](packs/clerk-auth/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/clickhouse-cloud JSON](packs/clickhouse-cloud/pack.json) — Canonical package v1.0.0.
+- [@77eggs/clickhouse-cloud README](packs/clickhouse-cloud/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/cloudflare-analytics-engine JSON](packs/cloudflare-analytics-engine/pack.json) — Canonical package v1.0.1.
 - [@77eggs/cloudflare-analytics-engine README](packs/cloudflare-analytics-engine/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/cloudflare-d1 JSON](packs/cloudflare-d1/pack.json) — Canonical package v1.0.1.
@@ -79,14 +81,20 @@
 - [@77eggs/datadog README](packs/datadog/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/deepgram-speech JSON](packs/deepgram-speech/pack.json) — Canonical package v1.1.1.
 - [@77eggs/deepgram-speech README](packs/deepgram-speech/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/digitalocean JSON](packs/digitalocean/pack.json) — Canonical package v1.0.0.
+- [@77eggs/digitalocean README](packs/digitalocean/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/elevenlabs JSON](packs/elevenlabs/pack.json) — Canonical package v1.0.0.
 - [@77eggs/elevenlabs README](packs/elevenlabs/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/firebase-auth JSON](packs/firebase-auth/pack.json) — Canonical package v1.1.1.
 - [@77eggs/firebase-auth README](packs/firebase-auth/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/fly-io JSON](packs/fly-io/pack.json) — Canonical package v1.0.1.
 - [@77eggs/fly-io README](packs/fly-io/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/gcp-bigquery JSON](packs/gcp-bigquery/pack.json) — Canonical package v1.0.0.
+- [@77eggs/gcp-bigquery README](packs/gcp-bigquery/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/gcp-cloud-run JSON](packs/gcp-cloud-run/pack.json) — Canonical package v1.0.0.
 - [@77eggs/gcp-cloud-run README](packs/gcp-cloud-run/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/github-actions JSON](packs/github-actions/pack.json) — Canonical package v1.0.0.
+- [@77eggs/github-actions README](packs/github-actions/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-gemini JSON](packs/google-gemini/pack.json) — Canonical package v1.2.0.
 - [@77eggs/google-gemini README](packs/google-gemini/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-maps-platform JSON](packs/google-maps-platform/pack.json) — Canonical package v1.0.0.

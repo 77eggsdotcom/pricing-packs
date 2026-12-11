@@ -59,7 +59,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (69)
+## Official packs (73)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -79,6 +79,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/azure-container-apps](packs/azure-container-apps/README.md) | 1.1.1 | [Pack](packs/azure-container-apps/pack.json) | [Fixtures](packs/azure-container-apps/conformance.json) |
 | [@77eggs/azure-vm](packs/azure-vm/README.md) | 1.0.2 | [Pack](packs/azure-vm/pack.json) | [Fixtures](packs/azure-vm/conformance.json) |
 | [@77eggs/clerk-auth](packs/clerk-auth/README.md) | 1.1.1 | [Pack](packs/clerk-auth/pack.json) | [Fixtures](packs/clerk-auth/conformance.json) |
+| [@77eggs/clickhouse-cloud](packs/clickhouse-cloud/README.md) | 1.0.0 | [Pack](packs/clickhouse-cloud/pack.json) | [Fixtures](packs/clickhouse-cloud/conformance.json) |
 | [@77eggs/cloudflare-analytics-engine](packs/cloudflare-analytics-engine/README.md) | 1.0.1 | [Pack](packs/cloudflare-analytics-engine/pack.json) | [Fixtures](packs/cloudflare-analytics-engine/conformance.json) |
 | [@77eggs/cloudflare-d1](packs/cloudflare-d1/README.md) | 1.0.1 | [Pack](packs/cloudflare-d1/pack.json) | [Fixtures](packs/cloudflare-d1/conformance.json) |
 | [@77eggs/cloudflare-durable-objects](packs/cloudflare-durable-objects/README.md) | 1.1.1 | [Pack](packs/cloudflare-durable-objects/pack.json) | [Fixtures](packs/cloudflare-durable-objects/conformance.json) |
@@ -96,10 +97,13 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/cloudinary](packs/cloudinary/README.md) | 1.0.0 | [Pack](packs/cloudinary/pack.json) | [Fixtures](packs/cloudinary/conformance.json) |
 | [@77eggs/datadog](packs/datadog/README.md) | 1.0.0 | [Pack](packs/datadog/pack.json) | [Fixtures](packs/datadog/conformance.json) |
 | [@77eggs/deepgram-speech](packs/deepgram-speech/README.md) | 1.1.1 | [Pack](packs/deepgram-speech/pack.json) | [Fixtures](packs/deepgram-speech/conformance.json) |
+| [@77eggs/digitalocean](packs/digitalocean/README.md) | 1.0.0 | [Pack](packs/digitalocean/pack.json) | [Fixtures](packs/digitalocean/conformance.json) |
 | [@77eggs/elevenlabs](packs/elevenlabs/README.md) | 1.0.0 | [Pack](packs/elevenlabs/pack.json) | [Fixtures](packs/elevenlabs/conformance.json) |
 | [@77eggs/firebase-auth](packs/firebase-auth/README.md) | 1.1.1 | [Pack](packs/firebase-auth/pack.json) | [Fixtures](packs/firebase-auth/conformance.json) |
 | [@77eggs/fly-io](packs/fly-io/README.md) | 1.0.1 | [Pack](packs/fly-io/pack.json) | [Fixtures](packs/fly-io/conformance.json) |
+| [@77eggs/gcp-bigquery](packs/gcp-bigquery/README.md) | 1.0.0 | [Pack](packs/gcp-bigquery/pack.json) | [Fixtures](packs/gcp-bigquery/conformance.json) |
 | [@77eggs/gcp-cloud-run](packs/gcp-cloud-run/README.md) | 1.0.0 | [Pack](packs/gcp-cloud-run/pack.json) | [Fixtures](packs/gcp-cloud-run/conformance.json) |
+| [@77eggs/github-actions](packs/github-actions/README.md) | 1.0.0 | [Pack](packs/github-actions/pack.json) | [Fixtures](packs/github-actions/conformance.json) |
 | [@77eggs/google-gemini](packs/google-gemini/README.md) | 1.2.0 | [Pack](packs/google-gemini/pack.json) | [Fixtures](packs/google-gemini/conformance.json) |
 | [@77eggs/google-maps-platform](packs/google-maps-platform/README.md) | 1.0.0 | [Pack](packs/google-maps-platform/pack.json) | [Fixtures](packs/google-maps-platform/conformance.json) |
 | [@77eggs/google-play](packs/google-play/README.md) | 1.1.1 | [Pack](packs/google-play/pack.json) | [Fixtures](packs/google-play/conformance.json) |

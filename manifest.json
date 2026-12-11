@@ -98,6 +98,12 @@
       "package_hash": "sha256:acb807af8f17b9048ddaacd28eab448be224a3f95db05b41388cfee9d8bcad2a"
     },
     {
+      "slug": "clickhouse-cloud",
+      "name": "@77eggs/clickhouse-cloud",
+      "version": "1.0.0",
+      "package_hash": "sha256:ff125d2ea22ac869cd567c3b02e847e63a53ba8f31c107c9fcd3d36791fffaa9"
+    },
+    {
       "slug": "cloudflare-analytics-engine",
       "name": "@77eggs/cloudflare-analytics-engine",
       "version": "1.0.1",
@@ -200,6 +206,12 @@
       "package_hash": "sha256:33b04f53cfb52fb54b1eb8caf449f2708935f70bb969471e706476a9f1137e70"
     },
     {
+      "slug": "digitalocean",
+      "name": "@77eggs/digitalocean",
+      "version": "1.0.0",
+      "package_hash": "sha256:ee51473f48bedb5d43cff8a5953bf671cdc854d6f592584b9fca8d7811a2d83d"
+    },
+    {
       "slug": "elevenlabs",
       "name": "@77eggs/elevenlabs",
       "version": "1.0.0",
@@ -218,10 +230,22 @@
       "package_hash": "sha256:3fba9c2f72b38655c37d69431f82b96a081cb32ad7bde202e867320c182104fa"
     },
     {
+      "slug": "gcp-bigquery",
+      "name": "@77eggs/gcp-bigquery",
+      "version": "1.0.0",
+      "package_hash": "sha256:a375ee978cc2c3c18567814f63d105f7f515363ea7a12145d1fd7319c2489416"
+    },
+    {
       "slug": "gcp-cloud-run",
       "name": "@77eggs/gcp-cloud-run",
       "version": "1.0.0",
       "package_hash": "sha256:2722e29acea50e5809a75b92a24279a3270e166b17f5e09f1b5d031987a08603"
+    },
+    {
+      "slug": "github-actions",
+      "name": "@77eggs/github-actions",
+      "version": "1.0.0",
+      "package_hash": "sha256:19b638e887a5e2074ac126261209c82445e04f83ce672337649144b9e7d55ee1"
     },
     {
       "slug": "google-gemini",
