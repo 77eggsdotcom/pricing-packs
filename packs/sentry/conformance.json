@@ -1,0 +1,2285 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/sentry",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Default Developer plan and month of usage.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-at-included-caps",
+      "description": "Developer meets every modeled free allowance and the one-user limit on the annual cadence.",
+      "periods": 1,
+      "inputs": {
+        "billing_cadence": "1",
+        "errors": "5000",
+        "spans": "5000000",
+        "replays": "50",
+        "logs_gb": "5",
+        "metrics_gb": "5",
+        "attachments_gb": "1",
+        "cron_monitors": "1",
+        "uptime_monitors": "1",
+        "continuous_profiling_hours": "0",
+        "ui_profiling_hours": "0",
+        "size_analysis_builds": "100",
+        "team_members": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-errors-over-cap",
+      "description": "Error events exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "errors": "5001"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-spans-over-cap",
+      "description": "Spans exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "spans": "5000001"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-replays-over-cap",
+      "description": "Session replays exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "replays": "51"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-logs-over-cap",
+      "description": "Logs (GB) exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "logs_gb": "6"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-metrics-over-cap",
+      "description": "Application Metrics (GB) exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "metrics_gb": "6"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-attachments-over-cap",
+      "description": "Attachments (GB) exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "attachments_gb": "2"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-cron-over-cap",
+      "description": "Cron monitor slots exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "cron_monitors": "2"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-uptime-over-cap",
+      "description": "Uptime monitor slots exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "uptime_monitors": "2"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-continuous-profiling-over-cap",
+      "description": "Continuous Profiling hours exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "continuous_profiling_hours": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-ui-profiling-over-cap",
+      "description": "UI Profiling hours exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "ui_profiling_hours": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-continuous-profiling-allowance-override",
+      "description": "One hour of Continuous Profiling exceeds the Developer limit even with a five-hour paid allowance.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "0",
+        "continuous_profiling_hours": "1",
+        "continuous_profiling_hours_included": "5"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-ui-profiling-allowance-override",
+      "description": "One hour of UI Profiling exceeds the Developer limit even with a five-hour paid allowance.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "0",
+        "ui_profiling_hours": "1",
+        "ui_profiling_hours_included": "5"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-size-analysis-over-cap",
+      "description": "Size Analysis builds exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "size_analysis_builds": "101"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": true
+        }
+      ]
+    },
+    {
+      "id": "developer-members-over-cap",
+      "description": "Organization members exceed their Developer limit by one. The cost is zero.",
+      "periods": 1,
+      "inputs": {
+        "team_members": "2"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "published-team-annual-calculator",
+      "description": "Sentry’s default Team annual calculator summary is USD 26 per month and USD 312 for 12 months with no overages.",
+      "periods": 12,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan_tier": "1",
+        "billing_cadence": "1",
+        "errors": "50000",
+        "spans": "5000000",
+        "replays": "50",
+        "logs_gb": "5",
+        "metrics_gb": "5",
+        "attachments_gb": "1",
+        "cron_monitors": "1",
+        "uptime_monitors": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "team-monthly-graduated-breakpoints",
+      "description": "Each allowance and finite graduated breakpoint is tested at the limit and with one additional unit. Paid usage above Developer limits does not trigger the Developer allowance flag.",
+      "periods": 10,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan_tier": "1",
+        "billing_cadence": "0",
+        "errors": [
+          "50000",
+          "50001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "10000000",
+          "10000001",
+          "20000000",
+          "20000001"
+        ],
+        "spans": [
+          "5000000",
+          "5000001",
+          "100000000",
+          "100000001",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "replays": [
+          "50",
+          "51",
+          "5000",
+          "5001",
+          "100000",
+          "100001",
+          "900000",
+          "900001",
+          "4500000",
+          "4500001"
+        ]
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0.0003625",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0.00375",
+          "spans_cost": "0.000002",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29.0041145",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "18.125",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "18.5625",
+          "spans_cost": "190",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "255.6875",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "18.1252188",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "18.566063",
+          "spans_cost": "190.0000018",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "255.6912836",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "105.645",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "357.0475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "491.6925",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "105.6451875",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "357.050706",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "491.6958935",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "1886.895",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "2921.8475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "4837.7425",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "1886.8951625",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "2921.850386",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "4837.7455485",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "3511.895",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "13311.4475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "16852.3425",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "3511.89515",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "13311.449953",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "16852.345103",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "team-annual-graduated-breakpoints",
+      "description": "Each allowance and finite graduated breakpoint is tested at the limit and with one additional unit.",
+      "periods": 10,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan_tier": "1",
+        "billing_cadence": "1",
+        "errors": [
+          "50000",
+          "50001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "10000000",
+          "10000001",
+          "20000000",
+          "20000001"
+        ],
+        "spans": [
+          "5000000",
+          "5000001",
+          "100000000",
+          "100000001",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "replays": [
+          "50",
+          "51",
+          "5000",
+          "5001",
+          "100000",
+          "100001",
+          "900000",
+          "900001",
+          "4500000",
+          "4500001"
+        ]
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0.0003625",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0.00375",
+          "spans_cost": "0.000002",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "26.0041145",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "18.125",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "18.5625",
+          "spans_cost": "190",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "252.6875",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "18.1252188",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "18.566063",
+          "spans_cost": "190.0000018",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "252.6912836",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "105.645",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "357.0475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "488.6925",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "105.6451875",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "357.050706",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "488.6958935",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "1886.895",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "2921.8475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "4834.7425",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "1886.8951625",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "2921.850386",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "4834.7455485",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "3511.895",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "13311.4475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "16849.3425",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "26",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "3511.89515",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "13311.449953",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "16849.345103",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "business-monthly-graduated-breakpoints",
+      "description": "Each allowance and finite graduated breakpoint is tested at the limit and with one additional unit.",
+      "periods": 10,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan_tier": "2",
+        "billing_cadence": "0",
+        "errors": [
+          "50000",
+          "50001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "10000000",
+          "10000001",
+          "20000000",
+          "20000001"
+        ],
+        "spans": [
+          "5000000",
+          "5000001",
+          "100000000",
+          "100000001",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "replays": [
+          "50",
+          "51",
+          "5000",
+          "5001",
+          "100000",
+          "100001",
+          "900000",
+          "900001",
+          "4500000",
+          "4500001"
+        ]
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "89",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0.0011125",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0.00375",
+          "spans_cost": "0.000004",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "89.0048665",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "55.625",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "18.5625",
+          "spans_cost": "380",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "543.1875",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "55.625625",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "18.566063",
+          "spans_cost": "380.0000036",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "543.1916916",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "305.625",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "357.0475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "751.6725",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "305.625375",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "357.050706",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "751.676081",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "3868.125",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "2921.8475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "6878.9725",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "3868.125325",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "2921.850386",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "6878.975711",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "7118.125",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "13311.4475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "20518.5725",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "7118.1253",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "13311.449953",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "20518.575253",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "business-annual-graduated-breakpoints",
+      "description": "Each allowance and finite graduated breakpoint is tested at the limit and with one additional unit.",
+      "periods": 10,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan_tier": "2",
+        "billing_cadence": "1",
+        "errors": [
+          "50000",
+          "50001",
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "10000000",
+          "10000001",
+          "20000000",
+          "20000001"
+        ],
+        "spans": [
+          "5000000",
+          "5000001",
+          "100000000",
+          "100000001",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "replays": [
+          "50",
+          "51",
+          "5000",
+          "5001",
+          "100000",
+          "100001",
+          "900000",
+          "900001",
+          "4500000",
+          "4500001"
+        ]
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "80",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0.0011125",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0.00375",
+          "spans_cost": "0.000004",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "80.0048665",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "55.625",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "18.5625",
+          "spans_cost": "380",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "534.1875",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "55.625625",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "18.566063",
+          "spans_cost": "380.0000036",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "534.1916916",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "305.625",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "357.0475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "742.6725",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "305.625375",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "357.050706",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "742.676081",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "3868.125",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "2921.8475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "6869.9725",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "3868.125325",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "2921.850386",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "6869.975711",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "7118.125",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "13311.4475",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "20509.5725",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "7118.1253",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "13311.449953",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "20509.575253",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "team-flat-payg-overages",
+      "description": "Flat meters at their caps, one additional unit per GB or profiling meter, and Cron and Uptime slot overages both individually and together.",
+      "periods": 5,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan_tier": "1",
+        "billing_cadence": "0",
+        "logs_gb": [
+          "5",
+          "6",
+          "5",
+          "5",
+          "5"
+        ],
+        "metrics_gb": [
+          "5",
+          "6",
+          "5",
+          "5",
+          "5"
+        ],
+        "attachments_gb": [
+          "1",
+          "2",
+          "1",
+          "1",
+          "1"
+        ],
+        "cron_monitors": [
+          "1",
+          "1",
+          "2",
+          "1",
+          "2"
+        ],
+        "uptime_monitors": [
+          "1",
+          "1",
+          "1",
+          "2",
+          "2"
+        ],
+        "continuous_profiling_hours": [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "ui_profiling_hours": [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0.3125",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0.0315",
+          "errors_cost": "0",
+          "logs_cost": "0.5",
+          "metrics_cost": "0.5",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0.25",
+          "monthly_cost": "30.594",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0.78",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29.78",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "1",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "30",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "1.78",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "30.78",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "business-flat-payg-overages",
+      "description": "Flat meters at their caps, one additional unit per GB or profiling meter, and Cron and Uptime slot overages both individually and together.",
+      "periods": 5,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan_tier": "2",
+        "billing_cadence": "1",
+        "logs_gb": [
+          "5",
+          "6",
+          "5",
+          "5",
+          "5"
+        ],
+        "metrics_gb": [
+          "5",
+          "6",
+          "5",
+          "5",
+          "5"
+        ],
+        "attachments_gb": [
+          "1",
+          "2",
+          "1",
+          "1",
+          "1"
+        ],
+        "cron_monitors": [
+          "1",
+          "1",
+          "2",
+          "1",
+          "2"
+        ],
+        "uptime_monitors": [
+          "1",
+          "1",
+          "1",
+          "2",
+          "2"
+        ],
+        "continuous_profiling_hours": [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "ui_profiling_hours": [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "80",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0.3125",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0.0315",
+          "errors_cost": "0",
+          "logs_cost": "0.5",
+          "metrics_cost": "0.5",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0.25",
+          "monthly_cost": "81.594",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0.78",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "80.78",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "1",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "81",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "1.78",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "81.78",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "needs-saml-sso",
+      "description": "SAML single sign-on requires Business or a higher tier.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "needs_saml_sso": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29",
+          "exceeds_free_tier": false,
+          "requires_business_plan": true,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "needs-scim",
+      "description": "SCIM provisioning requires Business or a higher tier.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "needs_scim": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29",
+          "exceeds_free_tier": false,
+          "requires_business_plan": true,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "needs-90-day-insights",
+      "description": "90-day Insights lookback requires Business or a higher tier.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "needs_90_day_insights": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29",
+          "exceeds_free_tier": false,
+          "requires_business_plan": true,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "needs-advanced-quota-management",
+      "description": "Advanced quota management requires Business or a higher tier.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "needs_advanced_quota_management": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29",
+          "exceeds_free_tier": false,
+          "requires_business_plan": true,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "needs-unlimited-custom-dashboards",
+      "description": "Unlimited custom dashboards requires Business or a higher tier.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "needs_unlimited_custom_dashboards": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29",
+          "exceeds_free_tier": false,
+          "requires_business_plan": true,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "needs-unlimited-anomaly-detection",
+      "description": "Unlimited metric alerts with anomaly detection requires Business or a higher tier.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "needs_unlimited_anomaly_detection": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29",
+          "exceeds_free_tier": false,
+          "requires_business_plan": true,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "needs-sampled-span-retention",
+      "description": "Extended sampled span retention requires Business or a higher tier.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "needs_sampled_span_retention": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29",
+          "exceeds_free_tier": false,
+          "requires_business_plan": true,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "developer-saml-requirement",
+      "description": "A Developer workload asking for SAML requires Business regardless of its usage.",
+      "periods": 1,
+      "inputs": {
+        "needs_saml_sso": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "requires_business_plan": true,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "business-feature-requirements",
+      "description": "Identical feature requests require Business on Developer and Team. Business satisfies those requests at its published base rate.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": [
+          "0",
+          "1",
+          "2"
+        ],
+        "needs_saml_sso": "1",
+        "needs_scim": "1",
+        "needs_90_day_insights": "1",
+        "needs_advanced_quota_management": "1",
+        "needs_unlimited_custom_dashboards": "1",
+        "needs_unlimited_anomaly_detection": "1",
+        "needs_sampled_span_retention": "1"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "0",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "requires_business_plan": true,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29",
+          "exceeds_free_tier": false,
+          "requires_business_plan": true,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "89",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ],
+      "start": "2026-12-01"
+    },
+    {
+      "id": "paid-size-analysis-limit",
+      "description": "Team and Business include 100 Size Analysis builds. The 101st triggers the Size Analysis quota flag on Business.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan_tier": [
+          "1",
+          "2",
+          "2"
+        ],
+        "size_analysis_builds": [
+          "100",
+          "100",
+          "101"
+        ]
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "29",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "89",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "89",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "89",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": true
+        }
+      ]
+    },
+    {
+      "id": "published-monitor-quota-reuse",
+      "description": "Sentry’s reusable quota example needs six same-type monitor slots in each cycle, with five paid slots even after a same-cycle replacement. This case uses Cron slots.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan_tier": "1",
+        "cron_monitors": "6"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "3.9",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "32.9",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "3.9",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "32.9",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "published-profiling-usage",
+      "description": "Sentry’s usage examples give 1,460 Continuous Profiling hours for two sampled instances and 1,000 UI Profiling hours for 10,000 six-minute sampled sessions.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "continuous_profiling_hours": "1460",
+        "ui_profiling_hours": "1000"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "29",
+          "continuous_profiling_cost": "45.99",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "250",
+          "monthly_cost": "324.99",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "fractional-gb-meters",
+      "description": "Fractional PAYG GB are billed separately for logs, Application Metrics and attachments.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "billing_cadence": "1",
+        "logs_gb": "5.25",
+        "metrics_gb": "5.1",
+        "attachments_gb": "1.125"
+      },
+      "expected": [
+        {
+          "attachments_cost": "0.0390625",
+          "base_plan_cost": "80",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0.125",
+          "metrics_cost": "0.05",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "80.2140625",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    },
+    {
+      "id": "reference-overrides",
+      "description": "Custom base price, included error allowance and second-band rate. The published 100,000 and 500,000 gross-volume breakpoints stay fixed.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan_tier": "1",
+        "team_monthly_base_usd": "31",
+        "errors_paid_included": "125000",
+        "team_errors_payg_rate_band_2": "0.0005",
+        "errors": [
+          "125000",
+          "125001",
+          "500001"
+        ]
+      },
+      "expected": [
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "31",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "31",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "31",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "0.0005",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "31.0005",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        },
+        {
+          "attachments_cost": "0",
+          "base_plan_cost": "31",
+          "continuous_profiling_cost": "0",
+          "errors_cost": "187.5001875",
+          "logs_cost": "0",
+          "metrics_cost": "0",
+          "monitors_cost": "0",
+          "replays_cost": "0",
+          "spans_cost": "0",
+          "ui_profiling_cost": "0",
+          "monthly_cost": "218.5001875",
+          "exceeds_free_tier": false,
+          "requires_business_plan": false,
+          "exceeds_size_analysis_quota": false
+        }
+      ]
+    }
+  ]
+}

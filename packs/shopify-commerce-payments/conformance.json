@@ -1,0 +1,1206 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/shopify-commerce-payments",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Default Basic plan bills 39 USD for a month with no usage.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "39"
+        }
+      ]
+    },
+    {
+      "id": "monthly-plan-prices",
+      "description": "Public monthly plan prices are 39, 105, and 399 USD. Plus starts at 2,500 USD monthly on a one-year term.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "39"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "105",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "105"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "399",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "399"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2500"
+        }
+      ]
+    },
+    {
+      "id": "annual-plan-prices-and-plus-term",
+      "description": "Annual effective prices are 29, 79, and 299 USD. The Plus term selector independently sets the three-year price to 2,300 USD.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "billing_cadence": "1",
+        "plus_contract_term": "1"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "29",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "29"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "79",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "79"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "299",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "299"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2300",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2300"
+        }
+      ]
+    },
+    {
+      "id": "plus-term-independent-of-cadence",
+      "description": "The annual billing selector leaves the selected one-year Plus price at 2,500 USD per month.",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "billing_cadence": "1"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2500"
+        }
+      ]
+    },
+    {
+      "id": "all-shopify-payments-rates",
+      "description": "Each plan charges its standard, premium, card-present and manually keyed rates. International and conversion surcharges combine with card fees. External volume is ignored in Shopify Payments mode.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "online_card_gmv": "1000",
+        "online_premium_card_gmv": "500",
+        "online_card_transactions": "15",
+        "international_online_card_gmv": "200",
+        "converted_online_card_gmv": "100",
+        "pos_card_gmv": "1000",
+        "pos_manual_card_gmv": "100",
+        "pos_card_transactions": "11",
+        "third_party_gmv": "1000"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "51",
+          "online_international_cost": "2",
+          "currency_conversion_cost": "1.5",
+          "in_person_card_cost": "30.6",
+          "shopify_payments_cost": "85.1",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "124.1"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "105",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "48",
+          "online_international_cost": "2",
+          "currency_conversion_cost": "1.5",
+          "in_person_card_cost": "29.6",
+          "shopify_payments_cost": "81.1",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "186.1"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "399",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "45",
+          "online_international_cost": "2",
+          "currency_conversion_cost": "1.5",
+          "in_person_card_cost": "28.6",
+          "shopify_payments_cost": "77.1",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "476.1"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "41.75",
+          "online_international_cost": "2",
+          "currency_conversion_cost": "1.5",
+          "in_person_card_cost": "27.5",
+          "shopify_payments_cost": "72.75",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2572.75"
+        }
+      ]
+    },
+    {
+      "id": "all-third-party-transaction-rates",
+      "description": "External gateways add 2%, 1%, 0.6%, or 0.2% to eligible online checkout volume. Shopify Payments processing and chargeback charges are inactive in both channels when retail follows the external online provider.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "payment_mode": "1",
+        "third_party_gmv": "1000",
+        "online_card_gmv": "1000",
+        "pos_card_gmv": "1000",
+        "online_card_transactions": "10",
+        "pos_card_transactions": "10",
+        "shopify_payments_chargebacks_opened": "3"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "20",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "59"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "105",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "10",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "115"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "399",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "6",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "405"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "2",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2502"
+        }
+      ]
+    },
+    {
+      "id": "standard-pos-pro-first-location-and-capacity",
+      "description": "Standard plans have zero included POS Pro locations. The first paid location costs 89 USD and the eleventh location exceeds standard published capacity.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "pos_pro_locations": [
+          "0",
+          "1",
+          "10",
+          "11"
+        ]
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "39"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": true,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "89",
+          "monthly_cost": "128"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": true,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "890",
+          "monthly_cost": "929"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": true,
+          "requires_pos_location_review": true,
+          "pos_pro_cost": "979",
+          "monthly_cost": "1018"
+        }
+      ]
+    },
+    {
+      "id": "plus-retail-external-allowance",
+      "description": "Shopify Payments online with an external retail provider includes 20 POS Pro locations. The 21st location, including a fractional forecast rounded up, costs 89 USD.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan": "3",
+        "retail_payment_mode": "2",
+        "pos_pro_locations": [
+          "20",
+          "20.1",
+          "21"
+        ],
+        "pos_card_gmv": "1000",
+        "pos_card_transactions": "10"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2500"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": true,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "89",
+          "monthly_cost": "2589"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": true,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "89",
+          "monthly_cost": "2589"
+        }
+      ]
+    },
+    {
+      "id": "plus-shopify-payments-retail-allowance",
+      "description": "A Plus store with Shopify Payments as its primary retail provider pays no POS Pro subscription through 200 locations. Location 201 adds 89 USD and triggers a capacity review.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan": "3",
+        "payment_mode": "1",
+        "retail_payment_mode": "1",
+        "pos_pro_locations": [
+          "20",
+          "21",
+          "200",
+          "201"
+        ],
+        "pos_card_gmv": "1000",
+        "pos_card_transactions": "10"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "24",
+          "shopify_payments_cost": "24",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2524"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "24",
+          "shopify_payments_cost": "24",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2524"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "24",
+          "shopify_payments_cost": "24",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2524"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "24",
+          "shopify_payments_cost": "24",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": true,
+          "requires_pos_location_review": true,
+          "pos_pro_cost": "89",
+          "monthly_cost": "2613"
+        }
+      ]
+    },
+    {
+      "id": "pos-pro-cadence-and-quoted-rate",
+      "description": "The standard POS Pro price is 89 USD per location at either billing cadence. A merchant with an eligible 67 USD yearly offer can use that quoted rate.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "pos_pro_locations": "2",
+        "pos_pro_billing_cadence": [
+          "0",
+          "1",
+          "1"
+        ],
+        "pos_pro_annual_monthly_location_price": [
+          "89",
+          "89",
+          "67"
+        ]
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": true,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "178",
+          "monthly_cost": "217"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": true,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "178",
+          "monthly_cost": "217"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": true,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "134",
+          "monthly_cost": "173"
+        }
+      ]
+    },
+    {
+      "id": "chargeback-opening-and-refund",
+      "description": "US Shopify Payments assesses 15 USD at chargeback opening. A returned fee credits 15 USD during the month it is returned.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "shopify_payments_chargebacks_opened": [
+          "0",
+          "1",
+          "2",
+          "0"
+        ],
+        "shopify_payments_chargeback_credits": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "39"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "15",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "54"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "15",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "54"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "-15",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "24"
+        }
+      ]
+    },
+    {
+      "id": "plus-merchant-specific-threshold",
+      "description": "A supplied Plus threshold flags a quote only after it is crossed. Omitting the contracted threshold disables the comparison.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan": "3",
+        "plus_monthly_gmv": [
+          "100000",
+          "100001",
+          "5000000"
+        ],
+        "plus_variable_gmv_threshold": [
+          "100000",
+          "100000",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2500"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": true,
+          "requires_enterprise_quote": true,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2500"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2500"
+        }
+      ]
+    },
+    {
+      "id": "plus-platform-quote-modes",
+      "description": "The quote flag stays on for a requested or missing quote. A supplied charge includes the Plus base price and any amount above it, including when a merchant-specific threshold is crossed.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "plan": [
+          "3",
+          "3",
+          "3",
+          "0"
+        ],
+        "plus_variable_fee_mode": [
+          "1",
+          "2",
+          "2",
+          "2"
+        ],
+        "plus_quoted_platform_fee": [
+          "0",
+          "0",
+          "3200",
+          "3200"
+        ],
+        "plus_variable_gmv_threshold": "100000",
+        "plus_monthly_gmv": [
+          "0",
+          "0",
+          "100001",
+          "100001"
+        ]
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": true,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2500"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": true,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2500"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": true,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "700",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "3200"
+        },
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "39"
+        }
+      ]
+    },
+    {
+      "id": "shopify-published-international-order",
+      "description": "Shopify’s 150 EUR example has gross USD of 158.97. Its modeled card and FX fees, 6.49983 and 2.38455 USD, round to the published 6.50 and 2.38. Managed Markets fees are outside the pack.",
+      "periods": 1,
+      "inputs": {
+        "online_card_gmv": "158.97",
+        "online_card_transactions": "1",
+        "international_online_card_gmv": "158.97",
+        "converted_online_card_gmv": "158.97"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "4.91013",
+          "online_international_cost": "1.5897",
+          "currency_conversion_cost": "2.38455",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "8.88438",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "47.88438"
+        }
+      ]
+    },
+    {
+      "id": "shopify-payments-no-card-volume-to-surcharge",
+      "description": "Neither international nor conversion fees apply without online card volume, even when both surcharge volumes are positive.",
+      "periods": 1,
+      "inputs": {
+        "online_card_gmv": "0",
+        "online_premium_card_gmv": "0",
+        "online_card_transactions": "0",
+        "international_online_card_gmv": "10000",
+        "converted_online_card_gmv": "10000"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "39"
+        }
+      ]
+    },
+    {
+      "id": "shopify-payments-surcharge-volume-cap",
+      "description": "Both surcharge volumes are capped at 5,000 USD. With 50 card transactions, the Basic plan charges 160 USD in card fees, 50 USD in international fees, and 75 USD in conversion fees.",
+      "periods": 1,
+      "inputs": {
+        "online_card_gmv": "5000",
+        "online_card_transactions": "50",
+        "international_online_card_gmv": "20000",
+        "converted_online_card_gmv": "20000"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "160",
+          "online_international_cost": "50",
+          "currency_conversion_cost": "75",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "285",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "324"
+        }
+      ]
+    },
+    {
+      "id": "external-gateways-disable-chargebacks",
+      "description": "Three reported Shopify Payments chargebacks add no cost when both online and retail use external payment providers.",
+      "periods": 1,
+      "inputs": {
+        "plan": "0",
+        "payment_mode": "1",
+        "retail_payment_mode": "2",
+        "shopify_payments_chargebacks_opened": "3"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "39",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "39"
+        }
+      ]
+    },
+    {
+      "id": "plus-one-year-quote-below-term-price",
+      "description": "A 500 USD quote leaves the one-year Plus term price at 2,500 USD and adds no variable charge.",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "plus_contract_term": "0",
+        "plus_variable_fee_mode": "2",
+        "plus_quoted_platform_fee": "500"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "2500"
+        }
+      ]
+    },
+    {
+      "id": "plus-one-year-quote-above-term-price",
+      "description": "A 4,000 USD quote adds the 1,500 USD excess above the one-year Plus term price.",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "plus_contract_term": "0",
+        "plus_variable_fee_mode": "2",
+        "plus_quoted_platform_fee": "4000"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": false,
+          "requires_enterprise_quote": false,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "1500",
+          "online_card_cost": "0",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "0",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "4000"
+        }
+      ]
+    },
+    {
+      "id": "plus-threshold-from-modeled-volume",
+      "description": "With the contract GMV input left at zero, 1,000,000 USD in modeled online card volume exceeds the supplied 800,000 USD threshold and flags a quote.",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "plus_variable_gmv_threshold": "800000",
+        "plus_monthly_gmv": "0",
+        "online_card_gmv": "1000000",
+        "online_card_transactions": "10000"
+      },
+      "expected": [
+        {
+          "exceeds_plus_variable_fee_threshold": true,
+          "requires_enterprise_quote": true,
+          "subscription_cost": "2500",
+          "plus_variable_platform_fee_cost": "0",
+          "online_card_cost": "25500",
+          "online_international_cost": "0",
+          "currency_conversion_cost": "0",
+          "in_person_card_cost": "0",
+          "shopify_payments_cost": "25500",
+          "third_party_fee_cost": "0",
+          "dispute_cost": "0",
+          "exceeds_included_pos_pro_locations": false,
+          "requires_pos_location_review": false,
+          "pos_pro_cost": "0",
+          "monthly_cost": "28000"
+        }
+      ]
+    }
+  ]
+}

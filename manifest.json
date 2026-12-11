@@ -2,6 +2,12 @@
   "schema_version": "1.0.0",
   "packs": [
     {
+      "slug": "amazon-marketplace-fba",
+      "name": "@77eggs/amazon-marketplace-fba",
+      "version": "1.0.0",
+      "package_hash": "sha256:2f26624d29807ef6e373e5e29d3dd8e4f2e15b047d43c1c66fceba830df6b5a8"
+    },
+    {
       "slug": "anthropic-claude",
       "name": "@77eggs/anthropic-claude",
       "version": "1.1.1",
@@ -260,6 +266,12 @@
       "package_hash": "sha256:697aadfba39c9631a946ab88c95ea93d3fd15fefd1fa4d38cf8211d2e1e432a1"
     },
     {
+      "slug": "posthog",
+      "name": "@77eggs/posthog",
+      "version": "1.0.0",
+      "package_hash": "sha256:971dabc307729a18b87473d1e44e378228dbe4b2214ff945d0abe85dd537ca9a"
+    },
+    {
       "slug": "resend-email",
       "name": "@77eggs/resend-email",
       "version": "1.1.2",
@@ -270,6 +282,18 @@
       "name": "@77eggs/revenuecat",
       "version": "1.0.1",
       "package_hash": "sha256:0bdaa2e5e74307252e768b385954d92b6aeb306f1221cd0fa4afd06a975a136e"
+    },
+    {
+      "slug": "sentry",
+      "name": "@77eggs/sentry",
+      "version": "1.0.0",
+      "package_hash": "sha256:1fa8fd3477682129e4535188073396eecb1444df0c14f72f4fff288a4b2b12f7"
+    },
+    {
+      "slug": "shopify-commerce-payments",
+      "name": "@77eggs/shopify-commerce-payments",
+      "version": "1.0.0",
+      "package_hash": "sha256:27f61be9c12db618c95d00999e808d501ffb17bc6a3f74abf5218fd1a0e983f0"
     },
     {
       "slug": "stripe-payments",

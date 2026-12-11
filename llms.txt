@@ -13,6 +13,8 @@
 
 ## Pack documents
 
+- [@77eggs/amazon-marketplace-fba JSON](packs/amazon-marketplace-fba/pack.json) — Canonical package v1.0.0.
+- [@77eggs/amazon-marketplace-fba README](packs/amazon-marketplace-fba/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/anthropic-claude JSON](packs/anthropic-claude/pack.json) — Canonical package v1.1.1.
 - [@77eggs/anthropic-claude README](packs/anthropic-claude/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/apple-app-store JSON](packs/apple-app-store/pack.json) — Canonical package v1.0.1.
@@ -99,10 +101,16 @@
 - [@77eggs/paddle-mor README](packs/paddle-mor/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/polar-payments JSON](packs/polar-payments/pack.json) — Canonical package v1.1.1.
 - [@77eggs/polar-payments README](packs/polar-payments/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/posthog JSON](packs/posthog/pack.json) — Canonical package v1.0.0.
+- [@77eggs/posthog README](packs/posthog/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/resend-email JSON](packs/resend-email/pack.json) — Canonical package v1.1.2.
 - [@77eggs/resend-email README](packs/resend-email/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/revenuecat JSON](packs/revenuecat/pack.json) — Canonical package v1.0.1.
 - [@77eggs/revenuecat README](packs/revenuecat/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/sentry JSON](packs/sentry/pack.json) — Canonical package v1.0.0.
+- [@77eggs/sentry README](packs/sentry/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/shopify-commerce-payments JSON](packs/shopify-commerce-payments/pack.json) — Canonical package v1.0.0.
+- [@77eggs/shopify-commerce-payments README](packs/shopify-commerce-payments/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/stripe-payments JSON](packs/stripe-payments/pack.json) — Canonical package v1.1.1.
 - [@77eggs/stripe-payments README](packs/stripe-payments/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/supabase JSON](packs/supabase/pack.json) — Canonical package v1.2.1.

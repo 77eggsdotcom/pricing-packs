@@ -59,10 +59,11 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (53)
+## Official packs (57)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
+| [@77eggs/amazon-marketplace-fba](packs/amazon-marketplace-fba/README.md) | 1.0.0 | [Pack](packs/amazon-marketplace-fba/pack.json) | [Fixtures](packs/amazon-marketplace-fba/conformance.json) |
 | [@77eggs/anthropic-claude](packs/anthropic-claude/README.md) | 1.1.1 | [Pack](packs/anthropic-claude/pack.json) | [Fixtures](packs/anthropic-claude/conformance.json) |
 | [@77eggs/apple-app-store](packs/apple-app-store/README.md) | 1.0.1 | [Pack](packs/apple-app-store/pack.json) | [Fixtures](packs/apple-app-store/conformance.json) |
 | [@77eggs/appstore-google-play](packs/appstore-google-play/README.md) | 1.0.2 | [Pack](packs/appstore-google-play/pack.json) | [Fixtures](packs/appstore-google-play/conformance.json) |
@@ -106,8 +107,11 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/orb-billing](packs/orb-billing/README.md) | 1.0.1 | [Pack](packs/orb-billing/pack.json) | [Fixtures](packs/orb-billing/conformance.json) |
 | [@77eggs/paddle-mor](packs/paddle-mor/README.md) | 1.1.1 | [Pack](packs/paddle-mor/pack.json) | [Fixtures](packs/paddle-mor/conformance.json) |
 | [@77eggs/polar-payments](packs/polar-payments/README.md) | 1.1.1 | [Pack](packs/polar-payments/pack.json) | [Fixtures](packs/polar-payments/conformance.json) |
+| [@77eggs/posthog](packs/posthog/README.md) | 1.0.0 | [Pack](packs/posthog/pack.json) | [Fixtures](packs/posthog/conformance.json) |
 | [@77eggs/resend-email](packs/resend-email/README.md) | 1.1.2 | [Pack](packs/resend-email/pack.json) | [Fixtures](packs/resend-email/conformance.json) |
 | [@77eggs/revenuecat](packs/revenuecat/README.md) | 1.0.1 | [Pack](packs/revenuecat/pack.json) | [Fixtures](packs/revenuecat/conformance.json) |
+| [@77eggs/sentry](packs/sentry/README.md) | 1.0.0 | [Pack](packs/sentry/pack.json) | [Fixtures](packs/sentry/conformance.json) |
+| [@77eggs/shopify-commerce-payments](packs/shopify-commerce-payments/README.md) | 1.0.0 | [Pack](packs/shopify-commerce-payments/pack.json) | [Fixtures](packs/shopify-commerce-payments/conformance.json) |
 | [@77eggs/stripe-payments](packs/stripe-payments/README.md) | 1.1.1 | [Pack](packs/stripe-payments/pack.json) | [Fixtures](packs/stripe-payments/conformance.json) |
 | [@77eggs/supabase](packs/supabase/README.md) | 1.2.1 | [Pack](packs/supabase/pack.json) | [Fixtures](packs/supabase/conformance.json) |
 | [@77eggs/superwall](packs/superwall/README.md) | 1.0.0 | [Pack](packs/superwall/pack.json) | [Fixtures](packs/superwall/conformance.json) |
