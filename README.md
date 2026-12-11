@@ -4,17 +4,27 @@
 
 [![npm version](https://img.shields.io/npm/v/%4077eggs%2Fpricing-packs)](https://www.npmjs.com/package/@77eggs/pricing-packs) [![Validate pricing packs](https://github.com/77eggsdotcom/pricing-packs/actions/workflows/validate.yml/badge.svg)](https://github.com/77eggsdotcom/pricing-packs/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Versioned declarative pricing models with exact decimal conformance fixtures and links to the provider pricing sources. Each pack defines the usage meters, allowances, rates, formulas, and output ports for its reference interval.
+Versioned declarative pricing models (MIT) for cloud, AI, database, auth, email, payment, and app-store vendors — with exact 40-digit decimal math, dimensional unit checks, conformance fixtures, and links to official provider sources.
+
+[**Try Live Pack Calculators**](https://77eggs.com/packs) · [**Stack & Vendor Calculators**](https://77eggs.com/calculators) · [**Public JSON Manifest**](https://77eggs.com/packs/manifest.json) · [**MCP Server & Setup**](https://77eggs.com/agents)
 
 ## Run a pricing pack
 
-With Node.js 24 or later, evaluate Workers Paid at 10.5 million requests and 30.5 million CPU milliseconds.
+With Node.js 24 or later, evaluate Workers Paid at 10.5 million requests and 30.5 million CPU milliseconds (zero signup, zero dependencies):
 
 ```sh
-npx @77eggs/pricing-packs eval cloudflare-workers --monthly_requests=10500000 --cpu_ms 30500000
+npx @77eggs/pricing-packs eval cloudflare-workers --monthly_requests=10500000 --cpu_ms=30500000
 ```
 
-The estimate is `5.16 USD` for one month under the pack’s reference rates. Append `--json` for exact decimal strings and boolean output flags. Use `list`, `diff <before.json> <after.json>`, `stack <preset-id>`, or `validate` to inspect the catalog. In a checkout, run the same commands with `node bin/cli.mjs`.
+```text
+@77eggs/cloudflare-workers  v1.0.1  sha256:c4187505405da2ca63edc67ed55ed99b5042c8c5e6d9304a09d55c3cef55b973
+monthly_cost  5.16 USD
+base_cost  5 USD
+exceeds_free_tier  true
+overage_cost  0.16 USD
+```
+
+Append `--json` for exact decimal strings and boolean output flags. Use `list`, `diff <before.json> <after.json>`, `stack <preset-id>`, or `validate` to inspect the catalog. In a checkout, run the same commands with `node bin/cli.mjs`.
 
 Evaluation starts on the first day of the current UTC month. Use `--start=YYYY-MM-DD` to fix the date for a historical estimate or forecast.
 
