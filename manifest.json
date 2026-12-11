@@ -224,6 +224,18 @@
       "package_hash": "sha256:5c20c848200d75c41a04c588196fafffd960c99a4d8bd44221cc1e70c78d449f"
     },
     {
+      "slug": "mongodb-atlas",
+      "name": "@77eggs/mongodb-atlas",
+      "version": "1.0.0",
+      "package_hash": "sha256:5ab65163df5e63341db76a990c11f6b89353edf3a6f7835583eb7d160e11b301"
+    },
+    {
+      "slug": "mux-video",
+      "name": "@77eggs/mux-video",
+      "version": "1.0.0",
+      "package_hash": "sha256:74bc22a55fd2833a2756a8cc41a531863a5bb27831e0c519a5943dfc123a4cf0"
+    },
+    {
       "slug": "namecheap-domains",
       "name": "@77eggs/namecheap-domains",
       "version": "1.0.1",
@@ -260,6 +272,12 @@
       "package_hash": "sha256:776f749676974d63bcb7643e125925885fc896338ea1d2da45c9323b75518ee8"
     },
     {
+      "slug": "paypal-payments",
+      "name": "@77eggs/paypal-payments",
+      "version": "1.0.0",
+      "package_hash": "sha256:45128df2ce6fcbc7768f4293a498886796dfc64528770af042a8cb4e0fd23c62"
+    },
+    {
       "slug": "polar-payments",
       "name": "@77eggs/polar-payments",
       "version": "1.1.1",
@@ -294,6 +312,12 @@
       "name": "@77eggs/shopify-commerce-payments",
       "version": "1.0.0",
       "package_hash": "sha256:27f61be9c12db618c95d00999e808d501ffb17bc6a3f74abf5218fd1a0e983f0"
+    },
+    {
+      "slug": "stripe-connect",
+      "name": "@77eggs/stripe-connect",
+      "version": "1.0.0",
+      "package_hash": "sha256:fd561d7fc155f4baa30256500b9a1d22912dfbc49825d732eafdc10b56dfacf4"
     },
     {
       "slug": "stripe-payments",

@@ -87,6 +87,10 @@
 - [@77eggs/metronome-billing README](packs/metronome-billing/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/modal-gpu JSON](packs/modal-gpu/pack.json) — Canonical package v1.1.1.
 - [@77eggs/modal-gpu README](packs/modal-gpu/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/mongodb-atlas JSON](packs/mongodb-atlas/pack.json) — Canonical package v1.0.0.
+- [@77eggs/mongodb-atlas README](packs/mongodb-atlas/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/mux-video JSON](packs/mux-video/pack.json) — Canonical package v1.0.0.
+- [@77eggs/mux-video README](packs/mux-video/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/namecheap-domains JSON](packs/namecheap-domains/pack.json) — Canonical package v1.0.1.
 - [@77eggs/namecheap-domains README](packs/namecheap-domains/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/neon-postgres JSON](packs/neon-postgres/pack.json) — Canonical package v1.1.1.
@@ -99,6 +103,8 @@
 - [@77eggs/orb-billing README](packs/orb-billing/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/paddle-mor JSON](packs/paddle-mor/pack.json) — Canonical package v1.1.1.
 - [@77eggs/paddle-mor README](packs/paddle-mor/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/paypal-payments JSON](packs/paypal-payments/pack.json) — Canonical package v1.0.0.
+- [@77eggs/paypal-payments README](packs/paypal-payments/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/polar-payments JSON](packs/polar-payments/pack.json) — Canonical package v1.1.1.
 - [@77eggs/polar-payments README](packs/polar-payments/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/posthog JSON](packs/posthog/pack.json) — Canonical package v1.0.0.
@@ -111,6 +117,8 @@
 - [@77eggs/sentry README](packs/sentry/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/shopify-commerce-payments JSON](packs/shopify-commerce-payments/pack.json) — Canonical package v1.0.0.
 - [@77eggs/shopify-commerce-payments README](packs/shopify-commerce-payments/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/stripe-connect JSON](packs/stripe-connect/pack.json) — Canonical package v1.0.0.
+- [@77eggs/stripe-connect README](packs/stripe-connect/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/stripe-payments JSON](packs/stripe-payments/pack.json) — Canonical package v1.1.1.
 - [@77eggs/stripe-payments README](packs/stripe-payments/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/supabase JSON](packs/supabase/pack.json) — Canonical package v1.2.1.

@@ -1,0 +1,1770 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/mux-video",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "The default Basic 720p Pay as you go account costs zero without usage.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "free-plan-boundaries",
+      "description": "Free includes ten stored assets and 100,000 delivery minutes at all resolutions. One extra asset, one extra delivery minute, or live input flags a paid upgrade.",
+      "periods": 4,
+      "inputs": {
+        "account_plan": "0",
+        "video_quality_tier": "2",
+        "resolution_tier": "4",
+        "vod_input_minutes": "10",
+        "stored_minutes": "50000",
+        "peak_stored_assets": [
+          "10",
+          "11",
+          "10",
+          "10"
+        ],
+        "delivered_minutes": [
+          "100000",
+          "100000",
+          "100001",
+          "100000"
+        ],
+        "live_input_minutes": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": true,
+          "gross_usage_cost": "0",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": true,
+          "gross_usage_cost": "0",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": true,
+          "gross_usage_cost": "0",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": true,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "basic-live-unsupported",
+      "description": "Basic on-demand encoding is free. On a paid plan, positive live input is priced at Plus rates and raises the quality flag.",
+      "periods": 2,
+      "inputs": {
+        "vod_input_minutes": "1200",
+        "live_input_minutes": [
+          "0",
+          "1200"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "30",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "30",
+          "live_encoding_cost": "30",
+          "live_requires_plus_or_premium": true,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "10",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "launch-live-default-quality",
+      "description": "With Basic selected by default, Launch 1080p live encoding costs $156.25 at the Plus rate and raises the quality flag. After usage credits, the monthly cost is $191.25.",
+      "periods": 1,
+      "inputs": {
+        "account_plan": "2",
+        "resolution_tier": "2",
+        "live_input_minutes": "5000",
+        "stored_minutes": "5000",
+        "delivered_minutes": "200000"
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "100",
+          "delivery_cost": "100",
+          "encoding_cost": "156.25",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "271.25",
+          "live_encoding_cost": "156.25",
+          "live_requires_plus_or_premium": true,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "191.25",
+          "plan_base_cost": "20",
+          "storage_cost": "15",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "free-plan-blocks-live",
+      "description": "The Free plan blocks live encoding even when Plus quality and a supported resolution are selected.",
+      "periods": 1,
+      "inputs": {
+        "account_plan": "0",
+        "video_quality_tier": "1",
+        "live_input_minutes": "60"
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": true,
+          "gross_usage_cost": "0",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "live-resolution-limit",
+      "description": "2K and 4K still price on-demand encoding but block live encoding. Plus 1080p allows live encoding.",
+      "periods": 3,
+      "inputs": {
+        "resolution_tier": [
+          "3",
+          "4",
+          "2"
+        ],
+        "video_quality_tier": "1",
+        "live_input_minutes": "1",
+        "vod_input_minutes": "1"
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0.05",
+          "delivery_cost": "0",
+          "encoding_cost": "0.05",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0.05",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": true,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0.05"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0.1",
+          "delivery_cost": "0",
+          "encoding_cost": "0.1",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0.1",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": true,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0.1"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0.0625",
+          "delivery_cost": "0",
+          "encoding_cost": "0.0625",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0.0625",
+          "live_encoding_cost": "0.03125",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0.03125"
+        }
+      ]
+    },
+    {
+      "id": "live-estimation-guide-example",
+      "description": "Mux’s estimation guide example of ten two-hour events and 50 average viewers yields 1,200 live input minutes and 60,000 viewer minutes. Plus 720p input costs $30 before credits when recordings are omitted.",
+      "periods": 1,
+      "inputs": {
+        "video_quality_tier": "1",
+        "live_input_minutes": "1200",
+        "delivered_minutes": "60000"
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "30",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "30",
+          "live_encoding_cost": "30",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "10",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "live-estimation-guide-default-quality",
+      "description": "At the default Basic quality, Mux’s example of 1,200 live input minutes and 60,000 delivered minutes uses the Plus 720p rate. Live encoding costs $30 and the Pay as you go bill is $10.",
+      "periods": 1,
+      "inputs": {
+        "live_input_minutes": "1200",
+        "delivered_minutes": "60000"
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "30",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "30",
+          "live_encoding_cost": "30",
+          "live_requires_plus_or_premium": true,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "10",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "live-pricing-page-example",
+      "description": "Mux’s Launch live-streaming breakdown uses 1,200 Plus 1080p live input and storage minutes and 158,000 delivered minutes. The $99.10 core usage fits within the $100 monthly credit.",
+      "periods": 1,
+      "inputs": {
+        "account_plan": "2",
+        "video_quality_tier": "1",
+        "resolution_tier": "2",
+        "live_input_minutes": "1200",
+        "stored_minutes": "1200",
+        "delivered_minutes": "158000"
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "99.1",
+          "delivery_cost": "58",
+          "encoding_cost": "37.5",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "99.1",
+          "live_encoding_cost": "37.5",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "20",
+          "plan_base_cost": "20",
+          "storage_cost": "3.6",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "plus-encoding-bands",
+      "description": "Plus 720p input uses graduated boundaries at 5,000, 15,000, and 25,000 minutes.",
+      "periods": 6,
+      "inputs": {
+        "video_quality_tier": "1",
+        "vod_input_minutes": [
+          "5000",
+          "5001",
+          "15000",
+          "15001",
+          "25000",
+          "25001"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "125",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "125",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "105",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "125"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "125.02375",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "125.02375",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "105.02375",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "125.02375"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "362.5",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "362.5",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "342.5",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "362.5"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "362.523125",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "362.523125",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "342.523125",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "362.523125"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "593.75",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "593.75",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "573.75",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "593.75"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "593.7725",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "593.7725",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "573.7725",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "593.7725"
+        }
+      ]
+    },
+    {
+      "id": "plus-1080p-encoding-precision",
+      "description": "The Plus 1080p on-demand encoding rate per extra minute is $0.029688 after 5,000 minutes and $0.028906 after 15,000 minutes.",
+      "periods": 4,
+      "inputs": {
+        "video_quality_tier": "1",
+        "resolution_tier": "2",
+        "vod_input_minutes": [
+          "5000",
+          "5001",
+          "15000",
+          "15001"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "156.25",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "156.25",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "136.25",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "156.25"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "156.279688",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "156.279688",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "136.279688",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "156.279688"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "453.13",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "453.13",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "433.13",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "453.13"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "453.158906",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "453.158906",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "433.158906",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "453.158906"
+        }
+      ]
+    },
+    {
+      "id": "premium-1080p-encoding-bands",
+      "description": "Premium 1080p uses the exact displayed six-decimal rates at all input band edges.",
+      "periods": 6,
+      "inputs": {
+        "video_quality_tier": "2",
+        "resolution_tier": "2",
+        "vod_input_minutes": [
+          "5000",
+          "5001",
+          "15000",
+          "15001",
+          "25000",
+          "25001"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "234.375",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "234.375",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "214.375",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "234.375"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "234.419531",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "234.419531",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "214.419531",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "234.419531"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "679.685",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "679.685",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "659.685",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "679.685"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "679.728359",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "679.728359",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "659.728359",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "679.728359"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "1113.275",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "1113.275",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "1093.275",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "1113.275"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "1113.317188",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "1113.317188",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "1093.317188",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "1113.317188"
+        }
+      ]
+    },
+    {
+      "id": "premium-720p-encoding-precision",
+      "description": "The Premium 720p on-demand encoding rate per extra minute is $0.034688 after 15,000 minutes.",
+      "periods": 2,
+      "inputs": {
+        "video_quality_tier": "2",
+        "resolution_tier": "1",
+        "vod_input_minutes": [
+          "15000",
+          "15001"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "543.75",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "543.75",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "523.75",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "543.75"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "543.784688",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "543.784688",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "523.784688",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "543.784688"
+        }
+      ]
+    },
+    {
+      "id": "live-and-vod-encoding-bands",
+      "description": "Live and on-demand inputs each get their own graduated bands. Both charges contribute once to total encoding.",
+      "periods": 2,
+      "inputs": {
+        "video_quality_tier": "1",
+        "live_input_minutes": [
+          "5000",
+          "5001"
+        ],
+        "vod_input_minutes": [
+          "5000",
+          "5001"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "250",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "250",
+          "live_encoding_cost": "125",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "230",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "125"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "250.0475",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "250.0475",
+          "live_encoding_cost": "125.02375",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "230.0475",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "125.02375"
+        }
+      ]
+    },
+    {
+      "id": "premium-2k-and-4k",
+      "description": "Premium on-demand encoding, storage, and delivery use the published 2K and 4K rates.",
+      "periods": 2,
+      "inputs": {
+        "video_quality_tier": "2",
+        "resolution_tier": [
+          "3",
+          "4"
+        ],
+        "vod_input_minutes": "1",
+        "stored_minutes": "1",
+        "delivered_minutes": "100001"
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0.0846",
+          "delivery_cost": "0.0024",
+          "encoding_cost": "0.075",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0.0846",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0.0072",
+          "vod_encoding_cost": "0.075"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0.1692",
+          "delivery_cost": "0.0048",
+          "encoding_cost": "0.15",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0.1692",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0.0144",
+          "vod_encoding_cost": "0.15"
+        }
+      ]
+    },
+    {
+      "id": "audio-prices",
+      "description": "Audio-only uses the same published storage and delivery rates across Basic, Plus, and Premium. Plus and Premium price audio input separately for on-demand and live.",
+      "periods": 3,
+      "inputs": {
+        "video_quality_tier": [
+          "0",
+          "1",
+          "2"
+        ],
+        "resolution_tier": "0",
+        "vod_input_minutes": "1",
+        "live_input_minutes": [
+          "0",
+          "1",
+          "1"
+        ],
+        "delivered_minutes": "100001",
+        "stored_minutes": "1"
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0.00032",
+          "delivery_cost": "0.00008",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0.00032",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0.00024",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0.00532",
+          "delivery_cost": "0.00008",
+          "encoding_cost": "0.005",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0.00532",
+          "live_encoding_cost": "0.0025",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0.00024",
+          "vod_encoding_cost": "0.0025"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0.00532",
+          "delivery_cost": "0.00008",
+          "encoding_cost": "0.005",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0.00532",
+          "live_encoding_cost": "0.0025",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0.00024",
+          "vod_encoding_cost": "0.0025"
+        }
+      ]
+    },
+    {
+      "id": "audio-third-input-band",
+      "description": "The Audio-only input table gives a $0.002313 per-minute rate after 15,000 minutes.",
+      "periods": 2,
+      "inputs": {
+        "video_quality_tier": "1",
+        "resolution_tier": "0",
+        "vod_input_minutes": [
+          "15000",
+          "15001"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "36.25",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "36.25",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "16.25",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "36.25"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "36.252313",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "36.252313",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "16.252313",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "36.252313"
+        }
+      ]
+    },
+    {
+      "id": "storage-bands",
+      "description": "The listed storage rates graduate at 50,000, 150,000, and 250,000 minute-months.",
+      "periods": 6,
+      "inputs": {
+        "stored_minutes": [
+          "50000",
+          "50001",
+          "150000",
+          "150001",
+          "250000",
+          "250001"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "120",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "100",
+          "plan_base_cost": "0",
+          "storage_cost": "120",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "120.00232",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "100.00232",
+          "plan_base_cost": "0",
+          "storage_cost": "120.00232",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "352",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "332",
+          "plan_base_cost": "0",
+          "storage_cost": "352",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "352.00228",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "332.00228",
+          "plan_base_cost": "0",
+          "storage_cost": "352.00228",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "580",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "560",
+          "plan_base_cost": "0",
+          "storage_cost": "580",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "580.00224",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "560.00224",
+          "plan_base_cost": "0",
+          "storage_cost": "580.00224",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "storage-vendor-example",
+      "description": "Mux’s storage discount example prices Basic 720p, Basic 1080p, Plus 1080p, and Plus 4K volumes in separate billing cohorts.",
+      "periods": 4,
+      "inputs": {
+        "video_quality_tier": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "resolution_tier": [
+          "1",
+          "2",
+          "2",
+          "4"
+        ],
+        "stored_minutes": [
+          "5000",
+          "55000",
+          "100000",
+          "140000"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "12",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "12",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "12",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "164.5",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "144.5",
+          "plan_base_cost": "0",
+          "storage_cost": "164.5",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "295",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "275",
+          "plan_base_cost": "0",
+          "storage_cost": "295",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "1315.2",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "1295.2",
+          "plan_base_cost": "0",
+          "storage_cost": "1315.2",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "storage-access-classes-and-caps",
+      "description": "Infrequent and Cold markdowns apply to their shares of graduated storage cost. Cold takes priority when the two inputs exceed total storage.",
+      "periods": 4,
+      "inputs": {
+        "stored_minutes": [
+          "100000",
+          "100000",
+          "100000",
+          "0"
+        ],
+        "cold_stored_minutes": [
+          "30000",
+          "120000",
+          "75000",
+          "1"
+        ],
+        "infrequent_stored_minutes": [
+          "20000",
+          "20000",
+          "50000",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "174.64",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "154.64",
+          "plan_base_cost": "0",
+          "storage_cost": "174.64",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "94.4",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "74.4",
+          "plan_base_cost": "0",
+          "storage_cost": "94.4",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "106.2",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "86.2",
+          "plan_base_cost": "0",
+          "storage_cost": "106.2",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "fractional-metering",
+      "description": "Mux’s 30-second input example is billed proportionally. A 10-minute Plus asset stored for half a month contributes five minute-months.",
+      "periods": 1,
+      "inputs": {
+        "video_quality_tier": "1",
+        "vod_input_minutes": "0.5",
+        "stored_minutes": "5",
+        "delivered_minutes": "100000.5"
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0.0249",
+          "delivery_cost": "0.0004",
+          "encoding_cost": "0.0125",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0.0249",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0.012",
+          "vod_encoding_cost": "0.0125"
+        }
+      ]
+    },
+    {
+      "id": "delivery-bands-and-allowance",
+      "description": "Basic 720p delivery is free through 100,000 minutes. The allowance occupies the first part of the 500,000-minute gross band and all subsequent thresholds use gross minutes.",
+      "periods": 12,
+      "inputs": {
+        "delivered_minutes": [
+          "100000",
+          "100001",
+          "500000",
+          "500001",
+          "1000000",
+          "1000001",
+          "2000000",
+          "2000001",
+          "6000000",
+          "6000001",
+          "10000000",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0.0008",
+          "delivery_cost": "0.0008",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0.0008",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "320",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "320",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "300",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "320.00076",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "320.00076",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "300.00076",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "700",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "700",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "680",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "700.00072",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "700.00072",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "680.00072",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "1420",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "1420",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "1400",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "1420.00067",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "1420.00067",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "1400.00067",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": true,
+          "credit_applied": "20",
+          "delivery_cost": "4100",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "4100",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "4080",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": true,
+          "credit_applied": "20",
+          "delivery_cost": "4100.00061",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "4100.00061",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "4080.00061",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": true,
+          "credit_applied": "20",
+          "delivery_cost": "6540",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "6540",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "6520",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": true,
+          "credit_applied": "20",
+          "delivery_cost": "6540.00056",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "6540.00056",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "6520.00056",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "1080p-delivery-precision",
+      "description": "Basic and Premium 1080p delivery follow the displayed rates at the two-million and six-million minute steps.",
+      "periods": 6,
+      "inputs": {
+        "resolution_tier": "2",
+        "video_quality_tier": [
+          "0",
+          "0",
+          "0",
+          "2",
+          "2",
+          "2"
+        ],
+        "delivered_minutes": [
+          "2000001",
+          "6000000",
+          "6000001",
+          "2000001",
+          "6000000",
+          "6000001"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "1775.000838",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "1775.000838",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "1755.000838",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": true,
+          "credit_applied": "20",
+          "delivery_cost": "5127",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "5127",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "5107",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": true,
+          "credit_applied": "20",
+          "delivery_cost": "5127.000763",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "5127.000763",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "5107.000763",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "2662.501256",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "2662.501256",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "2642.501256",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": true,
+          "credit_applied": "20",
+          "delivery_cost": "7686.5",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "7686.5",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "7666.5",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": true,
+          "credit_applied": "20",
+          "delivery_cost": "7686.501144",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "7686.501144",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "7666.501144",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "payg-credit-cliff",
+      "description": "Pay as you go applies up to $20 in usage credit without a plan fee. One additional billable 4K minute costs $0.0032.",
+      "periods": 2,
+      "inputs": {
+        "resolution_tier": "4",
+        "delivered_minutes": [
+          "106250",
+          "106251"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "20",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "20",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "20.0032",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "20.0032",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "0.0032",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "launch-credit-cliff",
+      "description": "Launch costs $20 even with zero usage and applies up to $100 in usage credit. A minute beyond the credit adds $0.0032.",
+      "periods": 3,
+      "inputs": {
+        "account_plan": "2",
+        "resolution_tier": "4",
+        "delivered_minutes": [
+          "0",
+          "131250",
+          "131251"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "20",
+          "plan_base_cost": "20",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "100",
+          "delivery_cost": "100",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "100",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "20",
+          "plan_base_cost": "20",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "100",
+          "delivery_cost": "100.0032",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "100.0032",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "20.0032",
+          "plan_base_cost": "20",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "scale-credit-cliff",
+      "description": "Scale costs $500 even with zero usage and applies up to $1,000 in usage credit. A $500 usage month is fully covered and a minute beyond the credit adds $0.0032.",
+      "periods": 4,
+      "inputs": {
+        "account_plan": "3",
+        "resolution_tier": "4",
+        "delivered_minutes": [
+          "0",
+          "256250",
+          "412500",
+          "412501"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "0",
+          "delivery_cost": "0",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "0",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "500",
+          "plan_base_cost": "500",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "500",
+          "delivery_cost": "500",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "500",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "500",
+          "plan_base_cost": "500",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "1000",
+          "delivery_cost": "1000",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "1000",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "500",
+          "plan_base_cost": "500",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        },
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "1000",
+          "delivery_cost": "1000.0032",
+          "encoding_cost": "0",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "1000.0032",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "500.0032",
+          "plan_base_cost": "500",
+          "storage_cost": "0",
+          "vod_encoding_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "custom-pricing-threshold",
+      "description": "The custom pricing flag turns on above $3,000 of self-service monthly cost. Public rates still apply in the estimate.",
+      "periods": 2,
+      "inputs": {
+        "video_quality_tier": "1",
+        "resolution_tier": "4",
+        "vod_input_minutes": "32000",
+        "delivered_minutes": [
+          "104687.5",
+          "104688.5"
+        ]
+      },
+      "expected": [
+        {
+          "above_custom_pricing_threshold": false,
+          "credit_applied": "20",
+          "delivery_cost": "15",
+          "encoding_cost": "3005",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "3020",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "3000",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "3005"
+        },
+        {
+          "above_custom_pricing_threshold": true,
+          "credit_applied": "20",
+          "delivery_cost": "15.0032",
+          "encoding_cost": "3005",
+          "exceeds_free_tier": false,
+          "gross_usage_cost": "3020.0032",
+          "live_encoding_cost": "0",
+          "live_requires_plus_or_premium": false,
+          "live_resolution_unsupported": false,
+          "monthly_cost": "3000.0032",
+          "plan_base_cost": "0",
+          "storage_cost": "0",
+          "vod_encoding_cost": "3005"
+        }
+      ]
+    }
+  ]
+}

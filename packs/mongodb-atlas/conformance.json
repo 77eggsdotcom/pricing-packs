@@ -1,0 +1,2362 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/mongodb-atlas",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Defaults select Free M0 with no billable usage or limit violations.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "free-storage-boundary",
+      "description": "Free includes exactly 0.5 GB of logical storage and flags fractional and whole-GB increases above it.",
+      "periods": 4,
+      "inputs": {
+        "database_storage_gb": [
+          "0",
+          "0.5",
+          "0.5001",
+          "1.5"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "free-feature-eligibility",
+      "description": "Free flags each dedicated backup mode, dedicated features, expanded topology, and a requested dedicated disk. Metered usage alone leaves disabled charges at zero.",
+      "periods": 6,
+      "inputs": {
+        "backup_mode": [
+          "0",
+          "1",
+          "2",
+          "0",
+          "0",
+          "0"
+        ],
+        "dedicated_features_requested": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        "replica_topology": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "requested_disk_gb": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "11"
+        ],
+        "internet_egress_gb": "100",
+        "snapshot_storage_gb_months": "100",
+        "oplog_storage_gb_months": "50"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "free-monthly-egress-meter",
+      "description": "Entering 1000 GB in the dedicated internet egress meter on M0 yields zero cost and leaves the modeled eligibility flags false. The rolling seven-day transfer caps require separate measurements.",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "0",
+        "internet_egress_gb": "1000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-storage-boundary",
+      "description": "Flex includes 5 GB and automatic snapshots. The storage flag changes above 5 GB. Continuous backup, seven nodes, and custom disk raise the tier flag in every period. Storage, backup, and transfer cost zero.",
+      "periods": 4,
+      "inputs": {
+        "cluster_tier": "1",
+        "database_storage_gb": [
+          "4.9999",
+          "5",
+          "5.0001",
+          "6"
+        ],
+        "backup_mode": "2",
+        "requested_disk_gb": "100",
+        "replica_topology": "2",
+        "snapshot_storage_gb_months": "400",
+        "oplog_storage_gb_months": "100",
+        "same_region_transfer_gb": "100",
+        "cross_region_transfer_gb": "100",
+        "internet_egress_gb": "100"
+      },
+      "expected": [
+        {
+          "monthly_cost": "8.03",
+          "cluster_compute_cost": "8.03",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "8.03",
+          "cluster_compute_cost": "8.03",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "8.03",
+          "cluster_compute_cost": "8.03",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": true,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "8.03",
+          "cluster_compute_cost": "8.03",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": true,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-tier-eligibility",
+      "description": "Flex checks storage, dedicated features, continuous backup, both expanded topologies, any custom disk, and 501 Ops/sec independently. At 500 Ops/sec, 5 GB and standard snapshots are allowed. Free and Dedicated leave the Flex flag false.",
+      "periods": 11,
+      "inputs": {
+        "cluster_tier": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "0",
+          "2"
+        ],
+        "cluster_hours": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "730",
+          "730"
+        ],
+        "database_storage_gb": [
+          "5",
+          "5.0001",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5",
+          "5",
+          "6",
+          "6"
+        ],
+        "dedicated_features_requested": [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "backup_mode": [
+          "0",
+          "0",
+          "0",
+          "2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "2",
+          "2"
+        ],
+        "replica_topology": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "2",
+          "0",
+          "0",
+          "0",
+          "2",
+          "2"
+        ],
+        "requested_disk_gb": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0.001",
+          "0",
+          "0",
+          "100",
+          "100"
+        ],
+        "flex_operations_per_second": [
+          "500",
+          "500",
+          "500",
+          "500",
+          "500",
+          "500",
+          "500",
+          "501",
+          "500",
+          "1000",
+          "1000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": true,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "225.96",
+          "cluster_compute_cost": "132.86",
+          "storage_cost": "93.1",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-combined-dedicated-requirements",
+      "description": "Flex with 3 GB, continuous backup, dedicated features, seven nodes, 100 GB of custom disk, and 1000 Ops/sec still costs USD 30 and raises the tier eligibility flag.",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "1",
+        "database_storage_gb": "3",
+        "backup_mode": "2",
+        "dedicated_features_requested": "1",
+        "replica_topology": "2",
+        "requested_disk_gb": "100",
+        "flex_operations_per_second": "1000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "30",
+          "cluster_compute_cost": "30",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-hourly-bands",
+      "description": "The five Flex rates apply through their inclusive Ops/sec boundaries. The top hourly rate stays in effect above 500 Ops/sec.",
+      "periods": 11,
+      "inputs": {
+        "cluster_tier": "1",
+        "cluster_hours": "1",
+        "flex_hours_over_400_ops": "1",
+        "flex_operations_per_second": [
+          "0",
+          "100",
+          "101",
+          "200",
+          "201",
+          "300",
+          "301",
+          "400",
+          "401",
+          "500",
+          "501"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.011",
+          "cluster_compute_cost": "0.011",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.011",
+          "cluster_compute_cost": "0.011",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0205",
+          "cluster_compute_cost": "0.0205",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0205",
+          "cluster_compute_cost": "0.0205",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0288",
+          "cluster_compute_cost": "0.0288",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0288",
+          "cluster_compute_cost": "0.0288",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0356",
+          "cluster_compute_cost": "0.0356",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0356",
+          "cluster_compute_cost": "0.0356",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.0411",
+          "cluster_compute_cost": "0.0411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": true,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-monthly-cap",
+      "description": "The Flex cap applies after hourly charges accumulate. The top rate remains below USD 30 at 729 hours and reaches the cap at 730 hours.",
+      "periods": 4,
+      "inputs": {
+        "cluster_tier": "1",
+        "flex_operations_per_second": "500",
+        "cluster_hours": [
+          "0",
+          "729",
+          "730",
+          "744"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "29.9619",
+          "cluster_compute_cost": "29.9619",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "30",
+          "cluster_compute_cost": "30",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "30",
+          "cluster_compute_cost": "30",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-capped-band-hours",
+      "description": "Cumulative Flex hours are limited by total runtime and the preceding band. Cumulative mode uses the hours profile.",
+      "periods": 5,
+      "inputs": {
+        "cluster_tier": "1",
+        "flex_metering_mode": "1",
+        "flex_operations_per_second": "500",
+        "cluster_hours": [
+          "10",
+          "10",
+          "10",
+          "0",
+          "10"
+        ],
+        "flex_hours_over_100_ops": [
+          "100",
+          "2",
+          "8",
+          "100",
+          "0"
+        ],
+        "flex_hours_over_200_ops": [
+          "100",
+          "9",
+          "4",
+          "100",
+          "100"
+        ],
+        "flex_hours_over_300_ops": [
+          "100",
+          "8",
+          "8",
+          "100",
+          "100"
+        ],
+        "flex_hours_over_400_ops": [
+          "100",
+          "99",
+          "2",
+          "100",
+          "100"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.411",
+          "cluster_compute_cost": "0.411",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.1702",
+          "cluster_compute_cost": "0.1702",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.2574",
+          "cluster_compute_cost": "0.2574",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0.11",
+          "cluster_compute_cost": "0.11",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-flex-month",
+      "description": "MongoDB Flex example 1 costs USD 11.6952 before display rounding to USD 11.70.",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "1",
+        "flex_metering_mode": "1",
+        "cluster_hours": "672",
+        "flex_hours_over_100_ops": "192",
+        "flex_hours_over_200_ops": "192",
+        "flex_hours_over_300_ops": "72",
+        "flex_hours_over_400_ops": "72"
+      },
+      "expected": [
+        {
+          "monthly_cost": "11.6952",
+          "cluster_compute_cost": "11.6952",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-flex-day",
+      "description": "MongoDB Flex example 2 costs USD 0.6505 before display rounding to USD 0.65.",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "1",
+        "flex_metering_mode": "1",
+        "cluster_hours": "24",
+        "flex_hours_over_100_ops": "19",
+        "flex_hours_over_200_ops": "10",
+        "flex_hours_over_300_ops": "10",
+        "flex_hours_over_400_ops": "10"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.6505",
+          "cluster_compute_cost": "0.6505",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-flex-migration",
+      "description": "MongoDB Flex example 3 charges USD 9.06 for 25 base-rate days and 5 days at 200 Ops/sec.",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "1",
+        "flex_metering_mode": "1",
+        "cluster_hours": "720",
+        "flex_hours_over_100_ops": "120"
+      },
+      "expected": [
+        {
+          "monthly_cost": "9.06",
+          "cluster_compute_cost": "9.06",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "dedicated-three-node-quotes",
+      "description": "The live dedicated calculator quotes for all seven default three-node tiers are reproduced at 730 hours.",
+      "periods": 7,
+      "inputs": {
+        "cluster_tier": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "56.94",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "146.72",
+          "cluster_compute_cost": "146.72",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "387.62",
+          "cluster_compute_cost": "387.62",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "746.79",
+          "cluster_compute_cost": "746.79",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "1436.64",
+          "cluster_compute_cost": "1436.64",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "2847",
+          "cluster_compute_cost": "2847",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "5258.19",
+          "cluster_compute_cost": "5258.19",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "february-m60-december-default",
+      "description": "The February 2027 three-node M60 uses the December calculator default of USD 2847 for 730 hours.",
+      "start": "2027-02-01",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "7"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2847",
+          "cluster_compute_cost": "2847",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "february-m60-quote-override",
+      "description": "An explicit three-node M60 override for February 2027 estimates USD 3131.70 at the rounded public USD 4.29 hourly rate for 730 hours.",
+      "start": "2027-02-01",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "7",
+        "m60_3_node_quote": "3131.7"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3131.7",
+          "cluster_compute_cost": "3131.7",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "dedicated-disk-cliffs",
+      "description": "Every dedicated tier includes its default disk. Provisioning one additional GB adds a charge for the full capacity across the three nodes.",
+      "periods": 14,
+      "inputs": {
+        "cluster_tier": [
+          "2",
+          "2",
+          "3",
+          "3",
+          "4",
+          "4",
+          "5",
+          "5",
+          "6",
+          "6",
+          "7",
+          "7",
+          "8",
+          "8"
+        ],
+        "requested_disk_gb": [
+          "10",
+          "11",
+          "20",
+          "21",
+          "40",
+          "41",
+          "80",
+          "81",
+          "160",
+          "161",
+          "320",
+          "321",
+          "750",
+          "751"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "56.94",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "61.329",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "4.389",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "146.72",
+          "cluster_compute_cost": "146.72",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "155.099",
+          "cluster_compute_cost": "146.72",
+          "storage_cost": "8.379",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "387.62",
+          "cluster_compute_cost": "387.62",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "403.979",
+          "cluster_compute_cost": "387.62",
+          "storage_cost": "16.359",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "746.79",
+          "cluster_compute_cost": "746.79",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "779.109",
+          "cluster_compute_cost": "746.79",
+          "storage_cost": "32.319",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "1436.64",
+          "cluster_compute_cost": "1436.64",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "1500.879",
+          "cluster_compute_cost": "1436.64",
+          "storage_cost": "64.239",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "2847",
+          "cluster_compute_cost": "2847",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "2975.079",
+          "cluster_compute_cost": "2847",
+          "storage_cost": "128.079",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "5258.19",
+          "cluster_compute_cost": "5258.19",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "5557.839",
+          "cluster_compute_cost": "5258.19",
+          "storage_cost": "299.649",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "dedicated-disk-blocks",
+      "description": "M10 disk requirements round up by GB. The published 50 GB configuration bills all 50 GB, and the live standard calculator quotes through 128 GB.",
+      "periods": 6,
+      "inputs": {
+        "cluster_tier": "2",
+        "requested_disk_gb": [
+          "9.999",
+          "10.0001",
+          "11",
+          "11.0001",
+          "50",
+          "128"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "56.94",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "61.329",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "4.389",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "61.329",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "4.389",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "61.728",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "4.788",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "76.89",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "19.95",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "108.012",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "51.072",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "dedicated-disk-limit-boundaries",
+      "description": "All seven standard dedicated tiers accept their calculator disk maximum. The smallest tested fraction above each lower maximum rounds up and raises the limit flag while full-disk pricing continues.",
+      "periods": 11,
+      "inputs": {
+        "cluster_tier": [
+          "2",
+          "2",
+          "3",
+          "3",
+          "4",
+          "4",
+          "5",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "requested_disk_gb": [
+          "128",
+          "128.0001",
+          "256",
+          "256.0001",
+          "512",
+          "512.0001",
+          "1024",
+          "1024.0001",
+          "4096",
+          "4096",
+          "4096"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "108.012",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "51.072",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "108.411",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "51.471",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": true
+        },
+        {
+          "monthly_cost": "248.864",
+          "cluster_compute_cost": "146.72",
+          "storage_cost": "102.144",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "249.263",
+          "cluster_compute_cost": "146.72",
+          "storage_cost": "102.543",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": true
+        },
+        {
+          "monthly_cost": "591.908",
+          "cluster_compute_cost": "387.62",
+          "storage_cost": "204.288",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "592.307",
+          "cluster_compute_cost": "387.62",
+          "storage_cost": "204.687",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": true
+        },
+        {
+          "monthly_cost": "1155.366",
+          "cluster_compute_cost": "746.79",
+          "storage_cost": "408.576",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "1155.765",
+          "cluster_compute_cost": "746.79",
+          "storage_cost": "408.975",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": true
+        },
+        {
+          "monthly_cost": "3070.944",
+          "cluster_compute_cost": "1436.64",
+          "storage_cost": "1634.304",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "4481.304",
+          "cluster_compute_cost": "2847",
+          "storage_cost": "1634.304",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "6892.494",
+          "cluster_compute_cost": "5258.19",
+          "storage_cost": "1634.304",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "m10-oversized-disk",
+      "description": "M10 with 4096 GB exceeds its standard 128 GB disk ceiling. The estimate still extrapolates USD 1634.304 for disk and USD 1691.244 in total.",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "2",
+        "requested_disk_gb": "4096"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1691.244",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "1634.304",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": true
+        }
+      ]
+    },
+    {
+      "id": "dedicated-five-and-seven-node-quotes",
+      "description": "Each five- and seven-node bundle reproduces the live calculator quote for its selected tier and topology.",
+      "periods": 14,
+      "inputs": {
+        "cluster_tier": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "replica_topology": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "94.9",
+          "cluster_compute_cost": "94.9",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "244.55",
+          "cluster_compute_cost": "244.55",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "646.05",
+          "cluster_compute_cost": "646.05",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "1244.65",
+          "cluster_compute_cost": "1244.65",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "2394.4",
+          "cluster_compute_cost": "2394.4",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "4745",
+          "cluster_compute_cost": "4745",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "8763.65",
+          "cluster_compute_cost": "8763.65",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "132.86",
+          "cluster_compute_cost": "132.86",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "342.37",
+          "cluster_compute_cost": "342.37",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "904.47",
+          "cluster_compute_cost": "904.47",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "1742.51",
+          "cluster_compute_cost": "1742.51",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "3352.16",
+          "cluster_compute_cost": "3352.16",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "6642.99",
+          "cluster_compute_cost": "6642.99",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "12269.1",
+          "cluster_compute_cost": "12269.1",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "dedicated-replica-disk",
+      "description": "Custom disk charges apply to each node in five- and seven-node replica sets.",
+      "periods": 2,
+      "inputs": {
+        "cluster_tier": "2",
+        "replica_topology": [
+          "1",
+          "2"
+        ],
+        "requested_disk_gb": "50"
+      },
+      "expected": [
+        {
+          "monthly_cost": "128.15",
+          "cluster_compute_cost": "94.9",
+          "storage_cost": "33.25",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "179.41",
+          "cluster_compute_cost": "132.86",
+          "storage_cost": "46.55",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "dedicated-runtime-proration",
+      "description": "M10 costs exactly USD 0.078 for one three-node bundle hour. Half-period and zero runtime also prorate custom disk.",
+      "periods": 3,
+      "inputs": {
+        "cluster_tier": "2",
+        "cluster_hours": [
+          "1",
+          "365",
+          "0"
+        ],
+        "requested_disk_gb": [
+          "0",
+          "50",
+          "50"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.078",
+          "cluster_compute_cost": "0.078",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "38.445",
+          "cluster_compute_cost": "28.47",
+          "storage_cost": "9.975",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-dedicated-m30-configurations",
+      "description": "The Atlas invoice guide illustrates default M30 disk and 200 GB. The fixture uses live calculator quote normalization and the inferred disk rate to price both configurations at 720 and 730 hours.",
+      "periods": 4,
+      "inputs": {
+        "cluster_tier": "4",
+        "cluster_hours": [
+          "720",
+          "720",
+          "730",
+          "730"
+        ],
+        "requested_disk_gb": [
+          "40",
+          "200",
+          "40",
+          "200"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "382.3101369863013698630136986301369863014",
+          "cluster_compute_cost": "382.3101369863013698630136986301369863014",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "461.0169863013698630136986301369863013699",
+          "cluster_compute_cost": "382.3101369863013698630136986301369863014",
+          "storage_cost": "78.70684931506849315068493150684931506849",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "387.62",
+          "cluster_compute_cost": "387.62",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "467.42",
+          "cluster_compute_cost": "387.62",
+          "storage_cost": "79.8",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "zero-dedicated-quote-duration",
+      "description": "A zero-duration dedicated quote leaves the runtime and disk estimates at zero while metered dedicated backup remains billable.",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "2",
+        "dedicated_quote_hours": "0",
+        "requested_disk_gb": "50",
+        "backup_mode": "1",
+        "snapshot_storage_gb_months": "10"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.4",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "1.4",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-snapshot-storage-and-gates",
+      "description": "MongoDB's 400 GB-month example costs USD 56 at USD 0.14 per GB-month. Snapshot mode ignores oplog storage. Free, Flex, and backup off gate the fee.",
+      "periods": 6,
+      "inputs": {
+        "cluster_tier": [
+          "2",
+          "2",
+          "0",
+          "1",
+          "2",
+          "2"
+        ],
+        "cluster_hours": "0",
+        "backup_mode": [
+          "0",
+          "1",
+          "1",
+          "1",
+          "1",
+          "2"
+        ],
+        "snapshot_storage_gb_months": [
+          "400",
+          "400",
+          "400",
+          "400",
+          "0",
+          "0"
+        ],
+        "oplog_storage_gb_months": [
+          "600",
+          "600",
+          "600",
+          "600",
+          "600",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "56",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "56",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "continuous-backup-bands",
+      "description": "Five GB-months are included for Continuous Cloud Backup. The next GB-month at each boundary prices only that additional usage.",
+      "periods": 9,
+      "inputs": {
+        "cluster_tier": "2",
+        "cluster_hours": "0",
+        "backup_mode": "2",
+        "snapshot_storage_gb_months": [
+          "0",
+          "5",
+          "6",
+          "100",
+          "100",
+          "250",
+          "250",
+          "500",
+          "500"
+        ],
+        "oplog_storage_gb_months": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "1",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "1",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "95",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "95",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "95.75",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "95.75",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "207.5",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "207.5",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "208",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "208",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "332.5",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "332.5",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "332.75",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "332.75",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-continuous-backup-storage",
+      "description": "MongoDB's us-east-1 Continuous Cloud Backup example charges USD 106.25 for 115 GB-months of combined snapshot and oplog storage.",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "2",
+        "cluster_hours": "0",
+        "backup_mode": "2",
+        "snapshot_storage_gb_months": "100",
+        "oplog_storage_gb_months": "15"
+      },
+      "expected": [
+        {
+          "monthly_cost": "106.25",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "106.25",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "continuous-backup-upper-band-override",
+      "description": "Explicit backup rates replace the AWS lower-bound defaults in the two highest continuous backup bands.",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "2",
+        "cluster_hours": "0",
+        "backup_mode": "2",
+        "snapshot_storage_gb_months": "501",
+        "continuous_backup_band_3_rate": "0.8",
+        "continuous_backup_band_4_rate": "0.4"
+      },
+      "expected": [
+        {
+          "monthly_cost": "407.9",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "407.9",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "transfer-destination-classes",
+      "description": "Dedicated internet, cross-region, and same-region outbound GB are charged separately. Free and Flex gate all three charges.",
+      "periods": 6,
+      "inputs": {
+        "cluster_tier": [
+          "2",
+          "2",
+          "2",
+          "2",
+          "0",
+          "1"
+        ],
+        "cluster_hours": "0",
+        "internet_egress_gb": [
+          "100",
+          "0",
+          "0",
+          "100",
+          "100",
+          "100"
+        ],
+        "cross_region_transfer_gb": [
+          "0",
+          "100",
+          "0",
+          "100",
+          "100",
+          "100"
+        ],
+        "same_region_transfer_gb": [
+          "0",
+          "0",
+          "100",
+          "100",
+          "100",
+          "100"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "9",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "9",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "2",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "2",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "1",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "1",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "12",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "12",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "transfer-route-rate-overrides",
+      "description": "A confirmed zero-priced same-region route contributes zero. Confirmed cross-region and internet rates replace the AWS public list defaults.",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "2",
+        "cluster_hours": "0",
+        "same_region_transfer_gb": "10",
+        "cross_region_transfer_gb": "10",
+        "internet_egress_gb": "10",
+        "same_region_transfer_rate": "0",
+        "cross_region_transfer_rate": "0.15",
+        "internet_egress_rate": "0.16"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.1",
+          "cluster_compute_cost": "0",
+          "storage_cost": "0",
+          "backup_cost": "0",
+          "data_transfer_cost": "3.1",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    },
+    {
+      "id": "combined-dedicated-cost",
+      "description": "Monthly cost adds the dedicated bundle, full custom disk, retained snapshots, and the three distinct egress charges.",
+      "periods": 1,
+      "inputs": {
+        "cluster_tier": "2",
+        "requested_disk_gb": "50",
+        "backup_mode": "1",
+        "snapshot_storage_gb_months": "10",
+        "internet_egress_gb": "100",
+        "cross_region_transfer_gb": "100",
+        "same_region_transfer_gb": "100",
+        "database_storage_gb": "6"
+      },
+      "expected": [
+        {
+          "monthly_cost": "90.29",
+          "cluster_compute_cost": "56.94",
+          "storage_cost": "19.95",
+          "backup_cost": "1.4",
+          "data_transfer_cost": "12",
+          "exceeds_free_tier": false,
+          "exceeds_flex_storage_limit": false,
+          "exceeds_flex_tier": false,
+          "exceeds_tier_disk_limit": false
+        }
+      ]
+    }
+  ]
+}

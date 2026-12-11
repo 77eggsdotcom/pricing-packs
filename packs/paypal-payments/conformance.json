@@ -1,0 +1,910 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/paypal-payments",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "The published rates produce zero monthly fees when no sales, surcharges, or disputes are reported.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "paypal_checkout_cost": "0",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "0",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "first-payment",
+      "description": "The first USD 1.00 Checkout payment adds a fixed transaction fee and a proportional charge. There is no monthly minimum.",
+      "periods": 2,
+      "inputs": {
+        "paypal_checkout_gmv": [
+          "0",
+          "1"
+        ],
+        "paypal_checkout_transactions": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "paypal_checkout_cost": "0",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "0",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        },
+        {
+          "monthly_cost": "0.5249",
+          "paypal_checkout_cost": "0.5249",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "0",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "branded-and-pay-later",
+      "description": "Checkout and Guest Checkout, Pay with Venmo, and online Pay Later each apply their own payment volume and count.",
+      "periods": 1,
+      "inputs": {
+        "paypal_checkout_gmv": "100",
+        "paypal_checkout_transactions": "1",
+        "venmo_gmv": "300",
+        "venmo_transactions": "3",
+        "pay_later_gmv": "200",
+        "pay_later_transactions": "2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "26.88",
+          "paypal_checkout_cost": "3.98",
+          "venmo_cost": "11.94",
+          "pay_later_cost": "10.96",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "0",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "standard-and-advanced-cards",
+      "description": "Standard cards cost 2.99% plus USD 0.49. Flat-rate Advanced cards cost 2.89% plus USD 0.29.",
+      "periods": 1,
+      "inputs": {
+        "standard_card_gmv": "550",
+        "standard_card_transactions": "11",
+        "advanced_card_gmv": "425",
+        "advanced_card_transactions": "3"
+      },
+      "expected": [
+        {
+          "monthly_cost": "34.9875",
+          "paypal_checkout_cost": "0",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "34.9875",
+          "micropayments_cost": "0",
+          "in_person_cost": "0",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "21.835",
+          "advanced_card_cost": "13.1525",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "in-person-cohorts",
+      "description": "QR code and domestic card-present transactions use independent meters at the same USD tariff. They cost zero without any sales.",
+      "periods": 3,
+      "inputs": {
+        "qr_code_gmv": [
+          "0",
+          "100",
+          "100"
+        ],
+        "qr_code_transactions": [
+          "0",
+          "1",
+          "1"
+        ],
+        "card_present_gmv": [
+          "0",
+          "0",
+          "250"
+        ],
+        "card_present_transactions": [
+          "0",
+          "0",
+          "2"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "paypal_checkout_cost": "0",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "0",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        },
+        {
+          "monthly_cost": "2.38",
+          "paypal_checkout_cost": "0",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "2.38",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        },
+        {
+          "monthly_cost": "8.285",
+          "paypal_checkout_cost": "0",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "8.285",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "surcharge-cap",
+      "description": "Cross-border and merchant conversion both stop increasing once their reported volumes reach USD 100 of eligible gross volume, including at USD 101.",
+      "periods": 3,
+      "inputs": {
+        "paypal_checkout_gmv": "100",
+        "paypal_checkout_transactions": "1",
+        "international_gmv": [
+          "99",
+          "100",
+          "101"
+        ],
+        "merchant_converted_gmv": [
+          "99",
+          "100",
+          "101"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "8.435",
+          "paypal_checkout_cost": "3.98",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "0",
+          "international_fx_cost": "4.455",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "1.485",
+          "merchant_conversion_cost": "2.97"
+        },
+        {
+          "monthly_cost": "8.48",
+          "paypal_checkout_cost": "3.98",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "0",
+          "international_fx_cost": "4.5",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "1.5",
+          "merchant_conversion_cost": "3"
+        },
+        {
+          "monthly_cost": "8.48",
+          "paypal_checkout_cost": "3.98",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "0",
+          "international_fx_cost": "4.5",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "1.5",
+          "merchant_conversion_cost": "3"
+        }
+      ]
+    },
+    {
+      "id": "conversion-without-cross-border",
+      "description": "A merchant-side conversion can apply even when there is no cross-border surcharge.",
+      "periods": 1,
+      "inputs": {
+        "advanced_card_gmv": "100",
+        "advanced_card_transactions": "1",
+        "merchant_converted_gmv": "40"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4.38",
+          "paypal_checkout_cost": "0",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "3.18",
+          "micropayments_cost": "0",
+          "in_person_cost": "0",
+          "international_fx_cost": "1.2",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "3.18",
+          "international_cost": "0",
+          "merchant_conversion_cost": "1.2"
+        }
+      ]
+    },
+    {
+      "id": "domestic-cohorts-outside-surcharge-cap",
+      "description": "US Venmo, domestic Pay Later, and domestic card-present volume incur their processing fees and leave the eligible surcharge pool at zero.",
+      "periods": 1,
+      "inputs": {
+        "venmo_gmv": "10",
+        "venmo_transactions": "1",
+        "pay_later_gmv": "40",
+        "pay_later_transactions": "1",
+        "card_present_gmv": "50",
+        "card_present_transactions": "1",
+        "international_gmv": "1000",
+        "merchant_converted_gmv": "1000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4.56",
+          "paypal_checkout_cost": "0",
+          "venmo_cost": "0.839",
+          "pay_later_cost": "2.486",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "1.235",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "micropayments-gate",
+      "description": "A USD 20 Checkout payment in the eligible cohort retains both surcharge bases and uses the tariff selected by the Micropayments switch. Zero cohort volume still gives zero charges.",
+      "periods": 3,
+      "inputs": {
+        "micropayments_enabled": [
+          "0",
+          "1",
+          "1"
+        ],
+        "micropayments_gmv": [
+          "20",
+          "20",
+          "0"
+        ],
+        "micropayments_transactions": [
+          "1",
+          "1",
+          "0"
+        ],
+        "international_gmv": "100",
+        "merchant_converted_gmv": "100"
+      },
+      "expected": [
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "0",
+          "in_person_cost": "0",
+          "international_cost": "0.3",
+          "international_fx_cost": "0.9",
+          "merchant_conversion_cost": "0.6",
+          "micropayments_cost": "1.188",
+          "monthly_cost": "2.088",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        },
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "0",
+          "in_person_cost": "0",
+          "international_cost": "0.3",
+          "international_fx_cost": "0.9",
+          "merchant_conversion_cost": "0.6",
+          "micropayments_cost": "1.088",
+          "monthly_cost": "1.988",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        },
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "0",
+          "in_person_cost": "0",
+          "international_cost": "0",
+          "international_fx_cost": "0",
+          "merchant_conversion_cost": "0",
+          "micropayments_cost": "0",
+          "monthly_cost": "0",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "micropayments-checkout-comparison",
+      "description": "For 200 Checkout orders of USD 5 with USD 500 each in cross-border and merchant-converted volume, Micropayments cost USD 90.40 total and the Checkout tariff costs USD 155.40 total.",
+      "periods": 2,
+      "inputs": {
+        "micropayments_enabled": [
+          "1",
+          "0"
+        ],
+        "micropayments_gmv": "1000",
+        "micropayments_transactions": "200",
+        "international_gmv": "500",
+        "merchant_converted_gmv": "500"
+      },
+      "expected": [
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "0",
+          "in_person_cost": "0",
+          "international_cost": "7.5",
+          "international_fx_cost": "22.5",
+          "merchant_conversion_cost": "15",
+          "micropayments_cost": "67.9",
+          "monthly_cost": "90.4",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        },
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "0",
+          "in_person_cost": "0",
+          "international_cost": "7.5",
+          "international_fx_cost": "22.5",
+          "merchant_conversion_cost": "15",
+          "micropayments_cost": "132.9",
+          "monthly_cost": "155.4",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "all-eligible-surcharge-cohorts",
+      "description": "Checkout, Standard and Advanced cards, QR, and the separate eligible Checkout cohort cap both surcharges at USD 1,500 under either Micropayments setting.",
+      "periods": 2,
+      "inputs": {
+        "paypal_checkout_gmv": "100",
+        "paypal_checkout_transactions": "1",
+        "standard_card_gmv": "200",
+        "standard_card_transactions": "1",
+        "advanced_card_gmv": "300",
+        "advanced_card_transactions": "1",
+        "qr_code_gmv": "400",
+        "qr_code_transactions": "1",
+        "micropayments_enabled": [
+          "1",
+          "0"
+        ],
+        "micropayments_gmv": "500",
+        "micropayments_transactions": "1",
+        "international_gmv": "1501",
+        "merchant_converted_gmv": "1501"
+      },
+      "expected": [
+        {
+          "monthly_cost": "121.2",
+          "paypal_checkout_cost": "3.98",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "15.43",
+          "micropayments_cost": "25.04",
+          "in_person_cost": "9.25",
+          "international_fx_cost": "67.5",
+          "dispute_cost": "0",
+          "standard_card_cost": "6.47",
+          "advanced_card_cost": "8.96",
+          "international_cost": "22.5",
+          "merchant_conversion_cost": "45"
+        },
+        {
+          "monthly_cost": "114.1",
+          "paypal_checkout_cost": "3.98",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "15.43",
+          "micropayments_cost": "17.94",
+          "in_person_cost": "9.25",
+          "international_fx_cost": "67.5",
+          "dispute_cost": "0",
+          "standard_card_cost": "6.47",
+          "advanced_card_cost": "8.96",
+          "international_cost": "22.5",
+          "merchant_conversion_cost": "45"
+        }
+      ]
+    },
+    {
+      "id": "disputes-and-chargebacks",
+      "description": "The first billable Standard dispute costs USD 15, the first High Volume dispute USD 30, and the first card chargeback USD 20. Fees can be billed in a month without new sales.",
+      "periods": 4,
+      "inputs": {
+        "standard_disputes": [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        "high_volume_disputes": [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "card_chargebacks": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "0",
+          "in_person_cost": "0",
+          "international_cost": "0",
+          "international_fx_cost": "0",
+          "merchant_conversion_cost": "0",
+          "micropayments_cost": "0",
+          "monthly_cost": "0",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        },
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "15",
+          "in_person_cost": "0",
+          "international_cost": "0",
+          "international_fx_cost": "0",
+          "merchant_conversion_cost": "0",
+          "micropayments_cost": "0",
+          "monthly_cost": "15",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        },
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "30",
+          "in_person_cost": "0",
+          "international_cost": "0",
+          "international_fx_cost": "0",
+          "merchant_conversion_cost": "0",
+          "micropayments_cost": "0",
+          "monthly_cost": "30",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        },
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "20",
+          "in_person_cost": "0",
+          "international_cost": "0",
+          "international_fx_cost": "0",
+          "merchant_conversion_cost": "0",
+          "micropayments_cost": "0",
+          "monthly_cost": "20",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "dispute-tier-transition",
+      "description": "Five billable cases on one dispute tier cost USD 75 at Standard or USD 150 at High Volume. A transition bill with two Standard cases, three High Volume cases and four card chargebacks costs USD 200.",
+      "periods": 3,
+      "inputs": {
+        "standard_disputes": [
+          "5",
+          "2",
+          "0"
+        ],
+        "high_volume_disputes": [
+          "0",
+          "3",
+          "5"
+        ],
+        "card_chargebacks": [
+          "0",
+          "4",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "75",
+          "in_person_cost": "0",
+          "international_cost": "0",
+          "international_fx_cost": "0",
+          "merchant_conversion_cost": "0",
+          "micropayments_cost": "0",
+          "monthly_cost": "75",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        },
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "200",
+          "in_person_cost": "0",
+          "international_cost": "0",
+          "international_fx_cost": "0",
+          "merchant_conversion_cost": "0",
+          "micropayments_cost": "0",
+          "monthly_cost": "200",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        },
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "150",
+          "in_person_cost": "0",
+          "international_cost": "0",
+          "international_fx_cost": "0",
+          "merchant_conversion_cost": "0",
+          "micropayments_cost": "0",
+          "monthly_cost": "150",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "0",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "paypal-dynamic-micropayments-example",
+      "description": "PayPal’s four-payment example compares all Micropayments with the two lower-value payments at the Micropayments rate. At cent precision, the totals are USD 6.46 and USD 5.82.",
+      "periods": 2,
+      "inputs": {
+        "micropayments_enabled": "1",
+        "micropayments_gmv": [
+          "122.34",
+          "25.87"
+        ],
+        "micropayments_transactions": [
+          "4",
+          "2"
+        ],
+        "paypal_checkout_gmv": [
+          "0",
+          "96.47"
+        ],
+        "paypal_checkout_transactions": [
+          "0",
+          "2"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "6.464766",
+          "paypal_checkout_cost": "0",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "6.464766",
+          "in_person_cost": "0",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        },
+        {
+          "monthly_cost": "5.817716",
+          "paypal_checkout_cost": "4.346803",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "1.470913",
+          "in_person_cost": "0",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "dynamic-cohort-crossover",
+      "description": "At the published Checkout and Micropayments tariffs, the unrounded charges cross between USD 26.66 and USD 26.67. The supplied cohorts use the lower unrounded charge in each period.",
+      "periods": 2,
+      "inputs": {
+        "micropayments_enabled": "1",
+        "micropayments_gmv": [
+          "26.66",
+          "0"
+        ],
+        "micropayments_transactions": [
+          "1",
+          "0"
+        ],
+        "paypal_checkout_gmv": [
+          "0",
+          "26.67"
+        ],
+        "paypal_checkout_transactions": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.420334",
+          "paypal_checkout_cost": "0",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "1.420334",
+          "in_person_cost": "0",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        },
+        {
+          "monthly_cost": "1.420783",
+          "paypal_checkout_cost": "1.420783",
+          "venmo_cost": "0",
+          "pay_later_cost": "0",
+          "card_processing_cost": "0",
+          "micropayments_cost": "0",
+          "in_person_cost": "0",
+          "international_fx_cost": "0",
+          "dispute_cost": "0",
+          "standard_card_cost": "0",
+          "advanced_card_cost": "0",
+          "international_cost": "0",
+          "merchant_conversion_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "foreign-currency-fixed-fee",
+      "description": "For 1,000 cross-border EUR 100 Checkout payments converted at a base rate of USD 1.08 per EUR, a USD 0.4212 equivalent EUR fixed fee reduces total fees by USD 68.80 from the USD fixed-fee approximation.",
+      "periods": 2,
+      "inputs": {
+        "paypal_checkout_gmv": "108000",
+        "paypal_checkout_transactions": "1000",
+        "international_gmv": "108000",
+        "merchant_converted_gmv": "108000",
+        "commercial_fixed_fee": [
+          "0.49",
+          "0.4212"
+        ]
+      },
+      "expected": [
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "0",
+          "in_person_cost": "0",
+          "international_cost": "1620",
+          "international_fx_cost": "4860",
+          "merchant_conversion_cost": "3240",
+          "micropayments_cost": "0",
+          "monthly_cost": "9119.2",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "4259.2",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        },
+        {
+          "advanced_card_cost": "0",
+          "card_processing_cost": "0",
+          "dispute_cost": "0",
+          "in_person_cost": "0",
+          "international_cost": "1620",
+          "international_fx_cost": "4860",
+          "merchant_conversion_cost": "3240",
+          "micropayments_cost": "0",
+          "monthly_cost": "9050.4",
+          "pay_later_cost": "0",
+          "paypal_checkout_cost": "4190.4",
+          "standard_card_cost": "0",
+          "venmo_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "percentage-override-bounds",
+      "description": "Each of the eight percentage tariffs accepts both endpoints of its valid range. The fixed fees are charged at both endpoints.",
+      "periods": 2,
+      "inputs": {
+        "advanced_card_rate": [
+          "0",
+          "1"
+        ],
+        "checkout_venmo_rate": [
+          "0",
+          "1"
+        ],
+        "in_person_rate": [
+          "0",
+          "1"
+        ],
+        "international_rate": [
+          "0",
+          "1"
+        ],
+        "merchant_conversion_rate": [
+          "0",
+          "1"
+        ],
+        "micropayments_rate": [
+          "0",
+          "1"
+        ],
+        "pay_later_rate": [
+          "0",
+          "1"
+        ],
+        "standard_card_rate": [
+          "0",
+          "1"
+        ],
+        "paypal_checkout_gmv": "10",
+        "paypal_checkout_transactions": "1",
+        "venmo_gmv": "20",
+        "venmo_transactions": "1",
+        "pay_later_gmv": "30",
+        "pay_later_transactions": "1",
+        "standard_card_gmv": "40",
+        "standard_card_transactions": "1",
+        "advanced_card_gmv": "50",
+        "advanced_card_transactions": "1",
+        "qr_code_gmv": "60",
+        "qr_code_transactions": "1",
+        "micropayments_enabled": "1",
+        "micropayments_gmv": "70",
+        "micropayments_transactions": "1",
+        "international_gmv": "100",
+        "merchant_converted_gmv": "110"
+      },
+      "expected": [
+        {
+          "advanced_card_cost": "0.29",
+          "card_processing_cost": "0.78",
+          "dispute_cost": "0",
+          "in_person_cost": "0.09",
+          "international_cost": "0",
+          "international_fx_cost": "0",
+          "merchant_conversion_cost": "0",
+          "micropayments_cost": "0.09",
+          "monthly_cost": "2.43",
+          "pay_later_cost": "0.49",
+          "paypal_checkout_cost": "0.49",
+          "standard_card_cost": "0.49",
+          "venmo_cost": "0.49"
+        },
+        {
+          "advanced_card_cost": "50.29",
+          "card_processing_cost": "90.78",
+          "dispute_cost": "0",
+          "in_person_cost": "60.09",
+          "international_cost": "100",
+          "international_fx_cost": "210",
+          "merchant_conversion_cost": "110",
+          "micropayments_cost": "70.09",
+          "monthly_cost": "492.43",
+          "pay_later_cost": "30.49",
+          "paypal_checkout_cost": "10.49",
+          "standard_card_cost": "40.49",
+          "venmo_cost": "20.49"
+        }
+      ]
+    }
+  ]
+}

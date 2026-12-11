@@ -1,0 +1,647 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/stripe-connect",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Default Stripe-handled pricing and zero usage produce zero platform fees.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "stripe-handled-base",
+      "description": "Stripe-handled pricing includes active accounts, base payouts, and 1099 reporting for the platform.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "0",
+        "monthly_active_accounts": "12",
+        "payout_count": "40",
+        "payout_volume": "4000",
+        "federal_forms": "17",
+        "state_filings": "17",
+        "paper_mailings": "2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "first-active-account",
+      "description": "Platform pricing charges nothing with zero usage. The first active account and its $100 payout cost $2.50 together.",
+      "periods": 2,
+      "inputs": {
+        "pricing_mode": "1",
+        "monthly_active_accounts": [
+          "0",
+          "1"
+        ],
+        "payout_count": [
+          "0",
+          "1"
+        ],
+        "payout_volume": [
+          "0",
+          "100"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        },
+        {
+          "monthly_cost": "2.5",
+          "active_accounts_cost": "2",
+          "standard_payouts_cost": "0.5",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "platform-pricing",
+      "description": "Ten monthly active accounts and 30 payouts totaling $12,000 cost $57.50. The payout rate already includes funds routing.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "1",
+        "monthly_active_accounts": "10",
+        "payout_count": "30",
+        "payout_volume": "12000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "57.5",
+          "active_accounts_cost": "20",
+          "standard_payouts_cost": "37.5",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "instant-minimum",
+      "description": "Separate $49, $49.99, $50, $50.01, and $51 Instant Payouts check the per-payout floor and both sides of the threshold.",
+      "periods": 5,
+      "inputs": {
+        "payout_count": "1",
+        "payout_volume": [
+          "49",
+          "49.99",
+          "50",
+          "50.01",
+          "51"
+        ],
+        "instant_payouts_at_minimum": [
+          "1",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "instant_payout_volume_at_minimum": [
+          "49",
+          "49.99",
+          "50",
+          "0",
+          "0"
+        ],
+        "instant_payout_volume_above_minimum": [
+          "0",
+          "0",
+          "0",
+          "50.01",
+          "51"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.5",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0.5",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        },
+        {
+          "monthly_cost": "0.5",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0.5",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        },
+        {
+          "monthly_cost": "0.5",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0.5",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        },
+        {
+          "monthly_cost": "0.5001",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0.5001",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        },
+        {
+          "monthly_cost": "0.51",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0.51",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "instant-mixed",
+      "description": "Payouts of $25, $49, and $100 incur two individual $0.50 fees and one $1 percentage fee, alongside base Connect charges in platform pricing mode.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "1",
+        "monthly_active_accounts": "1",
+        "payout_count": "3",
+        "payout_volume": "174",
+        "instant_payouts_at_minimum": "2",
+        "instant_payout_volume_at_minimum": "74",
+        "instant_payout_volume_above_minimum": "100"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.185",
+          "active_accounts_cost": "2",
+          "standard_payouts_cost": "1.185",
+          "instant_payouts_cost": "2",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "instant-volume-and-count-caps",
+      "description": "Minimum-fee Instant Payout volume and count are capped at the payout totals. Above-threshold volume is capped at the remaining eligible principal.",
+      "periods": 2,
+      "inputs": {
+        "payout_count": "2",
+        "payout_volume": [
+          "30",
+          "120"
+        ],
+        "instant_payouts_at_minimum": [
+          "5",
+          "1"
+        ],
+        "instant_payout_volume_at_minimum": [
+          "999",
+          "20"
+        ],
+        "instant_payout_volume_above_minimum": "999"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "1",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        },
+        {
+          "monthly_cost": "1.5",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "1.5",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "vendor-instant-application-fee-example",
+      "description": "Stripe illustrates an Instant Payout of $4.90 from a $5 balance with a platform-set 2% application fee. The separate cost to the platform uses Stripe’s $0.50 minimum.",
+      "periods": 1,
+      "inputs": {
+        "payout_count": "1",
+        "payout_volume": "4.9",
+        "instant_payouts_at_minimum": "1",
+        "instant_payout_volume_at_minimum": "4.9"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.5",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0.5",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "cross-border-and-fx",
+      "description": "In Stripe-handled mode, $800 in platform-paid cross-border payouts incur $2 at the published starting rate. The $200 converted portion incurs $2 more.",
+      "periods": 1,
+      "inputs": {
+        "payout_count": "10",
+        "payout_volume": "2000",
+        "cross_border_payout_volume": "800",
+        "payout_fx_volume": "200"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "2",
+          "payout_fx_cost": "2",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "cross-border-and-fx-caps",
+      "description": "Cross-border fees are capped by total payout volume, and payout-side FX is capped by eligible cross-border volume. Domestic payouts have no modeled payout-side FX.",
+      "periods": 2,
+      "inputs": {
+        "pricing_mode": "1",
+        "monthly_active_accounts": "1",
+        "payout_count": "1",
+        "payout_volume": "100",
+        "cross_border_payout_volume": [
+          "300",
+          "0"
+        ],
+        "payout_fx_volume": "400"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.75",
+          "active_accounts_cost": "2",
+          "standard_payouts_cost": "0.5",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0.25",
+          "payout_fx_cost": "1",
+          "tax_reporting_cost": "0"
+        },
+        {
+          "monthly_cost": "2.5",
+          "active_accounts_cost": "2",
+          "standard_payouts_cost": "0.5",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "zero-payout-volume",
+      "description": "Zero eligible payout principal suppresses all the optional payout surcharges even when positive subset meters are supplied.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "1",
+        "instant_payouts_at_minimum": "5",
+        "instant_payout_volume_at_minimum": "15",
+        "instant_payout_volume_above_minimum": "200",
+        "cross_border_payout_volume": "100",
+        "payout_fx_volume": "100"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "tax-reporting",
+      "description": "Federal e-filing, state e-filing, and paper mailing each charge their published rate. One charge of each totals $7.47 in platform pricing mode.",
+      "periods": 4,
+      "inputs": {
+        "pricing_mode": "1",
+        "federal_forms": [
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        "state_filings": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "paper_mailings": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.99",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "2.99"
+        },
+        {
+          "monthly_cost": "1.49",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "1.49"
+        },
+        {
+          "monthly_cost": "2.99",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "2.99"
+        },
+        {
+          "monthly_cost": "7.47",
+          "active_accounts_cost": "0",
+          "standard_payouts_cost": "0",
+          "instant_payouts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "payout_fx_cost": "0",
+          "tax_reporting_cost": "7.47"
+        }
+      ]
+    },
+    {
+      "id": "instant-omitted-minimum-volume-stripe-pricing",
+      "description": "Five minimum-fee Instant Payouts with $200 in total principal cost $2.50 when Stripe handles pricing and the minimum-cohort amount is omitted.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "0",
+        "payout_count": "5",
+        "payout_volume": "200",
+        "instant_payouts_at_minimum": "5"
+      },
+      "expected": [
+        {
+          "active_accounts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "instant_payouts_cost": "2.5",
+          "monthly_cost": "2.5",
+          "payout_fx_cost": "0",
+          "standard_payouts_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "instant-omitted-minimum-volume-platform-pricing",
+      "description": "Five minimum-fee Instant Payouts with $200 in total principal cost $2.50 plus $1.75 in base payout fees when the platform handles pricing and the cohort amount is omitted.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "1",
+        "payout_count": "5",
+        "payout_volume": "200",
+        "instant_payouts_at_minimum": "5"
+      },
+      "expected": [
+        {
+          "active_accounts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "instant_payouts_cost": "2.5",
+          "monthly_cost": "4.25",
+          "payout_fx_cost": "0",
+          "standard_payouts_cost": "1.75",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "instant-no-remaining-payouts",
+      "description": "The minimum-fee cohort uses the sole payout, so the submitted above-minimum principal produces no additional fee.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "0",
+        "payout_count": "1",
+        "payout_volume": "100",
+        "instant_payouts_at_minimum": "1",
+        "instant_payout_volume_at_minimum": "20",
+        "instant_payout_volume_above_minimum": "80"
+      },
+      "expected": [
+        {
+          "active_accounts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "instant_payouts_cost": "0.5",
+          "monthly_cost": "0.5",
+          "payout_fx_cost": "0",
+          "standard_payouts_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "instant-minimum-cohort-rate-override",
+      "description": "Ten $40 Instant Payouts cost $6 at an overridden 1.5% rate, even when they are entered in the minimum-fee cohort.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "0",
+        "payout_count": "10",
+        "payout_volume": "400",
+        "instant_payouts_at_minimum": "10",
+        "instant_payout_volume_at_minimum": "400",
+        "instant_payout_rate": "0.015"
+      },
+      "expected": [
+        {
+          "active_accounts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "instant_payouts_cost": "6",
+          "monthly_cost": "6",
+          "payout_fx_cost": "0",
+          "standard_payouts_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "instant-over-threshold-in-minimum-cohort",
+      "description": "One $100 Instant Payout entered in the minimum-fee cohort incurs its $1 percentage fee.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "0",
+        "payout_count": "1",
+        "payout_volume": "100",
+        "instant_payouts_at_minimum": "1",
+        "instant_payout_volume_at_minimum": "100"
+      },
+      "expected": [
+        {
+          "active_accounts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "instant_payouts_cost": "1",
+          "monthly_cost": "1",
+          "payout_fx_cost": "0",
+          "standard_payouts_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "instant-zero-minimum-payout-count",
+      "description": "A zero minimum-cohort count leaves all $200 eligible for the above-minimum percentage fee, even with a positive amount in the minimum-cohort field.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "0",
+        "payout_count": "2",
+        "payout_volume": "200",
+        "instant_payouts_at_minimum": "0",
+        "instant_payout_volume_at_minimum": "100",
+        "instant_payout_volume_above_minimum": "200"
+      },
+      "expected": [
+        {
+          "active_accounts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "instant_payouts_cost": "2",
+          "monthly_cost": "2",
+          "payout_fx_cost": "0",
+          "standard_payouts_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "zero-volume-positive-payout-count",
+      "description": "With positive payout counts and zero total principal, all payout fees are zero when the platform handles pricing.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "1",
+        "payout_count": "10",
+        "payout_volume": "0",
+        "instant_payouts_at_minimum": "5",
+        "instant_payout_volume_at_minimum": "15",
+        "instant_payout_volume_above_minimum": "200",
+        "cross_border_payout_volume": "100",
+        "payout_fx_volume": "100"
+      },
+      "expected": [
+        {
+          "active_accounts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "instant_payouts_cost": "0",
+          "monthly_cost": "0",
+          "payout_fx_cost": "0",
+          "standard_payouts_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "zero-count-positive-payout-volume",
+      "description": "With positive total principal and zero payouts, all payout fees are zero when the platform handles pricing.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "1",
+        "payout_count": "0",
+        "payout_volume": "1000",
+        "instant_payouts_at_minimum": "2",
+        "instant_payout_volume_at_minimum": "50",
+        "instant_payout_volume_above_minimum": "950",
+        "cross_border_payout_volume": "500",
+        "payout_fx_volume": "500"
+      },
+      "expected": [
+        {
+          "active_accounts_cost": "0",
+          "cross_border_payouts_cost": "0",
+          "instant_payouts_cost": "0",
+          "monthly_cost": "0",
+          "payout_fx_cost": "0",
+          "standard_payouts_cost": "0",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "maximum-payout-ratios",
+      "description": "Each payout percentage input accepts the upper bound of 1, equivalent to 100%.",
+      "periods": 1,
+      "inputs": {
+        "pricing_mode": "1",
+        "payout_count": "2",
+        "payout_volume": "100",
+        "instant_payout_volume_above_minimum": "100",
+        "cross_border_payout_volume": "80",
+        "payout_fx_volume": "30",
+        "payout_rate": "1",
+        "instant_payout_rate": "1",
+        "cross_border_payout_rate": "1",
+        "payout_fx_rate": "1"
+      },
+      "expected": [
+        {
+          "active_accounts_cost": "0",
+          "cross_border_payouts_cost": "80",
+          "instant_payouts_cost": "100",
+          "monthly_cost": "310.5",
+          "payout_fx_cost": "30",
+          "standard_payouts_cost": "100.5",
+          "tax_reporting_cost": "0"
+        }
+      ]
+    }
+  ]
+}
