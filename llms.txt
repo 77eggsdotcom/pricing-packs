@@ -25,6 +25,8 @@
 - [@77eggs/appstore-google-play README](packs/appstore-google-play/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/auth0 JSON](packs/auth0/pack.json) — Canonical package v1.0.0.
 - [@77eggs/auth0 README](packs/auth0/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/aws-bedrock JSON](packs/aws-bedrock/pack.json) — Canonical package v1.0.0.
+- [@77eggs/aws-bedrock README](packs/aws-bedrock/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-cloudfront JSON](packs/aws-cloudfront/pack.json) — Canonical package v1.1.1.
 - [@77eggs/aws-cloudfront README](packs/aws-cloudfront/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-dynamodb JSON](packs/aws-dynamodb/pack.json) — Canonical package v1.1.0.
@@ -93,6 +95,8 @@
 - [@77eggs/digitalocean README](packs/digitalocean/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/ebay-seller-fees JSON](packs/ebay-seller-fees/pack.json) — Canonical package v1.0.0.
 - [@77eggs/ebay-seller-fees README](packs/ebay-seller-fees/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/elastic-cloud JSON](packs/elastic-cloud/pack.json) — Canonical package v1.0.0.
+- [@77eggs/elastic-cloud README](packs/elastic-cloud/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/elevenlabs JSON](packs/elevenlabs/pack.json) — Canonical package v1.0.0.
 - [@77eggs/elevenlabs README](packs/elevenlabs/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/etsy-seller-fees JSON](packs/etsy-seller-fees/pack.json) — Canonical package v1.0.0.
@@ -121,6 +125,8 @@
 - [@77eggs/lago-billing README](packs/lago-billing/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/metronome-billing JSON](packs/metronome-billing/pack.json) — Canonical package v1.0.1.
 - [@77eggs/metronome-billing README](packs/metronome-billing/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/microsoft-foundry-models JSON](packs/microsoft-foundry-models/pack.json) — Canonical package v1.0.0.
+- [@77eggs/microsoft-foundry-models README](packs/microsoft-foundry-models/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/modal-gpu JSON](packs/modal-gpu/pack.json) — Canonical package v1.1.1.
 - [@77eggs/modal-gpu README](packs/modal-gpu/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/mongodb-atlas JSON](packs/mongodb-atlas/pack.json) — Canonical package v1.0.0.
@@ -141,6 +147,8 @@
 - [@77eggs/paddle-mor README](packs/paddle-mor/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/paypal-payments JSON](packs/paypal-payments/pack.json) — Canonical package v1.0.0.
 - [@77eggs/paypal-payments README](packs/paypal-payments/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/pinecone JSON](packs/pinecone/pack.json) — Canonical package v1.0.0.
+- [@77eggs/pinecone README](packs/pinecone/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/polar-payments JSON](packs/polar-payments/pack.json) — Canonical package v1.1.1.
 - [@77eggs/polar-payments README](packs/polar-payments/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/posthog JSON](packs/posthog/pack.json) — Canonical package v1.0.0.

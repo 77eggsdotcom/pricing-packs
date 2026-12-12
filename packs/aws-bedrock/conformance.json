@@ -1,0 +1,2402 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/aws-bedrock",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "The default US Sonnet 5.5 estimate starts at zero with no Guardrails or alerts.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "idle",
+      "description": "Zero monthly token totals and no Guardrails checks produce no charges or eligibility warnings.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": [
+          "7",
+          "2",
+          "0"
+        ],
+        "use_batch_api": "1",
+        "inference_profile": "0",
+        "guardrail_input_characters": "5000"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "claude-global",
+      "description": "Global On-Demand rates for all six Claude presets include distinct five-minute, one-hour and read charges.",
+      "periods": 6,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "cache_write_1h_tokens": "1000000",
+        "cache_read_tokens": "1000000",
+        "inference_profile": "0",
+        "model_tier": [
+          "7",
+          "9",
+          "1",
+          "11",
+          "10",
+          "8"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "2",
+          "cache_write_cost": "2.5",
+          "cache_write_1h_cost": "4",
+          "cache_read_cost": "0.1",
+          "output_cost": "10",
+          "inference_cost": "18.6",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "18.6",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "4",
+          "cache_write_cost": "5",
+          "cache_write_1h_cost": "8",
+          "cache_read_cost": "0.2",
+          "output_cost": "20",
+          "inference_cost": "37.2",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "37.2",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.1",
+          "cache_write_cost": "0.125",
+          "cache_write_1h_cost": "0.2",
+          "cache_read_cost": "0.01",
+          "output_cost": "0.5",
+          "inference_cost": "0.935",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0.935",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "8",
+          "cache_write_cost": "10",
+          "cache_write_1h_cost": "16",
+          "cache_read_cost": "0.2",
+          "output_cost": "40",
+          "inference_cost": "74.2",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "74.2",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "5",
+          "cache_write_cost": "6.25",
+          "cache_write_1h_cost": "10",
+          "cache_read_cost": "0.5",
+          "output_cost": "25",
+          "inference_cost": "46.75",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "46.75",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "3",
+          "cache_write_cost": "3.75",
+          "cache_write_1h_cost": "6",
+          "cache_read_cost": "0.3",
+          "output_cost": "15",
+          "inference_cost": "28.05",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "28.05",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "claude-us",
+      "description": "Each US Claude profile applies the published premium to all five token categories.",
+      "periods": 6,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "cache_write_1h_tokens": "1000000",
+        "cache_read_tokens": "1000000",
+        "model_tier": [
+          "7",
+          "9",
+          "1",
+          "11",
+          "10",
+          "8"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "2.2",
+          "cache_write_cost": "2.75",
+          "cache_write_1h_cost": "4.4",
+          "cache_read_cost": "0.11",
+          "output_cost": "11",
+          "inference_cost": "20.46",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "20.46",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "4.4",
+          "cache_write_cost": "5.5",
+          "cache_write_1h_cost": "8.8",
+          "cache_read_cost": "0.22",
+          "output_cost": "22",
+          "inference_cost": "40.92",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "40.92",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.11",
+          "cache_write_cost": "0.1375",
+          "cache_write_1h_cost": "0.22",
+          "cache_read_cost": "0.011",
+          "output_cost": "0.55",
+          "inference_cost": "1.0285",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "1.0285",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "8.8",
+          "cache_write_cost": "11",
+          "cache_write_1h_cost": "17.6",
+          "cache_read_cost": "0.22",
+          "output_cost": "44",
+          "inference_cost": "81.62",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "81.62",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "5.5",
+          "cache_write_cost": "6.875",
+          "cache_write_1h_cost": "11",
+          "cache_read_cost": "0.55",
+          "output_cost": "27.5",
+          "inference_cost": "51.425",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "51.425",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "3.3",
+          "cache_write_cost": "4.125",
+          "cache_write_1h_cost": "6.6",
+          "cache_read_cost": "0.33",
+          "output_cost": "16.5",
+          "inference_cost": "30.855",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "30.855",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "nova-cache",
+      "description": "Nova 2 Lite Global, Nova 2 Lite US and Nova Pro US bill initial writes once and discount explicit reads by 75%.",
+      "periods": 3,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "cache_read_tokens": "1000000",
+        "model_tier": [
+          "4",
+          "4",
+          "6"
+        ],
+        "inference_profile": [
+          "0",
+          "1",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "3000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.3",
+          "cache_write_cost": "0.3",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0.075",
+          "output_cost": "2.5",
+          "inference_cost": "3.175",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "3.175",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "3000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.33",
+          "cache_write_cost": "0.33",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0.0825",
+          "output_cost": "2.75",
+          "inference_cost": "3.4925",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "3.4925",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "3000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.8",
+          "cache_write_cost": "0.8",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0.2",
+          "output_cost": "3.2",
+          "inference_cost": "5",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "5",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "nova-duration",
+      "description": "An unsupported Nova one-hour write raises a warning and retains ordinary input pricing. Five-minute writes and hits remain valid.",
+      "periods": 2,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "cache_write_1h_tokens": "1000000",
+        "cache_read_tokens": "1000000",
+        "model_tier": [
+          "4",
+          "6"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.33",
+          "cache_write_cost": "0.33",
+          "cache_write_1h_cost": "0.33",
+          "cache_read_cost": "0.0825",
+          "output_cost": "2.75",
+          "inference_cost": "3.8225",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "3.8225",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": true,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.8",
+          "cache_write_cost": "0.8",
+          "cache_write_1h_cost": "0.8",
+          "cache_read_cost": "0.2",
+          "output_cost": "3.2",
+          "inference_cost": "5.8",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "5.8",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": true,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "us-open-models",
+      "description": "Llama 4 Maverick, DeepSeek V3.2 and Mistral Large 3 each use their own US rates.",
+      "periods": 3,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "model_tier": [
+          "2",
+          "5",
+          "3"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.24",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0.97",
+          "inference_cost": "1.21",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "1.21",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.62",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "1.85",
+          "inference_cost": "2.47",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "2.47",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.5",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "1.5",
+          "inference_cost": "2",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "2",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "global-unavailable",
+      "description": "Global is unavailable on Nova Pro, Llama, DeepSeek and Mistral. US prices remain in the estimate.",
+      "periods": 4,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "inference_profile": "0",
+        "model_tier": [
+          "6",
+          "2",
+          "5",
+          "3"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.8",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "3.2",
+          "inference_cost": "4",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "4",
+          "global_profile_ineligible": true,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.24",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0.97",
+          "inference_cost": "1.21",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "1.21",
+          "global_profile_ineligible": true,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.62",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "1.85",
+          "inference_cost": "2.47",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "2.47",
+          "global_profile_ineligible": true,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.5",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "1.5",
+          "inference_cost": "2",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "2",
+          "global_profile_ineligible": true,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "us-batch",
+      "description": "US Batch halves the published rates of all seven eligible presets.",
+      "periods": 7,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "use_batch_api": "1",
+        "model_tier": [
+          "10",
+          "8",
+          "4",
+          "6",
+          "2",
+          "5",
+          "3"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "2.75",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "13.75",
+          "inference_cost": "16.5",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "16.5",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "1.65",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "8.25",
+          "inference_cost": "9.9",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "9.9",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.165",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "1.375",
+          "inference_cost": "1.54",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "1.54",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.4",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "1.6",
+          "inference_cost": "2",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "2",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.12",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0.485",
+          "inference_cost": "0.605",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0.605",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.31",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0.925",
+          "inference_cost": "1.235",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "1.235",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.25",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0.75",
+          "inference_cost": "1",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "1",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "global-batch",
+      "description": "Global Batch applies the discount to Global rates for Opus 5, Sonnet 4.6 and Nova 2 Lite.",
+      "periods": 3,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "inference_profile": "0",
+        "use_batch_api": "1",
+        "model_tier": [
+          "10",
+          "8",
+          "4"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "2.5",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "12.5",
+          "inference_cost": "15",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "15",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "1.5",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "7.5",
+          "inference_cost": "9",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "9",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.15",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "1.25",
+          "inference_cost": "1.4",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "1.4",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "batch-unavailable",
+      "description": "The Claude 5.5 family and Fable 5.2 retain their On-Demand prices with a Batch eligibility warning.",
+      "periods": 4,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "inference_profile": "0",
+        "use_batch_api": "1",
+        "model_tier": [
+          "7",
+          "9",
+          "1",
+          "11"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "2",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "10",
+          "inference_cost": "12",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "12",
+          "global_profile_ineligible": false,
+          "batch_ineligible": true,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "4",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "20",
+          "inference_cost": "24",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "24",
+          "global_profile_ineligible": false,
+          "batch_ineligible": true,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.1",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0.5",
+          "inference_cost": "0.6",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0.6",
+          "global_profile_ineligible": false,
+          "batch_ineligible": true,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "8",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "40",
+          "inference_cost": "48",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "48",
+          "global_profile_ineligible": false,
+          "batch_ineligible": true,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "batch-cache",
+      "description": "Sonnet 4.6 Batch prices cache categories as ordinary Batch input. Sonnet 5.5 falls back to On-Demand with its full set of cache rates.",
+      "periods": 2,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "cache_write_1h_tokens": "1000000",
+        "cache_read_tokens": "1000000",
+        "use_batch_api": "1",
+        "model_tier": [
+          "8",
+          "7"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "1.65",
+          "cache_write_cost": "1.65",
+          "cache_write_1h_cost": "1.65",
+          "cache_read_cost": "1.65",
+          "output_cost": "8.25",
+          "inference_cost": "14.85",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "14.85",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": true,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "2.2",
+          "cache_write_cost": "2.75",
+          "cache_write_1h_cost": "4.4",
+          "cache_read_cost": "0.11",
+          "output_cost": "11",
+          "inference_cost": "20.46",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "20.46",
+          "global_profile_ineligible": false,
+          "batch_ineligible": true,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "unsupported-cache",
+      "description": "Llama, DeepSeek and Mistral price requested cache operations as ordinary input and flag the mismatch.",
+      "periods": 3,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "cache_write_1h_tokens": "1000000",
+        "cache_read_tokens": "1000000",
+        "model_tier": [
+          "2",
+          "5",
+          "3"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.24",
+          "cache_write_cost": "0.24",
+          "cache_write_1h_cost": "0.24",
+          "cache_read_cost": "0.24",
+          "output_cost": "0.97",
+          "inference_cost": "1.93",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "1.93",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": true,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.62",
+          "cache_write_cost": "0.62",
+          "cache_write_1h_cost": "0.62",
+          "cache_read_cost": "0.62",
+          "output_cost": "1.85",
+          "inference_cost": "4.33",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "4.33",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": true,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.5",
+          "cache_write_cost": "0.5",
+          "cache_write_1h_cost": "0.5",
+          "cache_read_cost": "0.5",
+          "output_cost": "1.5",
+          "inference_cost": "3.5",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "3.5",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": true,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "haiku-threshold",
+      "description": "Monthly Haiku 5.5 totals for ten 100,000-token prompts use the main meters. Ten 100,001-token prompts use the long-prompt meters at 5× for every category, including output.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "1",
+        "inference_profile": "0",
+        "input_tokens": [
+          "700000",
+          "0"
+        ],
+        "cache_write_tokens": [
+          "100000",
+          "0"
+        ],
+        "cache_write_1h_tokens": [
+          "100000",
+          "0"
+        ],
+        "cache_read_tokens": [
+          "100000",
+          "0"
+        ],
+        "output_tokens": [
+          "20000",
+          "0"
+        ],
+        "long_prompt_input_tokens": [
+          "0",
+          "700010"
+        ],
+        "long_prompt_cache_write_tokens": [
+          "0",
+          "100000"
+        ],
+        "long_prompt_cache_write_1h_tokens": [
+          "0",
+          "100000"
+        ],
+        "long_prompt_cache_read_tokens": [
+          "0",
+          "100000"
+        ],
+        "long_prompt_output_tokens": [
+          "0",
+          "20000"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "20000",
+          "input_cost": "0.07",
+          "cache_write_cost": "0.0125",
+          "cache_write_1h_cost": "0.02",
+          "cache_read_cost": "0.001",
+          "output_cost": "0.01",
+          "inference_cost": "0.1135",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0.1135",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000010",
+          "total_output_tokens": "20000",
+          "input_cost": "0.350005",
+          "cache_write_cost": "0.0625",
+          "cache_write_1h_cost": "0.1",
+          "cache_read_cost": "0.005",
+          "output_cost": "0.05",
+          "inference_cost": "0.567505",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0.567505",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "haiku-monthly",
+      "description": "Separate monthly totals for long requests receive the US Haiku 5.5 long-context rates. Mixed monthly prompts retain both prices.",
+      "periods": 2,
+      "inputs": {
+        "long_prompt_input_tokens": "1000000",
+        "long_prompt_cache_write_tokens": "1000000",
+        "long_prompt_cache_write_1h_tokens": "1000000",
+        "long_prompt_cache_read_tokens": "1000000",
+        "long_prompt_output_tokens": "1000000",
+        "model_tier": "1",
+        "input_tokens": [
+          "0",
+          "1000000"
+        ],
+        "output_tokens": [
+          "0",
+          "1000000"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.55",
+          "cache_write_cost": "0.6875",
+          "cache_write_1h_cost": "1.1",
+          "cache_read_cost": "0.055",
+          "output_cost": "2.75",
+          "inference_cost": "5.1425",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "5.1425",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "5000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "0.66",
+          "cache_write_cost": "0.6875",
+          "cache_write_1h_cost": "1.1",
+          "cache_read_cost": "0.055",
+          "output_cost": "3.3",
+          "inference_cost": "5.8025",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "5.8025",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "long-group-once",
+      "description": "Monthly short- and long-prompt totals each contribute once. Sonnet 5.5 charges its normal price in both groups.",
+      "periods": 1,
+      "inputs": {
+        "long_prompt_input_tokens": "1000000",
+        "long_prompt_cache_write_tokens": "1000000",
+        "long_prompt_cache_write_1h_tokens": "1000000",
+        "long_prompt_cache_read_tokens": "1000000",
+        "long_prompt_output_tokens": "1000000",
+        "input_tokens": "1000000",
+        "output_tokens": "200000"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "5000000",
+          "total_output_tokens": "1200000",
+          "input_cost": "4.4",
+          "cache_write_cost": "2.75",
+          "cache_write_1h_cost": "4.4",
+          "cache_read_cost": "0.11",
+          "output_cost": "13.2",
+          "inference_cost": "24.86",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "24.86",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "one-token",
+      "description": "A single Nova 2 Lite Global cache-read token retains sub-cent precision without rounding to a million-token block.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "inference_profile": "0",
+        "cache_read_tokens": "1"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0.000000075",
+          "output_cost": "0",
+          "inference_cost": "0.000000075",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0.000000075",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "aws-deepseek-r1",
+      "description": "The AWS DeepSeek-R1 worked example costs USD 0.0081 for 2,000 input tokens and 1,000 output tokens, including reasoning. Custom uses the legacy US prices.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "0",
+        "input_tokens": "2000",
+        "output_tokens": "1000",
+        "custom_input_rate": "1.35",
+        "custom_output_rate": "5.4"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "2000",
+          "total_output_tokens": "1000",
+          "input_cost": "0.0027",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0.0054",
+          "inference_cost": "0.0081",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0.0081",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "custom-rates",
+      "description": "Custom quotes are already profile-specific. Each cache rate and the ordinary input and output prices are applied directly.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "0",
+        "custom_input_rate": "1.4",
+        "custom_output_rate": "4.1",
+        "custom_cache_write_rate": "1.8",
+        "custom_cache_write_1h_rate": "2.75",
+        "custom_cache_read_rate": "0.11",
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "cache_write_1h_tokens": "1000000",
+        "cache_read_tokens": "1000000",
+        "inference_profile": [
+          "1",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "1.4",
+          "cache_write_cost": "1.8",
+          "cache_write_1h_cost": "2.75",
+          "cache_read_cost": "0.11",
+          "output_cost": "4.1",
+          "inference_cost": "10.16",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "10.16",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "4000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "1.4",
+          "cache_write_cost": "1.8",
+          "cache_write_1h_cost": "2.75",
+          "cache_read_cost": "0.11",
+          "output_cost": "4.1",
+          "inference_cost": "10.16",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "10.16",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "custom-batch",
+      "description": "Unconfirmed Custom Batch retains On-Demand prices. A confirmed 30% discount reduces input and output prices.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "0",
+        "custom_input_rate": "1.4",
+        "custom_output_rate": "4.1",
+        "custom_cache_write_rate": "1.8",
+        "custom_cache_write_1h_rate": "2.75",
+        "custom_cache_read_rate": "0.11",
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "use_batch_api": "1",
+        "custom_batch_discount": [
+          "0",
+          "0.3"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "1.4",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "4.1",
+          "inference_cost": "5.5",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "5.5",
+          "global_profile_ineligible": false,
+          "batch_ineligible": true,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.98",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "2.87",
+          "inference_cost": "3.85",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "3.85",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "custom-price-review",
+      "description": "A zero Custom rate raises a check only when its token category has usage. An explicit zero remains zero.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "0",
+        "custom_input_rate": "1.4",
+        "custom_output_rate": "4.1",
+        "custom_cache_write_rate": "1.8",
+        "custom_cache_write_1h_rate": "2.75",
+        "custom_cache_read_rate": "0",
+        "input_tokens": "1000000",
+        "cache_read_tokens": [
+          "0",
+          "1000000"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "0",
+          "input_cost": "1.4",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "1.4",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "1.4",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "2000000",
+          "total_output_tokens": "0",
+          "input_cost": "1.4",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "1.4",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "1.4",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": true
+        }
+      ]
+    },
+    {
+      "id": "custom-full-discount",
+      "description": "A complete Custom Batch discount preserves the quoted zero total without a warning for missing base prices.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "0",
+        "custom_input_rate": "1.4",
+        "custom_output_rate": "4.1",
+        "custom_cache_write_rate": "1.8",
+        "custom_cache_write_1h_rate": "2.75",
+        "custom_cache_read_rate": "0.11",
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "use_batch_api": "1",
+        "custom_batch_discount": "1"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "guardrail-menu",
+      "description": "One thousand measured units exercise every Guardrails policy in ascending price order, from free word or regex filters through Content + Denied topics.",
+      "periods": 9,
+      "inputs": {
+        "guardrail_text_units": "1000",
+        "guardrail_filter": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1000",
+          "guardrails_cost": "0",
+          "monthly_cost": "0",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1000",
+          "guardrails_cost": "0.07",
+          "monthly_cost": "0.07",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1000",
+          "guardrails_cost": "0.08",
+          "monthly_cost": "0.08",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1000",
+          "guardrails_cost": "0.1",
+          "monthly_cost": "0.1",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1000",
+          "guardrails_cost": "0.1",
+          "monthly_cost": "0.1",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1000",
+          "guardrails_cost": "0.15",
+          "monthly_cost": "0.15",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1000",
+          "guardrails_cost": "0.15",
+          "monthly_cost": "0.15",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1000",
+          "guardrails_cost": "0.17",
+          "monthly_cost": "0.17",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1000",
+          "guardrails_cost": "0.3",
+          "monthly_cost": "0.3",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "guardrail-rounding",
+      "description": "A 1,000-character check uses one unit and 1,001 characters use two. The AWS illustration of 5,600 characters uses six.",
+      "periods": 5,
+      "inputs": {
+        "guardrail_requests": "1",
+        "guardrail_input_characters": [
+          "0",
+          "1",
+          "1000",
+          "1001",
+          "5600"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1",
+          "guardrails_cost": "0.00015",
+          "monthly_cost": "0.00015",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1",
+          "guardrails_cost": "0.00015",
+          "monthly_cost": "0.00015",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "2",
+          "guardrails_cost": "0.0003",
+          "monthly_cost": "0.0003",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "6",
+          "guardrails_cost": "0.0009",
+          "monthly_cost": "0.0009",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "aws-chatbot",
+      "description": "One hour of the AWS chatbot example costs USD 0.90 for content and denied topics. Each of 1,000 exchanges uses one input unit plus two response units.",
+      "periods": 1,
+      "inputs": {
+        "guardrail_filter": "8",
+        "guardrail_requests": "1000",
+        "guardrail_input_characters": "200",
+        "guardrail_output_characters": "1500"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "3000",
+          "guardrails_cost": "0.9",
+          "monthly_cost": "0.9",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "aws-summary",
+      "description": "Filtering 10,000 summaries of 3,500 characters each costs USD 4 in the AWS sensitive information example.",
+      "periods": 1,
+      "inputs": {
+        "guardrail_filter": "3",
+        "guardrail_requests": "10000",
+        "guardrail_output_characters": "3500"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "40000",
+          "guardrails_cost": "4",
+          "monthly_cost": "4",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "aws-reasoning",
+      "description": "The AWS Automated Reasoning example charges USD 6.80 for 5,000 cases with eight text units per policy check.",
+      "periods": 1,
+      "inputs": {
+        "guardrail_filter": "7",
+        "guardrail_text_units": "40000"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "40000",
+          "guardrails_cost": "6.8",
+          "monthly_cost": "6.8",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "grounding-combined",
+      "description": "Grounding combines source, query and response before rounding. Measured units for other requests add to these checks.",
+      "periods": 2,
+      "inputs": {
+        "guardrail_filter": "4",
+        "guardrail_text_units": "10",
+        "guardrail_requests": "5",
+        "guardrail_input_characters": "750",
+        "guardrail_output_characters": [
+          "250",
+          "251"
+        ]
+      },
+      "expected": [
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "15",
+          "guardrails_cost": "0.0015",
+          "monthly_cost": "0.0015",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "20",
+          "guardrails_cost": "0.002",
+          "monthly_cost": "0.002",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "independent-charges",
+      "description": "The Global Batch discount applies only to token costs. One thousand independent Guardrails content units still cost USD 0.15.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "model_tier": "4",
+        "use_batch_api": "1",
+        "inference_profile": "0",
+        "guardrail_text_units": "1000"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1000000",
+          "total_output_tokens": "1000000",
+          "input_cost": "0.15",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "1.25",
+          "inference_cost": "1.4",
+          "guardrail_units": "1000",
+          "guardrails_cost": "0.15",
+          "monthly_cost": "1.55",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "sonnet-batch-1h-write",
+      "description": "Sonnet 5.5 falls back to US On-Demand for 10 million one-hour writes at $4.40 per million. Batch is unavailable and the cache duration remains valid.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "7",
+        "use_batch_api": "1",
+        "cache_write_1h_tokens": "10000000"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "44",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "44",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "44",
+          "global_profile_ineligible": false,
+          "batch_ineligible": true,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "sonnet-batch-mixed-cache",
+      "description": "Sonnet 5.5 keeps US On-Demand pricing for all token categories when Batch is unavailable. Fifty million reads cost $5.50 and the total is $52.25.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "7",
+        "use_batch_api": "1",
+        "input_tokens": "10000000",
+        "cache_write_tokens": "1000000",
+        "cache_read_tokens": "50000000",
+        "output_tokens": "2000000"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "61000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "22",
+          "cache_write_cost": "2.75",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "5.5",
+          "output_cost": "22",
+          "inference_cost": "52.25",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "52.25",
+          "global_profile_ineligible": false,
+          "batch_ineligible": true,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "custom-batch-missing-read-rate",
+      "description": "Unconfirmed Custom Batch uses the On-Demand cache read rate. A missing read price raises a warning and leaves the charge at zero.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "0",
+        "use_batch_api": "1",
+        "custom_batch_discount": "0",
+        "custom_input_rate": "2",
+        "custom_output_rate": "10",
+        "cache_read_tokens": "10000000",
+        "custom_cache_read_rate": "0"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0",
+          "global_profile_ineligible": false,
+          "batch_ineligible": true,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": true
+        }
+      ]
+    },
+    {
+      "id": "custom-batch-quoted-read-rate",
+      "description": "Unconfirmed Custom Batch honors the quoted On-Demand price of $0.20 per million cache reads. Ten million reads cost $2.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "0",
+        "use_batch_api": "1",
+        "custom_batch_discount": "0",
+        "custom_input_rate": "2",
+        "custom_output_rate": "10",
+        "cache_read_tokens": "10000000",
+        "custom_cache_read_rate": "0.2"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "2",
+          "output_cost": "0",
+          "inference_cost": "2",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "2",
+          "global_profile_ineligible": false,
+          "batch_ineligible": true,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "haiku-batch-long-prompt",
+      "description": "US Haiku 5.5 falls back to cached On-Demand pricing for ten 110,000-token prompts. The 5× multiplier applies to 600,000 uncached inputs, 500,000 reads and 10,000 outputs.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "use_batch_api": "1",
+        "long_prompt_input_tokens": "600000",
+        "long_prompt_cache_read_tokens": "500000",
+        "long_prompt_output_tokens": "10000"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "1100000",
+          "total_output_tokens": "10000",
+          "input_cost": "0.33",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0.0275",
+          "output_cost": "0.0275",
+          "inference_cost": "0.385",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0.385",
+          "global_profile_ineligible": false,
+          "batch_ineligible": true,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "guardrails-only",
+      "description": "Guardrails alone cost $0.15 for 1,000 content units. Selecting Global and Batch for Llama 4 Maverick with zero inference tokens leaves all four inference flags clear.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "use_batch_api": "1",
+        "inference_profile": "0",
+        "guardrail_text_units": "1000"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "0",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "1000",
+          "guardrails_cost": "0.15",
+          "monthly_cost": "0.15",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "custom-confirmed-batch-cache",
+      "description": "Confirmed Custom Batch uses the ordinary input quote for reads. A zero quoted input rate triggers review even with a nonzero On-Demand cache price.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "0",
+        "use_batch_api": "1",
+        "custom_batch_discount": "0.3",
+        "custom_input_rate": [
+          "2",
+          "0"
+        ],
+        "custom_output_rate": "10",
+        "cache_read_tokens": "10000000",
+        "custom_cache_read_rate": "0.2"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "14",
+          "output_cost": "0",
+          "inference_cost": "14",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "14",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": true,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "0",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": true,
+          "custom_rate_missing": true
+        }
+      ]
+    },
+    {
+      "id": "monthly-model-order",
+      "description": "US On-Demand totals for 10 million input and 2 million output tokens from prompts up to 100,000 tokens rise with the model selector. Haiku 5.5 costs $2.20 and Sonnet 5.5 costs $44.",
+      "periods": 12,
+      "inputs": {
+        "model_tier": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "input_tokens": "10000000",
+        "output_tokens": "2000000"
+      },
+      "expected": [
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "0",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "0",
+          "inference_cost": "0",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "0",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": true
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "1.1",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "1.1",
+          "inference_cost": "2.2",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "2.2",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "2.4",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "1.94",
+          "inference_cost": "4.34",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "4.34",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "5",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "3",
+          "inference_cost": "8",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "8",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "3.3",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "5.5",
+          "inference_cost": "8.8",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "8.8",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "6.2",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "3.7",
+          "inference_cost": "9.9",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "9.9",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "8",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "6.4",
+          "inference_cost": "14.4",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "14.4",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "22",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "22",
+          "inference_cost": "44",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "44",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "33",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "33",
+          "inference_cost": "66",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "66",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "44",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "44",
+          "inference_cost": "88",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "88",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "55",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "55",
+          "inference_cost": "110",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "110",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "total_input_tokens": "10000000",
+          "total_output_tokens": "2000000",
+          "input_cost": "88",
+          "cache_write_cost": "0",
+          "cache_write_1h_cost": "0",
+          "cache_read_cost": "0",
+          "output_cost": "88",
+          "inference_cost": "176",
+          "guardrail_units": "0",
+          "guardrails_cost": "0",
+          "monthly_cost": "176",
+          "global_profile_ineligible": false,
+          "batch_ineligible": false,
+          "prompt_cache_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    }
+  ]
+}

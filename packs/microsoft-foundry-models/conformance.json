@@ -1,0 +1,1820 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/microsoft-foundry-models",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Idle GPT-6.2 Sol on Global Standard bills zero with no eligibility alerts.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.1",
+          "output_rate": "10",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "zero-batch",
+      "description": "An idle US Data Zone Batch deployment has no minimum charge.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "deployment_type": "1",
+        "use_batch_api": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "0.4125",
+          "cached_input_rate": "0.04125",
+          "output_rate": "2.475",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "first-token",
+      "description": "One input token and one generated token retain their full fractional USD price.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1",
+        "cached_input_tokens": "0",
+        "output_tokens": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.000012",
+          "input_cost": "0.000002",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0.00001",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.1",
+          "output_rate": "10",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "million-boundary",
+      "description": "One extra uncached token beyond a million bills exactly its own incremental price.",
+      "periods": 2,
+      "inputs": {
+        "input_tokens": [
+          "1000000",
+          "1000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "2",
+          "input_cost": "2",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.1",
+          "output_rate": "10",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "2.000002",
+          "input_cost": "2.000002",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.1",
+          "output_rate": "10",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "learn-prompt-cache",
+      "description": "Microsoft’s prompt-caching example has 1,566 input tokens including 1,408 hits and 1,518 output tokens including 576 reasoning tokens.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "158",
+        "cached_input_tokens": "1408",
+        "output_tokens": "1518"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0156368",
+          "input_cost": "0.000316",
+          "cached_input_cost": "0.0001408",
+          "cache_write_cost": "0",
+          "output_cost": "0.01518",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.1",
+          "output_rate": "10",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "cache-minimum",
+      "description": "For a repeated GPT-5.4 mini prefix of 1,023, 1,024 or 1,025 tokens, enter reported cache hits and misses separately.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": [
+          "1023",
+          "0",
+          "1"
+        ],
+        "cached_input_tokens": [
+          "0",
+          "1024",
+          "1024"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00076725",
+          "input_cost": "0.00076725",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "0.75",
+          "cached_input_rate": "0.075",
+          "output_rate": "4.5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "0.0000768",
+          "input_cost": "0",
+          "cached_input_cost": "0.0000768",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "0.75",
+          "cached_input_rate": "0.075",
+          "output_rate": "4.5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "0.00007755",
+          "input_cost": "0.00000075",
+          "cached_input_cost": "0.0000768",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "0.75",
+          "cached_input_rate": "0.075",
+          "output_rate": "4.5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "cache-increments",
+      "description": "GPT-5.4 mini reports 1,024 cached tokens for 1,151 matching tokens and 1,152 for a complete next block.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": [
+          "127",
+          "0"
+        ],
+        "cached_input_tokens": [
+          "1024",
+          "1152"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00017205",
+          "input_cost": "0.00009525",
+          "cached_input_cost": "0.0000768",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "0.75",
+          "cached_input_rate": "0.075",
+          "output_rate": "4.5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "0.0000864",
+          "input_cost": "0",
+          "cached_input_cost": "0.0000864",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "0.75",
+          "cached_input_rate": "0.075",
+          "output_rate": "4.5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "sol-short-long",
+      "description": "GPT-6.2 Sol separates both cache retention periods from read, ordinary input and output meters in both context bands.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "extended_cache_write_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000",
+        "long_context_cache_write_tokens": "1000000",
+        "long_context_extended_cache_write_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "53.8",
+          "input_cost": "6",
+          "cached_input_cost": "0.3",
+          "cache_write_cost": "22.5",
+          "output_cost": "25",
+          "long_context_cost": "34.2",
+          "input_rate": "2",
+          "cached_input_rate": "0.1",
+          "output_rate": "10",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "sol-data-zone",
+      "description": "US Data Zone applies the GPT-6.2 Sol prices to mixed traffic and both write durations.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "0",
+        "deployment_type": "1",
+        "use_batch_api": "0",
+        "input_tokens": "3111",
+        "cached_input_tokens": "4096",
+        "output_tokens": "1456",
+        "cache_write_tokens": "1024",
+        "extended_cache_write_tokens": "2048",
+        "long_context_input_tokens": "140000",
+        "long_context_cached_input_tokens": "111000",
+        "long_context_output_tokens": "1888",
+        "long_context_cache_write_tokens": "16000",
+        "long_context_extended_cache_write_tokens": "18000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.99496276",
+          "input_cost": "0.6228442",
+          "cached_input_cost": "0.02487056",
+          "cache_write_cost": "0.30008",
+          "output_cost": "0.047168",
+          "long_context_cost": "0.957572",
+          "input_rate": "2.2",
+          "cached_input_rate": "0.11",
+          "output_rate": "11",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "astra-short-long",
+      "description": "GPT-6.2 Astra bills cache reads at $0.40 or $0.80 per million and each write only once.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "deployment_type": "0",
+        "use_batch_api": "0",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "extended_cache_write_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000",
+        "long_context_cache_write_tokens": "1000000",
+        "long_context_extended_cache_write_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "215.2",
+          "input_cost": "24",
+          "cached_input_cost": "1.2",
+          "cache_write_cost": "90",
+          "output_cost": "100",
+          "long_context_cost": "136.8",
+          "input_rate": "8",
+          "cached_input_rate": "0.4",
+          "output_rate": "40",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "astra-data-zone",
+      "description": "US Data Zone Astra bills long outputs at $66 and 12-hour long writes at $44 per million.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "deployment_type": "1",
+        "use_batch_api": "0",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "extended_cache_write_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000",
+        "long_context_cache_write_tokens": "1000000",
+        "long_context_extended_cache_write_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "236.72",
+          "input_cost": "26.4",
+          "cached_input_cost": "1.32",
+          "cache_write_cost": "99",
+          "output_cost": "110",
+          "long_context_cost": "150.48",
+          "input_rate": "8.8",
+          "cached_input_rate": "0.44",
+          "output_rate": "44",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "long-context-boundary",
+      "description": "A GPT-5.4 prompt of 272,000 tokens stays short. At 272,001, all input and output for the request use long prices.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "2",
+        "input_tokens": [
+          "272000",
+          "0"
+        ],
+        "long_context_input_tokens": [
+          "0",
+          "272001"
+        ],
+        "output_tokens": [
+          "2000",
+          "0"
+        ],
+        "long_context_output_tokens": [
+          "0",
+          "2000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.71",
+          "input_cost": "0.68",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0.03",
+          "long_context_cost": "0",
+          "input_rate": "2.5",
+          "cached_input_rate": "0.25",
+          "output_rate": "15",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "1.405005",
+          "input_cost": "1.360005",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0.045",
+          "long_context_cost": "1.405005",
+          "input_rate": "2.5",
+          "cached_input_rate": "0.25",
+          "output_rate": "15",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "zone-long-context",
+      "description": "GPT-5.4 US Data Zone has separate ordinary and long-context prices, including discounted cache reads.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "deployment_type": "1",
+        "use_batch_api": "0",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "50.325",
+          "input_cost": "8.25",
+          "cached_input_cost": "0.825",
+          "cache_write_cost": "0",
+          "output_cost": "41.25",
+          "long_context_cost": "30.8",
+          "input_rate": "2.75",
+          "cached_input_rate": "0.275",
+          "output_rate": "16.5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "gpt-54-batch",
+      "description": "Global Batch GPT-5.4 bills short cache hits at $0.13 per million and long hits at $0.25.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "deployment_type": "0",
+        "use_batch_api": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "22.88",
+          "input_cost": "3.75",
+          "cached_input_cost": "0.38",
+          "cache_write_cost": "0",
+          "output_cost": "18.75",
+          "long_context_cost": "14",
+          "input_rate": "1.25",
+          "cached_input_rate": "0.13",
+          "output_rate": "7.5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "gpt-54-zone-batch",
+      "description": "US Data Zone Batch GPT-5.4 bills short cache hits at $0.143 per million and long hits at $0.275.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "deployment_type": "1",
+        "use_batch_api": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "25.168",
+          "input_cost": "4.125",
+          "cached_input_cost": "0.418",
+          "cache_write_cost": "0",
+          "output_cost": "20.625",
+          "long_context_cost": "15.4",
+          "input_rate": "1.375",
+          "cached_input_rate": "0.143",
+          "output_rate": "8.25",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "mini-processing",
+      "description": "GPT-5.4 mini charges each published Global and US Data Zone Standard and Batch rate with no long-context premium.",
+      "periods": 4,
+      "inputs": {
+        "model_tier": "3",
+        "deployment_type": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "use_batch_api": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "10.65",
+          "input_cost": "1.5",
+          "cached_input_cost": "0.15",
+          "cache_write_cost": "0",
+          "output_cost": "9",
+          "long_context_cost": "5.325",
+          "input_rate": "0.75",
+          "cached_input_rate": "0.075",
+          "output_rate": "4.5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "11.715",
+          "input_cost": "1.65",
+          "cached_input_cost": "0.165",
+          "cache_write_cost": "0",
+          "output_cost": "9.9",
+          "long_context_cost": "5.8575",
+          "input_rate": "0.825",
+          "cached_input_rate": "0.0825",
+          "output_rate": "4.95",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "5.325",
+          "input_cost": "0.75",
+          "cached_input_cost": "0.075",
+          "cache_write_cost": "0",
+          "output_cost": "4.5",
+          "long_context_cost": "2.6625",
+          "input_rate": "0.375",
+          "cached_input_rate": "0.0375",
+          "output_rate": "2.25",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "5.8575",
+          "input_cost": "0.825",
+          "cached_input_cost": "0.0825",
+          "cache_write_cost": "0",
+          "output_cost": "4.95",
+          "long_context_cost": "2.92875",
+          "input_rate": "0.4125",
+          "cached_input_rate": "0.04125",
+          "output_rate": "2.475",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "gpt-41-geographies",
+      "description": "GPT-4.1 applies the East US Regional Standard price and the corresponding Global and US Data Zone rates.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "4",
+        "deployment_type": [
+          "0",
+          "1",
+          "2"
+        ],
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "10.5",
+          "input_cost": "2",
+          "cached_input_cost": "0.5",
+          "cache_write_cost": "0",
+          "output_cost": "8",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.5",
+          "output_rate": "8",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "11.55",
+          "input_cost": "2.2",
+          "cached_input_cost": "0.55",
+          "cache_write_cost": "0",
+          "output_cost": "8.8",
+          "long_context_cost": "0",
+          "input_rate": "2.2",
+          "cached_input_rate": "0.55",
+          "output_rate": "8.8",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "11.55",
+          "input_cost": "2.2",
+          "cached_input_cost": "0.55",
+          "cache_write_cost": "0",
+          "output_cost": "8.8",
+          "long_context_cost": "0",
+          "input_rate": "2.2",
+          "cached_input_rate": "0.55",
+          "output_rate": "8.8",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "gpt-41-batch",
+      "description": "GPT-4.1 Global and US Data Zone Batch halve the input and output rates.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "4",
+        "deployment_type": [
+          "0",
+          "1"
+        ],
+        "use_batch_api": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "0",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5",
+          "input_cost": "1",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "4",
+          "long_context_cost": "0",
+          "input_rate": "1",
+          "cached_input_rate": "1",
+          "output_rate": "4",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "5.5",
+          "input_cost": "1.1",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "4.4",
+          "long_context_cost": "0",
+          "input_rate": "1.1",
+          "cached_input_rate": "1.1",
+          "output_rate": "4.4",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "learn-batch",
+      "description": "The Microsoft Batch walkthrough reports 27 input and 24 output tokens. Price those counts on a GPT-4.1 Global Batch deployment.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "deployment_type": "0",
+        "use_batch_api": "1",
+        "input_tokens": "27",
+        "cached_input_tokens": "0",
+        "output_tokens": "24"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.000123",
+          "input_cost": "0.000027",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0.000096",
+          "long_context_cost": "0",
+          "input_rate": "1",
+          "cached_input_rate": "1",
+          "output_rate": "4",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "batch-without-cache-rate",
+      "description": "GPT-4.1 Batch flags cache hits and applies the ordinary Batch input rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "deployment_type": "1",
+        "use_batch_api": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "6.6",
+          "input_cost": "1.1",
+          "cached_input_cost": "1.1",
+          "cache_write_cost": "0",
+          "output_cost": "4.4",
+          "long_context_cost": "0",
+          "input_rate": "1.1",
+          "cached_input_rate": "1.1",
+          "output_rate": "4.4",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": true,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "regional-batch",
+      "description": "Regional GPT-4.1 rejects Batch pricing and retains Regional Standard cache rates.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "deployment_type": "2",
+        "use_batch_api": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "11.55",
+          "input_cost": "2.2",
+          "cached_input_cost": "0.55",
+          "cache_write_cost": "0",
+          "output_cost": "8.8",
+          "long_context_cost": "0",
+          "input_rate": "2.2",
+          "cached_input_rate": "0.55",
+          "output_rate": "8.8",
+          "deployment_ineligible": false,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet",
+      "description": "Claude Sonnet 5.5 uses separate five-minute and one-hour writes and the US Data Zone premium across every category.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "5",
+        "deployment_type": [
+          "0",
+          "1"
+        ],
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "extended_cache_write_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "18.6",
+          "input_cost": "2",
+          "cached_input_cost": "0.1",
+          "cache_write_cost": "6.5",
+          "output_cost": "10",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.1",
+          "output_rate": "10",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "20.46",
+          "input_cost": "2.2",
+          "cached_input_cost": "0.11",
+          "cache_write_cost": "7.15",
+          "output_cost": "11",
+          "long_context_cost": "0",
+          "input_rate": "2.2",
+          "cached_input_rate": "0.11",
+          "output_rate": "11",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "claude-opus",
+      "description": "Claude Opus 5.5 applies the respective Global and US Data Zone CCU token prices before private offers.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "6",
+        "deployment_type": [
+          "0",
+          "1"
+        ],
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "extended_cache_write_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "37.2",
+          "input_cost": "4",
+          "cached_input_cost": "0.2",
+          "cache_write_cost": "13",
+          "output_cost": "20",
+          "long_context_cost": "0",
+          "input_rate": "4",
+          "cached_input_rate": "0.2",
+          "output_rate": "20",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "40.92",
+          "input_cost": "4.4",
+          "cached_input_cost": "0.22",
+          "cache_write_cost": "14.3",
+          "output_cost": "22",
+          "long_context_cost": "0",
+          "input_rate": "4.4",
+          "cached_input_rate": "0.22",
+          "output_rate": "22",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "opus-worked-example",
+      "description": "The Claude Opus 5.5 coding example costs $0.20 for 50,000 input and $0.30 for 15,000 output tokens before any runtime fees.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "6",
+        "input_tokens": "50000",
+        "cached_input_tokens": "0",
+        "output_tokens": "15000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.5",
+          "input_cost": "0.2",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0.3",
+          "long_context_cost": "0",
+          "input_rate": "4",
+          "cached_input_rate": "0.2",
+          "output_rate": "20",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "deepseek-east-us",
+      "description": "DeepSeek V4 Pro uses the separate US Data Zone meters of $1.91, $0.16 and $3.83 per million.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "7",
+        "deployment_type": [
+          "0",
+          "1"
+        ],
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.365",
+          "input_cost": "1.74",
+          "cached_input_cost": "0.145",
+          "cache_write_cost": "0",
+          "output_cost": "3.48",
+          "long_context_cost": "0",
+          "input_rate": "1.74",
+          "cached_input_rate": "0.145",
+          "output_rate": "3.48",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "5.9",
+          "input_cost": "1.91",
+          "cached_input_cost": "0.16",
+          "cache_write_cost": "0",
+          "output_cost": "3.83",
+          "long_context_cost": "0",
+          "input_rate": "1.91",
+          "cached_input_rate": "0.16",
+          "output_rate": "3.83",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "llama",
+      "description": "Meta Llama 4 Maverick bills $0.25 for a million input and $1 for a million output tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "0",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.25",
+          "input_cost": "0.25",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "1",
+          "long_context_cost": "0",
+          "input_rate": "0.25",
+          "cached_input_rate": "0.25",
+          "output_rate": "1",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "llama-cache",
+      "description": "Llama flags both cache categories and preserves all reported input at the ordinary price.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "extended_cache_write_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2",
+          "input_cost": "0.25",
+          "cached_input_cost": "0.25",
+          "cache_write_cost": "0.5",
+          "output_cost": "1",
+          "long_context_cost": "0",
+          "input_rate": "0.25",
+          "cached_input_rate": "0.25",
+          "output_rate": "1",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": true,
+          "cache_write_ineligible": true,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "grok-contexts",
+      "description": "Grok 4.7 prices each meter at twice its normal rate for usage classified as long context on Global and US Data Zone.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "9",
+        "deployment_type": [
+          "0",
+          "1"
+        ],
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "25.5",
+          "input_cost": "6",
+          "cached_input_cost": "1.5",
+          "cache_write_cost": "0",
+          "output_cost": "18",
+          "long_context_cost": "17",
+          "input_rate": "2",
+          "cached_input_rate": "0.5",
+          "output_rate": "6",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "28.05",
+          "input_cost": "6.6",
+          "cached_input_cost": "1.65",
+          "cache_write_cost": "0",
+          "output_cost": "19.8",
+          "long_context_cost": "18.7",
+          "input_rate": "2.2",
+          "cached_input_rate": "0.55",
+          "output_rate": "6.6",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "mai",
+      "description": "Global Standard MAI-Thinking-1 bills reasoning within output and cached input at $0.20 per million.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "10",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "10.2",
+          "input_cost": "2",
+          "cached_input_cost": "0.2",
+          "cache_write_cost": "0",
+          "output_cost": "8",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.2",
+          "output_rate": "8",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "ineligible-data-zone",
+      "description": "The East US availability matrix lists Llama and MAI-Thinking-1 only on Global Standard. A Data Zone request raises a geography alert.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": [
+          "8",
+          "10"
+        ],
+        "deployment_type": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "0",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.25",
+          "input_cost": "0.25",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "1",
+          "long_context_cost": "0",
+          "input_rate": "0.25",
+          "cached_input_rate": "0.25",
+          "output_rate": "1",
+          "deployment_ineligible": true,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "10",
+          "input_cost": "2",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "8",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.2",
+          "output_rate": "8",
+          "deployment_ineligible": true,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "ineligible-batch",
+      "description": "Batch requested on GPT-6.2, Claude, DeepSeek, Llama, Grok or MAI retains Standard costs and raises the Batch alert.",
+      "periods": 8,
+      "inputs": {
+        "model_tier": [
+          "0",
+          "1",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "use_batch_api": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "0",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "12",
+          "input_cost": "2",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "10",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.1",
+          "output_rate": "10",
+          "deployment_ineligible": false,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "48",
+          "input_cost": "8",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "40",
+          "long_context_cost": "0",
+          "input_rate": "8",
+          "cached_input_rate": "0.4",
+          "output_rate": "40",
+          "deployment_ineligible": false,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "12",
+          "input_cost": "2",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "10",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.1",
+          "output_rate": "10",
+          "deployment_ineligible": false,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "24",
+          "input_cost": "4",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "20",
+          "long_context_cost": "0",
+          "input_rate": "4",
+          "cached_input_rate": "0.2",
+          "output_rate": "20",
+          "deployment_ineligible": false,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "5.22",
+          "input_cost": "1.74",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "3.48",
+          "long_context_cost": "0",
+          "input_rate": "1.74",
+          "cached_input_rate": "0.145",
+          "output_rate": "3.48",
+          "deployment_ineligible": false,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "1.25",
+          "input_cost": "0.25",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "1",
+          "long_context_cost": "0",
+          "input_rate": "0.25",
+          "cached_input_rate": "0.25",
+          "output_rate": "1",
+          "deployment_ineligible": false,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "8",
+          "input_cost": "2",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "6",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.5",
+          "output_rate": "6",
+          "deployment_ineligible": false,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "10",
+          "input_cost": "2",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "8",
+          "long_context_cost": "0",
+          "input_rate": "2",
+          "cached_input_rate": "0.2",
+          "output_rate": "8",
+          "deployment_ineligible": false,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "ineligible-regional",
+      "description": "A Regional request for GPT-6.2 Astra uses the Global comparison price and raises a deployment alert.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "deployment_type": "2",
+        "use_batch_api": "0",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "extended_cache_write_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "78.4",
+          "input_cost": "8",
+          "cached_input_cost": "0.4",
+          "cache_write_cost": "30",
+          "output_cost": "40",
+          "long_context_cost": "0",
+          "input_rate": "8",
+          "cached_input_rate": "0.4",
+          "output_rate": "40",
+          "deployment_ineligible": true,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "ineligible-both",
+      "description": "Regional Batch on GPT-5.4 raises both eligibility alerts and retains the Global Standard estimate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "deployment_type": "2",
+        "use_batch_api": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "17.75",
+          "input_cost": "2.5",
+          "cached_input_cost": "0.25",
+          "cache_write_cost": "0",
+          "output_cost": "15",
+          "long_context_cost": "0",
+          "input_rate": "2.5",
+          "cached_input_rate": "0.25",
+          "output_rate": "15",
+          "deployment_ineligible": true,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "ineligible-write",
+      "description": "A separate long cache write on GPT-5.4 is flagged and billed once at long-context input price.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "deployment_type": "0",
+        "use_batch_api": "0",
+        "long_context_input_tokens": "264000",
+        "long_context_cached_input_tokens": "0",
+        "long_context_output_tokens": "310",
+        "long_context_cache_write_tokens": "9000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.371975",
+          "input_cost": "1.32",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0.045",
+          "output_cost": "0.006975",
+          "long_context_cost": "1.371975",
+          "input_rate": "2.5",
+          "cached_input_rate": "0.25",
+          "output_rate": "15",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": true,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "custom-local-quote",
+      "description": "Custom uses entered geography-specific prices without a second premium, including for long requests.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "11",
+        "deployment_type": [
+          "0",
+          "1",
+          "2"
+        ],
+        "custom_input_per_m": "1.25",
+        "custom_cached_input_per_m": "0.25",
+        "custom_output_per_m": "5",
+        "custom_cache_write_per_m": "2",
+        "custom_extended_cache_write_per_m": "3",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "extended_cache_write_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000",
+        "long_context_cache_write_tokens": "1000000",
+        "long_context_extended_cache_write_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "23",
+          "input_cost": "2.5",
+          "cached_input_cost": "0.5",
+          "cache_write_cost": "10",
+          "output_cost": "10",
+          "long_context_cost": "11.5",
+          "input_rate": "1.25",
+          "cached_input_rate": "0.25",
+          "output_rate": "5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "23",
+          "input_cost": "2.5",
+          "cached_input_cost": "0.5",
+          "cache_write_cost": "10",
+          "output_cost": "10",
+          "long_context_cost": "11.5",
+          "input_rate": "1.25",
+          "cached_input_rate": "0.25",
+          "output_rate": "5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "23",
+          "input_cost": "2.5",
+          "cached_input_cost": "0.5",
+          "cache_write_cost": "10",
+          "output_cost": "10",
+          "long_context_cost": "11.5",
+          "input_rate": "1.25",
+          "cached_input_rate": "0.25",
+          "output_rate": "5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "custom-batch",
+      "description": "A confirmed Global or US Data Zone Custom Batch receives half-price billing. An unconfirmed request keeps the supplied quote.",
+      "periods": 4,
+      "inputs": {
+        "model_tier": "11",
+        "deployment_type": [
+          "0",
+          "0",
+          "1",
+          "2"
+        ],
+        "custom_batch_eligible": [
+          "0",
+          "1",
+          "1",
+          "1"
+        ],
+        "use_batch_api": "1",
+        "custom_input_per_m": "1.25",
+        "custom_cached_input_per_m": "0.25",
+        "custom_output_per_m": "5",
+        "custom_cache_write_per_m": "2",
+        "custom_extended_cache_write_per_m": "3",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "extended_cache_write_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "11.5",
+          "input_cost": "1.25",
+          "cached_input_cost": "0.25",
+          "cache_write_cost": "5",
+          "output_cost": "5",
+          "long_context_cost": "0",
+          "input_rate": "1.25",
+          "cached_input_rate": "0.25",
+          "output_rate": "5",
+          "deployment_ineligible": false,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "5.75",
+          "input_cost": "0.625",
+          "cached_input_cost": "0.125",
+          "cache_write_cost": "2.5",
+          "output_cost": "2.5",
+          "long_context_cost": "0",
+          "input_rate": "0.625",
+          "cached_input_rate": "0.125",
+          "output_rate": "2.5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "5.75",
+          "input_cost": "0.625",
+          "cached_input_cost": "0.125",
+          "cache_write_cost": "2.5",
+          "output_cost": "2.5",
+          "long_context_cost": "0",
+          "input_rate": "0.625",
+          "cached_input_rate": "0.125",
+          "output_rate": "2.5",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "11.5",
+          "input_cost": "1.25",
+          "cached_input_cost": "0.25",
+          "cache_write_cost": "5",
+          "output_cost": "5",
+          "long_context_cost": "0",
+          "input_rate": "1.25",
+          "cached_input_rate": "0.25",
+          "output_rate": "5",
+          "deployment_ineligible": false,
+          "batch_ineligible": true,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "custom-missing",
+      "description": "Unpriced Custom tokens raise an alert until intentional zero prices are confirmed.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "11",
+        "custom_zero_prices_confirmed": [
+          "0",
+          "1"
+        ],
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "extended_cache_write_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000",
+        "long_context_cache_write_tokens": "1000000",
+        "long_context_extended_cache_write_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "0",
+          "cached_input_rate": "0",
+          "output_rate": "0",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": true
+        },
+        {
+          "monthly_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "0",
+          "cached_input_rate": "0",
+          "output_rate": "0",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    },
+    {
+      "id": "custom-partial",
+      "description": "Custom prices for unused categories may stay at zero. The first unpriced cached token raises an alert.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "11",
+        "custom_input_per_m": "0.075",
+        "input_tokens": "1000000",
+        "cached_input_tokens": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.075",
+          "input_cost": "0.075",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "0.075",
+          "cached_input_rate": "0",
+          "output_rate": "0",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        },
+        {
+          "monthly_cost": "0.075",
+          "input_cost": "0.075",
+          "cached_input_cost": "0",
+          "cache_write_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "input_rate": "0.075",
+          "cached_input_rate": "0",
+          "output_rate": "0",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": true
+        }
+      ]
+    },
+    {
+      "id": "discounted-reference",
+      "description": "A negotiated lower OpenAI rate carries into long-context output without changing the input rates.",
+      "periods": 1,
+      "inputs": {
+        "sol_output_per_m": "8",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_write_tokens": "1000000",
+        "extended_cache_write_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000",
+        "long_context_cache_write_tokens": "1000000",
+        "long_context_extended_cache_write_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "48.8",
+          "input_cost": "6",
+          "cached_input_cost": "0.3",
+          "cache_write_cost": "22.5",
+          "output_cost": "20",
+          "long_context_cost": "31.2",
+          "input_rate": "2",
+          "cached_input_rate": "0.1",
+          "output_rate": "8",
+          "deployment_ineligible": false,
+          "batch_ineligible": false,
+          "cached_input_ineligible": false,
+          "cache_write_ineligible": false,
+          "custom_rate_missing": false
+        }
+      ]
+    }
+  ]
+}

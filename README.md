@@ -59,7 +59,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (85)
+## Official packs (89)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -69,6 +69,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/apple-app-store](packs/apple-app-store/README.md) | 1.0.1 | [Pack](packs/apple-app-store/pack.json) | [Fixtures](packs/apple-app-store/conformance.json) |
 | [@77eggs/appstore-google-play](packs/appstore-google-play/README.md) | 1.0.2 | [Pack](packs/appstore-google-play/pack.json) | [Fixtures](packs/appstore-google-play/conformance.json) |
 | [@77eggs/auth0](packs/auth0/README.md) | 1.0.0 | [Pack](packs/auth0/pack.json) | [Fixtures](packs/auth0/conformance.json) |
+| [@77eggs/aws-bedrock](packs/aws-bedrock/README.md) | 1.0.0 | [Pack](packs/aws-bedrock/pack.json) | [Fixtures](packs/aws-bedrock/conformance.json) |
 | [@77eggs/aws-cloudfront](packs/aws-cloudfront/README.md) | 1.1.1 | [Pack](packs/aws-cloudfront/pack.json) | [Fixtures](packs/aws-cloudfront/conformance.json) |
 | [@77eggs/aws-dynamodb](packs/aws-dynamodb/README.md) | 1.1.0 | [Pack](packs/aws-dynamodb/pack.json) | [Fixtures](packs/aws-dynamodb/conformance.json) |
 | [@77eggs/aws-ec2](packs/aws-ec2/README.md) | 1.0.0 | [Pack](packs/aws-ec2/pack.json) | [Fixtures](packs/aws-ec2/conformance.json) |
@@ -103,6 +104,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/deepseek-api](packs/deepseek-api/README.md) | 1.0.0 | [Pack](packs/deepseek-api/pack.json) | [Fixtures](packs/deepseek-api/conformance.json) |
 | [@77eggs/digitalocean](packs/digitalocean/README.md) | 1.0.0 | [Pack](packs/digitalocean/pack.json) | [Fixtures](packs/digitalocean/conformance.json) |
 | [@77eggs/ebay-seller-fees](packs/ebay-seller-fees/README.md) | 1.0.0 | [Pack](packs/ebay-seller-fees/pack.json) | [Fixtures](packs/ebay-seller-fees/conformance.json) |
+| [@77eggs/elastic-cloud](packs/elastic-cloud/README.md) | 1.0.0 | [Pack](packs/elastic-cloud/pack.json) | [Fixtures](packs/elastic-cloud/conformance.json) |
 | [@77eggs/elevenlabs](packs/elevenlabs/README.md) | 1.0.0 | [Pack](packs/elevenlabs/pack.json) | [Fixtures](packs/elevenlabs/conformance.json) |
 | [@77eggs/etsy-seller-fees](packs/etsy-seller-fees/README.md) | 1.0.0 | [Pack](packs/etsy-seller-fees/pack.json) | [Fixtures](packs/etsy-seller-fees/conformance.json) |
 | [@77eggs/firebase-auth](packs/firebase-auth/README.md) | 1.1.1 | [Pack](packs/firebase-auth/pack.json) | [Fixtures](packs/firebase-auth/conformance.json) |
@@ -117,6 +119,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/intercom](packs/intercom/README.md) | 1.0.0 | [Pack](packs/intercom/pack.json) | [Fixtures](packs/intercom/conformance.json) |
 | [@77eggs/lago-billing](packs/lago-billing/README.md) | 1.0.1 | [Pack](packs/lago-billing/pack.json) | [Fixtures](packs/lago-billing/conformance.json) |
 | [@77eggs/metronome-billing](packs/metronome-billing/README.md) | 1.0.1 | [Pack](packs/metronome-billing/pack.json) | [Fixtures](packs/metronome-billing/conformance.json) |
+| [@77eggs/microsoft-foundry-models](packs/microsoft-foundry-models/README.md) | 1.0.0 | [Pack](packs/microsoft-foundry-models/pack.json) | [Fixtures](packs/microsoft-foundry-models/conformance.json) |
 | [@77eggs/modal-gpu](packs/modal-gpu/README.md) | 1.1.1 | [Pack](packs/modal-gpu/pack.json) | [Fixtures](packs/modal-gpu/conformance.json) |
 | [@77eggs/mongodb-atlas](packs/mongodb-atlas/README.md) | 1.0.0 | [Pack](packs/mongodb-atlas/pack.json) | [Fixtures](packs/mongodb-atlas/conformance.json) |
 | [@77eggs/mux-video](packs/mux-video/README.md) | 1.0.0 | [Pack](packs/mux-video/pack.json) | [Fixtures](packs/mux-video/conformance.json) |
@@ -127,6 +130,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/orb-billing](packs/orb-billing/README.md) | 1.0.1 | [Pack](packs/orb-billing/pack.json) | [Fixtures](packs/orb-billing/conformance.json) |
 | [@77eggs/paddle-mor](packs/paddle-mor/README.md) | 1.1.1 | [Pack](packs/paddle-mor/pack.json) | [Fixtures](packs/paddle-mor/conformance.json) |
 | [@77eggs/paypal-payments](packs/paypal-payments/README.md) | 1.0.0 | [Pack](packs/paypal-payments/pack.json) | [Fixtures](packs/paypal-payments/conformance.json) |
+| [@77eggs/pinecone](packs/pinecone/README.md) | 1.0.0 | [Pack](packs/pinecone/pack.json) | [Fixtures](packs/pinecone/conformance.json) |
 | [@77eggs/polar-payments](packs/polar-payments/README.md) | 1.1.1 | [Pack](packs/polar-payments/pack.json) | [Fixtures](packs/polar-payments/conformance.json) |
 | [@77eggs/posthog](packs/posthog/README.md) | 1.0.0 | [Pack](packs/posthog/pack.json) | [Fixtures](packs/posthog/conformance.json) |
 | [@77eggs/resend-email](packs/resend-email/README.md) | 1.1.2 | [Pack](packs/resend-email/pack.json) | [Fixtures](packs/resend-email/conformance.json) |

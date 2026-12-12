@@ -38,6 +38,12 @@
       "package_hash": "sha256:228587c36697b1051f70e82688dd039210760793aa7f969be63aab69fa766130"
     },
     {
+      "slug": "aws-bedrock",
+      "name": "@77eggs/aws-bedrock",
+      "version": "1.0.0",
+      "package_hash": "sha256:420062ccd2660ce0d33742a9286be9877e05bcd55c44bc6795d03c9255278630"
+    },
+    {
       "slug": "aws-cloudfront",
       "name": "@77eggs/aws-cloudfront",
       "version": "1.1.1",
@@ -242,6 +248,12 @@
       "package_hash": "sha256:88b697756503025a1533461a03c469e120bbf905b7aaae33bac587d37cd0217a"
     },
     {
+      "slug": "elastic-cloud",
+      "name": "@77eggs/elastic-cloud",
+      "version": "1.0.0",
+      "package_hash": "sha256:9822dc18473af67eaa7a68f24052d49a3eabe4708d3c89f15f0f58811a645abc"
+    },
+    {
       "slug": "elevenlabs",
       "name": "@77eggs/elevenlabs",
       "version": "1.0.0",
@@ -326,6 +338,12 @@
       "package_hash": "sha256:7ff3b07cf294df2ac3097a83e4a0776646d12769feeac1453b845e6b3b2d4bcd"
     },
     {
+      "slug": "microsoft-foundry-models",
+      "name": "@77eggs/microsoft-foundry-models",
+      "version": "1.0.0",
+      "package_hash": "sha256:08bde6c0f1a3ff81c81544843948ec3316094535945cad8a02f9225b27365715"
+    },
+    {
       "slug": "modal-gpu",
       "name": "@77eggs/modal-gpu",
       "version": "1.1.1",
@@ -384,6 +402,12 @@
       "name": "@77eggs/paypal-payments",
       "version": "1.0.0",
       "package_hash": "sha256:45128df2ce6fcbc7768f4293a498886796dfc64528770af042a8cb4e0fd23c62"
+    },
+    {
+      "slug": "pinecone",
+      "name": "@77eggs/pinecone",
+      "version": "1.0.0",
+      "package_hash": "sha256:691da8d29c5fc3daa587cf84d88b08dff351092413d79be0c75424eec5ca9ea2"
     },
     {
       "slug": "polar-payments",

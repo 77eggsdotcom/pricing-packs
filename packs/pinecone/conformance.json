@@ -1,0 +1,5282 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/pinecone",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Starter defaults to no usage, no cost and no alerts.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "idle-plans",
+      "description": "Idle plans progress from free Starter to $20 Builder, $50 Standard and $500 Enterprise. Unquoted custom pricing keeps the $500 Enterprise minimum.",
+      "periods": 5,
+      "inputs": {
+        "plan": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "50",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "500",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "at-all-caps",
+      "description": "Starter and Builder accept all database, organization and BGE limits simultaneously without an overage.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "storage_gb": [
+          "2",
+          "10"
+        ],
+        "read_units": [
+          "1000000",
+          "2000000"
+        ],
+        "write_units": [
+          "2000000",
+          "5000000"
+        ],
+        "egress_gb": [
+          "1",
+          "10"
+        ],
+        "index_count": [
+          "5",
+          "10"
+        ],
+        "namespaces_per_index": [
+          "100",
+          "1000"
+        ],
+        "project_count": [
+          "1",
+          "5"
+        ],
+        "user_count": [
+          "2",
+          "5"
+        ],
+        "bge_requests": [
+          "500",
+          "1000"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "above-storage-gb",
+      "description": "One above the respective Starter and Builder limits for GB of index storage raises only the selected plan alert.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "storage_gb": [
+          "3",
+          "11"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "above-read-units",
+      "description": "One above the respective Starter and Builder limits for on-demand RUs raises only the selected plan alert.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "read_units": [
+          "1000001",
+          "2000001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "above-write-units",
+      "description": "One above the respective Starter and Builder limits for WUs raises only the selected plan alert.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "write_units": [
+          "2000001",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "above-egress-gb",
+      "description": "One above the respective Starter and Builder limits for GB of read egress raises only the selected plan alert.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "egress_gb": [
+          "2",
+          "11"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "above-index-count",
+      "description": "One above the respective Starter and Builder limits for indexes per project raises only the selected plan alert.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "index_count": [
+          "6",
+          "11"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "above-namespaces-per-index",
+      "description": "One above the respective Starter and Builder limits for namespaces per index raises only the selected plan alert.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "namespaces_per_index": [
+          "101",
+          "1001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "above-project-count",
+      "description": "One above the respective Starter and Builder limits for projects raises only the selected plan alert.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "project_count": [
+          "2",
+          "6"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "above-user-count",
+      "description": "One above the respective Starter and Builder limits for organization users raises only the selected plan alert.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "user_count": [
+          "3",
+          "6"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "above-bge-requests",
+      "description": "One above the respective Starter and Builder limits for BGE requests raises only the selected plan alert.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "bge_requests": [
+          "501",
+          "1001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "fractional-overage",
+      "description": "A fractional read or storage overage on Starter cannot trigger a paid charge.",
+      "periods": 2,
+      "inputs": {
+        "read_units": [
+          "1000000.25",
+          "0"
+        ],
+        "storage_gb": [
+          "0",
+          "2.001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "restricted-backup-storage-gb",
+      "description": "Backup storage requires a higher plan than Starter or Builder.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "backup_storage_gb": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "restricted-import-gb",
+      "description": "Object storage imports require a higher plan than Starter or Builder.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "import_gb": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "restricted-restore-gb",
+      "description": "Local restores require a higher plan than Starter or Builder.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "restore_gb": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "restricted-cross-region-restore-gb",
+      "description": "Cross-region restores require a higher plan than Starter or Builder.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "cross_region_restore_gb": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "restricted-b1-node-months",
+      "description": "Balanced Dedicated Read Nodes require a higher plan than Starter or Builder.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "b1_node_months": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "restricted-t1-node-months",
+      "description": "Performance Dedicated Read Nodes require a higher plan than Starter or Builder.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "t1_node_months": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "restricted-cohere-rerank-units",
+      "description": "Cohere reranking requires a higher plan than Starter or Builder.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "cohere_rerank_units": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "restricted-pinecone-requests",
+      "description": "Pinecone reranking under the public plan comparison requires a higher plan than Starter or Builder.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "pinecone_requests": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "confirmed-starter-rerank",
+      "description": "With a confirmed API allowance, Starter permits 500 Pinecone requests in addition to BGE. The override never unlocks Builder.",
+      "periods": 3,
+      "inputs": {
+        "plan": [
+          "0",
+          "0",
+          "1"
+        ],
+        "starter_pinecone_rerank_limit": "500",
+        "pinecone_requests": [
+          "500",
+          "501",
+          "1"
+        ],
+        "bge_requests": "500"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "starter-embedding-window",
+      "description": "Starter admits ten million tokens on each eligible model in December and five million on each in January. One extra token in February is blocked.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "llama_tokens": [
+          "10000000",
+          "5000000",
+          "5000001"
+        ],
+        "e5_tokens": [
+          "10000000",
+          "5000000",
+          "5000001"
+        ],
+        "sparse_tokens": [
+          "10000000",
+          "5000000",
+          "5000001"
+        ],
+        "openai_small_tokens": [
+          "10000000",
+          "5000000",
+          "5000001"
+        ],
+        "openai_large_tokens": [
+          "10000000",
+          "5000000",
+          "5000001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "builder-embedding-window",
+      "description": "Builder permits twenty million tokens per model in December, then ten million each, including Gemini.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "plan": "1",
+        "llama_tokens": [
+          "20000000",
+          "10000000",
+          "10000001"
+        ],
+        "e5_tokens": [
+          "20000000",
+          "10000000",
+          "10000001"
+        ],
+        "sparse_tokens": [
+          "20000000",
+          "10000000",
+          "10000001"
+        ],
+        "openai_small_tokens": [
+          "20000000",
+          "10000000",
+          "10000001"
+        ],
+        "openai_large_tokens": [
+          "20000000",
+          "10000000",
+          "10000001"
+        ],
+        "gemini_tokens": [
+          "20000000",
+          "10000000",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "starter-promo-expiration",
+      "description": "One extra token over the doubled Starter allowance is blocked. Ten million tokens also exceed the regular January limit.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "llama_tokens": [
+          "10000001",
+          "10000000"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "builder-promo-expiration",
+      "description": "One extra Gemini token over the Builder promotion is blocked. Twenty million tokens also exceed the January limit.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "plan": "1",
+        "gemini_tokens": [
+          "20000001",
+          "20000000"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "gemini-entitlement",
+      "description": "One Gemini token requires Builder or above even during the promotion.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "gemini_tokens": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "regular-llama-tokens",
+      "description": "Check the individual monthly cap for llama-text-embed-v2 tokens outside the promotion.",
+      "start": "2027-04-01",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "llama_tokens": [
+          "5000001",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "regular-e5-tokens",
+      "description": "Check the individual monthly cap for multilingual-e5-large tokens outside the promotion.",
+      "start": "2027-04-01",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "e5_tokens": [
+          "5000001",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "regular-sparse-tokens",
+      "description": "Check the individual monthly cap for pinecone-sparse-english-v0 tokens outside the promotion.",
+      "start": "2027-04-01",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "sparse_tokens": [
+          "5000001",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "regular-openai-small-tokens",
+      "description": "Check the individual monthly cap for text-embedding-3-small tokens outside the promotion.",
+      "start": "2027-04-01",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "openai_small_tokens": [
+          "5000001",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "regular-openai-large-tokens",
+      "description": "Check the individual monthly cap for text-embedding-3-large tokens outside the promotion.",
+      "start": "2027-04-01",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "openai_large_tokens": [
+          "5000001",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "regular-gemini-tokens",
+      "description": "Check the individual monthly cap for gemini-embedding-2 tokens outside the promotion.",
+      "start": "2027-04-01",
+      "periods": 2,
+      "inputs": {
+        "plan": "1",
+        "gemini_tokens": [
+          "10000000",
+          "10000001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "starter-to-standard",
+      "description": "Upgrading a blocked Starter organization to Standard clears the alert and charges for all usage.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "2"
+        ],
+        "read_units": "4000000",
+        "write_units": "2000000",
+        "storage_gb": "10",
+        "egress_gb": "120"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "3.3",
+          "read_cost": "64",
+          "write_cost": "8",
+          "dedicated_read_cost": "0",
+          "egress_cost": "2",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "77.3",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "77.3",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "standard-guide-minimum",
+      "description": "The billing guide shows $20 of metered usage billed at $50 and $100 of usage billed at $100.",
+      "periods": 2,
+      "inputs": {
+        "plan": "2",
+        "write_units": [
+          "5000000",
+          "25000000"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "20",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "20",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "30",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "100",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "100",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "100",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "standard-to-the-write",
+      "description": "One WU below, exactly at and one WU above the $50 Standard minimum preserve microdollar precision.",
+      "periods": 3,
+      "inputs": {
+        "plan": "2",
+        "write_units": [
+          "12499999",
+          "12500000",
+          "12500001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "49.999996",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "49.999996",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0.000004",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "50",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "50",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "50.000004",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "50.000004",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "50.000004",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-to-the-read",
+      "description": "Enterprise with $20 of backup storage crosses $500 on the first RU above twenty million.",
+      "periods": 3,
+      "inputs": {
+        "plan": "3",
+        "backup_storage_gb": "200",
+        "read_units": [
+          "19999999",
+          "20000000",
+          "20000001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "479.999976",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "20",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "499.999976",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0.000024",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "480",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "20",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "500",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "480.000024",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "20",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "500.000024",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "500.000024",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "standard-and-enterprise-egress",
+      "description": "Standard and Enterprise each include 100 GB and charge ten cents for the next GB. The allowance resets each month.",
+      "periods": 4,
+      "inputs": {
+        "plan": [
+          "2",
+          "2",
+          "3",
+          "3"
+        ],
+        "egress_gb": [
+          "100",
+          "101",
+          "100",
+          "101"
+        ],
+        "read_units": "25000000"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "400",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "400",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "400",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "400",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0.1",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "400.1",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "400.1",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "600",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "600",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "600",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "600",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0.1",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "600.1",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "600.1",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-fraction",
+      "description": "A fractional GB of paid egress above 100 GB is charged proportionally.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "egress_gb": "100.125"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0.0125",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.0125",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.9875",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "backup-and-restore",
+      "description": "A 100 GB backup retained half the month costs $5. Restoring it locally adds $15 and restoring it to another region adds $15 plus $2.30 transfer.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "backup_storage_gb": "50",
+        "restore_gb": "100",
+        "cross_region_restore_gb": "100"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "5",
+          "import_cost": "0",
+          "restore_cost": "30",
+          "cross_region_transfer_cost": "2.3",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "37.3",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "12.7",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "import-customer-error",
+      "description": "An import that reads 201 billable GB before a customer error incurs $50.25. An internal failure has zero billable GB.",
+      "periods": 2,
+      "inputs": {
+        "plan": "2",
+        "import_gb": [
+          "201",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "50.25",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "50.25",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "50.25",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "50",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-data-lifecycle",
+      "description": "Enterprise bills a full stored TB, a backup, imported data and both types of restore at the same rates as Standard.",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "storage_gb": "1000",
+        "backup_storage_gb": "1000",
+        "import_gb": "1000",
+        "restore_gb": "800",
+        "cross_region_restore_gb": "200"
+      },
+      "expected": [
+        {
+          "storage_cost": "330",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "100",
+          "import_cost": "250",
+          "restore_cost": "150",
+          "cross_region_transfer_cost": "4.6",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "834.6",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "834.6",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "calculator-defaults",
+      "description": "Pinecone’s calculator uses 1M records with 1,536 dimensions and 512 metadata bytes, one namespace and 10,000 monthly queries and writes.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "storage_gb": "6.656",
+        "read_units": "66560",
+        "write_units": "66560"
+      },
+      "expected": [
+        {
+          "storage_cost": "2.19648",
+          "read_cost": "1.06496",
+          "write_cost": "0.26624",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "3.52768",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "46.47232",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "calculator-import-below-waiver",
+      "description": "Pinecone ended the 1 TB ($250) credit September 1, 2026. Final balances expired November 1, 2026. Standard and Enterprise default to $0.25/GB from GB 1. With the legacy estimator’s 1,000 GB credit, 999 GB leaves only the $50 minimum.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "import_gb": "999",
+        "initial_import_allowance_gb": "1000"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "50",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "calculator-import-at-waiver",
+      "description": "Pinecone ended the 1 TB ($250) credit September 1, 2026. Final balances expired November 1, 2026. Standard and Enterprise default to $0.25/GB from GB 1. Only a legacy or negotiated 1,000 GB credit covers all 1,000 GB in this example.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "import_gb": "1000",
+        "initial_import_allowance_gb": "1000"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "50",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "calculator-import-over-waiver",
+      "description": "Pinecone ended the 1 TB ($250) credit September 1, 2026. Final balances expired November 1, 2026. Standard and Enterprise default to $0.25/GB from GB 1. With the legacy 1,000 GB credit, 1,001 GB across imports costs $0.25 before the $49.75 shortfall.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "import_gb": "1001",
+        "initial_import_allowance_gb": "1000"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0.25",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.25",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.75",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "calculator-initial-import",
+      "description": "Pinecone ended the 1 TB ($250) credit September 1, 2026. Final balances expired November 1, 2026. Standard and Enterprise default to $0.25/GB from GB 1. The legacy 1,000 GB credit cuts 1,200 GB across imports from $300 to $50. At 0 GB credit, $300 applies.",
+      "periods": 2,
+      "inputs": {
+        "plan": "2",
+        "import_gb": "1200",
+        "initial_import_allowance_gb": [
+          "1000",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "50",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "50",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "300",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "300",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "300",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "partially-used-import-waiver",
+      "description": "Pinecone ended the 1 TB ($250) credit September 1, 2026. Final balances expired November 1, 2026. Standard and Enterprise default to $0.25/GB from GB 1. A negotiated credit with 250 GB left reduces the charge on 400 GB to $37.50 before the minimum.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "import_gb": "400",
+        "initial_import_allowance_gb": "250"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "37.5",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "37.5",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "12.5",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "guide-record-storage",
+      "description": "Pinecone’s storage examples use 1.79 GB for 500,000 dense records, 0.29 GB for sparse records and 1.83 GB for hybrid records.",
+      "periods": 3,
+      "inputs": {
+        "plan": "2",
+        "storage_gb": [
+          "1.79",
+          "0.29",
+          "1.83"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0.5907",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.5907",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.4093",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0.0957",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.0957",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.9043",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0.6039",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.6039",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.3961",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "guide-read-rounding",
+      "description": "Billed reads in the cost guide include a 0.25 RU minimum query, a 10 GB namespace query and a fetch of 107 records rounded to 11 RUs.",
+      "periods": 3,
+      "inputs": {
+        "plan": "2",
+        "read_units": [
+          "0.25",
+          "10",
+          "11"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0.000004",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.000004",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.999996",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0.00016",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.00016",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.99984",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0.000176",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.000176",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.999824",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "guide-write-rounding",
+      "description": "The cost guide gives 5 and 7 WUs for batches of one and two 3.2 KB records, 191 WUs for ten 19.10 KB records and 13 WUs for a 6.24 KB replacement of 6.50 KB.",
+      "periods": 4,
+      "inputs": {
+        "plan": "2",
+        "write_units": [
+          "5",
+          "7",
+          "191",
+          "13"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0.00002",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.00002",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.99998",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0.000028",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.000028",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.999972",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0.000764",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.000764",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.999236",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0.000052",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0.000052",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.999948",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "guide-embedding",
+      "description": "The cost guide’s ten-token query on multilingual-e5-large costs $0.0000008 before the minimum.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "e5_tokens": "10"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0.0000008",
+          "rerank_cost": "0",
+          "metered_usage": "0.0000008",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.9999992",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "guide-dedicated-nodes",
+      "description": "The dedicated read guide illustrates two shards with two replicas at an example $336.42 per node, totaling $1,345.68.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "standard_b1_rate": "336.42",
+        "b1_node_months": "4"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "1345.68",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "1345.68",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "1345.68",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "managed-node-rates",
+      "description": "Multiply the full AWS us-east-1 calculator rates by four b1 nodes and by three t1 nodes on each managed plan before any rounding.",
+      "periods": 4,
+      "inputs": {
+        "plan": [
+          "2",
+          "2",
+          "3",
+          "3"
+        ],
+        "b1_node_months": [
+          "4",
+          "0",
+          "4",
+          "0"
+        ],
+        "t1_node_months": [
+          "0",
+          "3",
+          "0",
+          "3"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "1344.66",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "1344.66",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "1344.66",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "2907.444",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "2907.444",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "2907.444",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "2004.58",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "2004.58",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "2004.58",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "4334.667",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "4334.667",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "4334.667",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "managed-fractional-nodes",
+      "description": "Half a b1 node-month plus one quarter t1 node-month replace dedicated RUs. Storage, writes and egress remain billable.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "b1_node_months": "0.5",
+        "t1_node_months": "0.25",
+        "storage_gb": "100",
+        "write_units": "1000000",
+        "egress_gb": "110"
+      },
+      "expected": [
+        {
+          "storage_cost": "33",
+          "read_cost": "0",
+          "write_cost": "4",
+          "dedicated_read_cost": "410.3695",
+          "egress_cost": "1",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "448.3695",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "448.3695",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "mixed-enterprise",
+      "description": "Enterprise combines dedicated read nodes with on-demand reads from separate indexes and applies one organization-wide minimum.",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "b1_node_months": "1",
+        "t1_node_months": "1",
+        "read_units": "2000000",
+        "write_units": "5000000",
+        "egress_gb": "200",
+        "storage_gb": "50"
+      },
+      "expected": [
+        {
+          "storage_cost": "16.5",
+          "read_cost": "48",
+          "write_cost": "30",
+          "dedicated_read_cost": "1946.034",
+          "egress_cost": "10",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "2050.534",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "2050.534",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "global-embedding-models",
+      "description": "A million input tokens on each model verifies the six global embedding rates separately on Standard.",
+      "periods": 6,
+      "inputs": {
+        "plan": "2",
+        "llama_tokens": [
+          "1000000",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "e5_tokens": [
+          "0",
+          "1000000",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sparse_tokens": [
+          "0",
+          "0",
+          "1000000",
+          "0",
+          "0",
+          "0"
+        ],
+        "openai_small_tokens": [
+          "0",
+          "0",
+          "0",
+          "1000000",
+          "0",
+          "0"
+        ],
+        "openai_large_tokens": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1000000",
+          "0"
+        ],
+        "gemini_tokens": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1000000"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0.16",
+          "rerank_cost": "0",
+          "metered_usage": "0.16",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.84",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0.08",
+          "rerank_cost": "0",
+          "metered_usage": "0.08",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.92",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0.08",
+          "rerank_cost": "0",
+          "metered_usage": "0.08",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.92",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0.02",
+          "rerank_cost": "0",
+          "metered_usage": "0.02",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.98",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0.13",
+          "rerank_cost": "0",
+          "metered_usage": "0.13",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.87",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0.2",
+          "rerank_cost": "0",
+          "metered_usage": "0.2",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.8",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "us-embedding-rates",
+      "description": "US processing of one million small and two million large OpenAI embedding tokens uses the regional price overrides.",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "openai_small_tokens": "1000000",
+        "openai_large_tokens": "2000000",
+        "openai_small_rate": "0.022",
+        "openai_large_rate": "0.143"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0.308",
+          "rerank_cost": "0",
+          "metered_usage": "0.308",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "499.692",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "bge-rerank",
+      "description": "Applying the BGE rate proportionally costs $0.002 per request on both sides of 1,000 requests.",
+      "periods": 3,
+      "inputs": {
+        "plan": "2",
+        "bge_requests": [
+          "1",
+          "1000",
+          "1001"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0.002",
+          "metered_usage": "0.002",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "49.998",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "2",
+          "metered_usage": "2",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "48",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "2.002",
+          "metered_usage": "2.002",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "47.998",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "pinecone-rerank",
+      "description": "Pinecone reranking prices 2,500 requests at $5 on Enterprise.",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "pinecone_requests": "2500"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "5",
+          "metered_usage": "5",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "495",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "cohere-rerank",
+      "description": "Cohere bills 1,501 rerank units at $3.002 regardless of the number of requests.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "cohere_rerank_units": "1501"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "3.002",
+          "metered_usage": "3.002",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "46.998",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "paid-inference-scale",
+      "description": "With one billion tokens for each model and 60,000 reranking requests and units combined, inference alone exceeds the Enterprise minimum.",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "llama_tokens": "1000000000",
+        "e5_tokens": "1000000000",
+        "sparse_tokens": "1000000000",
+        "openai_small_tokens": "1000000000",
+        "openai_large_tokens": "1000000000",
+        "gemini_tokens": "1000000000",
+        "bge_requests": "10000",
+        "pinecone_requests": "20000",
+        "cohere_rerank_units": "30000"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "670",
+          "rerank_cost": "120",
+          "metered_usage": "790",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "790",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "standard-production",
+      "description": "Standard combines database usage, data protection, transfers and inference without Starter or Builder alerts.",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "project_count": "2",
+        "index_count": "8",
+        "namespaces_per_index": "150",
+        "user_count": "12",
+        "storage_gb": "125",
+        "read_units": "5000000",
+        "write_units": "3000000",
+        "egress_gb": "180",
+        "backup_storage_gb": "100",
+        "import_gb": "50",
+        "restore_gb": "20",
+        "cross_region_restore_gb": "10",
+        "llama_tokens": "2000000",
+        "bge_requests": "3000"
+      },
+      "expected": [
+        {
+          "storage_cost": "41.25",
+          "read_cost": "80",
+          "write_cost": "12",
+          "dedicated_read_cost": "0",
+          "egress_cost": "8",
+          "backup_cost": "10",
+          "import_cost": "12.5",
+          "restore_cost": "4.5",
+          "cross_region_transfer_cost": "0.23",
+          "embedding_cost": "0.32",
+          "rerank_cost": "6",
+          "metered_usage": "174.8",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "174.8",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "hipaa-term",
+      "description": "Six subscribed Standard months add $190 each after the minimum. The next month on Enterprise includes HIPAA.",
+      "periods": 7,
+      "inputs": {
+        "plan": [
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "3"
+        ],
+        "write_units": [
+          "0",
+          "5000000",
+          "12500000",
+          "25000000",
+          "25000000",
+          "25000000",
+          "25000000"
+        ],
+        "hipaa_enabled": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "50",
+          "hipaa_cost": "190",
+          "monthly_cost": "240",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "20",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "20",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "30",
+          "hipaa_cost": "190",
+          "monthly_cost": "240",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "50",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "50",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "190",
+          "monthly_cost": "240",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "100",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "100",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "190",
+          "monthly_cost": "290",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "100",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "100",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "190",
+          "monthly_cost": "290",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "100",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "100",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "190",
+          "monthly_cost": "290",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "150",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "150",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "350",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "quoted-byoc",
+      "description": "Unquoted custom usage follows the full Enterprise estimate of $5,594.469. Each positive contract quote replaces it in full without adding managed charges.",
+      "periods": 3,
+      "inputs": {
+        "plan": "4",
+        "enterprise_monthly_quote": [
+          "0",
+          "425",
+          "2500"
+        ],
+        "storage_gb": "2500",
+        "read_units": "50000000",
+        "write_units": "20000000",
+        "b1_node_months": "4",
+        "t1_node_months": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "5594.469",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "425",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "2500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "discounted-managed-contracts",
+      "description": "Overrides to Standard and Enterprise minimums and unit rates affect only the corresponding managed plan. A custom quote remains separate.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "2",
+          "3"
+        ],
+        "standard_minimum": "25",
+        "enterprise_minimum": "250",
+        "standard_read_rate": "12",
+        "standard_write_rate": "3",
+        "enterprise_read_rate": "18",
+        "enterprise_write_rate": "5",
+        "read_units": "4000000",
+        "write_units": "1000000",
+        "enterprise_monthly_quote": "900"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "48",
+          "write_cost": "3",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "51",
+          "minimum_commitment": "25",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "51",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "72",
+          "write_cost": "5",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "77",
+          "minimum_commitment": "250",
+          "minimum_adjustment": "173",
+          "hipaa_cost": "0",
+          "monthly_cost": "250",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "builder-override",
+      "description": "A negotiated Builder fee remains flat at and beyond the organization limit.",
+      "periods": 2,
+      "inputs": {
+        "plan": "1",
+        "builder_fee": "15",
+        "user_count": [
+          "5",
+          "6"
+        ]
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "15",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "15",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "metered-at-object-caps",
+      "description": "At the published project, index and namespace caps, Standard and Enterprise allow larger teams without a user surcharge.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "2",
+          "3"
+        ],
+        "index_count": [
+          "20",
+          "200"
+        ],
+        "project_count": [
+          "20",
+          "100"
+        ],
+        "namespaces_per_index": [
+          "100000",
+          "1000000"
+        ],
+        "user_count": "200"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "50",
+          "hipaa_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "500",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "managed-above-index-count",
+      "description": "One extra index per project triggers the managed limit alert without suppressing billable reads.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "2",
+          "3"
+        ],
+        "index_count": [
+          "21",
+          "201"
+        ],
+        "read_units": "30000000"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "480",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "480",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "480",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "720",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "720",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "720",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "managed-above-namespaces-per-index",
+      "description": "One extra namespace per index triggers the managed limit alert without suppressing billable reads.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "2",
+          "3"
+        ],
+        "namespaces_per_index": [
+          "100001",
+          "1000001"
+        ],
+        "read_units": "30000000"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "480",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "480",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "480",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "720",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "720",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "720",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "managed-above-project-count",
+      "description": "One extra project triggers the managed limit alert without suppressing billable reads.",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "2",
+          "3"
+        ],
+        "project_count": [
+          "21",
+          "101"
+        ],
+        "read_units": "30000000"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "480",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "480",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "480",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "720",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "720",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "720",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "unquoted-custom-dedicated-nodes",
+      "description": "Four b1 node-months plus storage and writes rise from $1,549.66 on Standard to $2,229.58 on Enterprise. An unquoted custom plan keeps that estimate.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "plan": [
+          "2",
+          "3",
+          "4"
+        ],
+        "b1_node_months": "4",
+        "storage_gb": "500",
+        "write_units": "10000000",
+        "enterprise_monthly_quote": "0"
+      },
+      "expected": [
+        {
+          "storage_cost": "165",
+          "read_cost": "0",
+          "write_cost": "40",
+          "dedicated_read_cost": "1344.66",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "1549.66",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "1549.66",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "165",
+          "read_cost": "0",
+          "write_cost": "60",
+          "dedicated_read_cost": "2004.58",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "2229.58",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "2229.58",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "2229.58",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "unquoted-custom-on-demand",
+      "description": "An unquoted custom plan retains the $886 Enterprise cost for on-demand reads, writes, storage and egress.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "plan": [
+          "2",
+          "3",
+          "4"
+        ],
+        "storage_gb": "200",
+        "read_units": "30000000",
+        "write_units": "10000000",
+        "egress_gb": "500",
+        "enterprise_monthly_quote": "0"
+      },
+      "expected": [
+        {
+          "storage_cost": "66",
+          "read_cost": "480",
+          "write_cost": "40",
+          "dedicated_read_cost": "0",
+          "egress_cost": "40",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "626",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "626",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "66",
+          "read_cost": "720",
+          "write_cost": "60",
+          "dedicated_read_cost": "0",
+          "egress_cost": "40",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "886",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "886",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "886",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "discounted-custom-quote",
+      "description": "A $350 contract including HIPAA replaces the full $886 Enterprise estimate even below the managed minimum.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "4",
+        "hipaa_enabled": "1",
+        "storage_gb": "200",
+        "read_units": "30000000",
+        "write_units": "10000000",
+        "egress_gb": "500",
+        "enterprise_monthly_quote": "350"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "350",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "custom-data-lifecycle-and-inference",
+      "description": "Unquoted custom dedicated pricing includes all Enterprise data protection, embedding and reranking charges. The itemized managed outputs stay at zero on the custom plan.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "3",
+          "4"
+        ],
+        "storage_gb": "1000",
+        "backup_storage_gb": "1000",
+        "import_gb": "1000",
+        "restore_gb": "800",
+        "cross_region_restore_gb": "200",
+        "llama_tokens": "100000000",
+        "bge_requests": "2000"
+      },
+      "expected": [
+        {
+          "storage_cost": "330",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "100",
+          "import_cost": "250",
+          "restore_cost": "150",
+          "cross_region_transfer_cost": "4.6",
+          "embedding_cost": "16",
+          "rerank_cost": "4",
+          "metered_usage": "854.6",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "854.6",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "854.6",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "hipaa-all-plans",
+      "description": "HIPAA raises a feature alert on Starter and Builder. Standard adds $190 after the minimum. Enterprise includes it and custom plans have no separate HIPAA charge.",
+      "start": "2026-12-01",
+      "periods": 5,
+      "inputs": {
+        "plan": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "hipaa_enabled": "1"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "50",
+          "hipaa_cost": "190",
+          "monthly_cost": "240",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "500",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "hipaa-storage-and-backup",
+      "description": "On $430 of storage and backups, Standard with HIPAA costs $620. Enterprise includes HIPAA in its $500 minimum and unquoted custom pricing keeps that total.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "plan": [
+          "2",
+          "3",
+          "4"
+        ],
+        "hipaa_enabled": "1",
+        "storage_gb": "1000",
+        "backup_storage_gb": "1000"
+      },
+      "expected": [
+        {
+          "storage_cost": "330",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "100",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "430",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "190",
+          "monthly_cost": "620",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "330",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "100",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "430",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "70",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "hipaa-active-standard",
+      "description": "On an active Standard workload, enabling HIPAA raises the $213 invoice to $403. Enterprise includes HIPAA in its minimum.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "plan": [
+          "2",
+          "2",
+          "3"
+        ],
+        "hipaa_enabled": [
+          "0",
+          "1",
+          "1"
+        ],
+        "storage_gb": "100",
+        "read_units": "10000000",
+        "write_units": "5000000"
+      },
+      "expected": [
+        {
+          "storage_cost": "33",
+          "read_cost": "160",
+          "write_cost": "20",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "213",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "213",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "33",
+          "read_cost": "160",
+          "write_cost": "20",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "213",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "190",
+          "monthly_cost": "403",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "33",
+          "read_cost": "240",
+          "write_cost": "30",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "303",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "197",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "import-credit-on-capped-plans",
+      "description": "Even a 1,000 GB credit cannot unlock a 500 GB import on Starter or Builder. Gross imports trigger the selected plan’s feature alert.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "0",
+          "1"
+        ],
+        "import_gb": "500",
+        "initial_import_allowance_gb": "1000"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "0",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "0",
+          "minimum_commitment": "0",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "20",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": true,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "live-import-from-first-gb",
+      "description": "The default import allowance is zero. A 1,000 GB import costs $250 on Standard and counts toward the $500 Enterprise minimum.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "plan": [
+          "2",
+          "3"
+        ],
+        "import_gb": "1000"
+      },
+      "expected": [
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "250",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "250",
+          "minimum_commitment": "50",
+          "minimum_adjustment": "0",
+          "hipaa_cost": "0",
+          "monthly_cost": "250",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "storage_cost": "0",
+          "read_cost": "0",
+          "write_cost": "0",
+          "dedicated_read_cost": "0",
+          "egress_cost": "0",
+          "backup_cost": "0",
+          "import_cost": "250",
+          "restore_cost": "0",
+          "cross_region_transfer_cost": "0",
+          "embedding_cost": "0",
+          "rerank_cost": "0",
+          "metered_usage": "250",
+          "minimum_commitment": "500",
+          "minimum_adjustment": "250",
+          "hipaa_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_free_tier": false,
+          "exceeds_builder_limits": false,
+          "exceeds_object_limits": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    }
+  ]
+}
