@@ -49,6 +49,8 @@
 - [@77eggs/azure-container-apps README](packs/azure-container-apps/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-database-postgresql JSON](packs/azure-database-postgresql/pack.json) — Canonical package v1.0.0.
 - [@77eggs/azure-database-postgresql README](packs/azure-database-postgresql/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/azure-functions JSON](packs/azure-functions/pack.json) — Canonical package v1.0.0.
+- [@77eggs/azure-functions README](packs/azure-functions/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-vm JSON](packs/azure-vm/pack.json) — Canonical package v1.0.2.
 - [@77eggs/azure-vm README](packs/azure-vm/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/clerk-auth JSON](packs/clerk-auth/pack.json) — Canonical package v1.1.1.
@@ -111,6 +113,8 @@
 - [@77eggs/gcp-cloud-run README](packs/gcp-cloud-run/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/gcp-cloud-sql JSON](packs/gcp-cloud-sql/pack.json) — Canonical package v1.0.0.
 - [@77eggs/gcp-cloud-sql README](packs/gcp-cloud-sql/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/gcp-compute-engine JSON](packs/gcp-compute-engine/pack.json) — Canonical package v1.0.0.
+- [@77eggs/gcp-compute-engine README](packs/gcp-compute-engine/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/github-actions JSON](packs/github-actions/pack.json) — Canonical package v1.0.0.
 - [@77eggs/github-actions README](packs/github-actions/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-gemini JSON](packs/google-gemini/pack.json) — Canonical package v1.2.0.
@@ -173,10 +177,14 @@
 - [@77eggs/shopify-commerce-payments README](packs/shopify-commerce-payments/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/snowflake JSON](packs/snowflake/pack.json) — Canonical package v1.0.0.
 - [@77eggs/snowflake README](packs/snowflake/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/square-payments JSON](packs/square-payments/pack.json) — Canonical package v1.0.0.
+- [@77eggs/square-payments README](packs/square-payments/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/stripe-connect JSON](packs/stripe-connect/pack.json) — Canonical package v1.0.0.
 - [@77eggs/stripe-connect README](packs/stripe-connect/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/stripe-payments JSON](packs/stripe-payments/pack.json) — Canonical package v1.1.1.
 - [@77eggs/stripe-payments README](packs/stripe-payments/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/stripe-tax JSON](packs/stripe-tax/pack.json) — Canonical package v1.0.0.
+- [@77eggs/stripe-tax README](packs/stripe-tax/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/supabase JSON](packs/supabase/pack.json) — Canonical package v1.2.1.
 - [@77eggs/supabase README](packs/supabase/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/superwall JSON](packs/superwall/pack.json) — Canonical package v1.0.0.

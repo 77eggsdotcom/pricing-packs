@@ -1,0 +1,2813 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/square-payments",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Square Free has no subscription fee and no charges without payments.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "zero-usage",
+      "description": "All payment volumes and counts at zero leave every fee and warning clear on Free.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "0",
+        "in_person_transactions": "0",
+        "online_gmv": "0",
+        "online_transactions": "0",
+        "api_gmv": "0",
+        "api_transactions": "0",
+        "manual_gmv": "0",
+        "manual_transactions": "0",
+        "afterpay_gmv": "0",
+        "afterpay_transactions": "0",
+        "international_card_gmv": "0",
+        "invoice_ach_gmv": "0",
+        "invoice_ach_transactions": "0",
+        "invoice_ach_shortfall": "0",
+        "invoice_ach_excess": "0",
+        "api_link_ach_gmv": "0",
+        "api_link_ach_transactions": "0",
+        "api_link_ach_shortfall": "0",
+        "api_link_ach_excess": "0",
+        "checking_ach_gmv": "0",
+        "instant_transfer_volume": "0",
+        "bitcoin_gmv": "0"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "plus-no-sales",
+      "description": "Two Plus locations cost $98 even in a month without sales.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "1",
+        "locations": "2"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "98",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "98"
+        }
+      ]
+    },
+    {
+      "id": "premium-no-sales",
+      "description": "Three Premium subscriptions cost $447 before the first transaction.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "locations": "3"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "447",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "447"
+        }
+      ]
+    },
+    {
+      "id": "pro-no-quote-no-sales",
+      "description": "Unquoted Pro retains the one-location Premium subscription at zero volume.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "3"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": true,
+          "subscription_cost": "149",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "149"
+        }
+      ]
+    },
+    {
+      "id": "pro-contract-no-sales",
+      "description": "A $39 Pro monthly quote covers all three locations even at zero volume.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "locations": "3",
+        "custom_monthly_quote": "39"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "39",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "39"
+        }
+      ]
+    },
+    {
+      "id": "square-international-example",
+      "description": "Square’s $100 international card example totals $4.25 in processing, including the $1.50 surcharge and excluding application fees.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "100",
+        "in_person_transactions": "1",
+        "international_card_gmv": "100"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "100",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "2.75",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "1.5",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "4.25"
+        }
+      ]
+    },
+    {
+      "id": "square-invoice-example",
+      "description": "Square’s invoicing example charges $3 for a $300 ACH payment.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_gmv": "300",
+        "invoice_ach_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "300",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "3",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "3"
+        }
+      ]
+    },
+    {
+      "id": "free-hosted-and-api",
+      "description": "A $100 hosted checkout, $100 card Payment Link and $100 invoice each cost $3.60 on Free. A separate $100 API payment costs $3.20.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "online_gmv": "300",
+        "online_transactions": "3",
+        "api_gmv": "100",
+        "api_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "10.8",
+          "api_cost": "3.2",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "14"
+        }
+      ]
+    },
+    {
+      "id": "plus-hosted-and-api",
+      "description": "Plus prices three $100 online checkout, link and invoice card payments and one $100 API card payment at $3.20 each.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "1",
+        "online_gmv": "300",
+        "online_transactions": "3",
+        "api_gmv": "100",
+        "api_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "49",
+          "trailing_12_month_volume": "400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "9.6",
+          "api_cost": "3.2",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "61.8"
+        }
+      ]
+    },
+    {
+      "id": "manual-and-saved",
+      "description": "One keyed and one saved-card payment totaling $300 incur two fixed charges in addition to 3.5%.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "manual_gmv": "300",
+        "manual_transactions": "2"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "300",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "10.8",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "10.8"
+        }
+      ]
+    },
+    {
+      "id": "afterpay-order",
+      "description": "A $400 Afterpay purchase costs $24.30 once even when the customer pays four installments.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "afterpay_gmv": "400",
+        "afterpay_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "24.3",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "24.3"
+        }
+      ]
+    },
+    {
+      "id": "international-no-base",
+      "description": "A foreign card amount alone creates no fee and contributes no sales without an eligible card channel.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "international_card_gmv": "500"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "international-no-alternatives",
+      "description": "Afterpay, invoiced ACH, API ACH, waived deposits and bitcoin payments are outside the international card surcharge.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "afterpay_gmv": "100",
+        "afterpay_transactions": "1",
+        "invoice_ach_gmv": "200",
+        "invoice_ach_transactions": "1",
+        "api_link_ach_gmv": "100",
+        "api_link_ach_transactions": "1",
+        "checking_ach_gmv": "300",
+        "bitcoin_gmv": "125",
+        "international_card_gmv": "900"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "825",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "6.3",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "2",
+          "api_link_ach_cost": "1",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "9.3"
+        }
+      ]
+    },
+    {
+      "id": "international-subset",
+      "description": "Foreign cards account for $250 of $400 across all four eligible card channels.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "100",
+        "in_person_transactions": "1",
+        "online_gmv": "100",
+        "online_transactions": "1",
+        "api_gmv": "100",
+        "api_transactions": "1",
+        "manual_gmv": "100",
+        "manual_transactions": "1",
+        "international_card_gmv": "250"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "2.75",
+          "online_cost": "3.6",
+          "api_cost": "3.2",
+          "manual_cost": "3.65",
+          "afterpay_cost": "0",
+          "international_card_cost": "3.75",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "16.95"
+        }
+      ]
+    },
+    {
+      "id": "international-at-cap",
+      "description": "Exactly $400 in foreign-issued cards attracts the full surcharge on $400 in eligible card sales.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "100",
+        "in_person_transactions": "1",
+        "online_gmv": "100",
+        "online_transactions": "1",
+        "api_gmv": "100",
+        "api_transactions": "1",
+        "manual_gmv": "100",
+        "manual_transactions": "1",
+        "international_card_gmv": "400"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "2.75",
+          "online_cost": "3.6",
+          "api_cost": "3.2",
+          "manual_cost": "3.65",
+          "afterpay_cost": "0",
+          "international_card_cost": "6",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "19.2"
+        }
+      ]
+    },
+    {
+      "id": "international-one-over",
+      "description": "One extra reported foreign dollar cannot increase the surcharge above the $400 card base.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "100",
+        "in_person_transactions": "1",
+        "online_gmv": "100",
+        "online_transactions": "1",
+        "api_gmv": "100",
+        "api_transactions": "1",
+        "manual_gmv": "100",
+        "manual_transactions": "1",
+        "international_card_gmv": "401"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "2.75",
+          "online_cost": "3.6",
+          "api_cost": "3.2",
+          "manual_cost": "3.65",
+          "afterpay_cost": "0",
+          "international_card_cost": "6",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "19.2"
+        }
+      ]
+    },
+    {
+      "id": "fractional-aggregate",
+      "description": "Published percentages retain fractional cents on two domestic transactions totaling $123.45.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "123.45",
+        "in_person_transactions": "2"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "123.45",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "3.5097",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "3.5097"
+        }
+      ]
+    },
+    {
+      "id": "free-high-online-sales",
+      "description": "Free processing on $20,000 of online card sales across 200 purchases costs $720.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "online_gmv": "20000",
+        "online_transactions": "200"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "20000",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "720",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "720"
+        }
+      ]
+    },
+    {
+      "id": "plus-high-online-sales",
+      "description": "At $20,000 of online sales Plus saves $80 in processing against Free, exceeding the $49 location charge.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "online_gmv": "20000",
+        "online_transactions": "200",
+        "plan": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "49",
+          "trailing_12_month_volume": "20000",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "640",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "689"
+        }
+      ]
+    },
+    {
+      "id": "checking-waiver",
+      "description": "An eligible $2,500 invoice and $500 API ACH deposit into Square Checking contribute $3,000 of processed sales with zero ACH fees.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "checking_ach_gmv": "3000"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "3000",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "ach-minimum-99",
+      "description": "Invoice and API ACH on separate $99 payments each cost $1 at the $1 minimum boundary.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_gmv": "99",
+        "invoice_ach_transactions": "1",
+        "api_link_ach_gmv": "99",
+        "api_link_ach_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "198",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "1",
+          "api_link_ach_cost": "1",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "2"
+        }
+      ]
+    },
+    {
+      "id": "ach-minimum-100",
+      "description": "Invoice and API ACH on separate $100 payments each cost $1 at the $1 minimum boundary.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_gmv": "100",
+        "invoice_ach_transactions": "1",
+        "api_link_ach_gmv": "100",
+        "api_link_ach_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "200",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "1",
+          "api_link_ach_cost": "1",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "2"
+        }
+      ]
+    },
+    {
+      "id": "ach-minimum-101",
+      "description": "Invoice and API ACH on separate $101 payments each cost $1.01 at the $1 minimum boundary.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_gmv": "101",
+        "invoice_ach_transactions": "1",
+        "api_link_ach_gmv": "101",
+        "api_link_ach_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "202",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "1.01",
+          "api_link_ach_cost": "1.01",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "2.02"
+        }
+      ]
+    },
+    {
+      "id": "api-link-ach-cap-499",
+      "description": "Online API or Payment Link ACH costs $4.99 on a single $499 payment at the $5 cap boundary.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "api_link_ach_gmv": "499",
+        "api_link_ach_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "499",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "4.99",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "4.99"
+        }
+      ]
+    },
+    {
+      "id": "api-link-ach-cap-500",
+      "description": "Online API or Payment Link ACH costs $5 on a single $500 payment at the $5 cap boundary.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "api_link_ach_gmv": "500",
+        "api_link_ach_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "500",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "5",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "5"
+        }
+      ]
+    },
+    {
+      "id": "api-link-ach-cap-501",
+      "description": "Online API or Payment Link ACH costs $5 on a single $501 payment at the $5 cap boundary.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "api_link_ach_gmv": "501",
+        "api_link_ach_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "501",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "5",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "5"
+        }
+      ]
+    },
+    {
+      "id": "plus-invoice-ach-cap-999",
+      "description": "Plus invoice ACH costs $9.99 for a $999 payment at the $10 cap boundary.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "1",
+        "invoice_ach_gmv": "999",
+        "invoice_ach_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "49",
+          "trailing_12_month_volume": "999",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "9.99",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "58.99"
+        }
+      ]
+    },
+    {
+      "id": "plus-invoice-ach-cap-1000",
+      "description": "Plus invoice ACH costs $10 for a $1000 payment at the $10 cap boundary.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "1",
+        "invoice_ach_gmv": "1000",
+        "invoice_ach_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "49",
+          "trailing_12_month_volume": "1000",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "10",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "59"
+        }
+      ]
+    },
+    {
+      "id": "plus-invoice-ach-cap-1001",
+      "description": "Plus invoice ACH costs $10 for a $1001 payment at the $10 cap boundary.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "1",
+        "invoice_ach_gmv": "1001",
+        "invoice_ach_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "49",
+          "trailing_12_month_volume": "1001",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "10",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "59"
+        }
+      ]
+    },
+    {
+      "id": "free-invoice-no-cap",
+      "description": "Free charges $10.01 on a $1,001 ACH invoice even though the paid invoice cap applies one dollar earlier.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_gmv": "1001",
+        "invoice_ach_transactions": "1",
+        "invoice_ach_excess": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "1001",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "10.01",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "10.01"
+        }
+      ]
+    },
+    {
+      "id": "ach-per-payment-caps",
+      "description": "Three $1,500 invoices and two $1,500 API or link payments on Premium cost $30 and $10, each cap applied per transfer.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "invoice_ach_gmv": "4500",
+        "invoice_ach_transactions": "3",
+        "api_link_ach_gmv": "3000",
+        "api_link_ach_transactions": "2"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "149",
+          "trailing_12_month_volume": "7500",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "30",
+          "api_link_ach_cost": "10",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "189"
+        }
+      ]
+    },
+    {
+      "id": "ach-per-payment-minima",
+      "description": "Four $10 invoice payments and three $20 link payments each incur a full $1 minimum.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_gmv": "40",
+        "invoice_ach_transactions": "4",
+        "api_link_ach_gmv": "60",
+        "api_link_ach_transactions": "3"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "100",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "4",
+          "api_link_ach_cost": "3",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "7"
+        }
+      ]
+    },
+    {
+      "id": "free-mixed-ach",
+      "description": "Invoice ACH of $50 and $2,000 on Free costs $21. API and link payments of $50, $200 and $1,000 cost $8.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_gmv": "2050",
+        "invoice_ach_transactions": "2",
+        "invoice_ach_shortfall": "50",
+        "invoice_ach_excess": "1000",
+        "api_link_ach_gmv": "1250",
+        "api_link_ach_transactions": "3",
+        "api_link_ach_shortfall": "50",
+        "api_link_ach_excess": "500"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "3300",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "21",
+          "api_link_ach_cost": "8",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "29"
+        }
+      ]
+    },
+    {
+      "id": "plus-mixed-ach",
+      "description": "The same $50 and $2,000 invoices cost $11 on Plus. The separate mixed API and link group still costs $8.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "1",
+        "invoice_ach_gmv": "2050",
+        "invoice_ach_transactions": "2",
+        "invoice_ach_shortfall": "50",
+        "invoice_ach_excess": "1000",
+        "api_link_ach_gmv": "1250",
+        "api_link_ach_transactions": "3",
+        "api_link_ach_shortfall": "50",
+        "api_link_ach_excess": "500"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "49",
+          "trailing_12_month_volume": "3300",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "11",
+          "api_link_ach_cost": "8",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "68"
+        }
+      ]
+    },
+    {
+      "id": "ach-small-and-midrange",
+      "description": "A $20 and a $300 invoice cost $1 plus $3 even though their average amount exceeds the minimum threshold.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_gmv": "320",
+        "invoice_ach_transactions": "2",
+        "invoice_ach_shortfall": "80"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "320",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "4",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "4"
+        }
+      ]
+    },
+    {
+      "id": "ach-midrange-and-large",
+      "description": "A $200 and a $1,200 invoice on Premium cost $2 plus $10. Their average amount falls below the cap threshold.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "invoice_ach_gmv": "1400",
+        "invoice_ach_transactions": "2",
+        "invoice_ach_excess": "200"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "149",
+          "trailing_12_month_volume": "1400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "12",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "161"
+        }
+      ]
+    },
+    {
+      "id": "ach-empty-adjustments",
+      "description": "Shortfalls and excess amounts without underlying billable payments add no charges.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_shortfall": "25",
+        "api_link_ach_excess": "20"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "api-link-ach-excess-over-cap",
+      "description": "A single $600 API ACH payment still costs $5 when the reported excess is $400 instead of $100.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "api_link_ach_gmv": "600",
+        "api_link_ach_transactions": "1",
+        "api_link_ach_excess": "400"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "600",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "5",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "5"
+        }
+      ]
+    },
+    {
+      "id": "api-link-ach-excess-below-cap",
+      "description": "Two $200 API ACH payments cost $4 even with $200 of reported excess below the cap threshold.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "api_link_ach_gmv": "400",
+        "api_link_ach_transactions": "2",
+        "api_link_ach_excess": "200"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "4",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "4"
+        }
+      ]
+    },
+    {
+      "id": "api-link-ach-excess-one-dollar",
+      "description": "Adding one dollar of excess to $400 across two API ACH payments leaves the $4 fee unchanged.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "api_link_ach_gmv": "400",
+        "api_link_ach_transactions": "2",
+        "api_link_ach_excess": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "4",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "4"
+        }
+      ]
+    },
+    {
+      "id": "plus-invoice-ach-excess-at-cap",
+      "description": "A $1,000 Plus ACH invoice costs $10 even with $500 of reported excess. The subscription brings the total to $59.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "1",
+        "invoice_ach_gmv": "1000",
+        "invoice_ach_transactions": "1",
+        "invoice_ach_excess": "500"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "49",
+          "trailing_12_month_volume": "1000",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "10",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "59"
+        }
+      ]
+    },
+    {
+      "id": "plus-invoice-ach-excess-below-cap",
+      "description": "Two $400 Plus ACH invoices cost $8 despite $300 of reported excess. The subscription brings the total to $57.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "1",
+        "invoice_ach_gmv": "800",
+        "invoice_ach_transactions": "2",
+        "invoice_ach_excess": "300"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "49",
+          "trailing_12_month_volume": "800",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "8",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "57"
+        }
+      ]
+    },
+    {
+      "id": "invoice-ach-single-shortfall",
+      "description": "A single $500 ACH invoice costs $5 even with a reported $100 shortfall.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_gmv": "500",
+        "invoice_ach_transactions": "1",
+        "invoice_ach_shortfall": "100"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "500",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "5",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "5"
+        }
+      ]
+    },
+    {
+      "id": "free-invoice-ach-shortfall-bound",
+      "description": "On Free, two ACH invoices totaling $1,000 allow at most $1 in additional minimum fees even with a reported $200 shortfall.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_gmv": "1000",
+        "invoice_ach_transactions": "2",
+        "invoice_ach_shortfall": "200"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "1000",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "11",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "11"
+        }
+      ]
+    },
+    {
+      "id": "api-link-ach-shortfall-bound",
+      "description": "Across two API ACH payments totaling $400, a reported $200 shortfall adds at most $1 to the $4 base fee.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "api_link_ach_gmv": "400",
+        "api_link_ach_transactions": "2",
+        "api_link_ach_shortfall": "200"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "5",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "5"
+        }
+      ]
+    },
+    {
+      "id": "instant-below-minimum",
+      "description": "A reported $24 instant transfer is below the minimum and triggers review without a fee.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "instant_transfer_volume": "24"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": true,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "instant-minimum",
+      "description": "The monthly amount check accepts $25 of qualified instant transfer volume at 1.95%.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "instant_transfer_volume": "25"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0.4875",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0.4875"
+        }
+      ]
+    },
+    {
+      "id": "instant-minimum-plus-one",
+      "description": "A $26 eligible instant transfer from a prior balance incurs $0.507 even in a month without new payments.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "instant_transfer_volume": "26"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0.507",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0.507"
+        }
+      ]
+    },
+    {
+      "id": "instant-multiple-transfers",
+      "description": "Two eligible $6,000 transfers cost $234 in total. The single-transfer maximum is not a monthly cap.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "instant_transfer_volume": "12000"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "234",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "234"
+        }
+      ]
+    },
+    {
+      "id": "instant-over-processing",
+      "description": "An eligible $200 instant transfer adds $3.90 to processing on ten $50 card purchases.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "500",
+        "in_person_transactions": "10",
+        "instant_transfer_volume": "200"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "500",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "14.5",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "3.9",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "18.4"
+        }
+      ]
+    },
+    {
+      "id": "multi-free",
+      "description": "Two Free locations combine every card channel, ACH minimums and caps, waived ACH, Afterpay, instant transfers and December bitcoin payments.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "100",
+        "in_person_transactions": "1",
+        "online_gmv": "100",
+        "online_transactions": "1",
+        "api_gmv": "100",
+        "api_transactions": "1",
+        "manual_gmv": "100",
+        "manual_transactions": "1",
+        "invoice_ach_gmv": "2050",
+        "invoice_ach_transactions": "2",
+        "invoice_ach_shortfall": "50",
+        "invoice_ach_excess": "1000",
+        "api_link_ach_gmv": "1250",
+        "api_link_ach_transactions": "3",
+        "api_link_ach_shortfall": "50",
+        "api_link_ach_excess": "500",
+        "locations": "2",
+        "afterpay_gmv": "400",
+        "afterpay_transactions": "2",
+        "international_card_gmv": "300",
+        "checking_ach_gmv": "1000",
+        "bitcoin_gmv": "300",
+        "instant_transfer_volume": "200"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "5400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "2.75",
+          "online_cost": "3.6",
+          "api_cost": "3.2",
+          "manual_cost": "3.65",
+          "afterpay_cost": "24.6",
+          "international_card_cost": "4.5",
+          "invoice_ach_cost": "21",
+          "api_link_ach_cost": "8",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "3.9",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "75.2"
+        }
+      ]
+    },
+    {
+      "id": "multi-plus",
+      "description": "Both Plus locations bill the subscription, 2.5% in-person percentage, lower online pricing and capped invoice ACH with the same sales mix.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "1",
+        "in_person_gmv": "100",
+        "in_person_transactions": "1",
+        "online_gmv": "100",
+        "online_transactions": "1",
+        "api_gmv": "100",
+        "api_transactions": "1",
+        "manual_gmv": "100",
+        "manual_transactions": "1",
+        "invoice_ach_gmv": "2050",
+        "invoice_ach_transactions": "2",
+        "invoice_ach_shortfall": "50",
+        "invoice_ach_excess": "1000",
+        "api_link_ach_gmv": "1250",
+        "api_link_ach_transactions": "3",
+        "api_link_ach_shortfall": "50",
+        "api_link_ach_excess": "500",
+        "locations": "2",
+        "afterpay_gmv": "400",
+        "afterpay_transactions": "2",
+        "international_card_gmv": "300",
+        "checking_ach_gmv": "1000",
+        "bitcoin_gmv": "300",
+        "instant_transfer_volume": "200"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "98",
+          "trailing_12_month_volume": "5400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "2.65",
+          "online_cost": "3.2",
+          "api_cost": "3.2",
+          "manual_cost": "3.65",
+          "afterpay_cost": "24.6",
+          "international_card_cost": "4.5",
+          "invoice_ach_cost": "11",
+          "api_link_ach_cost": "8",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "3.9",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "162.7"
+        }
+      ]
+    },
+    {
+      "id": "multi-premium",
+      "description": "The same two locations on Premium pay $298 for subscriptions and 2.4% plus 15 cents for the $100 tap.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "in_person_gmv": "100",
+        "in_person_transactions": "1",
+        "online_gmv": "100",
+        "online_transactions": "1",
+        "api_gmv": "100",
+        "api_transactions": "1",
+        "manual_gmv": "100",
+        "manual_transactions": "1",
+        "invoice_ach_gmv": "2050",
+        "invoice_ach_transactions": "2",
+        "invoice_ach_shortfall": "50",
+        "invoice_ach_excess": "1000",
+        "api_link_ach_gmv": "1250",
+        "api_link_ach_transactions": "3",
+        "api_link_ach_shortfall": "50",
+        "api_link_ach_excess": "500",
+        "locations": "2",
+        "afterpay_gmv": "400",
+        "afterpay_transactions": "2",
+        "international_card_gmv": "300",
+        "checking_ach_gmv": "1000",
+        "bitcoin_gmv": "300",
+        "instant_transfer_volume": "200"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "298",
+          "trailing_12_month_volume": "5400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "2.55",
+          "online_cost": "3.2",
+          "api_cost": "3.2",
+          "manual_cost": "3.65",
+          "afterpay_cost": "24.6",
+          "international_card_cost": "4.5",
+          "invoice_ach_cost": "11",
+          "api_link_ach_cost": "8",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "3.9",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "362.6"
+        }
+      ]
+    },
+    {
+      "id": "pro-unquoted-premium-proxy",
+      "description": "Without a negotiated Pro quote, the full Premium bill carries forward for both locations and all payment channels.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "in_person_gmv": "100",
+        "in_person_transactions": "1",
+        "online_gmv": "100",
+        "online_transactions": "1",
+        "api_gmv": "100",
+        "api_transactions": "1",
+        "manual_gmv": "100",
+        "manual_transactions": "1",
+        "invoice_ach_gmv": "2050",
+        "invoice_ach_transactions": "2",
+        "invoice_ach_shortfall": "50",
+        "invoice_ach_excess": "1000",
+        "api_link_ach_gmv": "1250",
+        "api_link_ach_transactions": "3",
+        "api_link_ach_shortfall": "50",
+        "api_link_ach_excess": "500",
+        "locations": "2",
+        "afterpay_gmv": "400",
+        "afterpay_transactions": "2",
+        "international_card_gmv": "300",
+        "checking_ach_gmv": "1000",
+        "bitcoin_gmv": "300",
+        "instant_transfer_volume": "200"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": true,
+          "subscription_cost": "298",
+          "trailing_12_month_volume": "5400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "2.55",
+          "online_cost": "3.2",
+          "api_cost": "3.2",
+          "manual_cost": "3.65",
+          "afterpay_cost": "24.6",
+          "international_card_cost": "4.5",
+          "invoice_ach_cost": "11",
+          "api_link_ach_cost": "8",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "3.9",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "362.6"
+        }
+      ]
+    },
+    {
+      "id": "pro-quote-below-premium",
+      "description": "An explicit $90 Pro quote replaces the full card, subscription and ACH bundle. International fees, Afterpay and instant transfers remain separate.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "in_person_gmv": "100",
+        "in_person_transactions": "1",
+        "online_gmv": "100",
+        "online_transactions": "1",
+        "api_gmv": "100",
+        "api_transactions": "1",
+        "manual_gmv": "100",
+        "manual_transactions": "1",
+        "invoice_ach_gmv": "2050",
+        "invoice_ach_transactions": "2",
+        "invoice_ach_shortfall": "50",
+        "invoice_ach_excess": "1000",
+        "api_link_ach_gmv": "1250",
+        "api_link_ach_transactions": "3",
+        "api_link_ach_shortfall": "50",
+        "api_link_ach_excess": "500",
+        "locations": "2",
+        "afterpay_gmv": "400",
+        "afterpay_transactions": "2",
+        "international_card_gmv": "300",
+        "checking_ach_gmv": "1000",
+        "bitcoin_gmv": "300",
+        "instant_transfer_volume": "200",
+        "custom_monthly_quote": "90"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "90",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "5400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "24.6",
+          "international_card_cost": "4.5",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "3.9",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "123"
+        }
+      ]
+    },
+    {
+      "id": "pro-quote-above-premium",
+      "description": "A $700 Pro quote replaces the Premium proxy and adds no second charge for covered sales.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "custom_monthly_quote": "700",
+        "in_person_gmv": "100",
+        "in_person_transactions": "1",
+        "online_gmv": "100",
+        "online_transactions": "1",
+        "api_gmv": "100",
+        "api_transactions": "1",
+        "manual_gmv": "100",
+        "manual_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "700",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "400",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "700"
+        }
+      ]
+    },
+    {
+      "id": "pro-cent-quote",
+      "description": "Even a one-cent monthly contract quote takes precedence over the Pro planning amount.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "3",
+        "custom_monthly_quote": "0.01",
+        "in_person_gmv": "100",
+        "in_person_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0.01",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "100",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0.01"
+        }
+      ]
+    },
+    {
+      "id": "ignore-quote-other-plans",
+      "description": "A saved Pro quote does not overwrite Premium subscription or processing fees.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "plan": "2",
+        "custom_monthly_quote": "50",
+        "in_person_gmv": "100",
+        "in_person_transactions": "1"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "149",
+          "trailing_12_month_volume": "100",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "2.55",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "151.55"
+        }
+      ]
+    },
+    {
+      "id": "missing-ach-count",
+      "description": "A positive ACH amount without its payment count flags incomplete inputs and waits for the count to price the transfers.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "invoice_ach_gmv": "100"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "100",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "missing-card-volume",
+      "description": "Two keyed card payments with no reported sales trigger the incomplete payment warning and incur no fixed fees.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "manual_transactions": "2"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "missing-card-count",
+      "description": "A $500 in-person amount without a count triggers the incomplete payment warning and incurs no percentage fee.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "500"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "500",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "missing-card-and-afterpay-volumes",
+      "description": "Counts alone for in-person, online, API, keyed and Afterpay payments trigger a warning without any fixed fees.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_transactions": "5",
+        "online_transactions": "5",
+        "api_transactions": "5",
+        "manual_transactions": "5",
+        "afterpay_transactions": "5"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "0",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "missing-card-and-afterpay-counts",
+      "description": "Without payment counts, $500 in each card and Afterpay channel incurs no processing or international fees and triggers a warning.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "500",
+        "online_gmv": "500",
+        "api_gmv": "500",
+        "manual_gmv": "500",
+        "afterpay_gmv": "500",
+        "international_card_gmv": "2000"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "2500",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "international-incomplete-channel",
+      "description": "Only the $100 in-person payment supports a surcharge when $500 of online volume lacks a count. Both amounts contribute to annual sales.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "100",
+        "in_person_transactions": "1",
+        "online_gmv": "500",
+        "international_card_gmv": "600"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "600",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "2.75",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "1.5",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": true,
+          "monthly_cost": "4.25"
+        }
+      ]
+    },
+    {
+      "id": "custom-exact-threshold",
+      "description": "Exactly $250,000 in processed sales does not cross the annual Pro sales threshold.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "250000",
+        "in_person_transactions": "1000"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250000",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "6650",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "6650"
+        }
+      ]
+    },
+    {
+      "id": "custom-threshold-plus-one",
+      "description": "A dollar over $250,000 raises the sales flag without switching the merchant away from Free.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "in_person_gmv": "250001",
+        "in_person_transactions": "1000"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "6650.026",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "6650.026"
+        }
+      ]
+    },
+    {
+      "id": "annual-window-expiry",
+      "description": "December’s $250,000 and January’s $1 trigger the Pro sales flag until the opening month drops out in month thirteen.",
+      "start": "2026-12-01",
+      "periods": 13,
+      "inputs": {
+        "checking_ach_gmv": [
+          "250000",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250000",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "250001",
+          "above_custom_pricing_threshold": true,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "1",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "bitcoin-rate-change",
+      "description": "Bitcoin payments remain free in December and incur 1% in January and February, outside the international card base.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "bitcoin_gmv": "1500",
+        "international_card_gmv": "1500"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "1500",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "0"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "3000",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "15",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "15"
+        },
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "4500",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "15",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "15"
+        }
+      ]
+    },
+    {
+      "id": "pro-after-rate-change",
+      "description": "A Pro quote leaves the January bitcoin fee independent of the contract and of fixed Afterpay processing.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "plan": "3",
+        "custom_monthly_quote": "20",
+        "afterpay_gmv": "100",
+        "afterpay_transactions": "1",
+        "bitcoin_gmv": "200"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "20",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "300",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "6.3",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "26.3"
+        },
+        {
+          "custom_bundle_cost": "20",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "600",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "0",
+          "manual_cost": "0",
+          "afterpay_cost": "6.3",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "2",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "28.3"
+        }
+      ]
+    },
+    {
+      "id": "reference-override",
+      "description": "A contract override of 2% plus $0.20 on four online API payments totaling $100 costs $2.80.",
+      "start": "2026-12-01",
+      "periods": 1,
+      "inputs": {
+        "api_rate": "0.02",
+        "api_fixed_fee": "0.2",
+        "api_transactions": "4",
+        "api_gmv": "100"
+      },
+      "expected": [
+        {
+          "custom_bundle_cost": "0",
+          "requires_custom_quote": false,
+          "subscription_cost": "0",
+          "trailing_12_month_volume": "100",
+          "above_custom_pricing_threshold": false,
+          "in_person_cost": "0",
+          "online_cost": "0",
+          "api_cost": "2.8",
+          "manual_cost": "0",
+          "afterpay_cost": "0",
+          "international_card_cost": "0",
+          "invoice_ach_cost": "0",
+          "api_link_ach_cost": "0",
+          "bitcoin_payments_cost": "0",
+          "below_instant_transfer_minimum": false,
+          "instant_transfer_cost": "0",
+          "incomplete_payment_inputs": false,
+          "monthly_cost": "2.8"
+        }
+      ]
+    }
+  ]
+}

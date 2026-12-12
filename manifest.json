@@ -110,6 +110,12 @@
       "package_hash": "sha256:2bd5beadf8311d1bbf1852e2e36824344460444b1c9fd812abe50b8c31c445cd"
     },
     {
+      "slug": "azure-functions",
+      "name": "@77eggs/azure-functions",
+      "version": "1.0.0",
+      "package_hash": "sha256:ab2454c85a9aa1ebe07cbb76f8f541e948237c06ecb67ca5aae32a07b37c1f74"
+    },
+    {
       "slug": "azure-vm",
       "name": "@77eggs/azure-vm",
       "version": "1.0.2",
@@ -294,6 +300,12 @@
       "name": "@77eggs/gcp-cloud-sql",
       "version": "1.0.0",
       "package_hash": "sha256:1462b404264b2efcfb5d0b36de390988ea3e0c8fa0272d738eec652eca6b4a67"
+    },
+    {
+      "slug": "gcp-compute-engine",
+      "name": "@77eggs/gcp-compute-engine",
+      "version": "1.0.0",
+      "package_hash": "sha256:80a7e56350ab071f66ce3bedd6f4bf32b60a0201e6cb70de5a7b3e4b56c29e05"
     },
     {
       "slug": "github-actions",
@@ -482,6 +494,12 @@
       "package_hash": "sha256:37088f5a0e8b964ae21e73457f9cf225bd88b57b5b2c223a8a485b199cf684d4"
     },
     {
+      "slug": "square-payments",
+      "name": "@77eggs/square-payments",
+      "version": "1.0.0",
+      "package_hash": "sha256:a6197c133e878bac7e099e56b640e63f153deea97ba5b0ef554e2ef427037749"
+    },
+    {
       "slug": "stripe-connect",
       "name": "@77eggs/stripe-connect",
       "version": "1.0.0",
@@ -492,6 +510,12 @@
       "name": "@77eggs/stripe-payments",
       "version": "1.1.1",
       "package_hash": "sha256:506b477b8cd906c77da8943d7613f3f019c41c4317f34072ad7c5d02a26b6544"
+    },
+    {
+      "slug": "stripe-tax",
+      "name": "@77eggs/stripe-tax",
+      "version": "1.0.0",
+      "package_hash": "sha256:508004b2d73e11fbeec88b3d601ddf1a179786ae49594bba69c20cc2912f18d6"
     },
     {
       "slug": "supabase",

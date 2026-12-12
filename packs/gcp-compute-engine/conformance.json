@@ -1,0 +1,4597 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/gcp-compute-engine",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "One e2-standard-2 VM runs throughout December for $49.85649648.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "49.85649648",
+          "on_demand_cost": "49.85649648",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "zero-usage",
+      "description": "Without VMs, commitments, disks or network usage the account has no charges or warnings.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "running_hours": "0",
+        "spot_running_hours": "0"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "stopped",
+      "description": "A stopped regular VM with no attached resources has no runtime cost.",
+      "periods": 1,
+      "inputs": {
+        "running_hours": "0"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n1-hourly",
+      "description": "One n1-standard-1 at list price and one on Spot for one hour each, priced separately.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "running_hours": "1",
+        "spot_instances": "1",
+        "spot_running_hours": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.073011",
+          "on_demand_cost": "0.04749975",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.02551125",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n1-one-year",
+      "description": "A one-year resource commitment covers one n1-standard-1 throughout December at $0.02992375 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "one_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "22.26327",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "22.26327",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n1-three-year",
+      "description": "A three-year resource commitment covers one n1-standard-1 throughout December at $0.02137625 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "three_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "15.90393",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "15.90393",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "e2-hourly",
+      "description": "One e2-standard-2 at list price and one on Spot for one hour each, priced separately.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "1",
+        "running_hours": "1",
+        "spot_instances": "1",
+        "spot_running_hours": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.10722342",
+          "on_demand_cost": "0.06701142",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.040212",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "e2-one-year",
+      "description": "A one-year resource commitment covers one e2-standard-2 throughout December at $0.042217196 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "1",
+        "one_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "31.409593824",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "31.409593824",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "e2-three-year",
+      "description": "A three-year resource commitment covers one e2-standard-2 throughout December at $0.030155144 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "1",
+        "three_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "22.435427136",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "22.435427136",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2d-hourly",
+      "description": "One n2d-standard-2 at list price and one on Spot for one hour each, priced separately.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "2",
+        "running_hours": "1",
+        "spot_instances": "1",
+        "spot_running_hours": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.131456",
+          "on_demand_cost": "0.084492",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.046964",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2d-one-year",
+      "description": "A one-year resource commitment covers one n2d-standard-2 throughout December at $0.053228 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "2",
+        "one_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "39.601632",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "39.601632",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2d-three-year",
+      "description": "A three-year resource commitment covers one n2d-standard-2 throughout December at $0.038024 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "2",
+        "three_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "28.289856",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "28.289856",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2-hourly",
+      "description": "One n2-standard-2 at list price and one on Spot for one hour each, priced separately.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "running_hours": "1",
+        "spot_instances": "1",
+        "spot_running_hours": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.155374",
+          "on_demand_cost": "0.097118",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.058256",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2-one-year",
+      "description": "A one-year resource commitment covers one n2-standard-2 throughout December at $0.061182 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "one_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "45.519408",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "45.519408",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2-three-year",
+      "description": "A three-year resource commitment covers one n2-standard-2 throughout December at $0.043706 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "three_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "32.517264",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "32.517264",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c2d-hourly",
+      "description": "One c2d-highcpu-4 at list price and one on Spot for one hour each, priced separately.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "4",
+        "running_hours": "1",
+        "spot_instances": "1",
+        "spot_running_hours": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.221684",
+          "on_demand_cost": "0.149924",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.07176",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c2d-one-year",
+      "description": "A one-year resource commitment covers one c2d-highcpu-4 throughout December at $0.094448 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "4",
+        "one_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "70.269312",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "70.269312",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c2d-three-year",
+      "description": "A three-year resource commitment covers one c2d-highcpu-4 throughout December at $0.06746 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "4",
+        "three_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "50.19024",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "50.19024",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "t2d-hourly",
+      "description": "One t2d-standard-4 at list price and one on Spot for one hour each, priced separately.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "5",
+        "running_hours": "1",
+        "spot_instances": "1",
+        "spot_running_hours": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.270376",
+          "on_demand_cost": "0.168984",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.101392",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "t2d-one-year",
+      "description": "A one-year resource commitment covers one t2d-standard-4 throughout December at $0.106456 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "5",
+        "one_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "79.203264",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "79.203264",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "t2d-three-year",
+      "description": "A three-year resource commitment covers one t2d-standard-4 throughout December at $0.076048 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "5",
+        "three_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "56.579712",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "56.579712",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n4-hourly",
+      "description": "One n4-standard-4 at list price and one on Spot for one hour each, priced separately.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "6",
+        "running_hours": "1",
+        "spot_instances": "1",
+        "spot_running_hours": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.284768",
+          "on_demand_cost": "0.1814",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.103368",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n4-one-year",
+      "description": "A one-year resource commitment covers one n4-standard-4 throughout December at $0.11428 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "6",
+        "one_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "85.02432",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "85.02432",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n4-three-year",
+      "description": "A three-year resource commitment covers one n4-standard-4 throughout December at $0.081632 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "6",
+        "three_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "60.734208",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "60.734208",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c4-hourly",
+      "description": "One c4-standard-4 at list price and one on Spot for one hour each, priced separately.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "7",
+        "running_hours": "1",
+        "spot_instances": "1",
+        "spot_running_hours": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.315985",
+          "on_demand_cost": "0.19767",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.118315",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c4-one-year",
+      "description": "A one-year resource commitment covers one c4-standard-4 throughout December at $0.124535 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "7",
+        "one_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "92.65404",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "92.65404",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c4-three-year",
+      "description": "A three-year resource commitment covers one c4-standard-4 throughout December at $0.088952 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "7",
+        "three_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "66.180288",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "66.180288",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c3-hourly",
+      "description": "One c3-standard-8 at list price and one on Spot for one hour each, priced separately.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "8",
+        "running_hours": "1",
+        "spot_instances": "1",
+        "spot_running_hours": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.546064",
+          "on_demand_cost": "0.403216",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.142848",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c3-one-year",
+      "description": "A one-year resource commitment covers one c3-standard-8 throughout December at $0.254032 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "8",
+        "one_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "188.999808",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "188.999808",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c3-three-year",
+      "description": "A three-year resource commitment covers one c3-standard-8 throughout December at $0.181448 per hour.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "8",
+        "three_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "134.997312",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "134.997312",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n1-sud-186",
+      "description": "n1-standard-1 after 186 of 744 hours checks the 25% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "running_hours": "186"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "8.8349535",
+          "on_demand_cost": "8.8349535",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n1-sud-187",
+      "description": "n1-standard-1 after 187 of 744 hours checks the first hour past the 25% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "running_hours": "187"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "8.8729533",
+          "on_demand_cost": "8.8729533",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0.00949995",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n1-sud-372",
+      "description": "n1-standard-1 after 372 of 744 hours checks the 50% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "running_hours": "372"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "15.9029163",
+          "on_demand_cost": "15.9029163",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "1.7669907",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n1-sud-373",
+      "description": "n1-standard-1 after 373 of 744 hours checks the first hour past the 50% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "running_hours": "373"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "15.93141615",
+          "on_demand_cost": "15.93141615",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "1.7859906",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n1-sud-558",
+      "description": "n1-standard-1 after 558 of 744 hours checks the 75% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "running_hours": "558"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "21.2038884",
+          "on_demand_cost": "21.2038884",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "5.3009721",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n1-sud-559",
+      "description": "n1-standard-1 after 559 of 744 hours checks the first hour past the 75% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "running_hours": "559"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "21.2228883",
+          "on_demand_cost": "21.2228883",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "5.32947195",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n1-sud-744",
+      "description": "n1-standard-1 after 744 of 744 hours checks the 100% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "running_hours": "744"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "24.7378698",
+          "on_demand_cost": "24.7378698",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "10.6019442",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2d-sud-186",
+      "description": "n2d-standard-2 after 186 of 744 hours checks the 25% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "2",
+        "running_hours": "186"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "15.715512",
+          "on_demand_cost": "15.715512",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2d-sud-187",
+      "description": "n2d-standard-2 after 187 of 744 hours checks the first hour past the 25% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "2",
+        "running_hours": "187"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "15.7887384",
+          "on_demand_cost": "15.7887384",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0.0112656",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2d-sud-372",
+      "description": "n2d-standard-2 after 372 of 744 hours checks the 50% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "2",
+        "running_hours": "372"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "29.3356224",
+          "on_demand_cost": "29.3356224",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "2.0954016",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2d-sud-373",
+      "description": "n2d-standard-2 after 373 of 744 hours checks the first hour past the 50% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "2",
+        "running_hours": "373"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "29.3975832",
+          "on_demand_cost": "29.3975832",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "2.1179328",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2d-sud-558",
+      "description": "n2d-standard-2 after 558 of 744 hours checks the 75% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "2",
+        "running_hours": "558"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "40.8603312",
+          "on_demand_cost": "40.8603312",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "6.2862048",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2d-sud-559",
+      "description": "n2d-standard-2 after 559 of 744 hours checks the first hour past the 75% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "2",
+        "running_hours": "559"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "40.9110264",
+          "on_demand_cost": "40.9110264",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "6.3200016",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2d-sud-744",
+      "description": "n2d-standard-2 after 744 of 744 hours checks the 100% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "2",
+        "running_hours": "744"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "50.2896384",
+          "on_demand_cost": "50.2896384",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "12.5724096",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2-sud-186",
+      "description": "n2-standard-2 after 186 of 744 hours checks the 25% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "running_hours": "186"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "18.063948",
+          "on_demand_cost": "18.063948",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2-sud-187",
+      "description": "n2-standard-2 after 187 of 744 hours checks the first hour past the 25% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "running_hours": "187"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "18.14811693333333333333333333333333333333",
+          "on_demand_cost": "18.14811693333333333333333333333333333333",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0.01294906666666666666666666666666666666667",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2-sud-372",
+      "description": "n2-standard-2 after 372 of 744 hours checks the 50% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "running_hours": "372"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "33.7193696",
+          "on_demand_cost": "33.7193696",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "2.4085264",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2-sud-373",
+      "description": "n2-standard-2 after 373 of 744 hours checks the first hour past the 50% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "running_hours": "373"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "33.79058946666666666666666666666666666667",
+          "on_demand_cost": "33.79058946666666666666666666666666666667",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "2.434424533333333333333333333333333333333",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2-sud-558",
+      "description": "n2-standard-2 after 558 of 744 hours checks the 75% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "running_hours": "558"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "46.9662648",
+          "on_demand_cost": "46.9662648",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "7.2255792",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2-sud-559",
+      "description": "n2-standard-2 after 559 of 744 hours checks the first hour past the 75% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "running_hours": "559"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "47.0245356",
+          "on_demand_cost": "47.0245356",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "7.2644264",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n2-sud-744",
+      "description": "n2-standard-2 after 744 of 744 hours checks the 100% sustained use boundary.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "running_hours": "744"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "57.8046336",
+          "on_demand_cost": "57.8046336",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "14.4511584",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "google-n1-mixed-example",
+      "description": "Google’s N1 example combines four full-month and twelve half-month vCPUs with 15 and 45 GiB of RAM for $284.3335035.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "full_month_instances": "4",
+        "instances": "12",
+        "running_hours": "365",
+        "month_hours": "730"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "284.3335035",
+          "on_demand_cost": "284.3335035",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "62.4146715",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "google-commitment-burst",
+      "description": "Google’s burst example has 20 concurrent N1 vCPUs for 365 hours against 10 committed for 730 hours. Only 3,650 vCPU-hours are covered.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "0",
+        "instances": "20",
+        "running_hours": "365",
+        "month_hours": "730",
+        "one_year_commitments": "10"
+      },
+      "expected": [
+        {
+          "commitment_cost": "218.443375",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "374.48005375",
+          "on_demand_cost": "156.03667875",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "17.33740875",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "idle-commitments",
+      "description": "An idle one-year and an unused three-year N2D commitment both cost the full monthly fee.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "2",
+        "running_hours": "0",
+        "one_year_commitments": "1",
+        "three_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "67.891488",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "67.891488",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "all-purchase-types",
+      "description": "Two commitments cover the full-month N2 VM and one concurrent VM. Just the other regular VM earns sustained use savings. Spot stays independent.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "instances": "2",
+        "full_month_instances": "1",
+        "one_year_commitments": "1",
+        "three_year_commitments": "1",
+        "spot_instances": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "78.036672",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "179.1837696",
+          "on_demand_cost": "57.8046336",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "43.342464",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "14.4511584",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "spot-only",
+      "description": "A full month of Spot N1 earns no automatic sustained use savings.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "machine_sku": "0",
+        "spot_instances": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "18.98037",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "18.98037",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "spot-with-unused-capacity",
+      "description": "Neither unused N1 resource commitment can offset a Spot VM.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "machine_sku": "0",
+        "spot_instances": "1",
+        "one_year_commitments": "1",
+        "three_year_commitments": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "38.1672",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "57.14757",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "18.98037",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c2d-full-month",
+      "description": "c2d-highcpu-4 accrues the full list price throughout December without sustained use savings.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "4"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "111.543456",
+          "on_demand_cost": "111.543456",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "t2d-full-month",
+      "description": "t2d-standard-4 accrues the full list price throughout December without sustained use savings.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "5"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "125.724096",
+          "on_demand_cost": "125.724096",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "n4-full-month",
+      "description": "n4-standard-4 accrues the full list price throughout December without sustained use savings.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "6"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "134.9616",
+          "on_demand_cost": "134.9616",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c4-full-month",
+      "description": "c4-standard-4 accrues the full list price throughout December without sustained use savings.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "7"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "147.06648",
+          "on_demand_cost": "147.06648",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "c3-full-month",
+      "description": "c3-standard-8 accrues the full list price throughout December without sustained use savings.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "8"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "299.992704",
+          "on_demand_cost": "299.992704",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "regular-30-seconds",
+      "description": "Google bills one minute for a 30-second regular VM run.",
+      "periods": 1,
+      "inputs": {
+        "running_hours": "0",
+        "additional_seconds": "30"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.001116857",
+          "on_demand_cost": "0.001116857",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "regular-60-seconds",
+      "description": "A 60-second regular run bills 60 whole seconds.",
+      "periods": 1,
+      "inputs": {
+        "running_hours": "0",
+        "additional_seconds": "60"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.001116857",
+          "on_demand_cost": "0.001116857",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "regular-61-seconds",
+      "description": "A 61-second regular run bills 61 whole seconds.",
+      "periods": 1,
+      "inputs": {
+        "running_hours": "0",
+        "additional_seconds": "61"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.001135471283333333333333333333333333333333",
+          "on_demand_cost": "0.001135471283333333333333333333333333333333",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "regular-61-1-seconds",
+      "description": "A 61.1-second regular run bills 62 whole seconds.",
+      "periods": 1,
+      "inputs": {
+        "running_hours": "0",
+        "additional_seconds": "61.1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.001154085566666666666666666666666666666667",
+          "on_demand_cost": "0.001154085566666666666666666666666666666667",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "spot-0-seconds",
+      "description": "Normal Spot stop after 0 seconds costs nothing.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "spot_instances": "1",
+        "spot_running_hours": "0",
+        "spot_additional_seconds": "0",
+        "spot_stop_reason": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "spot-30-seconds",
+      "description": "Normal Spot stop after 30 seconds costs one minute.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "spot_instances": "1",
+        "spot_running_hours": "0",
+        "spot_additional_seconds": "30",
+        "spot_stop_reason": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.0006702",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.0006702",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "spot-59-seconds",
+      "description": "Google preempts the Spot VM at 59 seconds and waives compute.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "spot_instances": "1",
+        "spot_running_hours": "0",
+        "spot_additional_seconds": "59",
+        "spot_stop_reason": "0"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "spot-60-seconds",
+      "description": "Google preempts the Spot VM at 60 seconds and bills the full duration.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "spot_instances": "1",
+        "spot_running_hours": "0",
+        "spot_additional_seconds": "60",
+        "spot_stop_reason": "0"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.0006702",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.0006702",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "spot-61-seconds",
+      "description": "Google preempts the Spot VM at 61 seconds and bills the full duration.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "spot_instances": "1",
+        "spot_running_hours": "0",
+        "spot_additional_seconds": "61",
+        "spot_stop_reason": "0"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.00068137",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0.00068137",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "runtime-over-calendar",
+      "description": "Both regular and Spot runs exceeding a 720-hour billing month are capped and flagged.",
+      "periods": 1,
+      "inputs": {
+        "month_hours": "720",
+        "running_hours": "720",
+        "additional_seconds": "1",
+        "spot_instances": "1",
+        "spot_running_hours": "721"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "77.2008624",
+          "on_demand_cost": "48.2482224",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": true,
+          "spot_cost": "28.95264",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "micro-grant",
+      "description": "A pooled 744 E2 micro VM-hours use the exact December allowance.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "e2_micro_hours": "744"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "micro-excess",
+      "description": "One additional E2 micro VM-hour above the monthly grant costs $0.008376428.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "e2_micro_hours": "745"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0.008376428",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.008376428",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "micro-short-month",
+      "description": "A 672-hour month shortens the pooled E2 micro grant to 672 hours.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "e2_micro_hours": "673",
+        "month_hours": "672"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0.008376428",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.008376428",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "micro-allocated",
+      "description": "If other workloads have consumed the entire micro grant, even the first hour is paid.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "e2_micro_hours": "1",
+        "included_e2_micro_instances": "0"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0.008376428",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.008376428",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-disk-grant",
+      "description": "The first 30 GiB-months of zonal standard disk use the exact allowance.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "pd_standard_gib_months": "30"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-disk-excess",
+      "description": "One GiB-month above the standard disk grant costs $0.04.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "pd_standard_gib_months": "31"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.04",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0.04",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "google-disk-month",
+      "description": "Google’s 200 GiB full-month example costs $8 standard and $34 SSD before account credits.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "pd_standard_gib_months": "200",
+        "pd_ssd_gib_months": "200",
+        "included_pd_standard_gib_months": "0"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "42",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "34",
+          "pd_standard_cost": "8",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "google-disk-half-month",
+      "description": "The same two 200 GiB disks for half a month cost $4 standard and $17 SSD before credits.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "pd_standard_gib_months": "100",
+        "pd_ssd_gib_months": "100",
+        "included_pd_standard_gib_months": "0"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "21",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "17",
+          "pd_standard_cost": "4",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "persistent-while-stopped",
+      "description": "A stopped VM still incurs all provisioned standard, balanced and SSD disk charges.",
+      "periods": 1,
+      "inputs": {
+        "running_hours": "0",
+        "pd_standard_gib_months": "130",
+        "pd_balanced_gib_months": "100",
+        "pd_ssd_gib_months": "100"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "31",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "10",
+          "pd_ssd_cost": "17",
+          "pd_standard_cost": "4",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "no-hyperdisk",
+      "description": "Unused performance settings with zero Hyperdisk volume-months generate neither fees nor warnings.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "hyperdisk_iops": "160000",
+        "hyperdisk_throughput_mib_s": "2400"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "hyperdisk-baseline",
+      "description": "A 100 GiB Hyperdisk Balanced volume with exactly 3,000 IOPS and 140 MiB/s incurs capacity fees only.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "hyperdisk_volume_months": "1",
+        "hyperdisk_iops": "3000",
+        "hyperdisk_throughput_mib_s": "140"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "8",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "8",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "hyperdisk-plus-one",
+      "description": "An additional operation per second and one extra MiB/s add $0.045 per Hyperdisk volume-month.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "hyperdisk_volume_months": "1",
+        "hyperdisk_iops": "3001",
+        "hyperdisk_throughput_mib_s": "141"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "8",
+          "hyperdisk_iops_cost": "0.005",
+          "hyperdisk_throughput_cost": "0.04",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "8.045",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "google-hyperdisk-example",
+      "description": "Google’s 5,000 provisioned IOPS example bills 2,000 IOPS per disk. Two identical disks each keep the baseline.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "hyperdisk_volume_months": "2",
+        "hyperdisk_iops": "5000",
+        "hyperdisk_throughput_mib_s": "140"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "16",
+          "hyperdisk_iops_cost": "20",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "36",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "hyperdisk-half-month",
+      "description": "Google’s 100 GiB defaults of 3,600 IOPS and 290 MiB/s prorate to $8.50 over half a month.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "hyperdisk_volume_months": "0.5"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "4",
+          "hyperdisk_iops_cost": "1.5",
+          "hyperdisk_throughput_cost": "3",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "8.5",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "hyperdisk-four-gib",
+      "description": "A 4 GiB Hyperdisk has a fixed 2,000 IOPS below the billable threshold.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "hyperdisk_volume_months": "1",
+        "hyperdisk_gib": "4",
+        "hyperdisk_iops": "2000",
+        "hyperdisk_throughput_mib_s": "140"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0.32",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.32",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "hyperdisk-invalid",
+      "description": "A 10 GiB volume can provision at most 5,000 IOPS. At 5,001 the estimate shows a warning.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "hyperdisk_volume_months": "1",
+        "hyperdisk_gib": "10",
+        "hyperdisk_iops": "5001"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0.8",
+          "hyperdisk_iops_cost": "10.005",
+          "hyperdisk_throughput_cost": "6",
+          "invalid_hyperdisk": true,
+          "ipv4_cost": "0",
+          "monthly_cost": "16.805",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "hyperdisk-performance-limit",
+      "description": "A 3,000 IOPS volume planning 751 MiB/s exceeds its 750 MiB/s throughput ceiling.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "hyperdisk_volume_months": "1",
+        "hyperdisk_iops": "3000",
+        "hyperdisk_throughput_mib_s": "751"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "8",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "24.44",
+          "invalid_hyperdisk": true,
+          "ipv4_cost": "0",
+          "monthly_cost": "32.44",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "hyperdisk-no-capacity",
+      "description": "A zero-capacity Hyperdisk request flags an invalid shape without charging for performance.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "hyperdisk_volume_months": "1",
+        "hyperdisk_gib": "0"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": true,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "ipv4-grants",
+      "description": "One standard in-use address-hour and one idle static hour each use a separate free grant.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "in_use_ipv4_hours": "1",
+        "idle_ipv4_hours": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "ipv4-regular",
+      "description": "A second regular address-hour costs $0.005.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "in_use_ipv4_hours": "2"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0.005",
+          "monthly_cost": "0.005",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "ipv4-idle",
+      "description": "A second idle static address-hour costs $0.01.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "idle_ipv4_hours": "2"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0.01",
+          "monthly_cost": "0.01",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "ipv4-spot",
+      "description": "The first Spot address-hour costs $0.0025 with no free hour.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "spot_ipv4_hours": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0.0025",
+          "monthly_cost": "0.0025",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "ipv4-stopped",
+      "description": "A static external IP attached to a stopped VM remains in use. A second detached IP is idle.",
+      "periods": 1,
+      "inputs": {
+        "running_hours": "0",
+        "in_use_ipv4_hours": "744",
+        "idle_ipv4_hours": "744"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "11.145",
+          "monthly_cost": "11.145",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "premium-egress-1",
+      "description": "Premium Internet egress at 1 GiB costs $0.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "premium_egress_gib": "1"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "premium-egress-2",
+      "description": "Premium Internet egress at 2 GiB costs $0.12.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "premium_egress_gib": "2"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.12",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0.12",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "premium-egress-1024",
+      "description": "Premium Internet egress at 1024 GiB costs $122.76.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "premium_egress_gib": "1024"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "122.76",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "122.76",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "premium-egress-1025",
+      "description": "Premium Internet egress at 1025 GiB costs $122.87.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "premium_egress_gib": "1025"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "122.87",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "122.87",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "premium-egress-10240",
+      "description": "Premium Internet egress at 10240 GiB costs $1136.52.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "premium_egress_gib": "10240"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "1136.52",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "1136.52",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "premium-egress-10241",
+      "description": "Premium Internet egress at 10241 GiB costs $1136.6.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "premium_egress_gib": "10241"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "1136.6",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "1136.6",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-egress-200",
+      "description": "Standard Internet egress at 200 GiB costs $0.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "standard_egress_gib": "200"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-egress-201",
+      "description": "Standard Internet egress at 201 GiB costs $0.085.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "standard_egress_gib": "201"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0.085",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0.085",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-egress-10240",
+      "description": "Standard Internet egress at 10240 GiB costs $853.4.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "standard_egress_gib": "10240"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "853.4",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "853.4",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-egress-10241",
+      "description": "Standard Internet egress at 10241 GiB costs $853.465.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "standard_egress_gib": "10241"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "853.465",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "853.465",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-egress-153600",
+      "description": "Standard Internet egress at 153600 GiB costs $10171.8.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "standard_egress_gib": "153600"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "10171.8",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "10171.8",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-egress-153601",
+      "description": "Standard Internet egress at 153601 GiB costs $10171.845.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "standard_egress_gib": "153601"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "10171.845",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "10171.845",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-egress-512000",
+      "description": "Standard Internet egress at 512000 GiB costs $26299.8.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "standard_egress_gib": "512000"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "26299.8",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "26299.8",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-egress-512001",
+      "description": "Standard Internet egress at 512001 GiB costs $26299.845 as a planning estimate pending a sales quote.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "standard_egress_gib": "512001"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "26299.845",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": true,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "26299.845",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "independent-egress",
+      "description": "Premium and Standard transfers use different grants and tier boundaries on the same account.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "standard_egress_gib": "10241",
+        "premium_egress_gib": "1025"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "976.335",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "122.87",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "853.465",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "mixed-fleet",
+      "description": "A mixed Iowa deployment combines list, committed, Spot and micro usage with both storage types, three address meters and both egress tiers.",
+      "periods": 1,
+      "inputs": {
+        "machine_sku": "3",
+        "instances": "3",
+        "running_hours": "372",
+        "full_month_instances": "2",
+        "one_year_commitments": "1",
+        "three_year_commitments": "1",
+        "spot_instances": "2",
+        "spot_running_hours": "100",
+        "e2_micro_hours": "745",
+        "pd_standard_gib_months": "130",
+        "pd_balanced_gib_months": "100",
+        "pd_ssd_gib_months": "100",
+        "hyperdisk_volume_months": "1",
+        "in_use_ipv4_hours": "745",
+        "spot_ipv4_hours": "200",
+        "idle_ipv4_hours": "21",
+        "standard_egress_gib": "10241",
+        "premium_egress_gib": "1025"
+      },
+      "expected": [
+        {
+          "commitment_cost": "78.036672",
+          "e2_micro_cost": "0.008376428",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "8",
+          "hyperdisk_iops_cost": "3",
+          "hyperdisk_throughput_cost": "6",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "4.42",
+          "monthly_cost": "1219.609357228",
+          "on_demand_cost": "101.1581088",
+          "pd_balanced_cost": "10",
+          "pd_ssd_cost": "17",
+          "pd_standard_cost": "4",
+          "premium_egress_cost": "122.87",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "11.6512",
+          "standard_egress_cost": "853.465",
+          "sustained_use_savings": "7.2255792",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "ineligible-sud-n1",
+      "description": "A full December of N1 on an ineligible account costs $35.339814 at list price when both SUD maximums are zero.",
+      "inputs": {
+        "machine_sku": "0",
+        "n1_sud_maximum": "0",
+        "n2_sud_maximum": "0"
+      },
+      "periods": 1,
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "35.339814",
+          "on_demand_cost": "35.339814",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "ineligible-sud-n2d",
+      "description": "A full December of N2D on an ineligible account costs $62.862048 at list price when both SUD maximums are zero.",
+      "inputs": {
+        "machine_sku": "2",
+        "n1_sud_maximum": "0",
+        "n2_sud_maximum": "0"
+      },
+      "periods": 1,
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "62.862048",
+          "on_demand_cost": "62.862048",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "ineligible-sud-n2",
+      "description": "A full December of N2 on an ineligible account costs $72.255792 at list price when both SUD maximums are zero.",
+      "inputs": {
+        "machine_sku": "3",
+        "n1_sud_maximum": "0",
+        "n2_sud_maximum": "0"
+      },
+      "periods": 1,
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "72.255792",
+          "on_demand_cost": "72.255792",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "micro-check-idle-commitment",
+      "description": "Billable residual micro hours with idle E2 commitments prompt an hourly allocation check without silently deducting another credit.",
+      "inputs": {
+        "machine_sku": "1",
+        "instances": "0",
+        "one_year_commitments": "1",
+        "e2_micro_hours": "744",
+        "included_e2_micro_instances": "0"
+      },
+      "periods": 1,
+      "expected": [
+        {
+          "commitment_cost": "31.409593824",
+          "e2_micro_cost": "6.232062432",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "37.641656256",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": true
+        }
+      ]
+    },
+    {
+      "id": "micro-fully-covered",
+      "description": "When E2 resource commitments cover the entire micro workload, zero residual hours leave only the commitment charge.",
+      "inputs": {
+        "machine_sku": "1",
+        "instances": "0",
+        "one_year_commitments": "1",
+        "e2_micro_hours": "0",
+        "included_e2_micro_instances": "0"
+      },
+      "periods": 1,
+      "expected": [
+        {
+          "commitment_cost": "31.409593824",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "31.409593824",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "micro-with-free-grant",
+      "description": "Residual micro hours within the remaining free grant need no allocation warning even with an idle commitment.",
+      "inputs": {
+        "machine_sku": "1",
+        "instances": "0",
+        "one_year_commitments": "1",
+        "e2_micro_hours": "744",
+        "included_e2_micro_instances": "1"
+      },
+      "periods": 1,
+      "expected": [
+        {
+          "commitment_cost": "31.409593824",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "31.409593824",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "micro-fully-used-commitment",
+      "description": "A regular E2 VM consuming all committed capacity for the full month leaves no spare coverage for paid micro hours.",
+      "inputs": {
+        "machine_sku": "1",
+        "instances": "1",
+        "one_year_commitments": "1",
+        "e2_micro_hours": "744",
+        "included_e2_micro_instances": "0"
+      },
+      "periods": 1,
+      "expected": [
+        {
+          "commitment_cost": "31.409593824",
+          "e2_micro_cost": "6.232062432",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "37.641656256",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "micro-covered-base",
+      "description": "Continuous regular E2 VMs consume all commitments even if the concurrent group runs for only half a month.",
+      "inputs": {
+        "machine_sku": "1",
+        "instances": "1",
+        "one_year_commitments": "1",
+        "e2_micro_hours": "744",
+        "included_e2_micro_instances": "0",
+        "running_hours": "372",
+        "full_month_instances": "1"
+      },
+      "periods": 1,
+      "expected": [
+        {
+          "commitment_cost": "31.409593824",
+          "e2_micro_cost": "6.232062432",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "62.569904496",
+          "on_demand_cost": "24.92824824",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "micro-partial-regular-runtime",
+      "description": "A three-year E2 commitment with one idle hour and billable micro usage needs an allocation check.",
+      "inputs": {
+        "machine_sku": "1",
+        "instances": "1",
+        "one_year_commitments": "0",
+        "e2_micro_hours": "744",
+        "included_e2_micro_instances": "0",
+        "running_hours": "743",
+        "three_year_commitments": "1"
+      },
+      "periods": 1,
+      "expected": [
+        {
+          "commitment_cost": "22.435427136",
+          "e2_micro_cost": "6.232062432",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "28.667489568",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": true
+        }
+      ]
+    },
+    {
+      "id": "micro-partial-commitment",
+      "description": "Two commitments for a single continuous E2 VM leave potential coverage for excess micro hours.",
+      "inputs": {
+        "machine_sku": "1",
+        "instances": "1",
+        "one_year_commitments": "2",
+        "e2_micro_hours": "745",
+        "included_e2_micro_instances": "1"
+      },
+      "periods": 1,
+      "expected": [
+        {
+          "commitment_cost": "62.819187648",
+          "e2_micro_cost": "0.008376428",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "62.827564076",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": true
+        }
+      ]
+    },
+    {
+      "id": "micro-other-series",
+      "description": "Idle N1 commitments cannot cover E2 micro usage and generate no allocation warning.",
+      "inputs": {
+        "machine_sku": "0",
+        "instances": "0",
+        "one_year_commitments": "1",
+        "e2_micro_hours": "744",
+        "included_e2_micro_instances": "0"
+      },
+      "periods": 1,
+      "expected": [
+        {
+          "commitment_cost": "22.26327",
+          "e2_micro_cost": "6.232062432",
+          "exceeds_free_tier": true,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "28.495332432",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "zero-instances",
+      "description": "Zero regular instances leave all costs and warnings clear with default runtime and disk settings.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "premium-egress-custom-allowance",
+      "description": "A 2,000 GiB Premium allowance covers all 1,500 GiB of egress, including usage in the second band.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "included_premium_egress_gib": "2000",
+        "premium_egress_gib": "1500"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-egress-custom-allowance",
+      "description": "A 20,000 GiB Standard allowance covers all 15,000 GiB of egress, including usage in the second band.",
+      "periods": 1,
+      "inputs": {
+        "instances": "0",
+        "included_standard_egress_gib": "20000",
+        "standard_egress_gib": "15000"
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "0",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "hyperdisk-throughput-floors",
+      "description": "Hyperdisk Balanced accepts 156 MiB/s at 40,000 IOPS and 625 MiB/s at 160,000 IOPS, and flags each setting one MiB/s lower.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "instances": "0",
+        "hyperdisk_volume_months": "1",
+        "hyperdisk_gib": [
+          "100",
+          "100",
+          "320",
+          "320"
+        ],
+        "hyperdisk_iops": [
+          "40000",
+          "40000",
+          "160000",
+          "160000"
+        ],
+        "hyperdisk_throughput_mib_s": [
+          "156",
+          "155",
+          "625",
+          "624"
+        ]
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "8",
+          "hyperdisk_iops_cost": "185",
+          "hyperdisk_throughput_cost": "0.64",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "193.64",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        },
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "8",
+          "hyperdisk_iops_cost": "185",
+          "hyperdisk_throughput_cost": "0.6",
+          "invalid_hyperdisk": true,
+          "ipv4_cost": "0",
+          "monthly_cost": "193.6",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        },
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "25.6",
+          "hyperdisk_iops_cost": "785",
+          "hyperdisk_throughput_cost": "19.4",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "830",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        },
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "25.6",
+          "hyperdisk_iops_cost": "785",
+          "hyperdisk_throughput_cost": "19.36",
+          "invalid_hyperdisk": true,
+          "ipv4_cost": "0",
+          "monthly_cost": "829.96",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "hyperdisk-capacity-and-integers",
+      "description": "Hyperdisk Balanced allows 65,536 GiB and flags 65,537 GiB, fractional capacity, fractional IOPS and fractional throughput.",
+      "periods": 5,
+      "start": "2026-12-01",
+      "inputs": {
+        "instances": "0",
+        "hyperdisk_volume_months": "1",
+        "hyperdisk_gib": [
+          "65536",
+          "65537",
+          "100.5",
+          "100",
+          "100"
+        ],
+        "hyperdisk_iops": [
+          "3600",
+          "3600",
+          "3600",
+          "3600.5",
+          "3600"
+        ],
+        "hyperdisk_throughput_mib_s": [
+          "290",
+          "290",
+          "290",
+          "290",
+          "290.5"
+        ]
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "5242.88",
+          "hyperdisk_iops_cost": "3",
+          "hyperdisk_throughput_cost": "6",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "5251.88",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        },
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "5242.96",
+          "hyperdisk_iops_cost": "3",
+          "hyperdisk_throughput_cost": "6",
+          "invalid_hyperdisk": true,
+          "ipv4_cost": "0",
+          "monthly_cost": "5251.96",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        },
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "8.04",
+          "hyperdisk_iops_cost": "3",
+          "hyperdisk_throughput_cost": "6",
+          "invalid_hyperdisk": true,
+          "ipv4_cost": "0",
+          "monthly_cost": "17.04",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        },
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "8",
+          "hyperdisk_iops_cost": "3.0025",
+          "hyperdisk_throughput_cost": "6",
+          "invalid_hyperdisk": true,
+          "ipv4_cost": "0",
+          "monthly_cost": "17.0025",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        },
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "8",
+          "hyperdisk_iops_cost": "3",
+          "hyperdisk_throughput_cost": "6.02",
+          "invalid_hyperdisk": true,
+          "ipv4_cost": "0",
+          "monthly_cost": "17.02",
+          "on_demand_cost": "0",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    },
+    {
+      "id": "calendar-month-hours",
+      "description": "One e2-standard-2 runs for 744 hours in December and January and 672 hours in February without a runtime warning.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "month_hours": [
+          "744",
+          "744",
+          "672"
+        ],
+        "running_hours": [
+          "744",
+          "744",
+          "672"
+        ]
+      },
+      "expected": [
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "49.85649648",
+          "on_demand_cost": "49.85649648",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        },
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "49.85649648",
+          "on_demand_cost": "49.85649648",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        },
+        {
+          "commitment_cost": "0",
+          "e2_micro_cost": "0",
+          "exceeds_free_tier": false,
+          "hyperdisk_capacity_cost": "0",
+          "hyperdisk_iops_cost": "0",
+          "hyperdisk_throughput_cost": "0",
+          "invalid_hyperdisk": false,
+          "ipv4_cost": "0",
+          "monthly_cost": "45.03167424",
+          "on_demand_cost": "45.03167424",
+          "pd_balanced_cost": "0",
+          "pd_ssd_cost": "0",
+          "pd_standard_cost": "0",
+          "premium_egress_cost": "0",
+          "requires_egress_quote": false,
+          "runtime_capped": false,
+          "spot_cost": "0",
+          "standard_egress_cost": "0",
+          "sustained_use_savings": "0",
+          "check_e2_micro_coverage": false
+        }
+      ]
+    }
+  ]
+}

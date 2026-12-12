@@ -1,0 +1,2587 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/azure-functions",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "All pools start empty with no assignment, commitment or warning.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "zero-traffic",
+      "description": "Maximum memory and long periods alone incur no usage or provisioned charges.",
+      "periods": 1,
+      "inputs": {
+        "consumption_executions": "0",
+        "consumption_memory_mb": "1536",
+        "consumption_duration_ms": "600000",
+        "flex_memory_sku": "2",
+        "flex_on_demand_executions": "0",
+        "flex_on_demand_period_ms": "3600000",
+        "flex_always_ready_executions": "0",
+        "flex_always_ready_instances": "0",
+        "premium_sku": "0",
+        "premium_minimum_instances": "20",
+        "active_hours": "744",
+        "month_hours": "744"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-azure-example",
+      "description": "Microsoft pricing example with three million 512 MB calls lasting one second totals $18.",
+      "periods": 1,
+      "inputs": {
+        "consumption_executions": "3000000",
+        "consumption_memory_mb": "512",
+        "consumption_duration_ms": "1000"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "1500000",
+          "consumption_compute_cost": "17.6",
+          "consumption_execution_cost": "0.4",
+          "consumption_cost": "18",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "18",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-allowances",
+      "description": "One million 1 GiB calls lasting 400 ms exactly consume both Consumption grants.",
+      "periods": 1,
+      "inputs": {
+        "consumption_executions": "1000000",
+        "consumption_memory_mb": "1024",
+        "consumption_duration_ms": "400"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "400000",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-call-plus-one",
+      "description": "One extra metered Consumption execution costs a prorated fraction of the million-call price.",
+      "periods": 1,
+      "inputs": {
+        "consumption_executions": "1000000",
+        "consumption_memory_mb": "1024",
+        "consumption_duration_ms": "400",
+        "consumption_metered_executions": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "400000",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0.0000002",
+          "consumption_cost": "0.0000002",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.0000002",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-time-plus-one",
+      "description": "One extra metered Consumption GB-second exceeds only the compute grant.",
+      "periods": 1,
+      "inputs": {
+        "consumption_executions": "1000000",
+        "consumption_memory_mb": "1024",
+        "consumption_duration_ms": "400",
+        "consumption_metered_gib_seconds": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "400001",
+          "consumption_compute_cost": "0.000016",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0.000016",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.000016",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-both-plus-one",
+      "description": "A shared subscription pays both overages once when another app adds one call and one GB-second.",
+      "periods": 1,
+      "inputs": {
+        "consumption_executions": "1000000",
+        "consumption_memory_mb": "1024",
+        "consumption_duration_ms": "400",
+        "consumption_metered_gib_seconds": "1",
+        "consumption_metered_executions": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "400001",
+          "consumption_compute_cost": "0.000016",
+          "consumption_execution_cost": "0.0000002",
+          "consumption_cost": "0.0000162",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.0000162",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-minima",
+      "description": "One tiny Consumption invocation incurs the 128 MB and 100 ms minima after prior grant use.",
+      "periods": 1,
+      "inputs": {
+        "consumption_free_executions": "0",
+        "consumption_free_gib_seconds": "0",
+        "consumption_executions": "1",
+        "consumption_memory_mb": "1",
+        "consumption_duration_ms": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0.0125",
+          "consumption_compute_cost": "0.0000002",
+          "consumption_execution_cost": "0.0000002",
+          "consumption_cost": "0.0000004",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.0000004",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-bucket-edge",
+      "description": "A 128 MB invocation lasting exactly 100 ms remains in the minimum bucket.",
+      "periods": 1,
+      "inputs": {
+        "consumption_executions": "1",
+        "consumption_memory_mb": "128",
+        "consumption_duration_ms": "100"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0.0125",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-next-bucket",
+      "description": "One additional MB and a fractional millisecond round up to 256 MB and 101 ms.",
+      "periods": 1,
+      "inputs": {
+        "consumption_free_executions": "0",
+        "consumption_free_gib_seconds": "0",
+        "consumption_executions": "1",
+        "consumption_memory_mb": "129",
+        "consumption_duration_ms": "100.001"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0.02525",
+          "consumption_compute_cost": "0.000000404",
+          "consumption_execution_cost": "0.0000002",
+          "consumption_cost": "0.000000604",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.000000604",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-learn-memory",
+      "description": "Microsoft Learn rounds 160 MB up to 256 MB for one second of execution.",
+      "periods": 1,
+      "inputs": {
+        "consumption_executions": "1",
+        "consumption_memory_mb": "160",
+        "consumption_duration_ms": "1000"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0.25",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-learn-duration",
+      "description": "Microsoft Learn measures one three-second call at 512 MB as 1.5 GB-seconds.",
+      "periods": 1,
+      "inputs": {
+        "consumption_executions": "1",
+        "consumption_memory_mb": "512",
+        "consumption_duration_ms": "3000"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "1.5",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-full-memory",
+      "description": "A ten-minute Consumption call at the maximum 1,536 MB consumes 900 GB-seconds.",
+      "periods": 1,
+      "inputs": {
+        "consumption_executions": "1",
+        "consumption_memory_mb": "1536",
+        "consumption_duration_ms": "600000"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "900",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-monitor",
+      "description": "Microsoft Learn chart with 1,110,000,000 MB-ms converts to 1,083.984375 GB-seconds before display rounding.",
+      "periods": 1,
+      "inputs": {
+        "consumption_metered_gib_seconds": "1083.984375",
+        "consumption_free_gib_seconds": "0"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "1083.984375",
+          "consumption_compute_cost": "0.01734375",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0.01734375",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.01734375",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-on-demand-allowances",
+      "description": "Five calls per 2 GiB busy period use exactly 250,000 calls and 100,000 GB-seconds.",
+      "periods": 1,
+      "inputs": {
+        "flex_memory_sku": "1",
+        "flex_on_demand_executions": "250000",
+        "flex_on_demand_period_ms": "1000",
+        "flex_on_demand_executions_per_period": "5"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "100000",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-on-demand-call-plus-one",
+      "description": "One extra metered On Demand execution is charged individually after the 250,000th call.",
+      "periods": 1,
+      "inputs": {
+        "flex_memory_sku": "1",
+        "flex_on_demand_executions": "250000",
+        "flex_on_demand_period_ms": "1000",
+        "flex_on_demand_executions_per_period": "5",
+        "flex_on_demand_metered_executions": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "100000",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0.0000004",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0.0000004",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.0000004",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-on-demand-time-plus-one",
+      "description": "One extra On Demand GB-second above 100,000 costs $0.000026.",
+      "periods": 1,
+      "inputs": {
+        "flex_memory_sku": "1",
+        "flex_on_demand_executions": "250000",
+        "flex_on_demand_period_ms": "1000",
+        "flex_on_demand_executions_per_period": "5",
+        "flex_on_demand_metered_gib_seconds": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "100001",
+          "flex_on_demand_compute_cost": "0.000026",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0.000026",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.000026",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-partial-period",
+      "description": "The 250,001st modeled call starts a final partly filled period and crosses both grants.",
+      "periods": 1,
+      "inputs": {
+        "flex_memory_sku": "1",
+        "flex_on_demand_executions": "250001",
+        "flex_on_demand_period_ms": "1000",
+        "flex_on_demand_executions_per_period": "5"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "100002",
+          "flex_on_demand_compute_cost": "0.000052",
+          "flex_on_demand_execution_cost": "0.0000004",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0.0000524",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.0000524",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-on-demand-minimum",
+      "description": "At 512 MB each 10 ms isolated call bills for one second, including the first half GB-second above the grant.",
+      "periods": 1,
+      "inputs": {
+        "flex_memory_sku": "0",
+        "flex_on_demand_executions": "200001",
+        "flex_on_demand_period_ms": "10"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "100000.5",
+          "flex_on_demand_compute_cost": "0.000013",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0.000013",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.000013",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-on-demand-period-plus-one",
+      "description": "At 4 GiB the 1,001st millisecond rounds the execution period up to 1.1 seconds.",
+      "periods": 1,
+      "inputs": {
+        "flex_free_executions": "0",
+        "flex_free_gib_seconds": "0",
+        "flex_memory_sku": "2",
+        "flex_on_demand_executions": "1",
+        "flex_on_demand_period_ms": "1001"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "4.4",
+          "flex_on_demand_compute_cost": "0.0001144",
+          "flex_on_demand_execution_cost": "0.0000004",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0.0001148",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.0001148",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-on-demand-period-edge",
+      "description": "The 1,100 ms period remains in the first 100 ms increment after the minimum.",
+      "periods": 1,
+      "inputs": {
+        "flex_memory_sku": "2",
+        "flex_on_demand_executions": "1",
+        "flex_on_demand_period_ms": "1100"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "4.4",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-on-demand-next-increment",
+      "description": "A period of 1,101 ms rounds up to 1.2 seconds for its entire concurrent batch.",
+      "periods": 1,
+      "inputs": {
+        "flex_memory_sku": "2",
+        "flex_on_demand_executions": "20",
+        "flex_on_demand_period_ms": "1101",
+        "flex_on_demand_executions_per_period": "20"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "4.8",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-learn-cpu-bound",
+      "description": "Microsoft Learn CPU example with ten busy 2 GiB instances and 144,000 requests in one hour costs $1.9296 before grants.",
+      "periods": 1,
+      "inputs": {
+        "flex_free_executions": "0",
+        "flex_free_gib_seconds": "0",
+        "flex_on_demand_executions": "144000",
+        "flex_on_demand_period_ms": "3600000",
+        "flex_memory_sku": "1",
+        "flex_on_demand_executions_per_period": "14400"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "72000",
+          "flex_on_demand_compute_cost": "1.872",
+          "flex_on_demand_execution_cost": "0.0576",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "1.9296",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "1.9296",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-learn-io-bound",
+      "description": "Microsoft Learn I/O example runs the same traffic on one instance for $0.2448 before grants, displayed as $0.245.",
+      "periods": 1,
+      "inputs": {
+        "flex_free_executions": "0",
+        "flex_free_gib_seconds": "0",
+        "flex_on_demand_executions": "144000",
+        "flex_on_demand_period_ms": "3600000",
+        "flex_memory_sku": "1",
+        "flex_on_demand_executions_per_period": "144000"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "7200",
+          "flex_on_demand_compute_cost": "0.1872",
+          "flex_on_demand_execution_cost": "0.0576",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0.2448",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.2448",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-learn-monitor-chart",
+      "description": "Microsoft Learn chart with 3,540,000,000 MB-ms and 2,100 On Demand calls uses unrounded execution units.",
+      "periods": 1,
+      "inputs": {
+        "flex_free_executions": "0",
+        "flex_free_gib_seconds": "0",
+        "flex_on_demand_metered_gib_seconds": "3457.03125",
+        "flex_on_demand_metered_executions": "2100"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "3457.03125",
+          "flex_on_demand_compute_cost": "0.0898828125",
+          "flex_on_demand_execution_cost": "0.00084",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0.0907228125",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.0907228125",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-learn-monitor-cli",
+      "description": "Microsoft Learn CLI example with 3,540,992,000 MB-ms and 2,102 On Demand calls costs $0.0907488 after grant exhaustion.",
+      "periods": 1,
+      "inputs": {
+        "flex_free_executions": "0",
+        "flex_free_gib_seconds": "0",
+        "flex_on_demand_metered_gib_seconds": "3458",
+        "flex_on_demand_metered_executions": "2102"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "3458",
+          "flex_on_demand_compute_cost": "0.089908",
+          "flex_on_demand_execution_cost": "0.0008408",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0.0907488",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.0907488",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-ready-idle",
+      "description": "One assigned 2 GiB Always Ready instance costs $21.024 over 730 idle hours.",
+      "periods": 1,
+      "inputs": {
+        "flex_always_ready_instances": "1",
+        "flex_memory_sku": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "5256000",
+          "flex_always_ready_baseline_cost": "21.024",
+          "flex_cost": "21.024",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "21.024",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-ready-two-small",
+      "description": "Two assigned 512 MB instances accrue continuous capacity over a 744-hour month.",
+      "periods": 1,
+      "inputs": {
+        "flex_always_ready_instances": "2",
+        "flex_memory_sku": "0",
+        "month_hours": "744"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "2678400",
+          "flex_always_ready_baseline_cost": "10.7136",
+          "flex_cost": "10.7136",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "10.7136",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-ready-first-execution",
+      "description": "The first short Always Ready call pays its full one-second minimum and request fee in addition to baseline.",
+      "periods": 1,
+      "inputs": {
+        "flex_always_ready_instances": "1",
+        "flex_memory_sku": "1",
+        "flex_always_ready_executions": "1",
+        "flex_always_ready_period_ms": "23"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "2",
+          "flex_always_ready_compute_cost": "0.000032",
+          "flex_always_ready_execution_cost": "0.0000004",
+          "flex_always_ready_baseline_gib_seconds": "5256000",
+          "flex_always_ready_baseline_cost": "21.024",
+          "flex_cost": "21.0240324",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "21.0240324",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-ready-concurrent-edge",
+      "description": "Ten concurrent calls share one Always Ready period of exactly 1,000 ms.",
+      "periods": 1,
+      "inputs": {
+        "flex_always_ready_instances": "1",
+        "flex_memory_sku": "1",
+        "flex_always_ready_executions": "10",
+        "flex_always_ready_executions_per_period": "10",
+        "flex_always_ready_period_ms": "1000"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "2",
+          "flex_always_ready_compute_cost": "0.000032",
+          "flex_always_ready_execution_cost": "0.000004",
+          "flex_always_ready_baseline_gib_seconds": "5256000",
+          "flex_always_ready_baseline_cost": "21.024",
+          "flex_cost": "21.024036",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "21.024036",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-ready-next-step",
+      "description": "One millisecond beyond the Always Ready minimum rounds the shared period up by 100 ms.",
+      "periods": 1,
+      "inputs": {
+        "flex_always_ready_instances": "1",
+        "flex_memory_sku": "1",
+        "flex_always_ready_executions": "10",
+        "flex_always_ready_executions_per_period": "10",
+        "flex_always_ready_period_ms": "1001"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "2.2",
+          "flex_always_ready_compute_cost": "0.0000352",
+          "flex_always_ready_execution_cost": "0.000004",
+          "flex_always_ready_baseline_gib_seconds": "5256000",
+          "flex_always_ready_baseline_cost": "21.024",
+          "flex_cost": "21.0240392",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "21.0240392",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-ready-full-capacity",
+      "description": "A fully busy Always Ready hour retains its entire baseline alongside the active meter.",
+      "periods": 1,
+      "inputs": {
+        "flex_always_ready_instances": "1",
+        "flex_memory_sku": "1",
+        "month_hours": "1",
+        "flex_always_ready_executions": "1",
+        "flex_always_ready_period_ms": "3600000"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "7200",
+          "flex_always_ready_compute_cost": "0.1152",
+          "flex_always_ready_execution_cost": "0.0000004",
+          "flex_always_ready_baseline_gib_seconds": "7200",
+          "flex_always_ready_baseline_cost": "0.0288",
+          "flex_cost": "0.1440004",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.1440004",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-ready-capacity-plus-one",
+      "description": "One GB-second above configured Always Ready capacity flags the allocation mismatch and preserves the supplied meters.",
+      "periods": 1,
+      "inputs": {
+        "flex_always_ready_instances": "1",
+        "flex_memory_sku": "1",
+        "month_hours": "1",
+        "flex_always_ready_executions": "1",
+        "flex_always_ready_period_ms": "3600000",
+        "flex_always_ready_metered_gib_seconds": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "7201",
+          "flex_always_ready_compute_cost": "0.115216",
+          "flex_always_ready_execution_cost": "0.0000004",
+          "flex_always_ready_baseline_gib_seconds": "7200",
+          "flex_always_ready_baseline_cost": "0.0288",
+          "flex_cost": "0.1440164",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": true,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.1440164",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-ready-missing-assignment",
+      "description": "An Always Ready count without assigned instances flags the missing baseline while preserving request charges.",
+      "periods": 1,
+      "inputs": {
+        "flex_always_ready_metered_executions": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0.0000004",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0.0000004",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": true,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.0000004",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-ready-metered-plus-modeled",
+      "description": "Metered and modeled Always Ready calls share the configured 4 GiB baseline without drawing on On Demand grants.",
+      "periods": 1,
+      "inputs": {
+        "flex_memory_sku": "2",
+        "flex_always_ready_instances": "1",
+        "month_hours": "1",
+        "flex_always_ready_executions": "1",
+        "flex_always_ready_metered_executions": "9",
+        "flex_always_ready_metered_gib_seconds": "6"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "10",
+          "flex_always_ready_compute_cost": "0.00016",
+          "flex_always_ready_execution_cost": "0.000004",
+          "flex_always_ready_baseline_gib_seconds": "14400",
+          "flex_always_ready_baseline_cost": "0.0576",
+          "flex_cost": "0.057764",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.057764",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-both-pools",
+      "description": "On Demand uses its exact grants while a separate Always Ready call still incurs capacity, activity and request charges.",
+      "periods": 1,
+      "inputs": {
+        "flex_memory_sku": "1",
+        "flex_on_demand_executions": "250000",
+        "flex_on_demand_period_ms": "1000",
+        "flex_on_demand_executions_per_period": "5",
+        "flex_always_ready_instances": "1",
+        "flex_always_ready_executions": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "100000",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "2",
+          "flex_always_ready_compute_cost": "0.000032",
+          "flex_always_ready_execution_cost": "0.0000004",
+          "flex_always_ready_baseline_gib_seconds": "5256000",
+          "flex_always_ready_baseline_cost": "21.024",
+          "flex_cost": "21.0240324",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "21.0240324",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-ep1-idle",
+      "description": "EP1 bills one vCPU and 3.5 GiB continuously even with no executions or requested minimum.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "0",
+        "active_hours": "0"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "730",
+          "premium_gib_hours": "2555",
+          "premium_cost": "157.7165",
+          "monthly_cost": "157.7165",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-ep2-idle",
+      "description": "Idle EP2 bills two vCPUs and 7 GiB for 730 hours.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "2"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "1460",
+          "premium_gib_hours": "5110",
+          "premium_cost": "315.433",
+          "monthly_cost": "315.433",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-ep3-idle",
+      "description": "Idle EP3 bills four vCPUs and 14 GiB for 730 hours.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "3"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "2920",
+          "premium_gib_hours": "10220",
+          "premium_cost": "630.866",
+          "monthly_cost": "630.866",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-learn-shared-plan",
+      "description": "Microsoft Learn shared plan example uses the largest minimum of one, one and five instances. Five EP1 instances cost $788.5825.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "5"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "3650",
+          "premium_gib_hours": "12775",
+          "premium_cost": "788.5825",
+          "monthly_cost": "788.5825",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-learn-idle-prewarm",
+      "description": "Microsoft Learn example bills two always-ready EP1 instances and excludes the unallocated prewarmed instance at idle.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "2",
+        "premium_scale_out_instances": "1",
+        "active_hours": "0"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "1460",
+          "premium_gib_hours": "5110",
+          "premium_cost": "315.433",
+          "monthly_cost": "315.433",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-prewarmed-allocation",
+      "description": "A prewarmed instance allocated for the whole month adds to the two-instance EP1 minimum.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "2",
+        "premium_scale_out_instances": "1",
+        "active_hours": "730"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "2190",
+          "premium_gib_hours": "7665",
+          "premium_cost": "473.1495",
+          "monthly_cost": "473.1495",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-fractional-hour",
+      "description": "An extra EP1 instance allocated for 1,800 seconds adds half an instance-hour without an hourly ceiling.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_scale_out_instances": "1",
+        "active_hours": "0.5"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "730.5",
+          "premium_gib_hours": "2556.75",
+          "premium_cost": "157.824525",
+          "monthly_cost": "157.824525",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-maximum-hours",
+      "description": "One additional instance for all 744 hours doubles an EP1 baseline in a 31-day month.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_scale_out_instances": "1",
+        "active_hours": "744",
+        "month_hours": "744"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "1488",
+          "premium_gib_hours": "5208",
+          "premium_cost": "321.4824",
+          "monthly_cost": "321.4824",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-hours-capped",
+      "description": "A shorter modeled month limits the scale-out allocation to the 24 available hours.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_scale_out_instances": "1",
+        "active_hours": "25",
+        "month_hours": "24"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "48",
+          "premium_gib_hours": "168",
+          "premium_cost": "10.3704",
+          "monthly_cost": "10.3704",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-savings-both-terms",
+      "description": "Both current savings terms cover one continuous EP1 at $0.14359 per vCPU-hour and $0.010209 per GiB-hour.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_hourly_commitment": "0.1793215",
+        "premium_savings_plan_enabled": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "730",
+          "premium_gib_hours": "2555",
+          "premium_cost": "130.904695",
+          "monthly_cost": "130.904695",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-savings-shortfall",
+      "description": "A commitment covering one EP1 leaves the second continuously provisioned instance at pay-as-you-go rates.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_hourly_commitment": "0.1793215",
+        "premium_minimum_instances": "2",
+        "premium_savings_plan_enabled": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "1460",
+          "premium_gib_hours": "5110",
+          "premium_cost": "288.621195",
+          "monthly_cost": "288.621195",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-savings-off",
+      "description": "An unused $0.20 hourly commitment still bills when no Premium plan runs.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "0",
+        "premium_hourly_commitment": "0.2",
+        "premium_savings_plan_enabled": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "146",
+          "monthly_cost": "146",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-savings-overcommit",
+      "description": "Unused hourly spend expires even when provisioned capacity costs less than the commitment.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_hourly_commitment": "0.25",
+        "month_hours": "1",
+        "premium_savings_plan_enabled": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "1",
+          "premium_gib_hours": "3.5",
+          "premium_cost": "0.25",
+          "monthly_cost": "0.25",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-savings-burst",
+      "description": "Four hours of baseline coverage leave the extra EP1 instance at list price for a 90-minute burst.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_hourly_commitment": "0.1793215",
+        "month_hours": "4",
+        "premium_scale_out_instances": "1",
+        "active_hours": "1.5",
+        "premium_savings_plan_enabled": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "5.5",
+          "premium_gib_hours": "19.25",
+          "premium_cost": "1.041361",
+          "monthly_cost": "1.041361",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-hourly-expiration",
+      "description": "Coverage for half an extra EP1 each hour cannot move into a busier hour. A 90-minute burst leaves half an hour at list price.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_hourly_commitment": "0.26898225",
+        "month_hours": "4",
+        "premium_scale_out_instances": "1",
+        "active_hours": "1.5",
+        "premium_savings_plan_enabled": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "5.5",
+          "premium_gib_hours": "19.25",
+          "premium_cost": "1.183954",
+          "monthly_cost": "1.183954",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-partial-hour-overage",
+      "description": "A 97.5-minute burst also exceeds half-instance coverage in its second hour.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_hourly_commitment": "0.26898225",
+        "month_hours": "4",
+        "premium_scale_out_instances": "1",
+        "active_hours": "1.625",
+        "premium_savings_plan_enabled": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "5.625",
+          "premium_gib_hours": "19.6875",
+          "premium_cost": "1.21096025",
+          "monthly_cost": "1.21096025",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "mixed-subscription",
+      "description": "Separate Consumption, Flex On Demand, Always Ready and EP1 workloads contribute exactly once to the subscription.",
+      "periods": 1,
+      "inputs": {
+        "consumption_executions": "3000000",
+        "consumption_memory_mb": "512",
+        "consumption_duration_ms": "1000",
+        "flex_memory_sku": "1",
+        "flex_on_demand_executions": "250000",
+        "flex_on_demand_period_ms": "1000",
+        "flex_on_demand_executions_per_period": "5",
+        "flex_always_ready_instances": "1",
+        "flex_always_ready_executions": "1",
+        "flex_on_demand_metered_executions": "1",
+        "flex_on_demand_metered_gib_seconds": "1",
+        "premium_sku": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "1500000",
+          "consumption_compute_cost": "17.6",
+          "consumption_execution_cost": "0.4",
+          "consumption_cost": "18",
+          "flex_on_demand_gib_seconds": "100001",
+          "flex_on_demand_compute_cost": "0.000026",
+          "flex_on_demand_execution_cost": "0.0000004",
+          "flex_always_ready_gib_seconds": "2",
+          "flex_always_ready_compute_cost": "0.000032",
+          "flex_always_ready_execution_cost": "0.0000004",
+          "flex_always_ready_baseline_gib_seconds": "5256000",
+          "flex_always_ready_baseline_cost": "21.024",
+          "flex_cost": "21.0240588",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "730",
+          "premium_gib_hours": "2555",
+          "premium_cost": "157.7165",
+          "monthly_cost": "196.7405588",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "monthly-reset",
+      "description": "An overage in December does not consume January grants. Continuous EP1 uses each calendar month length.",
+      "periods": 3,
+      "inputs": {
+        "premium_sku": "1",
+        "consumption_executions": "1000000",
+        "consumption_memory_mb": "1024",
+        "consumption_duration_ms": "400",
+        "flex_memory_sku": "1",
+        "flex_on_demand_executions": "250000",
+        "flex_on_demand_period_ms": "1000",
+        "flex_on_demand_executions_per_period": "5",
+        "month_hours": [
+          "744",
+          "744",
+          "672"
+        ],
+        "consumption_metered_executions": [
+          "1",
+          "0",
+          "0"
+        ],
+        "flex_on_demand_metered_gib_seconds": [
+          "1",
+          "0",
+          "0"
+        ]
+      },
+      "start": "2026-12-01",
+      "expected": [
+        {
+          "consumption_gib_seconds": "400000",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0.0000002",
+          "consumption_cost": "0.0000002",
+          "flex_on_demand_gib_seconds": "100001",
+          "flex_on_demand_compute_cost": "0.000026",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0.000026",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "744",
+          "premium_gib_hours": "2604",
+          "premium_cost": "160.7412",
+          "monthly_cost": "160.7412262",
+          "exceeds_premium_instance_limit": false
+        },
+        {
+          "consumption_gib_seconds": "400000",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "100000",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "744",
+          "premium_gib_hours": "2604",
+          "premium_cost": "160.7412",
+          "monthly_cost": "160.7412",
+          "exceeds_premium_instance_limit": false
+        },
+        {
+          "consumption_gib_seconds": "400000",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "100000",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "672",
+          "premium_gib_hours": "2352",
+          "premium_cost": "145.1856",
+          "monthly_cost": "145.1856",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-instance-limit",
+      "description": "A baseline of one EP1 plus 99 additional instances exactly fits the 100-instance East US limit.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "1",
+        "premium_scale_out_instances": "99",
+        "active_hours": "730"
+      },
+      "expected": [
+        {
+          "consumption_compute_cost": "0",
+          "consumption_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_gib_seconds": "0",
+          "exceeds_always_ready_capacity": false,
+          "exceeds_free_tier": false,
+          "flex_always_ready_baseline_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_cost": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "monthly_cost": "15771.65",
+          "premium_cost": "15771.65",
+          "premium_gib_hours": "255500",
+          "premium_vcpu_hours": "73000",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-instance-limit-plus-one",
+      "description": "Requesting 101 total EP1 instances flags the shortfall and charges only the first 100.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "1",
+        "premium_scale_out_instances": "100",
+        "active_hours": "730"
+      },
+      "expected": [
+        {
+          "consumption_compute_cost": "0",
+          "consumption_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_gib_seconds": "0",
+          "exceeds_always_ready_capacity": false,
+          "exceeds_free_tier": false,
+          "flex_always_ready_baseline_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_cost": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "monthly_cost": "15771.65",
+          "premium_cost": "15771.65",
+          "premium_gib_hours": "255500",
+          "premium_vcpu_hours": "73000",
+          "exceeds_premium_instance_limit": true
+        }
+      ]
+    },
+    {
+      "id": "premium-larger-minimum-limit",
+      "description": "A 20-instance EP2 minimum leaves capacity for only 80 of 81 additional instances over 90 minutes.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "2",
+        "premium_minimum_instances": "20",
+        "premium_scale_out_instances": "81",
+        "active_hours": "1.5",
+        "month_hours": "2"
+      },
+      "expected": [
+        {
+          "consumption_compute_cost": "0",
+          "consumption_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_gib_seconds": "0",
+          "exceeds_always_ready_capacity": false,
+          "exceeds_free_tier": false,
+          "flex_always_ready_baseline_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_cost": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "monthly_cost": "69.136",
+          "premium_cost": "69.136",
+          "premium_gib_hours": "1120",
+          "premium_vcpu_hours": "320",
+          "exceeds_premium_instance_limit": true
+        }
+      ]
+    },
+    {
+      "id": "premium-limit-idle",
+      "description": "Requested scale-out with no active hours leaves the minimum bill unchanged and raises no warning.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "1",
+        "premium_scale_out_instances": "100",
+        "active_hours": "0"
+      },
+      "expected": [
+        {
+          "consumption_compute_cost": "0",
+          "consumption_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_gib_seconds": "0",
+          "exceeds_always_ready_capacity": false,
+          "exceeds_free_tier": false,
+          "flex_always_ready_baseline_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_cost": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "monthly_cost": "157.7165",
+          "premium_cost": "157.7165",
+          "premium_gib_hours": "2555",
+          "premium_vcpu_hours": "730",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-limit-disabled",
+      "description": "With Premium disabled, scale-out requests do not trigger charges or a capacity warning.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "0",
+        "premium_minimum_instances": "1",
+        "premium_scale_out_instances": "100",
+        "active_hours": "730"
+      },
+      "expected": [
+        {
+          "consumption_compute_cost": "0",
+          "consumption_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_gib_seconds": "0",
+          "exceeds_always_ready_capacity": false,
+          "exceeds_free_tier": false,
+          "flex_always_ready_baseline_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_cost": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "monthly_cost": "0",
+          "premium_cost": "0",
+          "premium_gib_hours": "0",
+          "premium_vcpu_hours": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-limit-covered-baseline",
+      "description": "Savings cover one EP1 while the limit caps paid scale-out at 99 instances for both full and partial hours.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "1",
+        "premium_scale_out_instances": "100",
+        "active_hours": "1.5",
+        "month_hours": "2",
+        "premium_hourly_commitment": "0.1793215",
+        "premium_savings_plan_enabled": "1"
+      },
+      "expected": [
+        {
+          "consumption_compute_cost": "0",
+          "consumption_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_gib_seconds": "0",
+          "exceeds_always_ready_capacity": false,
+          "exceeds_free_tier": false,
+          "flex_always_ready_baseline_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_cost": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "monthly_cost": "32.442068",
+          "premium_cost": "32.442068",
+          "premium_gib_hours": "526.75",
+          "premium_vcpu_hours": "150.5",
+          "exceeds_premium_instance_limit": true
+        }
+      ]
+    },
+    {
+      "id": "premium-restricted-http-limit",
+      "description": "Private endpoint restricted HTTP demand for 21 EP1 instances exceeds the configured 20-instance ceiling.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "1",
+        "premium_scale_out_instances": "20",
+        "active_hours": "1",
+        "month_hours": "1",
+        "premium_instance_limit": "20"
+      },
+      "expected": [
+        {
+          "consumption_compute_cost": "0",
+          "consumption_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_gib_seconds": "0",
+          "exceeds_always_ready_capacity": false,
+          "exceeds_free_tier": false,
+          "flex_always_ready_baseline_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_cost": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "monthly_cost": "4.321",
+          "premium_cost": "4.321",
+          "premium_gib_hours": "70",
+          "premium_vcpu_hours": "20",
+          "exceeds_premium_instance_limit": true
+        }
+      ]
+    },
+    {
+      "id": "premium-savings-partial-month-ten-extra",
+      "description": "With eleven EP1 instances over 1.5 hours, coverage for ten instances leaves 1.5 instance-hours at list price.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "1",
+        "month_hours": "1.5",
+        "active_hours": "1.5",
+        "premium_savings_plan_enabled": "1",
+        "premium_scale_out_instances": "10",
+        "premium_hourly_commitment": "1.793215"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "16.5",
+          "premium_gib_hours": "57.75",
+          "premium_cost": "3.0138975",
+          "monthly_cost": "3.0138975",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-savings-partial-month-one-extra",
+      "description": "With two EP1 instances over 1.5 hours, coverage for one and a half instances leaves 0.75 instance-hours at list price.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "1",
+        "month_hours": "1.5",
+        "active_hours": "1.5",
+        "premium_savings_plan_enabled": "1",
+        "premium_scale_out_instances": "1",
+        "premium_hourly_commitment": "0.26898225"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "3",
+          "premium_gib_hours": "10.5",
+          "premium_cost": "0.565510875",
+          "monthly_cost": "0.565510875",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-commitment-disabled",
+      "description": "With the Premium Savings Plan disabled, a $1 hourly commitment adds no charge to an empty subscription.",
+      "periods": 1,
+      "inputs": {
+        "premium_savings_plan_enabled": "0",
+        "premium_hourly_commitment": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-paygo-with-commitment",
+      "description": "The default pay-as-you-go setting ignores both the entered commitment and its coverage for an active EP1.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_hourly_commitment": "0.1793215"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "730",
+          "premium_gib_hours": "2555",
+          "premium_cost": "157.7165",
+          "monthly_cost": "157.7165",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-savings-ready-idle",
+      "description": "Full Savings Plan coverage discounts the 730-hour baseline of five idle 2 GiB Always Ready instances by 17%.",
+      "periods": 1,
+      "inputs": {
+        "flex_savings_plan_enabled": "1",
+        "flex_memory_sku": "1",
+        "flex_always_ready_instances": "5"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "26280000",
+          "flex_always_ready_baseline_cost": "87.2496",
+          "flex_cost": "87.2496",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "87.2496",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-savings-all-meters",
+      "description": "Full Savings Plan coverage discounts all five Flex meters after the On Demand grants for ten million calls in each pool.",
+      "periods": 1,
+      "inputs": {
+        "flex_savings_plan_enabled": "1",
+        "flex_memory_sku": "1",
+        "flex_always_ready_instances": "5",
+        "flex_always_ready_executions": "10000000",
+        "flex_always_ready_period_ms": "1000",
+        "flex_always_ready_executions_per_period": "10",
+        "flex_on_demand_executions": "10000000",
+        "flex_on_demand_period_ms": "1000",
+        "flex_on_demand_executions_per_period": "10"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "2000000",
+          "flex_on_demand_compute_cost": "41.002",
+          "flex_on_demand_execution_cost": "3.237",
+          "flex_always_ready_gib_seconds": "2000000",
+          "flex_always_ready_compute_cost": "26.56",
+          "flex_always_ready_execution_cost": "3.32",
+          "flex_always_ready_baseline_gib_seconds": "26280000",
+          "flex_always_ready_baseline_cost": "87.2496",
+          "flex_cost": "161.3686",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "161.3686",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "consumption-zero-minima",
+      "description": "One call with 0 MB and 0 ms still bills for 128 MB and 100 ms when both grants are exhausted.",
+      "periods": 1,
+      "inputs": {
+        "consumption_free_executions": "0",
+        "consumption_free_gib_seconds": "0",
+        "consumption_executions": "1",
+        "consumption_memory_mb": "0",
+        "consumption_duration_ms": "0"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0.0125",
+          "consumption_compute_cost": "0.0000002",
+          "consumption_execution_cost": "0.0000002",
+          "consumption_cost": "0.0000004",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.0000004",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "flex-zero-period",
+      "description": "A 0 ms call in each 512 MB Flex pool incurs one second of execution time per pool alongside the Always Ready baseline.",
+      "periods": 1,
+      "inputs": {
+        "flex_memory_sku": "0",
+        "flex_on_demand_executions": "1",
+        "flex_on_demand_period_ms": "0",
+        "flex_free_gib_seconds": "0",
+        "flex_free_executions": "0",
+        "flex_always_ready_executions": "1",
+        "flex_always_ready_period_ms": "0",
+        "flex_always_ready_instances": "1",
+        "month_hours": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0.5",
+          "flex_on_demand_compute_cost": "0.000013",
+          "flex_on_demand_execution_cost": "0.0000004",
+          "flex_always_ready_gib_seconds": "0.5",
+          "flex_always_ready_compute_cost": "0.000008",
+          "flex_always_ready_execution_cost": "0.0000004",
+          "flex_always_ready_baseline_gib_seconds": "1800",
+          "flex_always_ready_baseline_cost": "0.0072",
+          "flex_cost": "0.0072218",
+          "exceeds_free_tier": true,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "0",
+          "premium_gib_hours": "0",
+          "premium_cost": "0",
+          "monthly_cost": "0.0072218",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-savings-full-discount",
+      "description": "At a 100% Premium discount a positive commitment covers the baseline and scale-out, leaving only the commitment charge.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_savings_plan_enabled": "1",
+        "premium_hourly_commitment": "0.1",
+        "premium_savings_rate": "1",
+        "premium_scale_out_instances": "1",
+        "active_hours": "1",
+        "month_hours": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "2",
+          "premium_gib_hours": "7",
+          "premium_cost": "0.1",
+          "monthly_cost": "0.1",
+          "exceeds_premium_instance_limit": false
+        }
+      ]
+    },
+    {
+      "id": "premium-minimum-at-limit",
+      "description": "A minimum of 20 EP1 instances fills a 20-instance plan. One extra instance triggers the limit warning without an extra charge.",
+      "periods": 1,
+      "inputs": {
+        "premium_sku": "1",
+        "premium_minimum_instances": "20",
+        "premium_instance_limit": "20",
+        "premium_scale_out_instances": "1",
+        "active_hours": "1",
+        "month_hours": "1"
+      },
+      "expected": [
+        {
+          "consumption_gib_seconds": "0",
+          "consumption_compute_cost": "0",
+          "consumption_execution_cost": "0",
+          "consumption_cost": "0",
+          "flex_on_demand_gib_seconds": "0",
+          "flex_on_demand_compute_cost": "0",
+          "flex_on_demand_execution_cost": "0",
+          "flex_always_ready_gib_seconds": "0",
+          "flex_always_ready_compute_cost": "0",
+          "flex_always_ready_execution_cost": "0",
+          "flex_always_ready_baseline_gib_seconds": "0",
+          "flex_always_ready_baseline_cost": "0",
+          "flex_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_always_ready_capacity": false,
+          "premium_vcpu_hours": "20",
+          "premium_gib_hours": "70",
+          "premium_cost": "4.321",
+          "monthly_cost": "4.321",
+          "exceeds_premium_instance_limit": true
+        }
+      ]
+    }
+  ]
+}
