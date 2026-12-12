@@ -23,6 +23,8 @@
 - [@77eggs/apple-app-store README](packs/apple-app-store/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/appstore-google-play JSON](packs/appstore-google-play/pack.json) — Canonical package v1.0.2.
 - [@77eggs/appstore-google-play README](packs/appstore-google-play/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/assemblyai JSON](packs/assemblyai/pack.json) — Canonical package v1.0.0.
+- [@77eggs/assemblyai README](packs/assemblyai/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/auth0 JSON](packs/auth0/pack.json) — Canonical package v1.0.0.
 - [@77eggs/auth0 README](packs/auth0/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-api-gateway JSON](packs/aws-api-gateway/pack.json) — Canonical package v1.0.0.
@@ -115,6 +117,8 @@
 - [@77eggs/etsy-seller-fees README](packs/etsy-seller-fees/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/firebase-auth JSON](packs/firebase-auth/pack.json) — Canonical package v1.1.1.
 - [@77eggs/firebase-auth README](packs/firebase-auth/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/fireworks-ai JSON](packs/fireworks-ai/pack.json) — Canonical package v1.0.0.
+- [@77eggs/fireworks-ai README](packs/fireworks-ai/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/fly-io JSON](packs/fly-io/pack.json) — Canonical package v1.0.1.
 - [@77eggs/fly-io README](packs/fly-io/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/gcp-bigquery JSON](packs/gcp-bigquery/pack.json) — Canonical package v1.0.0.
@@ -175,6 +179,8 @@
 - [@77eggs/polar-payments README](packs/polar-payments/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/posthog JSON](packs/posthog/pack.json) — Canonical package v1.0.0.
 - [@77eggs/posthog README](packs/posthog/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/postmark-email JSON](packs/postmark-email/pack.json) — Canonical package v1.0.0.
+- [@77eggs/postmark-email README](packs/postmark-email/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/railway JSON](packs/railway/pack.json) — Canonical package v1.0.0.
 - [@77eggs/railway README](packs/railway/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/render JSON](packs/render/pack.json) — Canonical package v1.0.0.
@@ -203,6 +209,8 @@
 - [@77eggs/supabase README](packs/supabase/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/superwall JSON](packs/superwall/pack.json) — Canonical package v1.0.0.
 - [@77eggs/superwall README](packs/superwall/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/together-ai JSON](packs/together-ai/pack.json) — Canonical package v1.0.0.
+- [@77eggs/together-ai README](packs/together-ai/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/turso-sqlite JSON](packs/turso-sqlite/pack.json) — Canonical package v1.1.1.
 - [@77eggs/turso-sqlite README](packs/turso-sqlite/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/twilio-sms JSON](packs/twilio-sms/pack.json) — Canonical package v1.0.1.

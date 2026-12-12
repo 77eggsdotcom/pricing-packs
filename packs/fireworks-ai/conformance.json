@@ -1,0 +1,5146 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/fireworks-ai",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "All services start off with no usage, charges or warnings.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "zero-usage",
+      "description": "Enabled services and quoted media cost nothing with every workload at zero.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "0",
+        "cached_input_tokens": "0",
+        "output_tokens": "0",
+        "gpu_hours": "0",
+        "gpu_seconds": "0",
+        "embedding_tokens": "0",
+        "rerank_tokens": "0",
+        "whisper_v3_minutes": "0",
+        "whisper_turbo_minutes": "0",
+        "streaming_minutes": "0",
+        "flux_dev_steps": "0",
+        "flux_schnell_steps": "0",
+        "quoted_images": "0",
+        "inference_mode": "6",
+        "model_tier": "11",
+        "us_only": "1",
+        "gpu_mode": "3",
+        "gpu_tier": "4",
+        "embedding_tier": "3",
+        "rerank_enabled": "1",
+        "legacy_media_enabled": "1",
+        "quoted_per_image": "0.09"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "inactive-services",
+      "description": "Positive workloads on disabled channels raise a warning and incur no usage charges.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "12000",
+        "cached_input_tokens": "200",
+        "output_tokens": "600",
+        "gpu_hours": "730",
+        "gpu_seconds": "60",
+        "embedding_tokens": "4000",
+        "rerank_tokens": "800",
+        "whisper_v3_minutes": "5",
+        "whisper_v3_per_minute": "0.02",
+        "flux_schnell_steps": "4",
+        "flux_schnell_per_step": "0.004"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": false,
+          "inactive_usage": true,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "lightning-standard",
+      "description": "Nemotron 3.5 Lightning 30B A3B Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "0",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.26",
+          "serverless_cost": "0.26",
+          "input_cost": "0.05",
+          "cached_input_cost": "0.01",
+          "output_cost": "0.2",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "lightning-priority",
+      "description": "Nemotron 3.5 Lightning 30B A3B Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "0",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.325",
+          "serverless_cost": "0.325",
+          "input_cost": "0.0625",
+          "cached_input_cost": "0.0125",
+          "output_cost": "0.25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "lightning-spot",
+      "description": "Nemotron 3.5 Lightning 30B A3B Spot halves all three Standard prices for a qualifying account.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "0",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.13",
+          "serverless_cost": "0.13",
+          "input_cost": "0.025",
+          "cached_input_cost": "0.005",
+          "output_cost": "0.1",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "hy4-flash-standard",
+      "description": "HY4 Flash Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.354",
+          "serverless_cost": "0.354",
+          "input_cost": "0.07",
+          "cached_input_cost": "0.003",
+          "output_cost": "0.281",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "hy4-flash-priority",
+      "description": "HY4 Flash Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.4425",
+          "serverless_cost": "0.4425",
+          "input_cost": "0.0875",
+          "cached_input_cost": "0.00375",
+          "output_cost": "0.35125",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "hy4-flash-spot",
+      "description": "HY4 Flash Spot halves all three Standard prices for a qualifying account.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.177",
+          "serverless_cost": "0.177",
+          "input_cost": "0.035",
+          "cached_input_cost": "0.0015",
+          "output_cost": "0.1405",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "glm-flash-standard",
+      "description": "GLM 5.3 Flash Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.68",
+          "serverless_cost": "0.68",
+          "input_cost": "0.15",
+          "cached_input_cost": "0.03",
+          "output_cost": "0.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "glm-flash-priority",
+      "description": "GLM 5.3 Flash Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.85",
+          "serverless_cost": "0.85",
+          "input_cost": "0.1875",
+          "cached_input_cost": "0.0375",
+          "output_cost": "0.625",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "glm-flash-spot",
+      "description": "GLM 5.3 Flash Spot halves all three Standard prices for a qualifying account.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.34",
+          "serverless_cost": "0.34",
+          "input_cost": "0.075",
+          "cached_input_cost": "0.015",
+          "output_cost": "0.25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "deepseek-flash-standard",
+      "description": "DeepSeek V4.1 Flash 1017 Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.506",
+          "serverless_cost": "1.506",
+          "input_cost": "0.3",
+          "cached_input_cost": "0.006",
+          "output_cost": "1.2",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "deepseek-flash-priority",
+      "description": "DeepSeek V4.1 Flash 1017 Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.8825",
+          "serverless_cost": "1.8825",
+          "input_cost": "0.375",
+          "cached_input_cost": "0.0075",
+          "output_cost": "1.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "deepseek-flash-spot",
+      "description": "DeepSeek V4.1 Flash 1017 Spot halves all three Standard prices for a qualifying account.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.753",
+          "serverless_cost": "0.753",
+          "input_cost": "0.15",
+          "cached_input_cost": "0.003",
+          "output_cost": "0.6",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "minimax-standard",
+      "description": "MiniMax M3 Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.56",
+          "serverless_cost": "1.56",
+          "input_cost": "0.3",
+          "cached_input_cost": "0.06",
+          "output_cost": "1.2",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "minimax-priority",
+      "description": "MiniMax M3 Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.34",
+          "serverless_cost": "2.34",
+          "input_cost": "0.45",
+          "cached_input_cost": "0.09",
+          "output_cost": "1.8",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "minimax-spot",
+      "description": "MiniMax M3 has no listed Spot route and falls back to a flagged Standard comparison.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.56",
+          "serverless_cost": "1.56",
+          "input_cost": "0.3",
+          "cached_input_cost": "0.06",
+          "output_cost": "1.2",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": true,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "nemotron-ultra-standard",
+      "description": "Nemotron 3 Ultra (Preview) Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "5",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.12",
+          "serverless_cost": "3.12",
+          "input_cost": "0.6",
+          "cached_input_cost": "0.12",
+          "output_cost": "2.4",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "nemotron-ultra-priority",
+      "description": "Nemotron 3 Ultra (Preview) Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "5",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.9",
+          "serverless_cost": "3.9",
+          "input_cost": "0.75",
+          "cached_input_cost": "0.15",
+          "output_cost": "3",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "nemotron-ultra-spot",
+      "description": "Nemotron 3 Ultra (Preview) Spot halves all three Standard prices for a qualifying account.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "5",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.56",
+          "serverless_cost": "1.56",
+          "input_cost": "0.3",
+          "cached_input_cost": "0.06",
+          "output_cost": "1.2",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "muse-standard",
+      "description": "Muse Spark Open Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "6",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.65",
+          "serverless_cost": "5.65",
+          "input_cost": "1.25",
+          "cached_input_cost": "0.15",
+          "output_cost": "4.25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "muse-priority",
+      "description": "Muse Spark Open Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "6",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "8.475",
+          "serverless_cost": "8.475",
+          "input_cost": "1.875",
+          "cached_input_cost": "0.225",
+          "output_cost": "6.375",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "muse-spot",
+      "description": "Muse Spark Open Spot halves all three Standard prices for a qualifying account.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "6",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.825",
+          "serverless_cost": "2.825",
+          "input_cost": "0.625",
+          "cached_input_cost": "0.075",
+          "output_cost": "2.125",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "glm-standard",
+      "description": "GLM 5.3 Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "7",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "6.06",
+          "serverless_cost": "6.06",
+          "input_cost": "1.4",
+          "cached_input_cost": "0.26",
+          "output_cost": "4.4",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "glm-priority",
+      "description": "GLM 5.3 Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "7",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "7.575",
+          "serverless_cost": "7.575",
+          "input_cost": "1.75",
+          "cached_input_cost": "0.325",
+          "output_cost": "5.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "glm-spot",
+      "description": "GLM 5.3 Spot halves all three Standard prices for a qualifying account.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "7",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.03",
+          "serverless_cost": "3.03",
+          "input_cost": "0.7",
+          "cached_input_cost": "0.13",
+          "output_cost": "2.2",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "qwen4-standard",
+      "description": "Qwen 4 Max Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "6.075",
+          "serverless_cost": "6.075",
+          "input_cost": "1.5",
+          "cached_input_cost": "0.075",
+          "output_cost": "4.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "qwen4-priority",
+      "description": "Qwen 4 Max Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "7.59375",
+          "serverless_cost": "7.59375",
+          "input_cost": "1.875",
+          "cached_input_cost": "0.09375",
+          "output_cost": "5.625",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "qwen4-spot",
+      "description": "Qwen 4 Max Spot halves all three Standard prices for a qualifying account.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.0375",
+          "serverless_cost": "3.0375",
+          "input_cost": "0.75",
+          "cached_input_cost": "0.0375",
+          "output_cost": "2.25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "qwen38-standard",
+      "description": "Qwen 3.8 Max Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "9",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "8.25",
+          "serverless_cost": "8.25",
+          "input_cost": "2",
+          "cached_input_cost": "0.25",
+          "output_cost": "6",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "qwen38-priority",
+      "description": "Qwen 3.8 Max Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "9",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "12.375",
+          "serverless_cost": "12.375",
+          "input_cost": "3",
+          "cached_input_cost": "0.375",
+          "output_cost": "9",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "qwen38-spot",
+      "description": "Qwen 3.8 Max has no listed Spot route and falls back to a flagged Standard comparison.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "9",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "8.25",
+          "serverless_cost": "8.25",
+          "input_cost": "2",
+          "cached_input_cost": "0.25",
+          "output_cost": "6",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": true,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-pro-standard",
+      "description": "Kimi K3.1 Pro Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "10",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "12.2",
+          "serverless_cost": "12.2",
+          "input_cost": "2",
+          "cached_input_cost": "0.2",
+          "output_cost": "10",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-pro-priority",
+      "description": "Kimi K3.1 Pro Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "10",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "18.3",
+          "serverless_cost": "18.3",
+          "input_cost": "3",
+          "cached_input_cost": "0.3",
+          "output_cost": "15",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-pro-spot",
+      "description": "Kimi K3.1 Pro Spot halves all three Standard prices for a qualifying account.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "10",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "6.1",
+          "serverless_cost": "6.1",
+          "input_cost": "1",
+          "cached_input_cost": "0.1",
+          "output_cost": "5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-standard",
+      "description": "Kimi K3 Standard prices one million each of uncached input, cached input and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "11",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "18.3",
+          "serverless_cost": "18.3",
+          "input_cost": "3",
+          "cached_input_cost": "0.3",
+          "output_cost": "15",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-priority",
+      "description": "Kimi K3 Priority adjusts each published token rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "11",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "22.875",
+          "serverless_cost": "22.875",
+          "input_cost": "3.75",
+          "cached_input_cost": "0.375",
+          "output_cost": "18.75",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-spot",
+      "description": "Kimi K3 Spot halves all three Standard prices for a qualifying account.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "11",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "9.15",
+          "serverless_cost": "9.15",
+          "input_cost": "1.5",
+          "cached_input_cost": "0.15",
+          "output_cost": "7.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "glm-flash-us",
+      "description": "GLM 5.3 Flash US-only rates for Standard, Priority and Spot across three months.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "2",
+        "inference_mode": [
+          "5",
+          "6",
+          "3"
+        ],
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1",
+        "us_only": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.02",
+          "serverless_cost": "1.02",
+          "input_cost": "0.225",
+          "cached_input_cost": "0.045",
+          "output_cost": "0.75",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "1.275",
+          "serverless_cost": "1.275",
+          "input_cost": "0.28125",
+          "cached_input_cost": "0.05625",
+          "output_cost": "0.9375",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "0.51",
+          "serverless_cost": "0.51",
+          "input_cost": "0.1125",
+          "cached_input_cost": "0.0225",
+          "output_cost": "0.375",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "deepseek-flash-us",
+      "description": "DeepSeek V4.1 Flash 1017 US-only rates for Standard, Priority and Spot across three months.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": [
+          "5",
+          "6",
+          "3"
+        ],
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1",
+        "us_only": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.259",
+          "serverless_cost": "2.259",
+          "input_cost": "0.45",
+          "cached_input_cost": "0.009",
+          "output_cost": "1.8",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "2.82375",
+          "serverless_cost": "2.82375",
+          "input_cost": "0.5625",
+          "cached_input_cost": "0.01125",
+          "output_cost": "2.25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "1.1295",
+          "serverless_cost": "1.1295",
+          "input_cost": "0.225",
+          "cached_input_cost": "0.0045",
+          "output_cost": "0.9",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "muse-us",
+      "description": "Muse Spark Open US-only rates for Standard, Priority and Spot across three months.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "6",
+        "inference_mode": [
+          "5",
+          "6",
+          "3"
+        ],
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1",
+        "us_only": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.65",
+          "serverless_cost": "5.65",
+          "input_cost": "1.25",
+          "cached_input_cost": "0.15",
+          "output_cost": "4.25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "8.475",
+          "serverless_cost": "8.475",
+          "input_cost": "1.875",
+          "cached_input_cost": "0.225",
+          "output_cost": "6.375",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "2.825",
+          "serverless_cost": "2.825",
+          "input_cost": "0.625",
+          "cached_input_cost": "0.075",
+          "output_cost": "2.125",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "glm-us",
+      "description": "GLM 5.3 US-only rates for Standard, Priority and Spot across three months.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "7",
+        "inference_mode": [
+          "5",
+          "6",
+          "3"
+        ],
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1",
+        "us_only": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "9.09",
+          "serverless_cost": "9.09",
+          "input_cost": "2.1",
+          "cached_input_cost": "0.39",
+          "output_cost": "6.6",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "11.3625",
+          "serverless_cost": "11.3625",
+          "input_cost": "2.625",
+          "cached_input_cost": "0.4875",
+          "output_cost": "8.25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "4.545",
+          "serverless_cost": "4.545",
+          "input_cost": "1.05",
+          "cached_input_cost": "0.195",
+          "output_cost": "3.3",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-pro-us",
+      "description": "Kimi K3.1 Pro US-only rates for Standard, Priority and Spot across three months.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "10",
+        "inference_mode": [
+          "5",
+          "6",
+          "3"
+        ],
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1",
+        "us_only": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "15.25",
+          "serverless_cost": "15.25",
+          "input_cost": "2.5",
+          "cached_input_cost": "0.25",
+          "output_cost": "12.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "22.875",
+          "serverless_cost": "22.875",
+          "input_cost": "3.75",
+          "cached_input_cost": "0.375",
+          "output_cost": "18.75",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "7.625",
+          "serverless_cost": "7.625",
+          "input_cost": "1.25",
+          "cached_input_cost": "0.125",
+          "output_cost": "6.25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-us",
+      "description": "Kimi K3 US-only rates for Standard, Priority and Spot across three months.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "11",
+        "inference_mode": [
+          "5",
+          "6",
+          "3"
+        ],
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1",
+        "us_only": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "27.45",
+          "serverless_cost": "27.45",
+          "input_cost": "4.5",
+          "cached_input_cost": "0.45",
+          "output_cost": "22.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "34.3125",
+          "serverless_cost": "34.3125",
+          "input_cost": "5.625",
+          "cached_input_cost": "0.5625",
+          "output_cost": "28.125",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "13.725",
+          "serverless_cost": "13.725",
+          "input_cost": "2.25",
+          "cached_input_cost": "0.225",
+          "output_cost": "11.25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "no-us-route",
+      "description": "MiniMax M3 has no US-only preset. Global Priority remains visible with a route warning.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "us_only": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.34",
+          "serverless_cost": "2.34",
+          "input_cost": "0.45",
+          "cached_input_cost": "0.09",
+          "output_cost": "1.8",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": true,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "glm-flash-flex",
+      "description": "GLM 5.3 Flash Flex costs half the Standard price and eligible Flex Spot halves that price again.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "2",
+        "inference_mode": [
+          "2",
+          "1"
+        ],
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.34",
+          "serverless_cost": "0.34",
+          "input_cost": "0.075",
+          "cached_input_cost": "0.015",
+          "output_cost": "0.25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "0.17",
+          "serverless_cost": "0.17",
+          "input_cost": "0.0375",
+          "cached_input_cost": "0.0075",
+          "output_cost": "0.125",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "deepseek-flash-flex",
+      "description": "DeepSeek V4.1 Flash 1017 Flex costs half the Standard price and eligible Flex Spot halves that price again.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": [
+          "2",
+          "1"
+        ],
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.753",
+          "serverless_cost": "0.753",
+          "input_cost": "0.15",
+          "cached_input_cost": "0.003",
+          "output_cost": "0.6",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "0.3765",
+          "serverless_cost": "0.3765",
+          "input_cost": "0.075",
+          "cached_input_cost": "0.0015",
+          "output_cost": "0.3",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "glm-flex",
+      "description": "GLM 5.3 Flex costs half the Standard price and eligible Flex Spot halves that price again.",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "7",
+        "inference_mode": [
+          "2",
+          "1"
+        ],
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "spot_access": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.03",
+          "serverless_cost": "3.03",
+          "input_cost": "0.7",
+          "cached_input_cost": "0.13",
+          "output_cost": "2.2",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "1.515",
+          "serverless_cost": "1.515",
+          "input_cost": "0.35",
+          "cached_input_cost": "0.065",
+          "output_cost": "1.1",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "unavailable-flex",
+      "description": "Kimi K3 has no Flex option. The estimate warns and retains Standard prices.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "11",
+        "inference_mode": "2",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "18.3",
+          "serverless_cost": "18.3",
+          "input_cost": "3",
+          "cached_input_cost": "0.3",
+          "output_cost": "15",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": true,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "spot-no-access",
+      "description": "Unconfirmed Spot access cannot reduce a GLM 5.3 request.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "7",
+        "inference_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "6.06",
+          "serverless_cost": "6.06",
+          "input_cost": "1.4",
+          "cached_input_cost": "0.26",
+          "output_cost": "4.4",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": true,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "flex-spot-no-access",
+      "description": "Flex Spot also requires confirmed account eligibility.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": "1",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.506",
+          "serverless_cost": "1.506",
+          "input_cost": "0.3",
+          "cached_input_cost": "0.006",
+          "output_cost": "1.2",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": true,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "glm-fast",
+      "description": "GLM 5.3 Fast bills each token category at 1.5 times the Standard rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "7",
+        "inference_mode": "7",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "9.09",
+          "serverless_cost": "9.09",
+          "input_cost": "2.1",
+          "cached_input_cost": "0.39",
+          "output_cost": "6.6",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-fast",
+      "description": "Kimi K3 Fast charges the published accelerated rates.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "11",
+        "inference_mode": "7",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "27.45",
+          "serverless_cost": "27.45",
+          "input_cost": "4.5",
+          "cached_input_cost": "0.45",
+          "output_cost": "22.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "kimi-pro-ultrafast",
+      "description": "Kimi K3.1 Pro Ultra-fast preview bills 2.5 times the Standard price.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "10",
+        "inference_mode": "7",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "30.5",
+          "serverless_cost": "30.5",
+          "input_cost": "5",
+          "cached_input_cost": "0.5",
+          "output_cost": "25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "deepseek-ultrafast",
+      "description": "DeepSeek V4.1 Flash 1017 Ultra-fast bills four times the Standard rate.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": "7",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "6.024",
+          "serverless_cost": "6.024",
+          "input_cost": "1.2",
+          "cached_input_cost": "0.024",
+          "output_cost": "4.8",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "fast-us-warning",
+      "description": "The accelerated Kimi K3 endpoint has no separate US-only price. Its global Fast estimate is flagged.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "11",
+        "inference_mode": "7",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "us_only": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "27.45",
+          "serverless_cost": "27.45",
+          "input_cost": "4.5",
+          "cached_input_cost": "0.45",
+          "output_cost": "22.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": true,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "unsupported-fast",
+      "description": "GLM 5.3 Flash has no accelerated price and shows a Standard comparison.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "inference_mode": "7",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.68",
+          "serverless_cost": "0.68",
+          "input_cost": "0.15",
+          "cached_input_cost": "0.03",
+          "output_cost": "0.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": true,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "custom-example",
+      "description": "Custom starts at Kimi K3 input and output prices with the full input price for hits.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "12",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "21",
+          "serverless_cost": "21",
+          "input_cost": "3",
+          "cached_input_cost": "3",
+          "output_cost": "15",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "custom-net",
+      "description": "Three independent custom rates replace all published token rates.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "12",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "custom_input_per_m": "0.08",
+        "custom_cached_per_m": "0.01",
+        "custom_output_per_m": "0.32"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.41",
+          "serverless_cost": "0.41",
+          "input_cost": "0.08",
+          "cached_input_cost": "0.01",
+          "output_cost": "0.32",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "custom-region-mode",
+      "description": "Net custom prices receive no automatic Priority or US premium. Both selections are flagged.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "12",
+        "inference_mode": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "custom_input_per_m": "0.08",
+        "custom_cached_per_m": "0.01",
+        "custom_output_per_m": "0.32",
+        "us_only": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.41",
+          "serverless_cost": "0.41",
+          "input_cost": "0.08",
+          "cached_input_cost": "0.01",
+          "output_cost": "0.32",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": true,
+          "us_only_unavailable": true,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "custom-cache-warning",
+      "description": "An unusually high custom cache price triggers a warning and the entered rate is preserved.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "12",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "custom_input_per_m": "0.08",
+        "custom_cached_per_m": "0.1",
+        "custom_output_per_m": "0.32"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.5",
+          "serverless_cost": "0.5",
+          "input_cost": "0.08",
+          "cached_input_cost": "0.1",
+          "output_cost": "0.32",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": true,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "full-cache-hit",
+      "description": "One million reported hits on one million prompt tokens leave no uncached input or write fee.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": "5",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.006",
+          "serverless_cost": "0.006",
+          "input_cost": "0",
+          "cached_input_cost": "0.006",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "cache-one-over",
+      "description": "One extra reported hit is flagged and capped at the total input.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": "5",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.006",
+          "serverless_cost": "0.006",
+          "input_cost": "0",
+          "cached_input_cost": "0.006",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": true,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "orphan-cache",
+      "description": "A cache hit without prompt usage costs zero and needs review.",
+      "periods": 1,
+      "inputs": {
+        "inference_mode": "5",
+        "cached_input_tokens": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": true,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "single-token",
+      "description": "Single-token prompt and response charges retain sub-cent precision.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "inference_mode": "5",
+        "input_tokens": "1",
+        "output_tokens": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.000000351",
+          "serverless_cost": "0.000000351",
+          "input_cost": "0.00000007",
+          "cached_input_cost": "0",
+          "output_cost": "0.000000281",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "batch-half-price",
+      "description": "The paused Batch comparison halves both ordinary input and output rates. New submissions are unavailable.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "7",
+        "inference_mode": "4",
+        "input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.9",
+          "serverless_cost": "2.9",
+          "input_cost": "0.7",
+          "cached_input_cost": "0",
+          "output_cost": "2.2",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "batch-cached",
+      "description": "Historical Batch halves the GLM 5.3 cached price of $0.26 per million hits along with uncached input and output prices.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "7",
+        "inference_mode": "4",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.03",
+          "serverless_cost": "3.03",
+          "input_cost": "0.7",
+          "cached_input_cost": "0.13",
+          "output_cost": "2.2",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "deepseek-flash-batch-high-cache",
+      "description": "DeepSeek V4.1 Flash 1017 historical Batch costs $0.4035 for 10 million input tokens with 95% cache hits and 500,000 output tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": "4",
+        "input_tokens": "10000000",
+        "cached_input_tokens": "9500000",
+        "output_tokens": "500000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.4035",
+          "serverless_cost": "0.4035",
+          "input_cost": "0.075",
+          "cached_input_cost": "0.0285",
+          "output_cost": "0.3",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "deepseek-flash-standard-high-cache",
+      "description": "DeepSeek V4.1 Flash 1017 Standard costs $0.807 for 10 million input tokens with 95% cache hits and 500,000 output tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": "5",
+        "input_tokens": "10000000",
+        "cached_input_tokens": "9500000",
+        "output_tokens": "500000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.807",
+          "serverless_cost": "0.807",
+          "input_cost": "0.15",
+          "cached_input_cost": "0.057",
+          "output_cost": "0.6",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "deepseek-flash-priority-high-cache",
+      "description": "DeepSeek V4.1 Flash 1017 Priority costs $1.00875 for 10 million input tokens with 95% cache hits and 500,000 output tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": "6",
+        "input_tokens": "10000000",
+        "cached_input_tokens": "9500000",
+        "output_tokens": "500000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.00875",
+          "serverless_cost": "1.00875",
+          "input_cost": "0.1875",
+          "cached_input_cost": "0.07125",
+          "output_cost": "0.75",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "qwen4-batch-high-cache",
+      "description": "Qwen 4 Max historical Batch costs $1.85625 for 10 million input tokens with 95% cache hits and 500,000 output tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "inference_mode": "4",
+        "input_tokens": "10000000",
+        "cached_input_tokens": "9500000",
+        "output_tokens": "500000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.85625",
+          "serverless_cost": "1.85625",
+          "input_cost": "0.375",
+          "cached_input_cost": "0.35625",
+          "output_cost": "1.125",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "qwen4-standard-high-cache",
+      "description": "Qwen 4 Max Standard costs $3.7125 for 10 million input tokens with 95% cache hits and 500,000 output tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "inference_mode": "5",
+        "input_tokens": "10000000",
+        "cached_input_tokens": "9500000",
+        "output_tokens": "500000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.7125",
+          "serverless_cost": "3.7125",
+          "input_cost": "0.75",
+          "cached_input_cost": "0.7125",
+          "output_cost": "2.25",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "qwen4-priority-high-cache",
+      "description": "Qwen 4 Max Priority costs $4.640625 for 10 million input tokens with 95% cache hits and 500,000 output tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "inference_mode": "6",
+        "input_tokens": "10000000",
+        "cached_input_tokens": "9500000",
+        "output_tokens": "500000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4.640625",
+          "serverless_cost": "4.640625",
+          "input_cost": "0.9375",
+          "cached_input_cost": "0.890625",
+          "output_cost": "2.8125",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "batch-custom-default",
+      "description": "With the Custom starting rates, historical Batch halves the input price twice for hits billed at the full Standard price.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "12",
+        "inference_mode": "4",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.75",
+          "serverless_cost": "0.75",
+          "input_cost": "0",
+          "cached_input_cost": "0.75",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "batch-custom-cache-discount",
+      "description": "Historical Batch caps a high Custom cache price at the discounted input rate for cache discounts of 0%, 75% and 100%.",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "12",
+        "inference_mode": "4",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "custom_input_per_m": "2",
+        "custom_cached_per_m": "3",
+        "batch_cache_discount": [
+          "0",
+          "0.75",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1",
+          "serverless_cost": "1",
+          "input_cost": "0",
+          "cached_input_cost": "1",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "0.25",
+          "serverless_cost": "0.25",
+          "input_cost": "0",
+          "cached_input_cost": "0.25",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "batch-cache-discount-ceiling",
+      "description": "DeepSeek V4.1 Flash 1017 Batch hits cost at most half the Standard cache rate at 0%, 25% and 50% Batch discounts. A 75% discount reduces the price further.",
+      "periods": 4,
+      "inputs": {
+        "model_tier": "3",
+        "inference_mode": "4",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "batch_discount": [
+          "0",
+          "0.25",
+          "0.5",
+          "0.75"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.003",
+          "serverless_cost": "0.003",
+          "input_cost": "0",
+          "cached_input_cost": "0.003",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "0.003",
+          "serverless_cost": "0.003",
+          "input_cost": "0",
+          "cached_input_cost": "0.003",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "0.003",
+          "serverless_cost": "0.003",
+          "input_cost": "0",
+          "cached_input_cost": "0.003",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "0.0015",
+          "serverless_cost": "0.0015",
+          "input_cost": "0",
+          "cached_input_cost": "0.0015",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": true,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "batch-no-usage",
+      "description": "An idle Batch selection creates no charges or alerts.",
+      "periods": 1,
+      "inputs": {
+        "inference_mode": "4"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "standard-override",
+      "description": "An updated published rate changes only its own input category.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "inference_mode": "5",
+        "glm_flash_input_per_m": "0.25",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.78",
+          "serverless_cost": "0.78",
+          "input_cost": "0.25",
+          "cached_input_cost": "0.03",
+          "output_cost": "0.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "cache-and-spot-workload",
+      "description": "Ten million GLM 5.3 Flash inputs with eight million hits and two million outputs cost $0.77 on eligible Spot.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "inference_mode": "3",
+        "spot_access": "1",
+        "input_tokens": "10000000",
+        "cached_input_tokens": "8000000",
+        "output_tokens": "2000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.77",
+          "serverless_cost": "0.77",
+          "input_cost": "0.15",
+          "cached_input_cost": "0.12",
+          "output_cost": "0.5",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gpu-h100-default",
+      "description": "The default on-demand H100 costs $800 for 100 ready GPU-hours.",
+      "periods": 1,
+      "inputs": {
+        "gpu_mode": "2",
+        "gpu_hours": "100"
+      },
+      "expected": [
+        {
+          "monthly_cost": "800",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "800",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gpu-tier-comparison",
+      "description": "At 100 ready GPU-hours, on-demand prices rise from H100 through GB300, with Custom starting at the GB300 hourly rate.",
+      "periods": 6,
+      "inputs": {
+        "gpu_mode": "2",
+        "gpu_tier": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "gpu_hours": "100"
+      },
+      "expected": [
+        {
+          "monthly_cost": "800",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "800",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "800",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "800",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "1300",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "1300",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "1500",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "1500",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "2000",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "2000",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "2000",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "2000",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "h100-gpu-hour",
+      "description": "H100 80 GB for one ready GPU-hour on global, restricted and preemptible deployments.",
+      "periods": 3,
+      "inputs": {
+        "gpu_tier": "0",
+        "gpu_mode": [
+          "2",
+          "3",
+          "1"
+        ],
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "8",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "8",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "12",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "12",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "4",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "4",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "h200-gpu-hour",
+      "description": "H200 141 GB for one ready GPU-hour on global, restricted and preemptible deployments.",
+      "periods": 3,
+      "inputs": {
+        "gpu_tier": "1",
+        "gpu_mode": [
+          "2",
+          "3",
+          "1"
+        ],
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "8",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "8",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "12",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "12",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "4",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "4",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "b200-gpu-hour",
+      "description": "B200 180 GB for one ready GPU-hour on global, restricted and preemptible deployments.",
+      "periods": 3,
+      "inputs": {
+        "gpu_tier": "2",
+        "gpu_mode": [
+          "2",
+          "3",
+          "1"
+        ],
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "13",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "13",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "19.5",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "19.5",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "6.5",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "6.5",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "b300-gpu-hour",
+      "description": "B300 288 GB for one ready GPU-hour on global, restricted and preemptible deployments.",
+      "periods": 3,
+      "inputs": {
+        "gpu_tier": "3",
+        "gpu_mode": [
+          "2",
+          "3",
+          "1"
+        ],
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "15",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "15",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "22.5",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "22.5",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "7.5",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "7.5",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gb300-gpu-hour",
+      "description": "GB300 288 GB for one ready GPU-hour on global, restricted and preemptible deployments.",
+      "periods": 3,
+      "inputs": {
+        "gpu_tier": "4",
+        "gpu_mode": [
+          "2",
+          "3",
+          "1"
+        ],
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "20",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "20",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "30",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "30",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "10",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "10",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "one-gpu-second",
+      "description": "A single H100 GPU-second costs one 3,600th of its hourly rate without minute rounding.",
+      "periods": 1,
+      "inputs": {
+        "gpu_mode": "2",
+        "gpu_tier": "0",
+        "gpu_seconds": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.002222222222222222222222222222222222222222",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0.002222222222222222222222222222222222222222",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gpu-idle",
+      "description": "Two ready H200 GPUs kept running without token traffic for 30 days still use 1,440 GPU-hours.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "1",
+        "gpu_mode": "2",
+        "gpu_hours": "1440"
+      },
+      "expected": [
+        {
+          "monthly_cost": "11520",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "11520",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gpu-fraction",
+      "description": "One and a half B200 hours plus 900 additional seconds cost $34.125 in a restricted region.",
+      "periods": 1,
+      "inputs": {
+        "gpu_mode": "3",
+        "gpu_tier": "2",
+        "gpu_hours": "1.5",
+        "gpu_seconds": "900"
+      },
+      "expected": [
+        {
+          "monthly_cost": "34.125",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "34.125",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gpu-no-ready-replicas",
+      "description": "A deployment still starting up or already scaled to zero has no ready GPU time.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "4",
+        "gpu_mode": "3",
+        "gpu_hours": "0",
+        "gpu_seconds": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gpu-missing-quote",
+      "description": "Explicitly setting the Custom GPU quote to zero flags the missing price and excludes that GPU time.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "5",
+        "gpu_mode": "2",
+        "gpu_hours": "1",
+        "custom_per_gpu_hour": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": true,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gpu-custom",
+      "description": "A custom global price of $4.50 per hour is prorated for 30 minutes.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "5",
+        "gpu_mode": "2",
+        "gpu_seconds": "1800",
+        "custom_per_gpu_hour": "4.5"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.25",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "2.25",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gpu-custom-region",
+      "description": "The dedicated regional premium applies once to an unadjusted custom base quote.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "5",
+        "gpu_mode": "3",
+        "gpu_hours": "2",
+        "custom_per_gpu_hour": "5"
+      },
+      "expected": [
+        {
+          "monthly_cost": "15",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "15",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gpu-half-hour",
+      "description": "A preemptible B300 bills only for the 30 minutes it was ready.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "3",
+        "gpu_mode": "1",
+        "gpu_seconds": "1800"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.75",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "3.75",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gpu-adjustment-boundaries",
+      "description": "An override from zero to a 100% dedicated premium doubles the global H100 price.",
+      "periods": 2,
+      "inputs": {
+        "gpu_tier": "0",
+        "gpu_mode": "3",
+        "gpu_region_premium": [
+          "0",
+          "1"
+        ],
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "8",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "8",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "16",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "16",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "gpu-and-serverless",
+      "description": "Serverless US pricing and dedicated region restrictions apply to separate workloads.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "10",
+        "inference_mode": "5",
+        "us_only": "1",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "gpu_tier": "1",
+        "gpu_mode": "3",
+        "gpu_hours": "2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "39.25",
+          "serverless_cost": "15.25",
+          "input_cost": "2.5",
+          "cached_input_cost": "0.25",
+          "output_cost": "12.5",
+          "gpu_cost": "24",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "small-embeddings",
+      "description": "One million BGE Small embedding input tokens use the lowest parameter bracket.",
+      "periods": 1,
+      "inputs": {
+        "embedding_tier": "1",
+        "embedding_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.008",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0.008",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "large-embeddings",
+      "description": "One million GTE Large embedding tokens use the 335M model bracket.",
+      "periods": 1,
+      "inputs": {
+        "embedding_tier": "2",
+        "embedding_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.016",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0.016",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-embeddings",
+      "description": "Qwen3 Embedding 8B serverless costs ten cents per million input tokens.",
+      "periods": 1,
+      "inputs": {
+        "embedding_tier": "3",
+        "embedding_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.1",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0.1",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "qwen-rerank",
+      "description": "Qwen3 Reranker 8B serverless costs twenty cents per million billed tokens.",
+      "periods": 1,
+      "inputs": {
+        "rerank_enabled": "1",
+        "rerank_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.2",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0.2",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "retrieval-workload",
+      "description": "Embed 30M Qwen3 input tokens and rerank 2.5M tokens for $3.50.",
+      "periods": 1,
+      "inputs": {
+        "embedding_tier": "3",
+        "embedding_tokens": "30000000",
+        "rerank_enabled": "1",
+        "rerank_tokens": "2500000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.5",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "3",
+          "rerank_cost": "0.5",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "whisper-disabled",
+      "description": "Disabled Whisper v3 minutes flag inactive and deprecated usage without requiring a quote.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "0",
+        "whisper_v3_minutes": "60"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": false,
+          "inactive_usage": true,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "whisper-quote",
+      "description": "A private Whisper v3 quote covers 60 billed minutes.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "whisper_v3_minutes": "60",
+        "whisper_v3_per_minute": "0.01"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.6",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0.6",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "whisper-missing",
+      "description": "Whisper v3 minutes need a quote before entering the total.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "whisper_v3_minutes": "60"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": true,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "turbo-quote",
+      "description": "A separate Turbo quote covers 2.5 billed audio minutes.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "whisper_turbo_minutes": "2.5",
+        "whisper_turbo_per_minute": "0.006"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.015",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0.015",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "turbo-missing",
+      "description": "Whisper Turbo minutes need a quote before entering the total.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "whisper_turbo_minutes": "2.5"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": true,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "streaming-quote",
+      "description": "A streaming invoice with half a minute uses its own rate.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "streaming_minutes": "0.5",
+        "streaming_per_minute": "0.03"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.015",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0.015",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "streaming-missing",
+      "description": "Streaming transcription minutes need a quote before entering the total.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "streaming_minutes": "0.5"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": true,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "dev-quote",
+      "description": "One hundred FLUX dev images with 28 steps each use the quoted price on 2,800 steps.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "flux_dev_steps": "2800",
+        "flux_dev_per_step": "0.002"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.6",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "5.6",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "dev-missing",
+      "description": "FLUX.1 dev steps need a quote before entering the total.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "flux_dev_steps": "2800"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": true,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "schnell-quote",
+      "description": "One hundred FLUX schnell images with four steps each use 400 billable steps.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "flux_schnell_steps": "400",
+        "flux_schnell_per_step": "0.001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.4",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0.4",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "schnell-missing",
+      "description": "FLUX.1 schnell steps need a quote before entering the total.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "flux_schnell_steps": "400"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": true,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "flat-image-quote",
+      "description": "An explicit flat price per image applies without any step multiplier.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "quoted_images": "250",
+        "quoted_per_image": "0.02"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "5",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "flat-image-missing",
+      "description": "Flat-price image generation images need a quote before entering the total.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "quoted_images": "250"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": true,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "mixed-media",
+      "description": "Confirmed audio minutes and image steps are charged once. A missing streaming quote remains flagged.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "whisper_v3_minutes": "10",
+        "whisper_v3_per_minute": "0.01",
+        "streaming_minutes": "1",
+        "flux_dev_steps": "5",
+        "flux_dev_per_step": "0.002",
+        "flux_schnell_steps": "10",
+        "flux_schnell_per_step": "0.003"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.14",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0.1",
+          "image_cost": "0.04",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": true,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "mixed-month",
+      "description": "Standard GLM 5.3, two ready B200 GPUs for 90 minutes, embeddings and reranking total $46.58.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "7",
+        "inference_mode": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "gpu_mode": "2",
+        "gpu_tier": "2",
+        "gpu_seconds": "10800",
+        "embedding_tier": "2",
+        "embedding_tokens": "1250000",
+        "rerank_enabled": "1",
+        "rerank_tokens": "7500000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "46.58",
+          "serverless_cost": "6.06",
+          "input_cost": "1.4",
+          "cached_input_cost": "0.26",
+          "output_cost": "4.4",
+          "gpu_cost": "39",
+          "embeddings_cost": "0.02",
+          "rerank_cost": "1.5",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "independent-months",
+      "description": "Standard and Spot activity followed by an idle month produces no recurring charge.",
+      "periods": 3,
+      "inputs": {
+        "inference_mode": [
+          "5",
+          "3",
+          "0"
+        ],
+        "spot_access": "1",
+        "model_tier": "3",
+        "input_tokens": [
+          "2000000",
+          "1000000",
+          "0"
+        ],
+        "cached_input_tokens": [
+          "1000000",
+          "500000",
+          "0"
+        ],
+        "output_tokens": [
+          "1000000",
+          "200000",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.506",
+          "serverless_cost": "1.506",
+          "input_cost": "0.3",
+          "cached_input_cost": "0.006",
+          "output_cost": "1.2",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "0.1965",
+          "serverless_cost": "0.1965",
+          "input_cost": "0.075",
+          "cached_input_cost": "0.0015",
+          "output_cost": "0.12",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "0",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    },
+    {
+      "id": "token-clamp",
+      "description": "At 10^24 tokens and 10^12 USD per million the bounds are inclusive. One unit over triggers the clamp.",
+      "periods": 2,
+      "inputs": {
+        "inference_mode": "5",
+        "model_tier": "12",
+        "input_tokens": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "output_tokens": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "custom_input_per_m": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "custom_output_per_m": [
+          "1000000000000",
+          "1000000000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "2000000000000000000000000000000",
+          "serverless_cost": "2000000000000000000000000000000",
+          "input_cost": "1000000000000000000000000000000",
+          "cached_input_cost": "0",
+          "output_cost": "1000000000000000000000000000000",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "2000000000000000000000000000000",
+          "serverless_cost": "2000000000000000000000000000000",
+          "input_cost": "1000000000000000000000000000000",
+          "cached_input_cost": "0",
+          "output_cost": "1000000000000000000000000000000",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": true
+        }
+      ]
+    },
+    {
+      "id": "gpu-clamp",
+      "description": "The limit on combined ready hours also catches one additional GPU-second at the upper boundary.",
+      "periods": 3,
+      "inputs": {
+        "gpu_mode": "3",
+        "gpu_tier": "5",
+        "gpu_hours": [
+          "1000000000000000000000000",
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "gpu_seconds": [
+          "0",
+          "1",
+          "0"
+        ],
+        "custom_per_gpu_hour": [
+          "1000000000000",
+          "1000000000000",
+          "1000000000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1500000000000000000000000000000000000",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "1500000000000000000000000000000000000",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        },
+        {
+          "monthly_cost": "1500000000000000000000000000000000000",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "1500000000000000000000000000000000000",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": true
+        },
+        {
+          "monthly_cost": "1500000000000000000000000000000000000",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "1500000000000000000000000000000000000",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "0",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": false,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": true
+        }
+      ]
+    },
+    {
+      "id": "quote-clamp",
+      "description": "Both usage and the per-minute price are limited before multiplying a legacy quote.",
+      "periods": 1,
+      "inputs": {
+        "legacy_media_enabled": "1",
+        "streaming_minutes": "1000000000000000000000001",
+        "streaming_per_minute": "1000000000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1000000000000000000000000000000000000",
+          "serverless_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "gpu_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "audio_cost": "1000000000000000000000000000000000000",
+          "image_cost": "0",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": true
+        }
+      ]
+    },
+    {
+      "id": "all-channels-at-ceiling",
+      "description": "Simultaneous usage at the quantity and USD price limits remains finite for every channel.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000000000000000000000",
+        "cached_input_tokens": "1000000000000000000000000",
+        "output_tokens": "1000000000000000000000000",
+        "lightning_input_per_m": "1000000000000",
+        "lightning_cached_per_m": "1000000000000",
+        "lightning_output_per_m": "1000000000000",
+        "hy4_flash_input_per_m": "1000000000000",
+        "hy4_flash_cached_per_m": "1000000000000",
+        "hy4_flash_output_per_m": "1000000000000",
+        "glm_flash_input_per_m": "1000000000000",
+        "glm_flash_cached_per_m": "1000000000000",
+        "glm_flash_output_per_m": "1000000000000",
+        "deepseek_flash_input_per_m": "1000000000000",
+        "deepseek_flash_cached_per_m": "1000000000000",
+        "deepseek_flash_output_per_m": "1000000000000",
+        "minimax_input_per_m": "1000000000000",
+        "minimax_cached_per_m": "1000000000000",
+        "minimax_output_per_m": "1000000000000",
+        "nemotron_ultra_input_per_m": "1000000000000",
+        "nemotron_ultra_cached_per_m": "1000000000000",
+        "nemotron_ultra_output_per_m": "1000000000000",
+        "muse_input_per_m": "1000000000000",
+        "muse_cached_per_m": "1000000000000",
+        "muse_output_per_m": "1000000000000",
+        "glm_input_per_m": "1000000000000",
+        "glm_cached_per_m": "1000000000000",
+        "glm_output_per_m": "1000000000000",
+        "qwen4_input_per_m": "1000000000000",
+        "qwen4_cached_per_m": "1000000000000",
+        "qwen4_output_per_m": "1000000000000",
+        "qwen38_input_per_m": "1000000000000",
+        "qwen38_cached_per_m": "1000000000000",
+        "qwen38_output_per_m": "1000000000000",
+        "kimi_pro_input_per_m": "1000000000000",
+        "kimi_pro_cached_per_m": "1000000000000",
+        "kimi_pro_output_per_m": "1000000000000",
+        "kimi_input_per_m": "1000000000000",
+        "kimi_cached_per_m": "1000000000000",
+        "kimi_output_per_m": "1000000000000",
+        "custom_input_per_m": "1000000000000",
+        "custom_cached_per_m": "1000000000000",
+        "custom_output_per_m": "1000000000000",
+        "gpu_hours": "1000000000000000000000000",
+        "gpu_seconds": "0",
+        "custom_per_gpu_hour": "1000000000000",
+        "h100_per_gpu_hour": "1000000000000",
+        "h200_per_gpu_hour": "1000000000000",
+        "b200_per_gpu_hour": "1000000000000",
+        "b300_per_gpu_hour": "1000000000000",
+        "gb300_per_gpu_hour": "1000000000000",
+        "embedding_tokens": "1000000000000000000000000",
+        "embed_small_per_m": "1000000000000",
+        "embed_large_per_m": "1000000000000",
+        "embed_qwen_per_m": "1000000000000",
+        "rerank_tokens": "1000000000000000000000000",
+        "rerank_per_m": "1000000000000",
+        "whisper_v3_minutes": "1000000000000000000000000",
+        "whisper_v3_per_minute": "1000000000000",
+        "whisper_turbo_minutes": "1000000000000000000000000",
+        "whisper_turbo_per_minute": "1000000000000",
+        "streaming_minutes": "1000000000000000000000000",
+        "streaming_per_minute": "1000000000000",
+        "flux_dev_steps": "1000000000000000000000000",
+        "flux_dev_per_step": "1000000000000",
+        "flux_schnell_steps": "1000000000000000000000000",
+        "flux_schnell_per_step": "1000000000000",
+        "quoted_images": "1000000000000000000000000",
+        "quoted_per_image": "1000000000000",
+        "model_tier": "3",
+        "inference_mode": "7",
+        "gpu_mode": "3",
+        "gpu_tier": "4",
+        "embedding_tier": "3",
+        "rerank_enabled": "1",
+        "legacy_media_enabled": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "7500010000000000000000000000000000000",
+          "serverless_cost": "8000000000000000000000000000000",
+          "input_cost": "0",
+          "cached_input_cost": "4000000000000000000000000000000",
+          "output_cost": "4000000000000000000000000000000",
+          "gpu_cost": "1500000000000000000000000000000000000",
+          "embeddings_cost": "1000000000000000000000000000000",
+          "rerank_cost": "1000000000000000000000000000000",
+          "audio_cost": "3000000000000000000000000000000000000",
+          "image_cost": "3000000000000000000000000000000000000",
+          "batch_paused": false,
+          "mode_ineligible": false,
+          "us_only_unavailable": false,
+          "cache_needs_review": false,
+          "deprecated_media": true,
+          "requires_quote": false,
+          "inactive_usage": false,
+          "values_clamped": false
+        }
+      ]
+    }
+  ]
+}

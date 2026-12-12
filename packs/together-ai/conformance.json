@@ -1,0 +1,2730 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/together-ai",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "All services start off with zero cost and no alerts.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "zero-usage",
+      "description": "Every channel enabled with zero usage leaves the monthly estimate and all alerts at zero.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "12",
+        "gpu_tier": "5",
+        "embedding_gpu_tier": "4",
+        "rerank_gpu_tier": "2",
+        "image_tier": "3",
+        "flux_2_enabled": "1",
+        "passthrough_enabled": "1",
+        "transcription_tier": "1",
+        "tts_tier": "3"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "all-off",
+      "description": "Turning off every channel excludes all usage and prompts a review of the disabled services.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "gpu_hours": "1",
+        "embedding_gpu_hours": "2",
+        "rerank_gpu_hours": "3",
+        "image_megapixels": "1",
+        "flux_2_megapixels": "2",
+        "passthrough_images": "4",
+        "audio_minutes": "60",
+        "tts_characters": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "chat-off",
+      "description": "Model tier 0 excludes a chat prompt and signals inactive usage.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "0",
+        "input_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "chat-off-cache-only",
+      "description": "With chat off, cache hits alone trigger only the inactive usage alert.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "0",
+        "input_tokens": "0",
+        "cached_input_tokens": "1000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "chat-off-excess-hits",
+      "description": "With chat off, hits above the prompt count still trigger only the inactive usage alert.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "0",
+        "input_tokens": "100",
+        "cached_input_tokens": "200"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "bonsai",
+      "description": "Ternary Bonsai 27B has no input or output fee at its current list price.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "bonsai-cache",
+      "description": "A cache claim on the free Bonsai model raises a review flag without changing its price.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "input_tokens": "10",
+        "cached_input_tokens": "4"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": true,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "chat-spot",
+      "description": "DeepSeek V4.1 Flash 1017 Spot with one million tokens each of uncached input, cache hits and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.2",
+          "cached_input_cost": "0.004",
+          "output_cost": "0.8",
+          "chat_cost": "1.004",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "1.004"
+        }
+      ]
+    },
+    {
+      "id": "chat-flash",
+      "description": "DeepSeek V4.1 Flash and its standard 1017 variant with one million tokens each of uncached input, cache hits and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.3",
+          "cached_input_cost": "0.006",
+          "output_cost": "1.2",
+          "chat_cost": "1.506",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "1.506"
+        }
+      ]
+    },
+    {
+      "id": "chat-flash-us",
+      "description": "DeepSeek V4.1 Flash on the US endpoint with one million tokens each of uncached input, cache hits and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.375",
+          "cached_input_cost": "0.0075",
+          "output_cost": "1.5",
+          "chat_cost": "1.8825",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "1.8825"
+        }
+      ]
+    },
+    {
+      "id": "chat-fast",
+      "description": "DeepSeek V4.1 Flash 1017 Fast with one million tokens each of uncached input, cache hits and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.6",
+          "cached_input_cost": "0.012",
+          "output_cost": "2.4",
+          "chat_cost": "3.012",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "3.012"
+        }
+      ]
+    },
+    {
+      "id": "chat-hy4",
+      "description": "Tencent Hy4 at the catalog precision with one million tokens each of uncached input, cache hits and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.834",
+          "cached_input_cost": "0.042",
+          "output_cost": "2.501",
+          "chat_cost": "3.377",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "3.377"
+        }
+      ]
+    },
+    {
+      "id": "chat-step-5",
+      "description": "StepFun Step 5 with one million tokens each of uncached input, cache hits and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "7",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "1",
+          "cached_input_cost": "0.1",
+          "output_cost": "2.7",
+          "chat_cost": "3.8",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "3.8"
+        }
+      ]
+    },
+    {
+      "id": "chat-glm-53",
+      "description": "Global GLM-5.3 with one million tokens each of uncached input, cache hits and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "1.26",
+          "cached_input_cost": "0.234",
+          "output_cost": "3.96",
+          "chat_cost": "5.454",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "5.454"
+        }
+      ]
+    },
+    {
+      "id": "chat-glm-53-us",
+      "description": "US-only GLM-5.3 with one million tokens each of uncached input, cache hits and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "9",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "1.575",
+          "cached_input_cost": "0.2925",
+          "output_cost": "4.95",
+          "chat_cost": "6.8175",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "6.8175"
+        }
+      ]
+    },
+    {
+      "id": "chat-kimi-k3",
+      "description": "Global Kimi K3 with one million tokens each of uncached input, cache hits and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "10",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "3",
+          "cached_input_cost": "0.3",
+          "output_cost": "15",
+          "chat_cost": "18.3",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "18.3"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3-prompt-caching",
+      "description": "Together’s prompt caching example bills 90 standard and 3,327 cached Kimi K3 prompt tokens for $0.0012681.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "10",
+        "input_tokens": "3417",
+        "cached_input_tokens": "3327",
+        "output_tokens": "0"
+      },
+      "expected": [
+        {
+          "input_cost": "0.00027",
+          "cached_input_cost": "0.0009981",
+          "output_cost": "0",
+          "chat_cost": "0.0012681",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.0012681"
+        }
+      ]
+    },
+    {
+      "id": "chat-kimi-k3-us",
+      "description": "US-only Kimi K3 with one million tokens each of uncached input, cache hits and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "11",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "3.75",
+          "cached_input_cost": "0.375",
+          "output_cost": "18.75",
+          "chat_cost": "22.875",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "22.875"
+        }
+      ]
+    },
+    {
+      "id": "chat-custom-at-defaults",
+      "description": "Custom at its initial US-only Kimi K3 prices with one million tokens each of uncached input, cache hits and output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "12",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "3.75",
+          "cached_input_cost": "0.375",
+          "output_cost": "18.75",
+          "chat_cost": "22.875",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "22.875"
+        }
+      ]
+    },
+    {
+      "id": "custom-chat",
+      "description": "Custom prices replace all three token prices with no extra regional uplift.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "12",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "custom_input_per_m": "0.15",
+        "custom_cached_per_m": "0.015",
+        "custom_output_per_m": "0.6"
+      },
+      "expected": [
+        {
+          "input_cost": "0.15",
+          "cached_input_cost": "0.015",
+          "output_cost": "0.6",
+          "chat_cost": "0.765",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.765"
+        }
+      ]
+    },
+    {
+      "id": "custom-without-caching",
+      "description": "Enter identical cached and regular input prices for a custom model without a cache discount.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "12",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "custom_input_per_m": "0.17",
+        "custom_cached_per_m": "0.17",
+        "custom_output_per_m": "0.25"
+      },
+      "expected": [
+        {
+          "input_cost": "0.17",
+          "cached_input_cost": "0.17",
+          "output_cost": "0.25",
+          "chat_cost": "0.59",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.59"
+        }
+      ]
+    },
+    {
+      "id": "cache-price-check",
+      "description": "A custom cache price above the ordinary input price is used and flagged for review.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "12",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "custom_input_per_m": "1",
+        "custom_cached_per_m": "2"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "2",
+          "output_cost": "0",
+          "chat_cost": "2",
+          "cache_needs_review": true,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "2"
+        }
+      ]
+    },
+    {
+      "id": "no-hits",
+      "description": "Global DeepSeek Flash bills a full prompt at the normal rate when there are no hits.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.3",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0.3",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.3"
+        }
+      ]
+    },
+    {
+      "id": "all-hits",
+      "description": "An entire prompt may receive the cached price without any uncached charges.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0.006",
+          "output_cost": "0",
+          "chat_cost": "0.006",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.006"
+        }
+      ]
+    },
+    {
+      "id": "overreported-hits",
+      "description": "One cache hit above the prompt total is capped and signals a review.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000001"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0.006",
+          "output_cost": "0",
+          "chat_cost": "0.006",
+          "cache_needs_review": true,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.006"
+        }
+      ]
+    },
+    {
+      "id": "hits-without-input",
+      "description": "A cache volume alone never creates billable input.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "cached_input_tokens": "50000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": true,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "one-hit",
+      "description": "One cached token is metered without rounding its cost to cents.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "1",
+        "cached_input_tokens": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0.000000006",
+          "output_cost": "0",
+          "chat_cost": "0.000000006",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.000000006"
+        }
+      ]
+    },
+    {
+      "id": "chat-regional-override",
+      "description": "A premium override applies to uncached input, hits and output on the US endpoint.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "us_premium": "0.1"
+      },
+      "expected": [
+        {
+          "input_cost": "0.33",
+          "cached_input_cost": "0.0066",
+          "output_cost": "1.32",
+          "chat_cost": "1.6566",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "1.6566"
+        }
+      ]
+    },
+    {
+      "id": "gpu-off",
+      "description": "A disabled dedicated tier ignores ready hours and flags them for review.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "0",
+        "gpu_hours": "2"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "gpu-h100",
+      "description": "One idle but ready H100 GPU-hour for general inference uses the public dedicated price.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "1",
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "5.49",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "5.49"
+        }
+      ]
+    },
+    {
+      "id": "embedding-gpu-h100",
+      "description": "One idle but ready H100 GPU-hour for embeddings uses the public dedicated price.",
+      "periods": 1,
+      "inputs": {
+        "embedding_gpu_tier": "1",
+        "embedding_gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "5.49",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "5.49"
+        }
+      ]
+    },
+    {
+      "id": "rerank-gpu-h100",
+      "description": "One idle but ready H100 GPU-hour for reranking uses the public dedicated price.",
+      "periods": 1,
+      "inputs": {
+        "rerank_gpu_tier": "1",
+        "rerank_gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "5.49",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "5.49"
+        }
+      ]
+    },
+    {
+      "id": "gpu-h200",
+      "description": "One idle but ready H200 GPU-hour for general inference uses the public dedicated price and flags the sales guidance.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "2",
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "5.99",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "5.99"
+        }
+      ]
+    },
+    {
+      "id": "embedding-gpu-h200",
+      "description": "One idle but ready H200 GPU-hour for embeddings uses the public dedicated price and flags the sales guidance.",
+      "periods": 1,
+      "inputs": {
+        "embedding_gpu_tier": "2",
+        "embedding_gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "5.99",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "5.99"
+        }
+      ]
+    },
+    {
+      "id": "rerank-gpu-h200",
+      "description": "One idle but ready H200 GPU-hour for reranking uses the public dedicated price and flags the sales guidance.",
+      "periods": 1,
+      "inputs": {
+        "rerank_gpu_tier": "2",
+        "rerank_gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "5.99",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "5.99"
+        }
+      ]
+    },
+    {
+      "id": "gpu-b200",
+      "description": "One idle but ready B200 GPU-hour for general inference uses the public dedicated price.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "3",
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "9.29",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "9.29"
+        }
+      ]
+    },
+    {
+      "id": "embedding-gpu-b200",
+      "description": "One idle but ready B200 GPU-hour for embeddings uses the public dedicated price.",
+      "periods": 1,
+      "inputs": {
+        "embedding_gpu_tier": "3",
+        "embedding_gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "9.29",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "9.29"
+        }
+      ]
+    },
+    {
+      "id": "rerank-gpu-b200",
+      "description": "One idle but ready B200 GPU-hour for reranking uses the public dedicated price.",
+      "periods": 1,
+      "inputs": {
+        "rerank_gpu_tier": "3",
+        "rerank_gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "9.29",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "9.29"
+        }
+      ]
+    },
+    {
+      "id": "gpu-b300",
+      "description": "One idle but ready B300 GPU-hour for general inference uses the public dedicated price and flags the sales guidance.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "4",
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "11.49",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "11.49"
+        }
+      ]
+    },
+    {
+      "id": "embedding-gpu-b300",
+      "description": "One idle but ready B300 GPU-hour for embeddings uses the public dedicated price and flags the sales guidance.",
+      "periods": 1,
+      "inputs": {
+        "embedding_gpu_tier": "4",
+        "embedding_gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "11.49",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "11.49"
+        }
+      ]
+    },
+    {
+      "id": "rerank-gpu-b300",
+      "description": "One idle but ready B300 GPU-hour for reranking uses the public dedicated price and flags the sales guidance.",
+      "periods": 1,
+      "inputs": {
+        "rerank_gpu_tier": "4",
+        "rerank_gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "11.49",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "11.49"
+        }
+      ]
+    },
+    {
+      "id": "gpu-gb300",
+      "description": "One idle but ready GB300 NVL72 GPU-hour for general inference uses the public dedicated price and flags the sales guidance.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "5",
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "15.79",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "15.79"
+        }
+      ]
+    },
+    {
+      "id": "embedding-gpu-gb300",
+      "description": "One idle but ready GB300 NVL72 GPU-hour for embeddings uses the public dedicated price and flags the sales guidance.",
+      "periods": 1,
+      "inputs": {
+        "embedding_gpu_tier": "5",
+        "embedding_gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "15.79",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "15.79"
+        }
+      ]
+    },
+    {
+      "id": "rerank-gpu-gb300",
+      "description": "One idle but ready GB300 NVL72 GPU-hour for reranking uses the public dedicated price and flags the sales guidance.",
+      "periods": 1,
+      "inputs": {
+        "rerank_gpu_tier": "5",
+        "rerank_gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "15.79",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "15.79"
+        }
+      ]
+    },
+    {
+      "id": "h100-day",
+      "description": "The dedicated pricing guide’s 24-hour H100 example yields $131.76 before rounding.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "1",
+        "gpu_hours": "24"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "131.76",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "131.76"
+        }
+      ]
+    },
+    {
+      "id": "h100-month",
+      "description": "The guide’s continuously ready H100 over 30 days is 720 GPU-hours at $5.49 per hour.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "1",
+        "gpu_hours": "720"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "3952.8",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "3952.8"
+        }
+      ]
+    },
+    {
+      "id": "replicas",
+      "description": "Three ready replicas with four B200 GPUs each running for 15 minutes consume three GPU-hours.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "3",
+        "gpu_hours": "3"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "27.87",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "27.87"
+        }
+      ]
+    },
+    {
+      "id": "separate-gpu-pools",
+      "description": "Independent hardware choices charge general inference, embedding and reranking once each.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "1",
+        "gpu_hours": "0.25",
+        "embedding_gpu_tier": "3",
+        "embedding_gpu_hours": "2",
+        "rerank_gpu_tier": "2",
+        "rerank_gpu_hours": "1.5"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "1.3725",
+          "embeddings_cost": "18.58",
+          "rerank_cost": "8.985",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "28.9375"
+        }
+      ]
+    },
+    {
+      "id": "gpu-override",
+      "description": "A quoted H200 price is shared by the selected endpoints with no charges for unused replicas.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "2",
+        "gpu_hours": "3",
+        "embedding_gpu_tier": "2",
+        "embedding_gpu_hours": "1",
+        "rerank_gpu_tier": "2",
+        "h200_hourly": "5"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "15",
+          "embeddings_cost": "5",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "20"
+        }
+      ]
+    },
+    {
+      "id": "stop-and-start",
+      "description": "Billing stops at zero ready hours and resumes on the remaining replica.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "gpu_tier": "1",
+        "gpu_hours": [
+          "2",
+          "0",
+          "0.5"
+        ]
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "10.98",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "10.98"
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0"
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "2.745",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "2.745"
+        }
+      ]
+    },
+    {
+      "id": "image-off",
+      "description": "Disabled image channels ignore output megapixels and quoted image counts.",
+      "periods": 1,
+      "inputs": {
+        "image_megapixels": "1",
+        "flux_2_megapixels": "1",
+        "passthrough_images": "2",
+        "passthrough_per_image": "0.1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "flux-11",
+      "description": "FLUX1.1 [pro] charges per megapixel independently of the Kontext step count.",
+      "periods": 1,
+      "inputs": {
+        "image_tier": "1",
+        "image_megapixels": "2",
+        "kontext_steps": "56"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0.08",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0.08",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.08"
+        }
+      ]
+    },
+    {
+      "id": "image-1024",
+      "description": "The model guide’s 1024 × 1024 output at $0.04 per decimal megapixel costs exactly $0.04194304.",
+      "periods": 1,
+      "inputs": {
+        "image_tier": "2",
+        "image_megapixels": "1.048576"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0.04194304",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0.04194304",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.04194304"
+        }
+      ]
+    },
+    {
+      "id": "image-4096",
+      "description": "The model guide’s 4096 × 4096 output has 16 times as many pixels as a 1024 × 1024 image.",
+      "periods": 1,
+      "inputs": {
+        "image_tier": "2",
+        "image_megapixels": "16.777216"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0.67108864",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0.67108864",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.67108864"
+        }
+      ]
+    },
+    {
+      "id": "kontext-below",
+      "description": "Kontext [pro] includes 28 steps even when the request uses fewer.",
+      "periods": 1,
+      "inputs": {
+        "image_tier": "2",
+        "image_megapixels": "3",
+        "kontext_steps": "27"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0.12",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0.12",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.12"
+        }
+      ]
+    },
+    {
+      "id": "kontext-boundary",
+      "description": "Kontext [max] uses its base price at exactly 28 steps.",
+      "periods": 1,
+      "inputs": {
+        "image_tier": "3",
+        "image_megapixels": "7",
+        "kontext_steps": "28"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0.56",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0.56",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.56"
+        }
+      ]
+    },
+    {
+      "id": "kontext-above",
+      "description": "Kontext [max] bills 29 steps in proportion to the 28 included steps.",
+      "periods": 1,
+      "inputs": {
+        "image_tier": "3",
+        "image_megapixels": "7",
+        "kontext_steps": "29"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0.58",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0.58",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.58"
+        }
+      ]
+    },
+    {
+      "id": "kontext-double",
+      "description": "Doubling Kontext [pro] steps doubles the cost of the same outputs.",
+      "periods": 1,
+      "inputs": {
+        "image_tier": "2",
+        "image_megapixels": "1.25",
+        "kontext_steps": "56"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0.1",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0.1",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "flux-2-below",
+      "description": "FLUX.2 [max] below 50 steps still bills the full base price.",
+      "periods": 1,
+      "inputs": {
+        "flux_2_enabled": "1",
+        "flux_2_megapixels": "1",
+        "flux_2_steps": "49"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0.07",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0.07",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.07"
+        }
+      ]
+    },
+    {
+      "id": "flux-2-boundary",
+      "description": "FLUX.2 [max] includes exactly 50 steps per generated image.",
+      "periods": 1,
+      "inputs": {
+        "flux_2_enabled": "1",
+        "flux_2_megapixels": "1",
+        "flux_2_steps": "50"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0.07",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0.07",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.07"
+        }
+      ]
+    },
+    {
+      "id": "flux-2-above",
+      "description": "One extra FLUX.2 [max] step adds one fiftieth of the base price.",
+      "periods": 1,
+      "inputs": {
+        "flux_2_enabled": "1",
+        "flux_2_megapixels": "1",
+        "flux_2_steps": "51"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0.0714",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0.0714",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.0714"
+        }
+      ]
+    },
+    {
+      "id": "image-rate-missing",
+      "description": "Pass-through outputs with no confirmed price signal an incomplete estimate.",
+      "periods": 1,
+      "inputs": {
+        "passthrough_enabled": "1",
+        "passthrough_images": "4"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": true,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "image-quote",
+      "description": "A supplied per-image charge covers four outputs without any megapixel multiplier.",
+      "periods": 1,
+      "inputs": {
+        "passthrough_enabled": "1",
+        "passthrough_images": "4",
+        "passthrough_per_image": "0.134"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0.536",
+          "missing_image_rate": false,
+          "image_cost": "0.536",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.536"
+        }
+      ]
+    },
+    {
+      "id": "stt-off",
+      "description": "Audio minutes with no selected transcription tier are excluded and flagged.",
+      "periods": 1,
+      "inputs": {
+        "audio_minutes": "60"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "whisper-batch",
+      "description": "One hour of successful Whisper Large v3 Batch transcription costs $0.045 after the 50% discount.",
+      "periods": 1,
+      "inputs": {
+        "transcription_tier": "1",
+        "audio_minutes": "60"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0.045",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.045"
+        }
+      ]
+    },
+    {
+      "id": "parakeet-batch",
+      "description": "Parakeet TDT 0.6B v3 qualifies for the same Batch discount on fractional audio minutes.",
+      "periods": 1,
+      "inputs": {
+        "transcription_tier": "1",
+        "audio_minutes": "2.5"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0.001875",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.001875"
+        }
+      ]
+    },
+    {
+      "id": "standard-audio",
+      "description": "Whisper and Parakeet in standard mode cost $0.09 per audio hour even with a full Batch discount override.",
+      "periods": 1,
+      "inputs": {
+        "transcription_tier": "2",
+        "audio_minutes": "60",
+        "batch_discount": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0.09",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.09"
+        }
+      ]
+    },
+    {
+      "id": "realtime-audio",
+      "description": "Realtime Whisper or Parakeet uses $0.0035 per minute with no Batch reduction.",
+      "periods": 1,
+      "inputs": {
+        "transcription_tier": "3",
+        "audio_minutes": "60"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0.21",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.21"
+        }
+      ]
+    },
+    {
+      "id": "batch-isolation",
+      "description": "Eligible Batch transcription gets half price while ordinary or Batch chat and dedicated GPU time retain full rates.",
+      "periods": 1,
+      "inputs": {
+        "transcription_tier": "1",
+        "audio_minutes": "60",
+        "model_tier": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "gpu_tier": "1",
+        "gpu_hours": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0.3",
+          "cached_input_cost": "0.006",
+          "output_cost": "1.2",
+          "chat_cost": "1.506",
+          "cache_needs_review": false,
+          "dedicated_cost": "5.49",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0.045",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "7.041"
+        }
+      ]
+    },
+    {
+      "id": "batch-override",
+      "description": "A user-supplied quarter discount reduces only qualifying Batch transcription.",
+      "periods": 1,
+      "inputs": {
+        "transcription_tier": "1",
+        "audio_minutes": "60",
+        "batch_discount": "0.25"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0.0675",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "0.0675"
+        }
+      ]
+    },
+    {
+      "id": "tts-off",
+      "description": "A character count alone cannot trigger speech synthesis charges.",
+      "periods": 1,
+      "inputs": {
+        "tts_characters": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": true,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "tts-kokoro",
+      "description": "Kokoro-82M bills one million speech synthesis characters.",
+      "periods": 1,
+      "inputs": {
+        "tts_tier": "1",
+        "tts_characters": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "4",
+          "inactive_usage": false,
+          "monthly_cost": "4"
+        }
+      ]
+    },
+    {
+      "id": "tts-qwen3",
+      "description": "Qwen3 TTS 12Hz 1.7B bills one million speech synthesis characters.",
+      "periods": 1,
+      "inputs": {
+        "tts_tier": "2",
+        "tts_characters": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "20",
+          "inactive_usage": false,
+          "monthly_cost": "20"
+        }
+      ]
+    },
+    {
+      "id": "tts-sonic",
+      "description": "Cartesia Sonic, Sonic 2 and Sonic 3 share the same price per million characters.",
+      "periods": 1,
+      "inputs": {
+        "tts_tier": "3",
+        "tts_characters": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "65",
+          "inactive_usage": false,
+          "monthly_cost": "65"
+        }
+      ]
+    },
+    {
+      "id": "mixed-month",
+      "description": "A mixed month sums separate chat, GPU, image, transcription and synthesis charges without adding subtotals twice.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "gpu_tier": "5",
+        "embedding_gpu_tier": "4",
+        "rerank_gpu_tier": "2",
+        "image_tier": "3",
+        "flux_2_enabled": "1",
+        "passthrough_enabled": "1",
+        "transcription_tier": "1",
+        "tts_tier": "2",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "gpu_hours": "1",
+        "embedding_gpu_hours": "2",
+        "rerank_gpu_hours": "3",
+        "image_megapixels": "1",
+        "flux_2_megapixels": "2",
+        "passthrough_images": "4",
+        "audio_minutes": "60",
+        "tts_characters": "1000000",
+        "passthrough_per_image": "0.035"
+      },
+      "expected": [
+        {
+          "input_cost": "1.26",
+          "cached_input_cost": "0.234",
+          "output_cost": "3.96",
+          "chat_cost": "5.454",
+          "cache_needs_review": false,
+          "dedicated_cost": "15.79",
+          "embeddings_cost": "22.98",
+          "rerank_cost": "17.97",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "0.08",
+          "flux_2_cost": "0.14",
+          "passthrough_image_cost": "0.14",
+          "missing_image_rate": false,
+          "image_cost": "0.36",
+          "transcription_cost": "0.045",
+          "tts_cost": "20",
+          "inactive_usage": false,
+          "monthly_cost": "82.599"
+        }
+      ]
+    },
+    {
+      "id": "upper-boundary",
+      "description": "At the quantity and price limits, one active GPU meter reaches exactly 10^36 USD.",
+      "periods": 1,
+      "inputs": {
+        "gpu_tier": "3",
+        "gpu_hours": "1000000000000000000000000",
+        "b200_hourly": "1000000000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "0",
+          "cache_needs_review": false,
+          "dedicated_cost": "1000000000000000000000000000000000000",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "1000000000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "id": "upper-clamps",
+      "description": "Above the limits, each usage and unit price is capped before totalizing all active services, including very high image step counts.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "12",
+        "gpu_tier": "5",
+        "embedding_gpu_tier": "4",
+        "rerank_gpu_tier": "2",
+        "image_tier": "3",
+        "flux_2_enabled": "1",
+        "passthrough_enabled": "1",
+        "transcription_tier": "3",
+        "tts_tier": "3",
+        "input_tokens": "10000000000000000000000000",
+        "cached_input_tokens": "10000000000000000000000000",
+        "output_tokens": "10000000000000000000000000",
+        "gpu_hours": "10000000000000000000000000",
+        "embedding_gpu_hours": "10000000000000000000000000",
+        "rerank_gpu_hours": "10000000000000000000000000",
+        "image_megapixels": "10000000000000000000000000",
+        "flux_2_megapixels": "10000000000000000000000000",
+        "passthrough_images": "10000000000000000000000000",
+        "audio_minutes": "10000000000000000000000000",
+        "tts_characters": "10000000000000000000000000",
+        "spot_input_per_m": "10000000000000",
+        "flash_input_per_m": "10000000000000",
+        "fast_input_per_m": "10000000000000",
+        "hy4_input_per_m": "10000000000000",
+        "step5_input_per_m": "10000000000000",
+        "glm_53_input_per_m": "10000000000000",
+        "kimi_k3_input_per_m": "10000000000000",
+        "custom_input_per_m": "10000000000000",
+        "spot_cached_per_m": "10000000000000",
+        "flash_cached_per_m": "10000000000000",
+        "fast_cached_per_m": "10000000000000",
+        "hy4_cached_per_m": "10000000000000",
+        "step5_cached_per_m": "10000000000000",
+        "glm_53_cached_per_m": "10000000000000",
+        "kimi_k3_cached_per_m": "10000000000000",
+        "custom_cached_per_m": "10000000000000",
+        "spot_output_per_m": "10000000000000",
+        "flash_output_per_m": "10000000000000",
+        "fast_output_per_m": "10000000000000",
+        "hy4_output_per_m": "10000000000000",
+        "step5_output_per_m": "10000000000000",
+        "glm_53_output_per_m": "10000000000000",
+        "kimi_k3_output_per_m": "10000000000000",
+        "custom_output_per_m": "10000000000000",
+        "h100_hourly": "10000000000000",
+        "h200_hourly": "10000000000000",
+        "b200_hourly": "10000000000000",
+        "b300_hourly": "10000000000000",
+        "gb300_hourly": "10000000000000",
+        "flux_11_per_mp": "10000000000000",
+        "kontext_pro_per_mp": "10000000000000",
+        "kontext_max_per_mp": "10000000000000",
+        "flux_2_max_per_mp": "10000000000000",
+        "passthrough_per_image": "10000000000000",
+        "standard_per_minute": "10000000000000",
+        "realtime_per_minute": "10000000000000",
+        "kokoro_per_m": "10000000000000",
+        "qwen3_tts_per_m": "10000000000000",
+        "sonic_per_m": "10000000000000",
+        "kontext_steps": "10000000000000000000000000",
+        "flux_2_steps": "10000000000000000000000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "1000000000000000000000000000000",
+          "output_cost": "1000000000000000000000000000000",
+          "chat_cost": "2000000000000000000000000000000",
+          "cache_needs_review": false,
+          "dedicated_cost": "1000000000000000000000000000000000000",
+          "embeddings_cost": "1000000000000000000000000000000000000",
+          "rerank_cost": "1000000000000000000000000000000000000",
+          "confirm_gpu_rate": true,
+          "flux_1_cost": "1000000000000000000000000000000000000",
+          "flux_2_cost": "1000000000000000000000000000000000000",
+          "passthrough_image_cost": "1000000000000000000000000000000000000",
+          "missing_image_rate": false,
+          "image_cost": "3000000000000000000000000000000000000",
+          "transcription_cost": "1000000000000000000000000000000000000",
+          "tts_cost": "1000000000000000000000000000000",
+          "inactive_usage": false,
+          "monthly_cost": "7000003000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "id": "valid-hits-above-clamp",
+      "description": "A 75% cache hit rate stays valid when both token counts exceed the billing cap.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "input_tokens": "2000000000000000000000000",
+        "cached_input_tokens": "1500000000000000000000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "234000000000000000",
+          "output_cost": "0",
+          "chat_cost": "234000000000000000",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "234000000000000000"
+        }
+      ]
+    },
+    {
+      "id": "excess-hits-above-clamp",
+      "description": "One extra hit above the prompt count still raises a warning when both counts exceed the billing cap.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "8",
+        "input_tokens": "2000000000000000000000000",
+        "cached_input_tokens": "2000000000000000000000001"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "234000000000000000",
+          "output_cost": "0",
+          "chat_cost": "234000000000000000",
+          "cache_needs_review": true,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "234000000000000000"
+        }
+      ]
+    },
+    {
+      "id": "upper-us-price",
+      "description": "The final US-only input rate also stays within the price limit after adding the premium.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "input_tokens": "10000000000000000000000000",
+        "flash_input_per_m": "10000000000000"
+      },
+      "expected": [
+        {
+          "input_cost": "1000000000000000000000000000000",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "chat_cost": "1000000000000000000000000000000",
+          "cache_needs_review": false,
+          "dedicated_cost": "0",
+          "embeddings_cost": "0",
+          "rerank_cost": "0",
+          "confirm_gpu_rate": false,
+          "flux_1_cost": "0",
+          "flux_2_cost": "0",
+          "passthrough_image_cost": "0",
+          "missing_image_rate": false,
+          "image_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "inactive_usage": false,
+          "monthly_cost": "1000000000000000000000000000000"
+        }
+      ]
+    }
+  ]
+}

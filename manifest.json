@@ -32,6 +32,12 @@
       "package_hash": "sha256:ea50960289e6c426d29ae4e4ef8b2271a975f258b994fdb2edb63c04c8e37074"
     },
     {
+      "slug": "assemblyai",
+      "name": "@77eggs/assemblyai",
+      "version": "1.0.0",
+      "package_hash": "sha256:c4058ea98ca88e543fb042266c82e54ae04a61ad56dee490201f0c1c23bdb4b3"
+    },
+    {
       "slug": "auth0",
       "name": "@77eggs/auth0",
       "version": "1.0.0",
@@ -308,6 +314,12 @@
       "package_hash": "sha256:44df3c1e788f7e2d853b4a2993b3add5d6bdf095374999974de02e38d55b0a60"
     },
     {
+      "slug": "fireworks-ai",
+      "name": "@77eggs/fireworks-ai",
+      "version": "1.0.0",
+      "package_hash": "sha256:01a30fb707c08b85dec93c77e6b90b7df12aedb63497509e888a7c0782ddc90c"
+    },
+    {
       "slug": "fly-io",
       "name": "@77eggs/fly-io",
       "version": "1.0.1",
@@ -488,6 +500,12 @@
       "package_hash": "sha256:971dabc307729a18b87473d1e44e378228dbe4b2214ff945d0abe85dd537ca9a"
     },
     {
+      "slug": "postmark-email",
+      "name": "@77eggs/postmark-email",
+      "version": "1.0.0",
+      "package_hash": "sha256:0d3b68665d69e61410e3807cb7760962bcd85d68fa0e4ac6f62b4b61581f94a9"
+    },
+    {
       "slug": "railway",
       "name": "@77eggs/railway",
       "version": "1.0.0",
@@ -570,6 +588,12 @@
       "name": "@77eggs/superwall",
       "version": "1.0.0",
       "package_hash": "sha256:f283bd41e8306d2869dec4890833a8042b1fefd12079db40b413b15a5c298de0"
+    },
+    {
+      "slug": "together-ai",
+      "name": "@77eggs/together-ai",
+      "version": "1.0.0",
+      "package_hash": "sha256:1e07469270afc4482b5b6f9bc63b623566a0a30cffabd20ae4f47b71c4cbdeb0"
     },
     {
       "slug": "turso-sqlite",

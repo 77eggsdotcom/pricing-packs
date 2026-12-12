@@ -59,7 +59,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (105)
+## Official packs (109)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -68,6 +68,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/anthropic-claude](packs/anthropic-claude/README.md) | 1.1.1 | [Pack](packs/anthropic-claude/pack.json) | [Fixtures](packs/anthropic-claude/conformance.json) |
 | [@77eggs/apple-app-store](packs/apple-app-store/README.md) | 1.0.1 | [Pack](packs/apple-app-store/pack.json) | [Fixtures](packs/apple-app-store/conformance.json) |
 | [@77eggs/appstore-google-play](packs/appstore-google-play/README.md) | 1.0.2 | [Pack](packs/appstore-google-play/pack.json) | [Fixtures](packs/appstore-google-play/conformance.json) |
+| [@77eggs/assemblyai](packs/assemblyai/README.md) | 1.0.0 | [Pack](packs/assemblyai/pack.json) | [Fixtures](packs/assemblyai/conformance.json) |
 | [@77eggs/auth0](packs/auth0/README.md) | 1.0.0 | [Pack](packs/auth0/pack.json) | [Fixtures](packs/auth0/conformance.json) |
 | [@77eggs/aws-api-gateway](packs/aws-api-gateway/README.md) | 1.0.0 | [Pack](packs/aws-api-gateway/pack.json) | [Fixtures](packs/aws-api-gateway/conformance.json) |
 | [@77eggs/aws-bedrock](packs/aws-bedrock/README.md) | 1.0.0 | [Pack](packs/aws-bedrock/pack.json) | [Fixtures](packs/aws-bedrock/conformance.json) |
@@ -114,6 +115,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/elevenlabs](packs/elevenlabs/README.md) | 1.0.0 | [Pack](packs/elevenlabs/pack.json) | [Fixtures](packs/elevenlabs/conformance.json) |
 | [@77eggs/etsy-seller-fees](packs/etsy-seller-fees/README.md) | 1.0.0 | [Pack](packs/etsy-seller-fees/pack.json) | [Fixtures](packs/etsy-seller-fees/conformance.json) |
 | [@77eggs/firebase-auth](packs/firebase-auth/README.md) | 1.1.1 | [Pack](packs/firebase-auth/pack.json) | [Fixtures](packs/firebase-auth/conformance.json) |
+| [@77eggs/fireworks-ai](packs/fireworks-ai/README.md) | 1.0.0 | [Pack](packs/fireworks-ai/pack.json) | [Fixtures](packs/fireworks-ai/conformance.json) |
 | [@77eggs/fly-io](packs/fly-io/README.md) | 1.0.1 | [Pack](packs/fly-io/pack.json) | [Fixtures](packs/fly-io/conformance.json) |
 | [@77eggs/gcp-bigquery](packs/gcp-bigquery/README.md) | 1.0.0 | [Pack](packs/gcp-bigquery/pack.json) | [Fixtures](packs/gcp-bigquery/conformance.json) |
 | [@77eggs/gcp-cloud-run](packs/gcp-cloud-run/README.md) | 1.0.0 | [Pack](packs/gcp-cloud-run/pack.json) | [Fixtures](packs/gcp-cloud-run/conformance.json) |
@@ -144,6 +146,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/pinecone](packs/pinecone/README.md) | 1.0.0 | [Pack](packs/pinecone/pack.json) | [Fixtures](packs/pinecone/conformance.json) |
 | [@77eggs/polar-payments](packs/polar-payments/README.md) | 1.1.1 | [Pack](packs/polar-payments/pack.json) | [Fixtures](packs/polar-payments/conformance.json) |
 | [@77eggs/posthog](packs/posthog/README.md) | 1.0.0 | [Pack](packs/posthog/pack.json) | [Fixtures](packs/posthog/conformance.json) |
+| [@77eggs/postmark-email](packs/postmark-email/README.md) | 1.0.0 | [Pack](packs/postmark-email/pack.json) | [Fixtures](packs/postmark-email/conformance.json) |
 | [@77eggs/railway](packs/railway/README.md) | 1.0.0 | [Pack](packs/railway/pack.json) | [Fixtures](packs/railway/conformance.json) |
 | [@77eggs/render](packs/render/README.md) | 1.0.0 | [Pack](packs/render/pack.json) | [Fixtures](packs/render/conformance.json) |
 | [@77eggs/resend-email](packs/resend-email/README.md) | 1.1.2 | [Pack](packs/resend-email/pack.json) | [Fixtures](packs/resend-email/conformance.json) |
@@ -158,6 +161,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/stripe-tax](packs/stripe-tax/README.md) | 1.0.0 | [Pack](packs/stripe-tax/pack.json) | [Fixtures](packs/stripe-tax/conformance.json) |
 | [@77eggs/supabase](packs/supabase/README.md) | 1.2.1 | [Pack](packs/supabase/pack.json) | [Fixtures](packs/supabase/conformance.json) |
 | [@77eggs/superwall](packs/superwall/README.md) | 1.0.0 | [Pack](packs/superwall/pack.json) | [Fixtures](packs/superwall/conformance.json) |
+| [@77eggs/together-ai](packs/together-ai/README.md) | 1.0.0 | [Pack](packs/together-ai/pack.json) | [Fixtures](packs/together-ai/conformance.json) |
 | [@77eggs/turso-sqlite](packs/turso-sqlite/README.md) | 1.1.1 | [Pack](packs/turso-sqlite/pack.json) | [Fixtures](packs/turso-sqlite/conformance.json) |
 | [@77eggs/twilio-sms](packs/twilio-sms/README.md) | 1.0.1 | [Pack](packs/twilio-sms/pack.json) | [Fixtures](packs/twilio-sms/conformance.json) |
 | [@77eggs/twilio-voice](packs/twilio-voice/README.md) | 1.0.0 | [Pack](packs/twilio-voice/pack.json) | [Fixtures](packs/twilio-voice/conformance.json) |

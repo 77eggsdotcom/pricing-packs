@@ -1,0 +1,5041 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/assemblyai",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Both services start off with no charges or alerts.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "empty-workload",
+      "description": "Selecting a speech model and a Gateway model incurs no minimum.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "0",
+        "gateway_model": "10",
+        "gateway_input_tokens": "0",
+        "gateway_output_tokens": "0"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "disabled-services",
+      "description": "Usage with both services off is flagged and cannot incur charges.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "0",
+        "billed_seconds": "600",
+        "gateway_model": "0",
+        "gateway_input_tokens": "120",
+        "gateway_output_tokens": "20"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": true
+        }
+      ]
+    },
+    {
+      "id": "no-audio",
+      "description": "Every add-on is capped at zero when no audio is processed.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "0",
+        "keyterms_seconds": "3600",
+        "prompting_seconds": "3600",
+        "diarization_seconds": "3600",
+        "domain_seconds": "3600",
+        "voice_focus_seconds": "3600",
+        "pii_text_seconds": "3600",
+        "pii_audio_seconds": "3600",
+        "profanity_seconds": "3600",
+        "speaker_id_low_seconds": "3600",
+        "speaker_id_medium_seconds": "3600",
+        "summary_low_seconds": "3600",
+        "summary_medium_seconds": "3600",
+        "translation_seconds": "3600",
+        "custom_formatting_seconds": "3600",
+        "entity_detection_seconds": "3600",
+        "sentiment_seconds": "3600",
+        "key_phrases_seconds": "3600",
+        "topic_detection_seconds": "3600",
+        "moderation_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": true
+        }
+      ]
+    },
+    {
+      "id": "no-session",
+      "description": "Voice Focus and speaker labels cost zero with no open session time.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "5",
+        "billed_seconds": "0",
+        "voice_focus_seconds": "10",
+        "diarization_seconds": "2"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "disabled-addons",
+      "description": "Feature requests alone cannot activate an unselected speech model.",
+      "periods": 1,
+      "inputs": {
+        "keyterms_seconds": "1",
+        "prompting_seconds": "1"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": true
+        }
+      ]
+    },
+    {
+      "id": "zero-across-models",
+      "description": "Idle months on every speech service have zero cost.",
+      "periods": 6,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "billed_seconds": "0"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "universal-two",
+      "description": "Universal-2 includes keyterms and language detection.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "1",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.15",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.15",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "stt-three-seven",
+      "description": "An hour of recorded STT-3.7 is billed before signup credits.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.21",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "synchronous",
+      "description": "One 20-minute Sync request includes keyterms and conversation context.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "3",
+        "billed_seconds": "1200",
+        "keyterms_seconds": "1200"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0.1",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.1",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "realtime",
+      "description": "One hour of open Realtime sessions includes keyterms.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.3",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "realtime-agent",
+      "description": "One hour of voice-agent session time includes keyterms.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "5",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.45",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.45",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "universal-three-six-pro",
+      "description": "Universal-3.6 Pro Realtime shares the agent rate and supports Voice Focus.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "5",
+        "billed_seconds": "1800",
+        "voice_focus_seconds": "1800"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.225",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0.05",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.275",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "dictation",
+      "description": "One aggregate hour of Dictation includes rewriting, keyterms and prompts.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "6",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "3600",
+        "prompting_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0.62",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.62",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "dictation-millisecond",
+      "description": "A one-millisecond Dictation request has no minimum charge.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "6",
+        "billed_seconds": "0.001"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0.0000001722222222222222222222222222222222222222",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.0000001722222222222222222222222222222222222222",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "one-second",
+      "description": "A single second of Universal-2 is prorated at the recorded rate.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "1",
+        "billed_seconds": "1"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.00004166666666666666666666666666666666666667",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.00004166666666666666666666666666666666666667",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "eleven-seconds",
+      "description": "The pricing guide’s eleven-second recording incurs no 15-second or minute rounding.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "11"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.0006416666666666666666666666666666666666667",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.0006416666666666666666666666666666666666667",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "addon-one-second",
+      "description": "A one-second STT-3.7 recording with diarization prorates both charges.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "1",
+        "diarization_seconds": "1"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.00005833333333333333333333333333333333333333",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.000005555555555555555555555555555555555555556",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.000005555555555555555555555555555555555555556",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.00006388888888888888888888888888888888888889",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "trimmed-recording",
+      "description": "A three-minute processed segment incurs only three minutes of STT-3.7.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "180"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.0105",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.0105",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "three-channels",
+      "description": "The billing example uses 900 seconds for five minutes across three channels.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "900"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.0525",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.0525",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "stereo-file",
+      "description": "A one-hour stereo recording with separate channels bills two hours.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "1",
+        "billed_seconds": "7200"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.3",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.3",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "two-parallel-sessions",
+      "description": "Two concurrent five-minute Realtime sessions incur ten minutes of charges.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.05",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.05",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "idle-connection",
+      "description": "A forgotten agent socket open until the three-hour timeout bills 10,800 seconds including silence.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "5",
+        "billed_seconds": "10800"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "1.35",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "1.35",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "one-session-second",
+      "description": "One second of open agent time is billable even in silence.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "5",
+        "billed_seconds": "1"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.000125",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.000125",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "sync-batch",
+      "description": "Prompting on half of the Sync audio adds a prorated charge across several requests.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "3",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "3600",
+        "prompting_seconds": "1800"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0.3",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.025",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.025",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.325",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-prompts-split",
+      "description": "STT-3.7 bills half an hour each of keyterms and contextual prompting on separate requests without a duration alert.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "1800",
+        "prompting_seconds": "1800"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.26",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "unsupported-prompt",
+      "description": "Universal-2 includes keyterms but cannot use contextual prompting.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "1",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "3600",
+        "prompting_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.15",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.15",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": true
+        }
+      ]
+    },
+    {
+      "id": "unavailable-focus",
+      "description": "Standard Realtime ignores unsupported Voice Focus and reports it.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "3600",
+        "voice_focus_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.3",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": true
+        }
+      ]
+    },
+    {
+      "id": "unavailable-analysis",
+      "description": "Streaming excludes recorded analysis, content moderation and PII audio redaction.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "3600",
+        "sentiment_seconds": "600",
+        "topic_detection_seconds": "900",
+        "pii_audio_seconds": "1800",
+        "moderation_seconds": "1"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.3",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": true
+        }
+      ]
+    },
+    {
+      "id": "unavailable-sync",
+      "description": "Sync accepts paid prompting and excludes diarization, medical, transcript and safety features.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "3",
+        "billed_seconds": "3600",
+        "diarization_seconds": "60",
+        "domain_seconds": "1",
+        "prompting_seconds": "3600",
+        "summary_low_seconds": "100",
+        "pii_text_seconds": "600",
+        "profanity_seconds": "10"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0.3",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.35",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": true
+        }
+      ]
+    },
+    {
+      "id": "unavailable-dictation",
+      "description": "Dictation excludes separately billed speaker and translation features.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "6",
+        "billed_seconds": "900",
+        "diarization_seconds": "900",
+        "translation_seconds": "900",
+        "speaker_id_medium_seconds": "900"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0.155",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.155",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": true
+        }
+      ]
+    },
+    {
+      "id": "recorded-keyterms-limit",
+      "description": "STT-3.7 keyterms bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "keyterms_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.26",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.26",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-prompting-limit",
+      "description": "STT-3.7 contextual prompting bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "prompting_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.26",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.26",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-diarization-limit",
+      "description": "Recorded diarization bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "diarization_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.02",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.02",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.23",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.02",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.02",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.23",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-domain-limit",
+      "description": "Recorded medical or veterinary transcription bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "domain_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0.15",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.15",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.36",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0.15",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.15",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.36",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-pii-text-limit",
+      "description": "Recorded PII text redaction bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "pii_text_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0.08",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.08",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.29",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0.08",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.08",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.29",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-pii-audio-limit",
+      "description": "PII audio redaction with underlying text redaction bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "pii_audio_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0.13",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.13",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.34",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0.13",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.13",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.34",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-profanity-limit",
+      "description": "Recorded profanity filtering bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "profanity_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0.01",
+          "analysis_cost": "0",
+          "addons_cost": "0.01",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.22",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0.01",
+          "analysis_cost": "0",
+          "addons_cost": "0.01",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.22",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-speaker-id-low-limit",
+      "description": "Low effort identification with required speaker labels bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "speaker_id_low_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0.02",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.02",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.04",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.25",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0.02",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.02",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.04",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.25",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-speaker-id-medium-limit",
+      "description": "Medium effort identification with required speaker labels bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "speaker_id_medium_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0.1",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.02",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.12",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.33",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0.1",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.02",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.12",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.33",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-summary-low-limit",
+      "description": "Low effort chapter summaries bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "summary_low_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0.02",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.02",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.23",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0.02",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.02",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.23",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-summary-medium-limit",
+      "description": "Medium effort chapter summaries bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "summary_medium_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0.07",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.07",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.28",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0.07",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.07",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.28",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-translation-limit",
+      "description": "Single-target translation bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "translation_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.06",
+          "addons_cost": "0.06",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.27",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.06",
+          "addons_cost": "0.06",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.27",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-custom-formatting-limit",
+      "description": "Custom formatting bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "custom_formatting_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.03",
+          "addons_cost": "0.03",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.24",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.03",
+          "addons_cost": "0.03",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.24",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-entity-detection-limit",
+      "description": "Entity detection bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "entity_detection_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.08",
+          "addons_cost": "0.08",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.29",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.08",
+          "addons_cost": "0.08",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.29",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-sentiment-limit",
+      "description": "Sentiment analysis bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "sentiment_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.02",
+          "addons_cost": "0.02",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.23",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.02",
+          "addons_cost": "0.02",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.23",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-key-phrases-limit",
+      "description": "Key phrases bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "key_phrases_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.01",
+          "addons_cost": "0.01",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.22",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.01",
+          "addons_cost": "0.01",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.22",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-topic-detection-limit",
+      "description": "IAB topic detection bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "topic_detection_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.15",
+          "addons_cost": "0.15",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.36",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.15",
+          "addons_cost": "0.15",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.36",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-moderation-limit",
+      "description": "Content moderation bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "moderation_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0.15",
+          "analysis_cost": "0",
+          "addons_cost": "0.15",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.36",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0.15",
+          "analysis_cost": "0",
+          "addons_cost": "0.15",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.36",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "sync-prompting-limit",
+      "description": "Sync contextual prompting bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "3",
+        "billed_seconds": "3600",
+        "prompting_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0.3",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.35",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0.3",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.35",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "stream-diarization-limit",
+      "description": "Streaming diarization bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "3600",
+        "diarization_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.12",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.12",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.42",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.12",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.12",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.42",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "stream-pii-text-limit",
+      "description": "Streaming text redaction bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "3600",
+        "pii_text_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0.12",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.12",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.42",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0.12",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.12",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.42",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "stream-domain-limit",
+      "description": "Streaming medical or veterinary transcription bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "3600",
+        "domain_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0.15",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.15",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.45",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0.15",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.15",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.45",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "stream-prompting-limit",
+      "description": "Streaming contextual prompting bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "3600",
+        "prompting_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.35",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.35",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "stream-profanity-limit",
+      "description": "Streaming profanity filtering at the assumed Guardrails rate bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "3600",
+        "profanity_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0.01",
+          "analysis_cost": "0",
+          "addons_cost": "0.01",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.31",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0.01",
+          "analysis_cost": "0",
+          "addons_cost": "0.01",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.31",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "agent-voice-focus-limit",
+      "description": "Agent Voice Focus bills exactly one hour at 3,600 seconds and flags a one-second excess.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "5",
+        "billed_seconds": "3600",
+        "voice_focus_seconds": [
+          "3600",
+          "3601"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.45",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0.1",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.1",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.55",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.45",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0.1",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.1",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.55",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "veterinary",
+      "description": "Universal-2 adds veterinary terminology for half of its recordings.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "1",
+        "billed_seconds": "7200",
+        "domain_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.3",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0.15",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.15",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.45",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "streaming-medical",
+      "description": "Medical Mode on voice-agent sessions stacks with Voice Focus and text redaction.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "5",
+        "billed_seconds": "7200",
+        "domain_seconds": "3600",
+        "voice_focus_seconds": "1800",
+        "pii_text_seconds": "7200"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.9",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0.15",
+          "voice_focus_cost": "0.05",
+          "pii_cost": "0.24",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.44",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "1.34",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "identification-split",
+      "description": "Identification effort shares one recording and cannot add a second diarization fee.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "diarization_seconds": "3600",
+        "speaker_id_low_seconds": [
+          "2700",
+          "2701"
+        ],
+        "speaker_id_medium_seconds": "900"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0.04",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.02",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.06",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.27",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0.04",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.02",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.06",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.27",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "identification-minimum",
+      "description": "The combined identification duration sets the lower bound on diarization.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "7200",
+        "diarization_seconds": "900",
+        "speaker_id_low_seconds": "3600",
+        "speaker_id_medium_seconds": "1800"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.42",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0.07",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.03",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.1",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.52",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "wider-diarization",
+      "description": "Speaker labels may cover more audio than name identification.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "1",
+        "billed_seconds": "7200",
+        "diarization_seconds": "5400",
+        "speaker_id_low_seconds": "1800"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.3",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0.01",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.03",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.04",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.34",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "chapter-split",
+      "description": "Medium effort summaries take precedence when the two effort durations exceed the available recording.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "summary_low_seconds": [
+          "1800",
+          "1801"
+        ],
+        "summary_medium_seconds": "1800"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0.045",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.045",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.255",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0.045",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.045",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.255",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "pii-shared",
+      "description": "Redacting text for the full recording and half the audio charges the text duration once.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "pii_text_seconds": "3600",
+        "pii_audio_seconds": "1800"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0.105",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.105",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.315",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "pii-minimum",
+      "description": "Audio redaction implies at least the same coverage for text redaction.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "1",
+        "billed_seconds": "3600",
+        "pii_text_seconds": "900",
+        "pii_audio_seconds": "1800"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.15",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0.065",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.065",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.215",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "stacked-analysis",
+      "description": "Six independent analysis features stack on the same half-hour of recorded audio.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "1800",
+        "translation_seconds": "1800",
+        "custom_formatting_seconds": "1800",
+        "entity_detection_seconds": "1800",
+        "sentiment_seconds": "1800",
+        "key_phrases_seconds": "1800",
+        "topic_detection_seconds": "1800"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.105",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.175",
+          "addons_cost": "0.175",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.28",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "stacked-safety",
+      "description": "Profanity filtering and moderation stack independently of PII redaction.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "7200",
+        "profanity_seconds": "7200",
+        "moderation_seconds": "3600",
+        "pii_text_seconds": "7200",
+        "pii_audio_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.42",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0.21",
+          "filtering_cost": "0.17",
+          "analysis_cost": "0",
+          "addons_cost": "0.38",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.8",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "stacked-streaming",
+      "description": "Agent session features use open session time with no extra keyterms fee.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "5",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "3600",
+        "prompting_seconds": "3600",
+        "diarization_seconds": "3600",
+        "domain_seconds": "3600",
+        "voice_focus_seconds": "3600",
+        "pii_text_seconds": "3600",
+        "profanity_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.45",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0.12",
+          "domain_cost": "0.15",
+          "voice_focus_cost": "0.1",
+          "pii_cost": "0.12",
+          "filtering_cost": "0.01",
+          "analysis_cost": "0",
+          "addons_cost": "0.55",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "1",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-podcast",
+      "description": "AssemblyAI’s podcast search example uses 1,000 Universal-2 hours for $150.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "1",
+        "billed_seconds": "3600000"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "150",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "150",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-contact-center",
+      "description": "AssemblyAI’s 10,000-hour contact center costs $2,300 with diarization or $3,100 with text redaction as well.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "36000000",
+        "diarization_seconds": "36000000",
+        "pii_text_seconds": [
+          "0",
+          "36000000"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "2100",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "200",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "200",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "2300",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "2100",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "200",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "800",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "1000",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "3100",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-healthcare",
+      "description": "AssemblyAI’s 5,000-hour clinical workload costs $1,800 with Medical Mode.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "18000000",
+        "domain_seconds": "18000000"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "1050",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "750",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "750",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "1800",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-notetaker",
+      "description": "AssemblyAI’s 5,000-hour live notetaker costs $2,100 with streaming diarization.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "18000000",
+        "diarization_seconds": "18000000"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "1500",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "600",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "600",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "2100",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "vendor-agent",
+      "description": "AssemblyAI’s 20,000-hour voice agent costs $9,000 before optional Voice Focus.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "5",
+        "billed_seconds": "72000000",
+        "keyterms_seconds": "72000000",
+        "voice_focus_seconds": [
+          "0",
+          "72000000"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "9000",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "9000",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "9000",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "2000",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "2000",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "11000",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-nemotron",
+      "description": "Nemotron Lightning 3.5 30B A3B uses the published input and output prices with no listed regional surcharge.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": "1",
+        "gateway_input_tokens": [
+          "1000000",
+          "0",
+          "1000000"
+        ],
+        "gateway_output_tokens": [
+          "0",
+          "1000000",
+          "1000000"
+        ],
+        "gateway_regional_premium": [
+          "0",
+          "0",
+          "0.1"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.05",
+          "monthly_cost": "0.05",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.2",
+          "monthly_cost": "0.2",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.25",
+          "monthly_cost": "0.25",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-gemini-lite",
+      "description": "Gemini 2.5 Flash Lite prices input and output separately and adds 10% for in-region use.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": "2",
+        "gateway_input_tokens": [
+          "1000000",
+          "0",
+          "1000000"
+        ],
+        "gateway_output_tokens": [
+          "0",
+          "1000000",
+          "1000000"
+        ],
+        "gateway_regional_premium": [
+          "0",
+          "0",
+          "0.1"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.1",
+          "monthly_cost": "0.1",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.4",
+          "monthly_cost": "0.4",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.55",
+          "monthly_cost": "0.55",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-gpt-oss",
+      "description": "GPT OSS 120B uses the published input and output prices with no listed regional surcharge.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": "3",
+        "gateway_input_tokens": [
+          "1000000",
+          "0",
+          "1000000"
+        ],
+        "gateway_output_tokens": [
+          "0",
+          "1000000",
+          "1000000"
+        ],
+        "gateway_regional_premium": [
+          "0",
+          "0",
+          "0.1"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.15",
+          "monthly_cost": "0.15",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.6",
+          "monthly_cost": "0.6",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.75",
+          "monthly_cost": "0.75",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-luna",
+      "description": "GPT-5.6 Luna prices input and output separately and adds 10% for in-region use.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": "4",
+        "gateway_input_tokens": [
+          "1000000",
+          "0",
+          "1000000"
+        ],
+        "gateway_output_tokens": [
+          "0",
+          "1000000",
+          "1000000"
+        ],
+        "gateway_regional_premium": [
+          "0",
+          "0",
+          "0.1"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.2",
+          "monthly_cost": "0.2",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "1.2",
+          "monthly_cost": "1.2",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "1.54",
+          "monthly_cost": "1.54",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-gemini-flash",
+      "description": "Gemini 2.5 Flash prices input and output separately and adds 10% for in-region use.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": "5",
+        "gateway_input_tokens": [
+          "1000000",
+          "0",
+          "1000000"
+        ],
+        "gateway_output_tokens": [
+          "0",
+          "1000000",
+          "1000000"
+        ],
+        "gateway_regional_premium": [
+          "0",
+          "0",
+          "0.1"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.3",
+          "monthly_cost": "0.3",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "2.5",
+          "monthly_cost": "2.5",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "3.08",
+          "monthly_cost": "3.08",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-gemini-flash-38",
+      "description": "Gemini 3.8 Flash prices input and output separately and adds 10% for in-region use.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": "6",
+        "gateway_input_tokens": [
+          "1000000",
+          "0",
+          "1000000"
+        ],
+        "gateway_output_tokens": [
+          "0",
+          "1000000",
+          "1000000"
+        ],
+        "gateway_regional_premium": [
+          "0",
+          "0",
+          "0.1"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.75",
+          "monthly_cost": "0.75",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "3.75",
+          "monthly_cost": "3.75",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "4.95",
+          "monthly_cost": "4.95",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-haiku",
+      "description": "Haiku 4.5 prices input and output separately and adds 10% for in-region use.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": "7",
+        "gateway_input_tokens": [
+          "1000000",
+          "0",
+          "1000000"
+        ],
+        "gateway_output_tokens": [
+          "0",
+          "1000000",
+          "1000000"
+        ],
+        "gateway_regional_premium": [
+          "0",
+          "0",
+          "0.1"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "1",
+          "monthly_cost": "1",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "5",
+          "monthly_cost": "5",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "6.6",
+          "monthly_cost": "6.6",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-sol",
+      "description": "GPT-6.2 Sol requires a 10% regional premium on both input and output, including when the premium is set to zero.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": "8",
+        "gateway_input_tokens": [
+          "1000000",
+          "0",
+          "1000000"
+        ],
+        "gateway_output_tokens": [
+          "0",
+          "1000000",
+          "1000000"
+        ],
+        "gateway_regional_premium": [
+          "0",
+          "0",
+          "0.1"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "2.2",
+          "monthly_cost": "2.2",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "11",
+          "monthly_cost": "11",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "13.2",
+          "monthly_cost": "13.2",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-sonnet",
+      "description": "Sonnet 4.6 prices input and output separately and adds 10% for in-region use.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": "9",
+        "gateway_input_tokens": [
+          "1000000",
+          "0",
+          "1000000"
+        ],
+        "gateway_output_tokens": [
+          "0",
+          "1000000",
+          "1000000"
+        ],
+        "gateway_regional_premium": [
+          "0",
+          "0",
+          "0.1"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "3",
+          "monthly_cost": "3",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "15",
+          "monthly_cost": "15",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "19.8",
+          "monthly_cost": "19.8",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-astra",
+      "description": "GPT-6 Astra requires a 10% regional premium on both input and output, including when the premium is set to zero.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": "10",
+        "gateway_input_tokens": [
+          "1000000",
+          "0",
+          "1000000"
+        ],
+        "gateway_output_tokens": [
+          "0",
+          "1000000",
+          "1000000"
+        ],
+        "gateway_regional_premium": [
+          "0",
+          "0",
+          "0.1"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "11",
+          "monthly_cost": "11",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "55",
+          "monthly_cost": "55",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "66",
+          "monthly_cost": "66",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-single-tokens",
+      "description": "Individual tokens use million-token prices with no block rounding or audio requirement.",
+      "periods": 1,
+      "inputs": {
+        "gateway_model": "7",
+        "gateway_input_tokens": "1",
+        "gateway_output_tokens": "1"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.0000066",
+          "monthly_cost": "0.0000066",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-default-region",
+      "description": "US or EU routing adds 10% to both sides of a standard Sonnet request.",
+      "periods": 1,
+      "inputs": {
+        "gateway_model": "9",
+        "gateway_input_tokens": "2500000",
+        "gateway_output_tokens": "200000"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "11.55",
+          "monthly_cost": "11.55",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-explicit-global",
+      "description": "Global routing removes the premium for the same Sonnet workload.",
+      "periods": 1,
+      "inputs": {
+        "gateway_model": "9",
+        "gateway_input_tokens": "2500000",
+        "gateway_output_tokens": "200000",
+        "gateway_regional_premium": "0"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "10.5",
+          "monthly_cost": "10.5",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-custom-initial",
+      "description": "Custom starts at the published in-region Astra example with routing already included.",
+      "periods": 1,
+      "inputs": {
+        "gateway_model": "11",
+        "gateway_input_tokens": "1000000",
+        "gateway_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "66",
+          "monthly_cost": "66",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-effective-rates",
+      "description": "Custom effective token prices include routing and discounts even when below the preset prices.",
+      "periods": 1,
+      "inputs": {
+        "gateway_model": "11",
+        "gateway_input_tokens": "2500000",
+        "gateway_output_tokens": "200000",
+        "gateway_custom_input_per_m": "0.04",
+        "gateway_custom_output_per_m": "0.12"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.124",
+          "monthly_cost": "0.124",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-free-input",
+      "description": "A zero custom input quote leaves output tokens billable at their exact net price.",
+      "periods": 1,
+      "inputs": {
+        "gateway_model": "11",
+        "gateway_input_tokens": "1000000",
+        "gateway_output_tokens": "1000000",
+        "gateway_custom_input_per_m": "0",
+        "gateway_custom_output_per_m": "0.37"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.37",
+          "monthly_cost": "0.37",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-reference-overrides",
+      "description": "Global preset rate edits apply before the regional premium.",
+      "periods": 1,
+      "inputs": {
+        "gateway_model": "2",
+        "gateway_input_tokens": "1000000",
+        "gateway_output_tokens": "250000",
+        "gateway_flash_lite_input_per_m": "0.12",
+        "gateway_flash_lite_output_per_m": "0.4",
+        "gateway_regional_premium": "0.05"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0.231",
+          "monthly_cost": "0.231",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-disabled",
+      "description": "Gateway tokens on a disabled model leave speech charges intact and raise an alert.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "gateway_model": "0",
+        "gateway_input_tokens": "1",
+        "gateway_output_tokens": "0"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.21",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": true
+        }
+      ]
+    },
+    {
+      "id": "no-implicit-gateway",
+      "description": "Dictation rewriting never creates billable Gateway tokens on its own.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "6",
+        "billed_seconds": "1800",
+        "gateway_model": "8",
+        "gateway_input_tokens": "0",
+        "gateway_output_tokens": "0"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0.31",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.31",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "regional-maximum",
+      "description": "The upper bound on the regional fraction doubles a qualifying list charge.",
+      "periods": 1,
+      "inputs": {
+        "gateway_model": "2",
+        "gateway_input_tokens": "1000000",
+        "gateway_output_tokens": "1000000",
+        "gateway_regional_premium": "1"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "1",
+          "monthly_cost": "1",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "negotiated-speech",
+      "description": "A negotiated recorded rate and a waived diarization rate still allow billed identification.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "7200",
+        "stt_37_hourly": "0.125",
+        "recorded_diarization_hourly": "0",
+        "speaker_id_low_seconds": "3600",
+        "speaker_id_low_hourly": "0.01"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.25",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0.01",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.01",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.26",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "negotiated-stream",
+      "description": "Streaming price overrides leave the recorded tariffs unused.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "7200",
+        "realtime_hourly": "0.25",
+        "streaming_diarization_hourly": "0.1",
+        "recorded_diarization_hourly": "0.04",
+        "diarization_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.5",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0.1",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.1",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.6",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "production-month",
+      "description": "A 1,000-hour STT-3.7 workload with diarization, partial redaction, summaries and Sonnet tokens includes both speech and token charges.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600000",
+        "diarization_seconds": "3600000",
+        "pii_text_seconds": "1800000",
+        "summary_low_seconds": "900000",
+        "gateway_model": "9",
+        "gateway_input_tokens": "2500000",
+        "gateway_output_tokens": "200000"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "210",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "5",
+          "prompting_cost": "0",
+          "diarization_cost": "20",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "40",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "65",
+          "llm_gateway_cost": "11.55",
+          "monthly_cost": "286.55",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "no-monthly-credit",
+      "description": "Identical monthly usage has identical list charges without a recurring $50 credit.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "1",
+        "billed_seconds": "1200000"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "50",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "50",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "50",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "50",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "duration-unit-price-limits",
+      "description": "At and one above the volume and hourly price limits, recorded and feature charges stay bounded.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "speech_model": "1",
+        "billed_seconds": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "universal_2_hourly": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "domain_seconds": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "domain_hourly": [
+          "1000000000000",
+          "1000000000001"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "277777777777777777777777777777777.7777778",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "277777777777777777777777777777777.7777778",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "277777777777777777777777777777777.7777778",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "555555555555555555555555555555555.5555556",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "277777777777777777777777777777777.7777778",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "277777777777777777777777777777777.7777778",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "277777777777777777777777777777777.7777778",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "555555555555555555555555555555555.5555556",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "token-price-limits",
+      "description": "At and one above both limits, input and output token costs share the same finite ceiling.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": "11",
+        "gateway_input_tokens": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "gateway_output_tokens": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "gateway_custom_input_per_m": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "gateway_custom_output_per_m": [
+          "1000000000000",
+          "1000000000001"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "2000000000000000000000000000000",
+          "monthly_cost": "2000000000000000000000000000000",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "2000000000000000000000000000000",
+          "monthly_cost": "2000000000000000000000000000000",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "oversized-subset",
+      "description": "An oversized feature quantity cannot inflate one hour of recorded speech.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "topic_detection_seconds": "1000000000000000000000001"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0.15",
+          "addons_cost": "0.15",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.36",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "oversized-idle",
+      "description": "Extreme inactive speech and Gateway prices never produce charges on zero usage.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "0",
+        "stt_37_hourly": "1000000000001",
+        "diarization_seconds": "1000000000000000000000000",
+        "recorded_diarization_hourly": "1000000000001",
+        "gateway_model": "11",
+        "gateway_input_tokens": "0",
+        "gateway_output_tokens": "0",
+        "gateway_custom_input_per_m": "1000000000001"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-prompts-overlap",
+      "description": "On one recorded STT-3.7 hour, two full hours of mutually exclusive prompts trigger an alert and bill one hour.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "3600",
+        "prompting_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.26",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-prompts-partial-overlap",
+      "description": "Two 36-minute prompt durations exceed one recorded STT-3.7 hour even though each fits individually.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "2160",
+        "prompting_seconds": "2160"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.26",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "recorded-prompt-priority",
+      "description": "With negotiated rates, STT-3.7 allocates 30 minutes to contextual prompts first and the remaining 30 to keyterms.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "2",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "3600",
+        "prompting_seconds": "1800",
+        "keyterms_hourly": "0.08",
+        "prompting_hourly": "0.04"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0.21",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.06",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.06",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.27",
+          "exceeds_addon_duration": true,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "realtime-both-prompts",
+      "description": "Realtime can use included keyterms and paid contextual prompts for the same hour.",
+      "periods": 1,
+      "inputs": {
+        "speech_model": "4",
+        "billed_seconds": "3600",
+        "keyterms_seconds": "3600",
+        "prompting_seconds": "3600"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0.3",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0.05",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0.05",
+          "llm_gateway_cost": "0",
+          "monthly_cost": "0.35",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-sol-zero-premium",
+      "description": "GPT-6.2 Sol bills one million tokens in each direction at the regional minimum even with a zero premium.",
+      "periods": 1,
+      "inputs": {
+        "gateway_model": "8",
+        "gateway_input_tokens": "1000000",
+        "gateway_output_tokens": "1000000",
+        "gateway_regional_premium": "0"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "13.2",
+          "monthly_cost": "13.2",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-astra-zero-premium",
+      "description": "GPT-6 Astra bills one million tokens in each direction at the regional minimum even with a zero premium.",
+      "periods": 1,
+      "inputs": {
+        "gateway_model": "10",
+        "gateway_input_tokens": "1000000",
+        "gateway_output_tokens": "1000000",
+        "gateway_regional_premium": "0"
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "66",
+          "monthly_cost": "66",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    },
+    {
+      "id": "gateway-regional-floor",
+      "description": "Sol and Astra apply a 10% minimum while honoring a higher regional premium.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "gateway_model": [
+          "8",
+          "8",
+          "10",
+          "10"
+        ],
+        "gateway_input_tokens": "1000000",
+        "gateway_output_tokens": "1000000",
+        "gateway_regional_premium": [
+          "0.05",
+          "0.2",
+          "0.05",
+          "0.2"
+        ]
+      },
+      "expected": [
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "13.2",
+          "monthly_cost": "13.2",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "14.4",
+          "monthly_cost": "14.4",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "66",
+          "monthly_cost": "66",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        },
+        {
+          "prerecorded_cost": "0",
+          "sync_cost": "0",
+          "streaming_cost": "0",
+          "dictation_cost": "0",
+          "speaker_identification_cost": "0",
+          "summarization_cost": "0",
+          "prompting_cost": "0",
+          "diarization_cost": "0",
+          "domain_cost": "0",
+          "voice_focus_cost": "0",
+          "pii_cost": "0",
+          "filtering_cost": "0",
+          "analysis_cost": "0",
+          "addons_cost": "0",
+          "llm_gateway_cost": "72",
+          "monthly_cost": "72",
+          "exceeds_addon_duration": false,
+          "unsupported_usage": false
+        }
+      ]
+    }
+  ]
+}
