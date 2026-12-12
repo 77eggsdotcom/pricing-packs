@@ -65,6 +65,8 @@
 - [@77eggs/azure-database-postgresql README](packs/azure-database-postgresql/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-functions JSON](packs/azure-functions/pack.json) — Canonical package v1.0.0.
 - [@77eggs/azure-functions README](packs/azure-functions/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/azure-managed-redis JSON](packs/azure-managed-redis/pack.json) — Canonical package v1.0.0.
+- [@77eggs/azure-managed-redis README](packs/azure-managed-redis/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-sql-database JSON](packs/azure-sql-database/pack.json) — Canonical package v1.0.0.
 - [@77eggs/azure-sql-database README](packs/azure-sql-database/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-vm JSON](packs/azure-vm/pack.json) — Canonical package v1.0.2.
@@ -139,6 +141,8 @@
 - [@77eggs/gcp-compute-engine README](packs/gcp-compute-engine/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/gcp-firestore JSON](packs/gcp-firestore/pack.json) — Canonical package v1.0.0.
 - [@77eggs/gcp-firestore README](packs/gcp-firestore/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/gcp-memorystore JSON](packs/gcp-memorystore/pack.json) — Canonical package v1.0.0.
+- [@77eggs/gcp-memorystore README](packs/gcp-memorystore/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/github-actions JSON](packs/github-actions/pack.json) — Canonical package v1.0.0.
 - [@77eggs/github-actions README](packs/github-actions/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-gemini JSON](packs/google-gemini/pack.json) — Canonical package v1.2.0.
@@ -147,6 +151,10 @@
 - [@77eggs/google-maps-platform README](packs/google-maps-platform/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-play JSON](packs/google-play/pack.json) — Canonical package v1.1.1.
 - [@77eggs/google-play README](packs/google-play/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/heroku JSON](packs/heroku/pack.json) — Canonical package v1.0.0.
+- [@77eggs/heroku README](packs/heroku/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/hetzner-cloud JSON](packs/hetzner-cloud/pack.json) — Canonical package v1.0.0.
+- [@77eggs/hetzner-cloud README](packs/hetzner-cloud/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/intercom JSON](packs/intercom/pack.json) — Canonical package v1.0.0.
 - [@77eggs/intercom README](packs/intercom/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/lago-billing JSON](packs/lago-billing/pack.json) — Canonical package v1.0.1.

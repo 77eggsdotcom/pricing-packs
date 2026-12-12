@@ -158,6 +158,12 @@
       "package_hash": "sha256:ab2454c85a9aa1ebe07cbb76f8f541e948237c06ecb67ca5aae32a07b37c1f74"
     },
     {
+      "slug": "azure-managed-redis",
+      "name": "@77eggs/azure-managed-redis",
+      "version": "1.0.0",
+      "package_hash": "sha256:e685288febdc069095e943ed92076d4d0f6da8c985c2f840e11cc9f80b26360a"
+    },
+    {
       "slug": "azure-sql-database",
       "name": "@77eggs/azure-sql-database",
       "version": "1.0.0",
@@ -380,6 +386,12 @@
       "package_hash": "sha256:b437d722ce203f0fa55da5293641570b7237673827037249cba4f4e847869077"
     },
     {
+      "slug": "gcp-memorystore",
+      "name": "@77eggs/gcp-memorystore",
+      "version": "1.0.0",
+      "package_hash": "sha256:bc395a0f764584a96f6af62ef42e06e22fddb558e407077b316ae31ab0cec9ab"
+    },
+    {
       "slug": "github-actions",
       "name": "@77eggs/github-actions",
       "version": "1.0.0",
@@ -402,6 +414,18 @@
       "name": "@77eggs/google-play",
       "version": "1.1.1",
       "package_hash": "sha256:fef2b4bdd3f0c87625c4f3ea4ab6bff9751a8375a7051ef35f788eb474c56d48"
+    },
+    {
+      "slug": "heroku",
+      "name": "@77eggs/heroku",
+      "version": "1.0.0",
+      "package_hash": "sha256:655b13deb1f755c80201a142948c7356e9955b7d74fd987de81a77665a1c4cb2"
+    },
+    {
+      "slug": "hetzner-cloud",
+      "name": "@77eggs/hetzner-cloud",
+      "version": "1.0.0",
+      "package_hash": "sha256:320a9a276f0d025e481e1d1faf75bfa9c645a6b3e8c3adfbad5dfa071bb94b5f"
     },
     {
       "slug": "intercom",

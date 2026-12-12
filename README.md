@@ -59,7 +59,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (113)
+## Official packs (117)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -89,6 +89,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/azure-cosmos-db](packs/azure-cosmos-db/README.md) | 1.0.0 | [Pack](packs/azure-cosmos-db/pack.json) | [Fixtures](packs/azure-cosmos-db/conformance.json) |
 | [@77eggs/azure-database-postgresql](packs/azure-database-postgresql/README.md) | 1.0.0 | [Pack](packs/azure-database-postgresql/pack.json) | [Fixtures](packs/azure-database-postgresql/conformance.json) |
 | [@77eggs/azure-functions](packs/azure-functions/README.md) | 1.0.0 | [Pack](packs/azure-functions/pack.json) | [Fixtures](packs/azure-functions/conformance.json) |
+| [@77eggs/azure-managed-redis](packs/azure-managed-redis/README.md) | 1.0.0 | [Pack](packs/azure-managed-redis/pack.json) | [Fixtures](packs/azure-managed-redis/conformance.json) |
 | [@77eggs/azure-sql-database](packs/azure-sql-database/README.md) | 1.0.0 | [Pack](packs/azure-sql-database/pack.json) | [Fixtures](packs/azure-sql-database/conformance.json) |
 | [@77eggs/azure-vm](packs/azure-vm/README.md) | 1.0.2 | [Pack](packs/azure-vm/pack.json) | [Fixtures](packs/azure-vm/conformance.json) |
 | [@77eggs/clerk-auth](packs/clerk-auth/README.md) | 1.1.1 | [Pack](packs/clerk-auth/pack.json) | [Fixtures](packs/clerk-auth/conformance.json) |
@@ -126,10 +127,13 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/gcp-cloud-storage](packs/gcp-cloud-storage/README.md) | 1.0.0 | [Pack](packs/gcp-cloud-storage/pack.json) | [Fixtures](packs/gcp-cloud-storage/conformance.json) |
 | [@77eggs/gcp-compute-engine](packs/gcp-compute-engine/README.md) | 1.0.0 | [Pack](packs/gcp-compute-engine/pack.json) | [Fixtures](packs/gcp-compute-engine/conformance.json) |
 | [@77eggs/gcp-firestore](packs/gcp-firestore/README.md) | 1.0.0 | [Pack](packs/gcp-firestore/pack.json) | [Fixtures](packs/gcp-firestore/conformance.json) |
+| [@77eggs/gcp-memorystore](packs/gcp-memorystore/README.md) | 1.0.0 | [Pack](packs/gcp-memorystore/pack.json) | [Fixtures](packs/gcp-memorystore/conformance.json) |
 | [@77eggs/github-actions](packs/github-actions/README.md) | 1.0.0 | [Pack](packs/github-actions/pack.json) | [Fixtures](packs/github-actions/conformance.json) |
 | [@77eggs/google-gemini](packs/google-gemini/README.md) | 1.2.0 | [Pack](packs/google-gemini/pack.json) | [Fixtures](packs/google-gemini/conformance.json) |
 | [@77eggs/google-maps-platform](packs/google-maps-platform/README.md) | 1.0.0 | [Pack](packs/google-maps-platform/pack.json) | [Fixtures](packs/google-maps-platform/conformance.json) |
 | [@77eggs/google-play](packs/google-play/README.md) | 1.1.1 | [Pack](packs/google-play/pack.json) | [Fixtures](packs/google-play/conformance.json) |
+| [@77eggs/heroku](packs/heroku/README.md) | 1.0.0 | [Pack](packs/heroku/pack.json) | [Fixtures](packs/heroku/conformance.json) |
+| [@77eggs/hetzner-cloud](packs/hetzner-cloud/README.md) | 1.0.0 | [Pack](packs/hetzner-cloud/pack.json) | [Fixtures](packs/hetzner-cloud/conformance.json) |
 | [@77eggs/intercom](packs/intercom/README.md) | 1.0.0 | [Pack](packs/intercom/pack.json) | [Fixtures](packs/intercom/conformance.json) |
 | [@77eggs/lago-billing](packs/lago-billing/README.md) | 1.0.1 | [Pack](packs/lago-billing/pack.json) | [Fixtures](packs/lago-billing/conformance.json) |
 | [@77eggs/metronome-billing](packs/metronome-billing/README.md) | 1.0.1 | [Pack](packs/metronome-billing/pack.json) | [Fixtures](packs/metronome-billing/conformance.json) |
