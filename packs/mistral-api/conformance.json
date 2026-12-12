@@ -1,0 +1,2460 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/mistral-api",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "All services start off with zero charges and no warnings.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "zero-usage",
+      "description": "Every meter at zero stays free with all services enabled and tool quotes entered.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "0",
+        "cached_input_tokens": "0",
+        "output_tokens": "0",
+        "ocr_3_pages": "0",
+        "ocr_3_annotated_pages": "0",
+        "ocr_41_pages": "0",
+        "ocr_41_annotated_pages": "0",
+        "mistral_embed_tokens": "0",
+        "codestral_embed_tokens": "0",
+        "mini_transcription_minutes": "0",
+        "small_transcription_minutes": "0",
+        "realtime_minutes": "0",
+        "voxtral_chat_minutes": "0",
+        "voxtral_chat_input_tokens": "0",
+        "voxtral_chat_output_tokens": "0",
+        "tts_characters": "0",
+        "web_search_calls": "0",
+        "code_interpreter_calls": "0",
+        "generated_images": "0",
+        "chat_mode": "2",
+        "ocr_mode": "2",
+        "embedding_mode": "2",
+        "audio_mode": "2",
+        "web_search_per_1k": "20",
+        "code_interpreter_per_1k": "35",
+        "generated_per_1k": "125"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "empty-batch",
+      "description": "Empty Batch jobs and an idle deprecated chat model raise no warnings.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "5",
+        "chat_mode": "1",
+        "ocr_mode": "1",
+        "audio_mode": "1",
+        "embedding_mode": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "empty-regional",
+      "description": "Regional pricing adds no fixed fee to zero usage.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "3",
+        "ocr_mode": "3",
+        "audio_mode": "3",
+        "embedding_mode": "3"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "inactive-chat",
+      "description": "A million input tokens with chat disabled trigger an inactive usage warning.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": true
+        }
+      ]
+    },
+    {
+      "id": "inactive-ocr",
+      "description": "Disabling OCR excludes both page categories from a chat estimate.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "input_tokens": "1000000",
+        "ocr_3_pages": "300",
+        "ocr_41_annotated_pages": "9"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.7",
+          "chat_cost": "0.7",
+          "input_cost": "0.7",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": true
+        }
+      ]
+    },
+    {
+      "id": "inactive-embedding",
+      "description": "Embedding usage needs its own mode even if chat pricing is enabled.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "mistral_embed_tokens": "1000",
+        "codestral_embed_tokens": "5000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": true
+        }
+      ]
+    },
+    {
+      "id": "inactive-audio",
+      "description": "An inactive audio mode excludes speech and live audio without raising a Batch warning.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "1",
+        "realtime_minutes": "10",
+        "tts_characters": "90"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": true
+        }
+      ]
+    },
+    {
+      "id": "inactive-all",
+      "description": "Turning off all inference services leaves only separately priced global tools.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "0",
+        "ocr_mode": "0",
+        "embedding_mode": "0",
+        "audio_mode": "0",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "model_tier": "7",
+        "ocr_41_pages": "100",
+        "mistral_embed_tokens": "75000",
+        "mini_transcription_minutes": "10",
+        "web_search_calls": "2",
+        "web_search_per_1k": "15"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.03",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0.03",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": true
+        }
+      ]
+    },
+    {
+      "id": "standard-ministral-3b",
+      "description": "Ministral 3 (3B) for one million tokens in each of uncached input, reported hits and output. Check the default cache fraction.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "0",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.21",
+          "chat_cost": "0.21",
+          "input_cost": "0.1",
+          "cached_input_cost": "0.01",
+          "output_cost": "0.1",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-ministral-8b",
+      "description": "Ministral 3 (8B) for one million tokens in each of uncached input, reported hits and output. Check the default cache fraction.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "1",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.315",
+          "chat_cost": "0.315",
+          "input_cost": "0.15",
+          "cached_input_cost": "0.015",
+          "output_cost": "0.15",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-ministral-14b",
+      "description": "Ministral 3 (14B) for one million tokens in each of uncached input, reported hits and output. Check the default cache fraction.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "2",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.42",
+          "chat_cost": "0.42",
+          "input_cost": "0.2",
+          "cached_input_cost": "0.02",
+          "output_cost": "0.2",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-glm-53-flash",
+      "description": "GLM 5.3 Flash for one million tokens in each of uncached input, reported hits and output.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.68",
+          "chat_cost": "0.68",
+          "input_cost": "0.15",
+          "cached_input_cost": "0.03",
+          "output_cost": "0.5",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-small-4",
+      "description": "Mistral Small 4 for one million tokens in each of uncached input, reported hits and output. Check the default cache fraction.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "4",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.765",
+          "chat_cost": "0.765",
+          "input_cost": "0.15",
+          "cached_input_cost": "0.015",
+          "output_cost": "0.6",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-codestral",
+      "description": "Codestral 25.08 for one million tokens in each of uncached input, reported hits and output. Check the default cache fraction. Check model retirement.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "5",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.23",
+          "chat_cost": "1.23",
+          "input_cost": "0.3",
+          "cached_input_cost": "0.03",
+          "output_cost": "0.9",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": true,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-deepseek",
+      "description": "DeepSeek V4.1 Flash 1017 for one million tokens in each of uncached input, reported hits and output.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "6",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.507",
+          "chat_cost": "1.507",
+          "input_cost": "0.3",
+          "cached_input_cost": "0.007",
+          "output_cost": "1.2",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-large-3",
+      "description": "Mistral Large 3 for one million tokens in each of uncached input, reported hits and output. Check the default cache fraction. Check model retirement.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "7",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.05",
+          "chat_cost": "2.05",
+          "input_cost": "0.5",
+          "cached_input_cost": "0.05",
+          "output_cost": "1.5",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": true,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-large-4",
+      "description": "Mistral Large 4 for one million tokens in each of uncached input, reported hits and output.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "8",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.87",
+          "chat_cost": "2.87",
+          "input_cost": "0.7",
+          "cached_input_cost": "0.07",
+          "output_cost": "2.1",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-glm-53",
+      "description": "GLM 5.3 for one million tokens in each of uncached input, reported hits and output.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "9",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.94",
+          "chat_cost": "5.94",
+          "input_cost": "1.4",
+          "cached_input_cost": "0.14",
+          "output_cost": "4.4",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-glm-54",
+      "description": "GLM-5.4 for one million tokens in each of uncached input, reported hits and output.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "10",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.94",
+          "chat_cost": "5.94",
+          "input_cost": "1.4",
+          "cached_input_cost": "0.14",
+          "output_cost": "4.4",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-medium-35",
+      "description": "Mistral Medium 3.5 for one million tokens in each of uncached input, reported hits and output. Check the default cache fraction. Check model retirement.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "11",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "9.15",
+          "chat_cost": "9.15",
+          "input_cost": "1.5",
+          "cached_input_cost": "0.15",
+          "output_cost": "7.5",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": true,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "standard-custom-default",
+      "description": "Custom at its initial prices for one million tokens in each of uncached input, reported hits and output.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "12",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "10.5",
+          "chat_cost": "10.5",
+          "input_cost": "1.5",
+          "cached_input_cost": "1.5",
+          "output_cost": "7.5",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "chat-standard",
+      "description": "One million global Mistral Large 4 prompt tokens with no cache hits cost $0.70.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "input_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.7",
+          "chat_cost": "0.7",
+          "input_cost": "0.7",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "official-cache-example",
+      "description": "Mistral’s cache example bills 5 ordinary tokens, 1,024 hits and 30 completion tokens at Large 4 rates.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "input_tokens": "1029",
+        "cached_input_tokens": "1024",
+        "output_tokens": "30"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00013818",
+          "chat_cost": "0.00013818",
+          "input_cost": "0.0000035",
+          "cached_input_cost": "0.00007168",
+          "output_cost": "0.000063",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "cache-63",
+      "description": "A 63-token prompt cannot contain a full block of reported hits.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "input_tokens": "63",
+        "cached_input_tokens": "63"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000441",
+          "chat_cost": "0.0000441",
+          "input_cost": "0.0000441",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "cache-64",
+      "description": "Exactly 64 cached tokens form one complete hit block.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "input_tokens": "64",
+        "cached_input_tokens": "64"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00000448",
+          "chat_cost": "0.00000448",
+          "input_cost": "0",
+          "cached_input_cost": "0.00000448",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "cache-65",
+      "description": "The 65th reported hit is charged as an ordinary token until the next full block.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "input_tokens": "65",
+        "cached_input_tokens": "65"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00000518",
+          "chat_cost": "0.00000518",
+          "input_cost": "0.0000007",
+          "cached_input_cost": "0.00000448",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "cache-too-many",
+      "description": "Excess cache hits stop at the prompt total before block rounding.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "input_tokens": "66",
+        "cached_input_tokens": "5000000000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00000588",
+          "chat_cost": "0.00000588",
+          "input_cost": "0.0000014",
+          "cached_input_cost": "0.00000448",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "cache-no-prompt",
+      "description": "A positive hit count alone creates no additional prompt usage.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "cached_input_tokens": "64"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "cache-fallback-only",
+      "description": "Only models without separate cache prices use the editable fallback fraction.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "4",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "cache_price_fraction": "0.25"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.7875",
+          "chat_cost": "0.7875",
+          "input_cost": "0.15",
+          "cached_input_cost": "0.0375",
+          "output_cost": "0.6",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "cache-explicit",
+      "description": "DeepSeek keeps its explicit hit price even when the fallback fraction changes.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "6",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "cache_price_fraction": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.007",
+          "chat_cost": "0.007",
+          "input_cost": "0",
+          "cached_input_cost": "0.007",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "batch-example",
+      "description": "The Batch guide’s three Ministral 3B completions have 31 prompt and 842 completion tokens in total.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "1",
+        "model_tier": "0",
+        "input_tokens": "31",
+        "output_tokens": "842"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00004365",
+          "chat_cost": "0.00004365",
+          "input_cost": "0.00000155",
+          "cached_input_cost": "0",
+          "output_cost": "0.0000421",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "batch-chat",
+      "description": "The 50% Batch discount applies to all three billed Large 4 token categories.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "1",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.435",
+          "chat_cost": "1.435",
+          "input_cost": "0.35",
+          "cached_input_cost": "0.035",
+          "output_cost": "1.05",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "regional-chat",
+      "description": "EU or US standard service adds 10% to ordinary, cached and output rates.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "3.157",
+          "chat_cost": "3.157",
+          "input_cost": "0.77",
+          "cached_input_cost": "0.077",
+          "output_cost": "2.31",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "priority-chat",
+      "description": "Global Priority adds 75% to the three eligible GLM 5.3 Flash token categories.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "4",
+        "model_tier": "3",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.19",
+          "chat_cost": "1.19",
+          "input_cost": "0.2625",
+          "cached_input_cost": "0.0525",
+          "output_cost": "0.875",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "regional-no-batch",
+      "description": "Regional chat ignores the Batch discount even if that discount is 100%.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "3",
+        "batch_discount": "1",
+        "input_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.77",
+          "chat_cost": "0.77",
+          "input_cost": "0.77",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "batch-no-regional",
+      "description": "Batch chat ignores regional and Priority premiums even at their upper bounds.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "1",
+        "regional_premium": "1",
+        "priority_premium": "1",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.05",
+          "chat_cost": "1.05",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "1.05",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "custom-prices",
+      "description": "Custom accepts independent input, cache and completion prices.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "12",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "custom_input_per_m": "0.8",
+        "custom_cached_per_m": "0.04",
+        "custom_output_per_m": "3.2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4.04",
+          "chat_cost": "4.04",
+          "input_cost": "0.8",
+          "cached_input_cost": "0.04",
+          "output_cost": "3.2",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "custom-partial-cache-override",
+      "description": "Custom flags the unchanged $1.50 cached price when the uncached price drops to $0.50 per million. Both charges still apply.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "12",
+        "custom_input_per_m": "0.5",
+        "custom_output_per_m": "2",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2",
+          "chat_cost": "2",
+          "input_cost": "0.5",
+          "cached_input_cost": "1.5",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": true,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "custom-zero",
+      "description": "A negotiated zero rate is preserved for every token class on Custom.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "12",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "custom_input_per_m": "0",
+        "custom_cached_per_m": "0",
+        "custom_output_per_m": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "inactive-rates",
+      "description": "Inactive Custom, Medium and discount parameters have no effect on ordinary Large 4 costs.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "custom_output_per_m": "900",
+        "custom_input_per_m": "400",
+        "custom_cached_per_m": "250",
+        "medium_35_input_per_m": "999",
+        "batch_discount": "1",
+        "priority_premium": "1",
+        "regional_premium": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.87",
+          "chat_cost": "2.87",
+          "input_cost": "0.7",
+          "cached_input_cost": "0.07",
+          "output_cost": "2.1",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "deprecated-no-cache",
+      "description": "Only the lifecycle flag applies to an ordinary Codestral completion.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "model_tier": "5",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.9",
+          "chat_cost": "0.9",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0.9",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": true,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "ocr-3-page",
+      "description": "One plain OCR 3 page is prorated at $0.002.",
+      "periods": 1,
+      "inputs": {
+        "ocr_mode": "2",
+        "ocr_3_pages": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.002",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0.002",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "ocr-3-annotation",
+      "description": "One OCR 3 annotated page costs $0.003 including recognition.",
+      "periods": 1,
+      "inputs": {
+        "ocr_mode": "2",
+        "ocr_3_annotated_pages": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.003",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0.003",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "ocr-41-page",
+      "description": "One plain OCR 4.1 page costs $0.004.",
+      "periods": 1,
+      "inputs": {
+        "ocr_mode": "2",
+        "ocr_41_pages": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.004",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0.004",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "ocr-41-annotation",
+      "description": "One annotated OCR 4.1 page costs $0.005 including recognition.",
+      "periods": 1,
+      "inputs": {
+        "ocr_mode": "2",
+        "ocr_41_annotated_pages": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.005",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0.005",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "ocr-41-over-1k",
+      "description": "Page 1,001 incurs one additional page charge without rounding the invoice up.",
+      "periods": 1,
+      "inputs": {
+        "ocr_mode": "2",
+        "ocr_41_pages": "1001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4.004",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "4.004",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "ocr-batch",
+      "description": "Global Batch halves the four OCR and annotation prices.",
+      "periods": 1,
+      "inputs": {
+        "ocr_mode": "1",
+        "ocr_3_pages": "1000",
+        "ocr_3_annotated_pages": "1000",
+        "ocr_41_pages": "1000",
+        "ocr_41_annotated_pages": "1000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "7",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "7",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "ocr-regional",
+      "description": "Regional pricing on 1,000 pages in each OCR category includes a $1.40 premium.",
+      "periods": 1,
+      "inputs": {
+        "ocr_mode": "3",
+        "ocr_3_pages": "1000",
+        "ocr_3_annotated_pages": "1000",
+        "ocr_41_pages": "1000",
+        "ocr_41_annotated_pages": "1000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "15.4",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "15.4",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "text-embeddings",
+      "description": "Mistral Embed bills only text input tokens.",
+      "periods": 1,
+      "inputs": {
+        "embedding_mode": "2",
+        "mistral_embed_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.1",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0.1",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "code-embeddings",
+      "description": "Codestral Embed bills its own code input tokens.",
+      "periods": 1,
+      "inputs": {
+        "embedding_mode": "2",
+        "codestral_embed_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.15",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0.15",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "batch-embeddings",
+      "description": "Batch jobs halve both embedding prices.",
+      "periods": 1,
+      "inputs": {
+        "embedding_mode": "1",
+        "mistral_embed_tokens": "1000000",
+        "codestral_embed_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.125",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0.125",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "regional-embeddings",
+      "description": "Regional embeddings add the endpoint premium to both token classes.",
+      "periods": 1,
+      "inputs": {
+        "embedding_mode": "3",
+        "mistral_embed_tokens": "1000000",
+        "codestral_embed_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.275",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0.275",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "mini-transcribe",
+      "description": "A half minute of Voxtral Mini Transcribe 3 is billed proportionally.",
+      "periods": 1,
+      "inputs": {
+        "audio_mode": "2",
+        "mini_transcription_minutes": "0.5"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00175",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0.00175",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "small-transcribe",
+      "description": "Voxtral Small Transcribe 3 charges by audio duration.",
+      "periods": 1,
+      "inputs": {
+        "audio_mode": "2",
+        "small_transcription_minutes": "60"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.24",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0.24",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "realtime",
+      "description": "Voxtral Mini Transcribe Realtime 3 uses a separate per-minute price.",
+      "periods": 1,
+      "inputs": {
+        "audio_mode": "2",
+        "realtime_minutes": "60"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.48",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0.48",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "speech-generation",
+      "description": "Voxtral Mini TTS 3 bills 1,000 characters as one thousandth of the list unit.",
+      "periods": 1,
+      "inputs": {
+        "audio_mode": "2",
+        "tts_characters": "1000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.013",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0.013",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "voxtral-chat",
+      "description": "Voxtral Small combines audio minutes with text input and output tokens.",
+      "periods": 1,
+      "inputs": {
+        "audio_mode": "2",
+        "voxtral_chat_minutes": "15",
+        "voxtral_chat_input_tokens": "100000",
+        "voxtral_chat_output_tokens": "10000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.073",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0.073",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "batch-audio",
+      "description": "Batch file jobs, including Voxtral Small chat, receive the discount.",
+      "periods": 1,
+      "inputs": {
+        "audio_mode": "1",
+        "mini_transcription_minutes": "100",
+        "small_transcription_minutes": "100",
+        "realtime_minutes": "0",
+        "tts_characters": "0",
+        "voxtral_chat_minutes": "100",
+        "voxtral_chat_input_tokens": "1000000",
+        "voxtral_chat_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.775",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0.375",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0.4",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "batch-live-voice",
+      "description": "Realtime remains at the standard rate when mixed with eligible Batch jobs.",
+      "periods": 1,
+      "inputs": {
+        "audio_mode": "1",
+        "realtime_minutes": "5",
+        "small_transcription_minutes": "10"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.06",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0.06",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": true,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "batch-speech",
+      "description": "Speech synthesis cannot receive the Batch discount.",
+      "periods": 1,
+      "inputs": {
+        "audio_mode": "1",
+        "tts_characters": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "13",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "13",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": true,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "regional-audio",
+      "description": "Regional audio charges include the premium on minutes, characters and text tokens.",
+      "periods": 1,
+      "inputs": {
+        "audio_mode": "3",
+        "mini_transcription_minutes": "100",
+        "small_transcription_minutes": "100",
+        "realtime_minutes": "100",
+        "tts_characters": "1000000",
+        "voxtral_chat_minutes": "100",
+        "voxtral_chat_input_tokens": "1000000",
+        "voxtral_chat_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "16.885",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "1.705",
+          "tts_cost": "14.3",
+          "voxtral_chat_cost": "0.88",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "tools-unquoted",
+      "description": "No tool rate is inferred from the selected model when an account price is missing.",
+      "periods": 1,
+      "inputs": {
+        "web_search_calls": "1",
+        "generated_images": "2",
+        "code_interpreter_calls": "3"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": true,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "tools-search",
+      "description": "A hypothetical $12 per 1,000 Web Search calls costs $0.024 for two calls.",
+      "periods": 1,
+      "inputs": {
+        "web_search_calls": "2",
+        "web_search_per_1k": "12"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.024",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0.024",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "tools-code",
+      "description": "A hypothetical $25 per 1,000 Code Interpreter calls bills each call proportionally.",
+      "periods": 1,
+      "inputs": {
+        "code_interpreter_calls": "3",
+        "code_interpreter_per_1k": "25"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.075",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0.075",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "tools-images",
+      "description": "An example $90 per 1,000 generated images adds $0.36 for four images.",
+      "periods": 1,
+      "inputs": {
+        "generated_images": "4",
+        "generated_per_1k": "90"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.36",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0.36",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "tools-missing-code",
+      "description": "An unpriced Code Interpreter call raises a warning while quoted searches remain billable.",
+      "periods": 1,
+      "inputs": {
+        "web_search_calls": "1",
+        "web_search_per_1k": "10",
+        "code_interpreter_calls": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.01",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0.01",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": true,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "tools-missing-images",
+      "description": "Missing image pricing leaves the confirmed code charge intact.",
+      "periods": 1,
+      "inputs": {
+        "generated_images": "1",
+        "code_interpreter_calls": "10",
+        "code_interpreter_per_1k": "5"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.05",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0.05",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": true,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "tools-missing-search",
+      "description": "Missing Web Search pricing leaves the confirmed image charge intact.",
+      "periods": 1,
+      "inputs": {
+        "web_search_calls": "1",
+        "generated_images": "2",
+        "generated_per_1k": "120"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.24",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0.24",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": true,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "mixed-invoice",
+      "description": "A global invoice combines all four services and three illustrative tool quotes without duplicating the chat subtotal.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "2",
+        "ocr_mode": "2",
+        "embedding_mode": "2",
+        "audio_mode": "2",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "mini_transcription_minutes": "100",
+        "small_transcription_minutes": "100",
+        "realtime_minutes": "100",
+        "tts_characters": "1000000",
+        "voxtral_chat_minutes": "100",
+        "voxtral_chat_input_tokens": "1000000",
+        "voxtral_chat_output_tokens": "1000000",
+        "ocr_3_pages": "1000",
+        "ocr_3_annotated_pages": "1000",
+        "ocr_41_pages": "1000",
+        "ocr_41_annotated_pages": "1000",
+        "mistral_embed_tokens": "1000000",
+        "codestral_embed_tokens": "1000000",
+        "web_search_calls": "200",
+        "web_search_per_1k": "12",
+        "code_interpreter_calls": "60",
+        "code_interpreter_per_1k": "25",
+        "generated_images": "3",
+        "generated_per_1k": "90"
+      },
+      "expected": [
+        {
+          "monthly_cost": "36.64",
+          "chat_cost": "2.87",
+          "input_cost": "0.7",
+          "cached_input_cost": "0.07",
+          "output_cost": "2.1",
+          "ocr_cost": "14",
+          "embeddings_cost": "0.25",
+          "transcription_cost": "1.55",
+          "tts_cost": "13",
+          "voxtral_chat_cost": "0.8",
+          "tools_cost": "4.17",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "independent-processing",
+      "description": "Batch chat and audio, regional OCR, standard embeddings and independently priced global tool calls each keep their own rates.",
+      "periods": 1,
+      "inputs": {
+        "chat_mode": "1",
+        "ocr_mode": "3",
+        "embedding_mode": "2",
+        "audio_mode": "1",
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "ocr_3_pages": "1000",
+        "ocr_3_annotated_pages": "1000",
+        "ocr_41_pages": "1000",
+        "ocr_41_annotated_pages": "1000",
+        "mistral_embed_tokens": "1000000",
+        "codestral_embed_tokens": "1000000",
+        "mini_transcription_minutes": "100",
+        "small_transcription_minutes": "100",
+        "realtime_minutes": "100",
+        "tts_characters": "1000000",
+        "voxtral_chat_minutes": "100",
+        "voxtral_chat_input_tokens": "1000000",
+        "voxtral_chat_output_tokens": "1000000",
+        "web_search_calls": "5",
+        "web_search_per_1k": "8"
+      },
+      "expected": [
+        {
+          "monthly_cost": "31.7",
+          "chat_cost": "1.435",
+          "input_cost": "0.35",
+          "cached_input_cost": "0.035",
+          "output_cost": "1.05",
+          "ocr_cost": "15.4",
+          "embeddings_cost": "0.25",
+          "transcription_cost": "1.175",
+          "tts_cost": "13",
+          "voxtral_chat_cost": "0.4",
+          "tools_cost": "0.04",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": true,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "discount-extremes",
+      "description": "A full Batch discount zeros all qualifying charges while leaving global tool fees in place.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "2000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "ocr_3_pages": "1000",
+        "ocr_3_annotated_pages": "1000",
+        "ocr_41_pages": "1000",
+        "ocr_41_annotated_pages": "1000",
+        "mistral_embed_tokens": "1000000",
+        "codestral_embed_tokens": "1000000",
+        "chat_mode": "1",
+        "ocr_mode": "1",
+        "embedding_mode": "1",
+        "audio_mode": "1",
+        "mini_transcription_minutes": "90",
+        "web_search_calls": "5",
+        "web_search_per_1k": "8",
+        "batch_discount": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.04",
+          "chat_cost": "0",
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0.04",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "monthly-route-change",
+      "description": "Successive months switch chat from standard to Batch to regional with no carryover.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "chat_mode": [
+          "2",
+          "1",
+          "3"
+        ],
+        "input_tokens": "1000000",
+        "model_tier": [
+          "8",
+          "4",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.7",
+          "chat_cost": "0.7",
+          "input_cost": "0.7",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        },
+        {
+          "monthly_cost": "0.075",
+          "chat_cost": "0.075",
+          "input_cost": "0.075",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        },
+        {
+          "monthly_cost": "0.11",
+          "chat_cost": "0.11",
+          "input_cost": "0.11",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "0",
+          "embeddings_cost": "0",
+          "transcription_cost": "0",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    },
+    {
+      "id": "upper-clamp",
+      "description": "Priority chat, regional OCR and regional transcription cost the same at the 10^24 quantity and 10^12 rate limits and above them.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "chat_mode": "4",
+        "model_tier": "8",
+        "input_tokens": [
+          "1000000000000000000000000",
+          "1000000000000000000000000000000000000000"
+        ],
+        "large_4_input_per_m": [
+          "1000000000000",
+          "1000000000000000000000000000000000000000"
+        ],
+        "ocr_mode": "3",
+        "ocr_41_pages": [
+          "1000000000000000000000000",
+          "1000000000000000000000000000000000000000"
+        ],
+        "ocr_41_per_1k": [
+          "1000000000000",
+          "1000000000000000000000000000000000000000"
+        ],
+        "audio_mode": "3",
+        "mini_transcription_minutes": [
+          "1000000000000000000000000",
+          "1000000000000000000000000000000000000000"
+        ],
+        "mini_transcription_per_minute": [
+          "1000000000000",
+          "1000000000000000000000000000000000000000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1101101750000000000000000000000000000",
+          "chat_cost": "1750000000000000000000000000000",
+          "input_cost": "1750000000000000000000000000000",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "1100000000000000000000000000000000",
+          "embeddings_cost": "0",
+          "transcription_cost": "1100000000000000000000000000000000000",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        },
+        {
+          "monthly_cost": "1101101750000000000000000000000000000",
+          "chat_cost": "1750000000000000000000000000000",
+          "input_cost": "1750000000000000000000000000000",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "ocr_cost": "1100000000000000000000000000000000",
+          "embeddings_cost": "0",
+          "transcription_cost": "1100000000000000000000000000000000000",
+          "tts_cost": "0",
+          "voxtral_chat_cost": "0",
+          "tools_cost": "0",
+          "cache_needs_review": false,
+          "deprecated_model": false,
+          "audio_batch_ineligible": false,
+          "requires_tool_rates": false,
+          "inactive_usage": false
+        }
+      ]
+    }
+  ]
+}

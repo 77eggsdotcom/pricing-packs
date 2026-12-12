@@ -1,0 +1,4761 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/aws-cloudwatch",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "No CloudWatch usage means no charges and no free tier warning.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "zero-usage",
+      "description": "Explicit zeros on all workloads remain free even with every allowance exhausted.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "0",
+        "api_requests": "0",
+        "get_metric_data_metrics": "0",
+        "get_metric_widget_image_metrics": "0",
+        "get_insight_rule_report_metrics": "0",
+        "metric_stream_updates": "0",
+        "standard_log_gb": "0",
+        "essentials_log_gb": "0",
+        "standard_vended_log_gb": "0",
+        "essentials_vended_log_gb": "0",
+        "s3_delivery_gb": "0",
+        "firehose_delivery_gb": "0",
+        "archived_log_gb_month": "0",
+        "logs_insights_scanned_gb": "0",
+        "live_tail_minutes": "0",
+        "data_protection_gb": "0",
+        "dashboards": "0",
+        "extended_dashboards": "0",
+        "standard_alarm_metrics": "0",
+        "high_resolution_alarm_metrics": "0",
+        "anomaly_detection_alarms": "0",
+        "metrics_insights_alarm_metrics": "0",
+        "composite_alarms": "0",
+        "canary_runs": "0",
+        "free_custom_metrics": "0",
+        "free_api_requests": "0",
+        "free_log_ingestion_gb": "0",
+        "free_log_delivery_gb": "0",
+        "free_log_storage_gb_month": "0",
+        "free_logs_insights_gb": "0",
+        "free_live_tail_minutes": "0",
+        "free_dashboards": "0",
+        "free_alarm_metrics": "0",
+        "free_canary_runs": "0"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "simultaneous-allowances",
+      "description": "Every allowance can be used at its exact boundary in the same month.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "10",
+        "api_requests": "1000000",
+        "standard_log_gb": "1",
+        "standard_vended_log_gb": "1",
+        "essentials_log_gb": "2",
+        "essentials_vended_log_gb": "1",
+        "s3_delivery_gb": "2",
+        "firehose_delivery_gb": "3",
+        "archived_log_gb_month": "5",
+        "logs_insights_scanned_gb": "5",
+        "live_tail_minutes": "1800",
+        "dashboards": "3",
+        "standard_alarm_metrics": "1",
+        "anomaly_detection_alarms": "3",
+        "canary_runs": "100"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "custom-metrics-included",
+      "description": "Custom and Detailed Monitoring metrics reach the free limit of 10 exactly.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "10"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "custom-metrics-first-overage",
+      "description": "Custom and Detailed Monitoring metrics cost $0.3 at one unit above the 10 allowance.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "11"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0.3",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.3",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "api-requests-included",
+      "description": "PutMetricData and ordinary API requests reach the free limit of 1,000,000 exactly.",
+      "periods": 1,
+      "inputs": {
+        "api_requests": "1000000"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "api-requests-first-overage",
+      "description": "PutMetricData and ordinary API requests cost $0.00001 at one unit above the 1,000,000 allowance.",
+      "periods": 1,
+      "inputs": {
+        "api_requests": "1000001"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0.00001",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.00001",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "standard-log-gb-included",
+      "description": "Custom Standard log GiB reach the free limit of 5 exactly.",
+      "periods": 1,
+      "inputs": {
+        "standard_log_gb": "5"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "standard-log-gb-first-overage",
+      "description": "Custom Standard log GiB cost $0.5 at one unit above the 5 allowance.",
+      "periods": 1,
+      "inputs": {
+        "standard_log_gb": "6"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0.5",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.5",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "essentials-log-gb-included",
+      "description": "Custom Essentials log GiB reach the free limit of 5 exactly.",
+      "periods": 1,
+      "inputs": {
+        "essentials_log_gb": "5"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "essentials-log-gb-first-overage",
+      "description": "Custom Essentials log GiB cost $0.25 at one unit above the 5 allowance.",
+      "periods": 1,
+      "inputs": {
+        "essentials_log_gb": "6"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0.25",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.25",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "standard-vended-log-gb-included",
+      "description": "Standard vended log GiB reach the free limit of 5 exactly.",
+      "periods": 1,
+      "inputs": {
+        "standard_vended_log_gb": "5"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "standard-vended-log-gb-first-overage",
+      "description": "Standard vended log GiB cost $0.5 at one unit above the 5 allowance.",
+      "periods": 1,
+      "inputs": {
+        "standard_vended_log_gb": "6"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0.5",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.5",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "essentials-vended-log-gb-included",
+      "description": "Essentials vended log GiB reach the free limit of 5 exactly.",
+      "periods": 1,
+      "inputs": {
+        "essentials_vended_log_gb": "5"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "essentials-vended-log-gb-first-overage",
+      "description": "Essentials vended log GiB cost $0.25 at one unit above the 5 allowance.",
+      "periods": 1,
+      "inputs": {
+        "essentials_vended_log_gb": "6"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0.25",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.25",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "s3-delivery-gb-included",
+      "description": "S3 direct delivery GiB reach the free limit of 5 exactly.",
+      "periods": 1,
+      "inputs": {
+        "s3_delivery_gb": "5"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "s3-delivery-gb-first-overage",
+      "description": "S3 direct delivery GiB cost $0.25 at one unit above the 5 allowance.",
+      "periods": 1,
+      "inputs": {
+        "s3_delivery_gb": "6"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0.25",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.25",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "firehose-delivery-gb-included",
+      "description": "Firehose direct delivery GiB reach the free limit of 5 exactly.",
+      "periods": 1,
+      "inputs": {
+        "firehose_delivery_gb": "5"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "firehose-delivery-gb-first-overage",
+      "description": "Firehose direct delivery GiB cost $0.25 at one unit above the 5 allowance.",
+      "periods": 1,
+      "inputs": {
+        "firehose_delivery_gb": "6"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0.25",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.25",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "archived-log-gb-month-included",
+      "description": "Compressed storage GiB-months reach the free limit of 5 exactly.",
+      "periods": 1,
+      "inputs": {
+        "archived_log_gb_month": "5"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "archived-log-gb-month-first-overage",
+      "description": "Compressed storage GiB-months cost $0.03 at one unit above the 5 allowance.",
+      "periods": 1,
+      "inputs": {
+        "archived_log_gb_month": "6"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0.03",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.03",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "logs-insights-scanned-gb-included",
+      "description": "Logs Insights GiB scanned reach the free limit of 5 exactly.",
+      "periods": 1,
+      "inputs": {
+        "logs_insights_scanned_gb": "5"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "logs-insights-scanned-gb-first-overage",
+      "description": "Logs Insights GiB scanned cost $0.005 at one unit above the 5 allowance.",
+      "periods": 1,
+      "inputs": {
+        "logs_insights_scanned_gb": "6"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0.005",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.005",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "live-tail-minutes-included",
+      "description": "Live Tail minutes reach the free limit of 1,800 exactly.",
+      "periods": 1,
+      "inputs": {
+        "live_tail_minutes": "1800"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "live-tail-minutes-first-overage",
+      "description": "Live Tail minutes cost $0.01 at one unit above the 1,800 allowance.",
+      "periods": 1,
+      "inputs": {
+        "live_tail_minutes": "1801"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0.01",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.01",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "dashboards-included",
+      "description": "Custom dashboards with up to 50 metrics reach the free limit of 3 exactly.",
+      "periods": 1,
+      "inputs": {
+        "dashboards": "3"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "dashboards-first-overage",
+      "description": "Custom dashboards with up to 50 metrics cost $3 at one unit above the 3 allowance.",
+      "periods": 1,
+      "inputs": {
+        "dashboards": "4"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "3",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "3",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "standard-alarm-metrics-included",
+      "description": "Direct 60-second alarm metrics reach the free limit of 10 exactly.",
+      "periods": 1,
+      "inputs": {
+        "standard_alarm_metrics": "10"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "standard-alarm-metrics-first-overage",
+      "description": "Direct 60-second alarm metrics cost $0.1 at one unit above the 10 allowance.",
+      "periods": 1,
+      "inputs": {
+        "standard_alarm_metrics": "11"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.1",
+          "canary_cost": "0",
+          "monthly_cost": "0.1",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "canary-runs-included",
+      "description": "Synthetics runs reach the free limit of 100 exactly.",
+      "periods": 1,
+      "inputs": {
+        "canary_runs": "100"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "canary-runs-first-overage",
+      "description": "Synthetics runs cost $0.0012 at one unit above the 100 allowance.",
+      "periods": 1,
+      "inputs": {
+        "canary_runs": "101"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0.0012",
+          "monthly_cost": "0.0012",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "custom-metrics-band-10000",
+      "description": "Classic metrics retain the gross threshold of 10,000 metrics at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "custom_metrics": [
+          "9999",
+          "10000",
+          "10001"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "2996.7",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2996.7",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "2997",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2997",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "2997.1",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2997.1",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "custom-metrics-band-250000",
+      "description": "Classic metrics retain the gross threshold of 250,000 metrics at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "custom_metrics": [
+          "249999",
+          "250000",
+          "250001"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "26996.9",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "26996.9",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "26997",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "26997",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "26997.05",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "26997.05",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "custom-metrics-band-1000000",
+      "description": "Classic metrics retain the gross threshold of 1,000,000 metrics at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "custom_metrics": [
+          "999999",
+          "1000000",
+          "1000001"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "64496.95",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "64496.95",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "64497",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "64497",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "64497.02",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "64497.02",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "standard-vended-log-gb-band-10240",
+      "description": "Standard vended logs retain the gross threshold of 10,240 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "standard_vended_log_gb": [
+          "10239",
+          "10240",
+          "10241"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "5117",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5117",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "5117.5",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5117.5",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "5117.75",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5117.75",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "standard-vended-log-gb-band-30720",
+      "description": "Standard vended logs retain the gross threshold of 30,720 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "standard_vended_log_gb": [
+          "30719",
+          "30720",
+          "30721"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "10237.25",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "10237.25",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "10237.5",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "10237.5",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "10237.6",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "10237.6",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "standard-vended-log-gb-band-51200",
+      "description": "Standard vended logs retain the gross threshold of 51,200 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "standard_vended_log_gb": [
+          "51199",
+          "51200",
+          "51201"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "12285.4",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "12285.4",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "12285.5",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "12285.5",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "12285.55",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "12285.55",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "essentials-vended-log-gb-band-10240",
+      "description": "Essentials vended logs retain the gross threshold of 10,240 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "essentials_vended_log_gb": [
+          "10239",
+          "10240",
+          "10241"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "2558.5",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2558.5",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "2558.75",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2558.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "2558.9",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2558.9",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "essentials-vended-log-gb-band-30720",
+      "description": "Essentials vended logs retain the gross threshold of 30,720 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "essentials_vended_log_gb": [
+          "30719",
+          "30720",
+          "30721"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "5630.6",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5630.6",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "5630.75",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5630.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "5630.825",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5630.825",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "essentials-vended-log-gb-band-51200",
+      "description": "Essentials vended logs retain the gross threshold of 51,200 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "essentials_vended_log_gb": [
+          "51199",
+          "51200",
+          "51201"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "7166.675",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "7166.675",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "7166.75",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "7166.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "7166.8",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "7166.8",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "s3-delivery-gb-band-10240",
+      "description": "S3 log delivery retain the gross threshold of 10,240 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "s3_delivery_gb": [
+          "10239",
+          "10240",
+          "10241"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "2558.5",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2558.5",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "2558.75",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2558.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "2558.9",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2558.9",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "s3-delivery-gb-band-30720",
+      "description": "S3 log delivery retain the gross threshold of 30,720 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "s3_delivery_gb": [
+          "30719",
+          "30720",
+          "30721"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "5630.6",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5630.6",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "5630.75",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5630.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "5630.825",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5630.825",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "s3-delivery-gb-band-51200",
+      "description": "S3 log delivery retain the gross threshold of 51,200 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "s3_delivery_gb": [
+          "51199",
+          "51200",
+          "51201"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "7166.675",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "7166.675",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "7166.75",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "7166.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "7166.8",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "7166.8",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "firehose-delivery-gb-band-10240",
+      "description": "Firehose log delivery retain the gross threshold of 10,240 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "firehose_delivery_gb": [
+          "10239",
+          "10240",
+          "10241"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "2558.5",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2558.5",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "2558.75",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2558.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "2558.9",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2558.9",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "firehose-delivery-gb-band-30720",
+      "description": "Firehose log delivery retain the gross threshold of 30,720 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "firehose_delivery_gb": [
+          "30719",
+          "30720",
+          "30721"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "5630.6",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5630.6",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "5630.75",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5630.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "5630.825",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5630.825",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "firehose-delivery-gb-band-51200",
+      "description": "Firehose log delivery retain the gross threshold of 51,200 GiB at the boundary and one unit on either side.",
+      "periods": 3,
+      "inputs": {
+        "firehose_delivery_gb": [
+          "51199",
+          "51200",
+          "51201"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "7166.675",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "7166.675",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "7166.75",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "7166.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "7166.8",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "7166.8",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-custom-metrics",
+      "description": "AWS example 6 with 255,000 metrics at list price and one million free PutMetricData requests totals $31,646.40.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "255000",
+        "api_requests": "440640000",
+        "free_custom_metrics": "0"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "27250",
+          "api_requests_cost": "4396.4",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "31646.4",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-custom-metrics-with-grant",
+      "description": "Applying the ten remaining metrics to the same 51,000 instances saves $3.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "255000",
+        "api_requests": "440640000"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "27247",
+          "api_requests_cost": "4396.4",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "31643.4",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-detailed-monitoring",
+      "description": "AWS API Gateway Detailed Monitoring example generates 40 full-month metrics at $12 before free usage, with no publishing API fee.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "40",
+        "free_custom_metrics": "0"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "12",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "12",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "detailed-monitoring-prorated",
+      "description": "Two EC2 hosts with twelve detailed metrics each for half the month use twelve metric-months.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "12"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0.6",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.6",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "fractional-custom",
+      "description": "A fractional final metric-month can cross the 10,000 boundary without whole-metric rounding.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "10000.25"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "2997.025",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2997.025",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "put-metric-data",
+      "description": "Ordinary request charges preserve sub-cent totals around each 1,000 requests.",
+      "periods": 4,
+      "inputs": {
+        "api_requests": [
+          "1000001",
+          "1000999",
+          "1001000",
+          "1001001"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0.00001",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.00001",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0.00999",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.00999",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0.01",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.01",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0.01001",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.01001",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "nine-statistics",
+      "description": "Nine statistics for a single metric in one GetMetricData call form two groups of up to five.",
+      "periods": 1,
+      "inputs": {
+        "get_metric_data_metrics": "2"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0.00002",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.00002",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-metrics-insights-queries",
+      "description": "AWS example 7 prices 1,500 and 100 analyzed metrics via GetMetricData, independent of the returned series.",
+      "periods": 2,
+      "inputs": {
+        "get_metric_data_metrics": [
+          "1500",
+          "100"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0.015",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.015",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0.001",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.001",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "get-metric-widget-image",
+      "description": "GetMetricWidgetImage charges per metric in the image, from the first metric.",
+      "periods": 4,
+      "inputs": {
+        "get_metric_widget_image_metrics": [
+          "1",
+          "999",
+          "1000",
+          "1001"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0.00002",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.00002",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0.01998",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.01998",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0.02",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.02",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0.02002",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.02002",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "get-insight-rule-report",
+      "description": "GetInsightRuleReport requests bypass the ordinary API allowance even for a single metric.",
+      "periods": 4,
+      "inputs": {
+        "get_insight_rule_report_metrics": [
+          "1",
+          "999",
+          "1000",
+          "1001"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0.00001",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.00001",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0.00999",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.00999",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0.01",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.01",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0.01001",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.01001",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "get-operations",
+      "description": "All three billed Get operations remain separate with exactly one million ordinary API requests.",
+      "periods": 1,
+      "inputs": {
+        "api_requests": "1000000",
+        "get_metric_data_metrics": "1000",
+        "get_metric_widget_image_metrics": "1000",
+        "get_insight_rule_report_metrics": "1000"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0.01",
+          "get_metric_widget_image_cost": "0.02",
+          "get_insight_rule_report_cost": "0.01",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.04",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-streams",
+      "description": "AWS example 9 sends 432 million updates for $1,296 in CloudWatch fees before Firehose and transfer.",
+      "periods": 1,
+      "inputs": {
+        "metric_stream_updates": "432000000"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "1296",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "1296",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "stream-statistics",
+      "description": "Stream updates price additional statistics in metered groups and retain fractional USD per update.",
+      "periods": 5,
+      "inputs": {
+        "metric_stream_updates": [
+          "1",
+          "3",
+          "999",
+          "1000",
+          "1001"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0.000003",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.000003",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0.000009",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.000009",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0.002997",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.002997",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0.003",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.003",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0.003003",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.003003",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-live-tail-short",
+      "description": "AWS example 1 includes a 1,000-minute Live Tail month.",
+      "periods": 1,
+      "inputs": {
+        "live_tail_minutes": "1000"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "aws-live-tail-long",
+      "description": "AWS example 1 bills 18,200 of 20,000 Live Tail minutes at $182.",
+      "periods": 1,
+      "inputs": {
+        "live_tail_minutes": "20000"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "182",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "182",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-web-logs",
+      "description": "AWS web logs example ingests 30 GiB, stores 6 compressed GiB-months and creates three metrics for $12.53.",
+      "periods": 1,
+      "inputs": {
+        "standard_log_gb": "30",
+        "archived_log_gb_month": "6",
+        "custom_metrics": "3"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "12.5",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0.03",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "12.53",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-standard-protection",
+      "description": "Standard Data Protection is free. Ingesting 30 GiB costs $12.50 and storing 6 compressed GiB-months costs $0.03, for a total of $12.53.",
+      "periods": 1,
+      "inputs": {
+        "standard_log_gb": "30",
+        "data_protection_gb": "0",
+        "archived_log_gb_month": "6"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "12.5",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0.03",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "12.53",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-essentials-protection",
+      "description": "AWS example 2 totals $9.88 for 30 GiB of Essentials (formerly Infrequent Access) logs. Ingestion costs $6.25, Data Protection scans cost $3.60 and 6 compressed GiB-months cost $0.03.",
+      "periods": 1,
+      "inputs": {
+        "essentials_log_gb": "30",
+        "data_protection_gb": "30",
+        "archived_log_gb_month": "6"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "6.25",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0.03",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "3.6",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "9.88",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "protection-no-grant",
+      "description": "Data Protection costs $0.12 for 1 GiB of Essentials logs even when ingestion and Logs Insights usage fall within free allowances.",
+      "periods": 1,
+      "inputs": {
+        "essentials_log_gb": "1",
+        "data_protection_gb": "1",
+        "logs_insights_scanned_gb": "1"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0.12",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.12",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "standard-protection-free",
+      "description": "With 1 GiB of Standard logs, Data Protection is free and both ingestion and 1 GiB of Logs Insights scans stay within the free allowances.",
+      "periods": 1,
+      "inputs": {
+        "standard_log_gb": "1",
+        "data_protection_gb": "0",
+        "logs_insights_scanned_gb": "1"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        }
+      ]
+    },
+    {
+      "id": "independent-scans",
+      "description": "Metered Essentials Data Protection scans cost $0.51 for 4.25 GiB when ingestion is billed outside this pool.",
+      "periods": 1,
+      "inputs": {
+        "data_protection_gb": "4.25"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0.51",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.51",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "fractional-logs",
+      "description": "Storage and Logs Insights charge independently for fractional units above five.",
+      "periods": 1,
+      "inputs": {
+        "archived_log_gb_month": "5.025",
+        "logs_insights_scanned_gb": "5.125"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0.00075",
+          "logs_insights_cost": "0.000625",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.001375",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-vended-logs",
+      "description": "AWS example 3 charges $13,414.40 for 72 TiB of Standard vended logs and $921.60 for 30 TiB of storage before grants.",
+      "periods": 1,
+      "inputs": {
+        "standard_vended_log_gb": "73728",
+        "archived_log_gb_month": "30720",
+        "free_log_ingestion_gb": "0",
+        "free_log_storage_gb_month": "0"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "13414.4",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "921.6",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "14336",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-vended-logs-with-grants",
+      "description": "With both grants still available, the same 72 TiB delivery and archive save $2.65.",
+      "periods": 1,
+      "inputs": {
+        "standard_vended_log_gb": "73728",
+        "archived_log_gb_month": "30720"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "13411.9",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "921.45",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "14333.35",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "standard-flat",
+      "description": "Standard custom logs remain flat through 10, 30, 50 and 72 TiB, including each next GiB.",
+      "periods": 7,
+      "inputs": {
+        "standard_log_gb": [
+          "10240",
+          "10241",
+          "30720",
+          "30721",
+          "51200",
+          "51201",
+          "73728"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "5117.5",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5117.5",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "5118",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "5118",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "15357.5",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "15357.5",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "15358",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "15358",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "25597.5",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "25597.5",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "25598",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "25598",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "36861.5",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "36861.5",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "essentials-flat",
+      "description": "Essentials custom logs retain their flat rate across every vended breakpoint.",
+      "periods": 7,
+      "inputs": {
+        "essentials_log_gb": [
+          "10240",
+          "10241",
+          "30720",
+          "30721",
+          "51200",
+          "51201",
+          "73728"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "2558.75",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2558.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "2559",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2559",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "7678.75",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "7678.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "7679",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "7679",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "12798.75",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "12798.75",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "12799",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "12799",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "18430.75",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "18430.75",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "mixed-log-classes",
+      "description": "Standard takes the first three free GiB and Essentials takes the remaining two.",
+      "periods": 1,
+      "inputs": {
+        "standard_log_gb": "3",
+        "essentials_log_gb": "5"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0.75",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.75",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "mixed-classes-and-sources",
+      "description": "A single ingestion grant covers two custom Standard and three vended Standard GiB before either Essentials meter.",
+      "periods": 1,
+      "inputs": {
+        "standard_log_gb": "2",
+        "standard_vended_log_gb": "4",
+        "essentials_log_gb": "2",
+        "essentials_vended_log_gb": "8"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0.5",
+          "vended_log_ingestion_cost": "2.5",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "3",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "residual-grant",
+      "description": "Three ingestion meters consume four GiB before the final free GiB reaches the Essentials vended meter.",
+      "periods": 1,
+      "inputs": {
+        "standard_log_gb": "1",
+        "standard_vended_log_gb": "1",
+        "essentials_log_gb": "2",
+        "essentials_vended_log_gb": "2"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0.25",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.25",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "independent-vended-classes",
+      "description": "Two separate 30 TiB CloudWatch vended schedules use only one ingestion allowance.",
+      "periods": 1,
+      "inputs": {
+        "standard_vended_log_gb": "30720",
+        "essentials_vended_log_gb": "30720"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "15869.5",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "15869.5",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "split-delivery",
+      "description": "Direct delivery gets one allowance shared by S3 and Firehose, independent of log ingestion.",
+      "periods": 1,
+      "inputs": {
+        "standard_log_gb": "5",
+        "s3_delivery_gb": "3",
+        "firehose_delivery_gb": "3"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0.25",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.25",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "s3-delivery-no-grant",
+      "description": "Setting the Bulk Price List delivery allowance to 0 charges $1.25 for 5 GiB delivered directly to S3.",
+      "periods": 1,
+      "inputs": {
+        "s3_delivery_gb": "5",
+        "free_log_delivery_gb": "0"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "1.25",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "1.25",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "delivery-volumes",
+      "description": "S3 and Firehose each use fresh volume bands on 50 TiB while sharing one free delivery allowance.",
+      "periods": 1,
+      "inputs": {
+        "s3_delivery_gb": "51200",
+        "firehose_delivery_gb": "51200"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "14334.75",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "14334.75",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "two-full-schedules",
+      "description": "Essentials and S3 each retain their own 72 TiB graduated cost when both grants are unavailable.",
+      "periods": 1,
+      "inputs": {
+        "essentials_vended_log_gb": "73728",
+        "s3_delivery_gb": "73728",
+        "free_log_delivery_gb": "0",
+        "free_log_ingestion_gb": "0"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "8294.4",
+          "log_delivery_cost": "8294.4",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "16588.8",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "large-dashboard",
+      "description": "One 51-metric dashboard incurs $3 even with all three smaller dashboard allowances unused.",
+      "periods": 1,
+      "inputs": {
+        "extended_dashboards": "1"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "3",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "3",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "mixed-dashboards",
+      "description": "The first three small dashboards use the free pool while two larger dashboards are billed in full.",
+      "periods": 1,
+      "inputs": {
+        "dashboards": "3",
+        "extended_dashboards": "2"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "6",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "6",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "partial-dashboards",
+      "description": "Three full basic dashboards plus a half-month basic and quarter-month larger dashboard cost $2.25.",
+      "periods": 1,
+      "inputs": {
+        "dashboards": "3.5",
+        "extended_dashboards": "0.25"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "2.25",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "2.25",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "high-resolution",
+      "description": "One 10-second alarm metric costs $0.30 regardless of the free standard alarm allowance.",
+      "periods": 1,
+      "inputs": {
+        "high_resolution_alarm_metrics": "1"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.3",
+          "canary_cost": "0",
+          "monthly_cost": "0.3",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "standard-math",
+      "description": "Four full-month metric math alarms with three listed metrics each use twelve standard alarm metrics.",
+      "periods": 1,
+      "inputs": {
+        "standard_alarm_metrics": "12"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.2",
+          "canary_cost": "0",
+          "monthly_cost": "0.2",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "composite-only",
+      "description": "A single composite alarm is billed even when the underlying alarms are priced elsewhere.",
+      "periods": 1,
+      "inputs": {
+        "composite_alarms": "1"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.5",
+          "canary_cost": "0",
+          "monthly_cost": "0.5",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-composite",
+      "description": "AWS example 11 combines four standard alarms into one composite for $0.90 before allowances.",
+      "periods": 1,
+      "inputs": {
+        "free_alarm_metrics": "0",
+        "standard_alarm_metrics": "4",
+        "composite_alarms": "1"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.9",
+          "canary_cost": "0",
+          "monthly_cost": "0.9",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "composite-with-grant",
+      "description": "The free standard allowance covers four underlying alarm metrics while one composite still costs $0.50.",
+      "periods": 1,
+      "inputs": {
+        "standard_alarm_metrics": "4",
+        "composite_alarms": "1"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.5",
+          "canary_cost": "0",
+          "monthly_cost": "0.5",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-anomaly",
+      "description": "AWS example 10 prices five standard single-metric anomaly alarms as fifteen alarm metrics before free usage.",
+      "periods": 1,
+      "inputs": {
+        "anomaly_detection_alarms": "5",
+        "free_alarm_metrics": "0"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "1.5",
+          "canary_cost": "0",
+          "monthly_cost": "1.5",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "anomaly-boundary",
+      "description": "Three standard anomaly alarms use nine free metrics. The fourth takes the total to twelve.",
+      "periods": 3,
+      "inputs": {
+        "anomaly_detection_alarms": [
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.2",
+          "canary_cost": "0",
+          "monthly_cost": "0.2",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.5",
+          "canary_cost": "0",
+          "monthly_cost": "0.5",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "anomaly-plus-math",
+      "description": "Three single-metric standard anomaly alarms and two directly listed metrics leave just one metric billable.",
+      "periods": 1,
+      "inputs": {
+        "anomaly_detection_alarms": "3",
+        "standard_alarm_metrics": "2"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.1",
+          "canary_cost": "0",
+          "monthly_cost": "0.1",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "insights-no-grant",
+      "description": "One metric analyzed by a Metrics Insights query alarm is charged from the first unit.",
+      "periods": 1,
+      "inputs": {
+        "metrics_insights_alarm_metrics": "1"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.1",
+          "canary_cost": "0",
+          "monthly_cost": "0.1",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-insights-full",
+      "description": "AWS example 12 uses three analyzed metrics throughout one month for $0.30 with no separate GetMetricData charge.",
+      "periods": 1,
+      "inputs": {
+        "metrics_insights_alarm_metrics": "3"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.3",
+          "canary_cost": "0",
+          "monthly_cost": "0.3",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-insights-prorated",
+      "description": "AWS example 12 uses three metrics for 360 hours and four for 384 hours. This retains 109/31 metric-months before invoice rounding.",
+      "periods": 1,
+      "inputs": {
+        "metrics_insights_alarm_metrics": "3.516129032258064516129032258064516129032"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.3516129032258064516129032258064516129032",
+          "canary_cost": "0",
+          "monthly_cost": "0.3516129032258064516129032258064516129032",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "mixed-alarm-cost",
+      "description": "Standard, anomaly, high-resolution, composite and query alarms each use their own billable quantities.",
+      "periods": 1,
+      "inputs": {
+        "standard_alarm_metrics": "10",
+        "anomaly_detection_alarms": "1",
+        "high_resolution_alarm_metrics": "2",
+        "composite_alarms": "3",
+        "metrics_insights_alarm_metrics": "4"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "2.8",
+          "canary_cost": "0",
+          "monthly_cost": "2.8",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "prorated-alarms",
+      "description": "Half-month high-resolution and composite alarms plus a quarter-month direct overage retain fractional costs.",
+      "periods": 1,
+      "inputs": {
+        "standard_alarm_metrics": "10.25",
+        "high_resolution_alarm_metrics": "0.5",
+        "composite_alarms": "0.5"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.425",
+          "canary_cost": "0",
+          "monthly_cost": "0.425",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-ecs-alarms",
+      "description": "The AWS ECS example prices four published metrics, four high-resolution alarms and one standard alarm at gross list rates.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "4",
+        "high_resolution_alarm_metrics": "4",
+        "standard_alarm_metrics": "1",
+        "free_custom_metrics": "0",
+        "free_alarm_metrics": "0"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "1.2",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "1.3",
+          "canary_cost": "0",
+          "monthly_cost": "2.5",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-canaries",
+      "description": "AWS Synthetics example prices 44,640 runs and five alarms before allowances at $54.068, or $54.07 rounded.",
+      "periods": 1,
+      "inputs": {
+        "canary_runs": "44640",
+        "standard_alarm_metrics": "5",
+        "free_canary_runs": "0",
+        "free_alarm_metrics": "0"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.5",
+          "canary_cost": "53.568",
+          "monthly_cost": "54.068",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "aws-canaries-and-telemetry",
+      "description": "The same five canaries also publish three custom metrics and 6.696 GiB of logs. This includes all CloudWatch fees before grants and excludes Lambda and S3.",
+      "periods": 1,
+      "inputs": {
+        "free_custom_metrics": "0",
+        "free_api_requests": "0",
+        "free_log_ingestion_gb": "0",
+        "free_log_delivery_gb": "0",
+        "free_log_storage_gb_month": "0",
+        "free_logs_insights_gb": "0",
+        "free_live_tail_minutes": "0",
+        "free_dashboards": "0",
+        "free_alarm_metrics": "0",
+        "free_canary_runs": "0",
+        "canary_runs": "44640",
+        "standard_alarm_metrics": "5",
+        "custom_metrics": "3",
+        "standard_log_gb": "6.696",
+        "archived_log_gb_month": "6.696"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0.9",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "3.348",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0.20088",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0.5",
+          "canary_cost": "53.568",
+          "monthly_cost": "58.51688",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "canaries-after-grant",
+      "description": "With the free tier available, 44,540 of 44,640 canary runs are billed and five direct alarm metrics are covered.",
+      "periods": 1,
+      "inputs": {
+        "canary_runs": "44640",
+        "standard_alarm_metrics": "5"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "53.448",
+          "monthly_cost": "53.448",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "partly-used-allowances",
+      "description": "Reduced regional shares apply separately to metrics, API calls, dashboards, alarms, canaries, queries, delivery, storage, ingestion and Live Tail.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "10",
+        "free_custom_metrics": "7",
+        "api_requests": "201",
+        "free_api_requests": "200",
+        "dashboards": "2",
+        "free_dashboards": "1",
+        "standard_alarm_metrics": "5",
+        "free_alarm_metrics": "3",
+        "canary_runs": "91",
+        "free_canary_runs": "90",
+        "logs_insights_scanned_gb": "5",
+        "free_logs_insights_gb": "3",
+        "s3_delivery_gb": "2",
+        "firehose_delivery_gb": "2",
+        "free_log_delivery_gb": "2",
+        "archived_log_gb_month": "1",
+        "free_log_storage_gb_month": "0.5",
+        "standard_log_gb": "2",
+        "essentials_vended_log_gb": "2",
+        "free_log_ingestion_gb": "3",
+        "live_tail_minutes": "100",
+        "free_live_tail_minutes": "50"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0.9",
+          "api_requests_cost": "0.00001",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0.25",
+          "log_delivery_cost": "0.5",
+          "log_storage_cost": "0.015",
+          "logs_insights_cost": "0.01",
+          "live_tail_cost": "0.5",
+          "data_protection_cost": "0",
+          "dashboards_cost": "3",
+          "alarms_cost": "0.2",
+          "canary_cost": "0.0012",
+          "monthly_cost": "5.37621",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "monthly-reset",
+      "description": "Usage in one month leaves the following month’s free grants and graduated volume bands intact.",
+      "periods": 3,
+      "inputs": {
+        "custom_metrics": [
+          "250001",
+          "10",
+          "11"
+        ],
+        "standard_vended_log_gb": [
+          "51201",
+          "5",
+          "6"
+        ],
+        "api_requests": [
+          "1001000",
+          "1000000",
+          "1000001"
+        ],
+        "canary_runs": [
+          "200",
+          "100",
+          "101"
+        ]
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "26997.05",
+          "api_requests_cost": "0.01",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "12285.55",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0.12",
+          "monthly_cost": "39282.73",
+          "exceeds_free_tier": true
+        },
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false
+        },
+        {
+          "custom_metrics_cost": "0.3",
+          "api_requests_cost": "0.00001",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0.5",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0.0012",
+          "monthly_cost": "0.80121",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "tariff-isolation",
+      "description": "A changed third-band metric price has no effect below that band or with no metric workload.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics_rate_3": "30",
+        "custom_metrics": "20",
+        "essentials_vended_rate_4": "45",
+        "high_resolution_alarm_rate": "4"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "3",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "3",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "all-rates-zero",
+      "description": "Zero prices leave the usage warning independent of dollar amounts.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "1000001",
+        "api_requests": "1000001",
+        "get_metric_data_metrics": "1000001",
+        "get_metric_widget_image_metrics": "1000001",
+        "get_insight_rule_report_metrics": "1000001",
+        "metric_stream_updates": "1000001",
+        "standard_log_gb": "1000001",
+        "essentials_log_gb": "1000001",
+        "standard_vended_log_gb": "1000001",
+        "essentials_vended_log_gb": "1000001",
+        "s3_delivery_gb": "1000001",
+        "firehose_delivery_gb": "1000001",
+        "archived_log_gb_month": "1000001",
+        "logs_insights_scanned_gb": "1000001",
+        "live_tail_minutes": "1000001",
+        "data_protection_gb": "1000001",
+        "dashboards": "1000001",
+        "extended_dashboards": "1000001",
+        "standard_alarm_metrics": "1000001",
+        "high_resolution_alarm_metrics": "1000001",
+        "anomaly_detection_alarms": "1000001",
+        "metrics_insights_alarm_metrics": "1000001",
+        "composite_alarms": "1000001",
+        "canary_runs": "1000001",
+        "api_request_rate": "0",
+        "get_metric_data_rate": "0",
+        "get_metric_widget_image_rate": "0",
+        "get_insight_rule_report_rate": "0",
+        "metric_stream_rate": "0",
+        "standard_ingestion_rate": "0",
+        "essentials_ingestion_rate": "0",
+        "log_storage_rate": "0",
+        "logs_insights_rate": "0",
+        "live_tail_rate": "0",
+        "data_protection_rate": "0",
+        "dashboard_rate": "0",
+        "standard_alarm_rate": "0",
+        "high_resolution_alarm_rate": "0",
+        "metrics_insights_alarm_rate": "0",
+        "composite_alarm_rate": "0",
+        "canary_run_rate": "0",
+        "custom_metrics_rate_1": "0",
+        "custom_metrics_rate_2": "0",
+        "custom_metrics_rate_3": "0",
+        "custom_metrics_rate_4": "0",
+        "standard_vended_rate_1": "0",
+        "standard_vended_rate_2": "0",
+        "standard_vended_rate_3": "0",
+        "standard_vended_rate_4": "0",
+        "essentials_vended_rate_1": "0",
+        "essentials_vended_rate_2": "0",
+        "essentials_vended_rate_3": "0",
+        "essentials_vended_rate_4": "0",
+        "direct_delivery_rate_1": "0",
+        "direct_delivery_rate_2": "0",
+        "direct_delivery_rate_3": "0",
+        "direct_delivery_rate_4": "0"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "negative-credit-prevention",
+      "description": "A zero first-band price cannot produce a negative bill when some free metrics remain.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "10001",
+        "custom_metrics_rate_1": "0"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0.1",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "0",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "0.1",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "blended-workload",
+      "description": "Each cost output contributes once to a mixed month with all 24 workload meters active.",
+      "periods": 1,
+      "inputs": {
+        "custom_metrics": "10011",
+        "api_requests": "1200000",
+        "get_metric_data_metrics": "2000",
+        "get_metric_widget_image_metrics": "3000",
+        "get_insight_rule_report_metrics": "4000",
+        "metric_stream_updates": "1000000",
+        "standard_log_gb": "8",
+        "essentials_log_gb": "10",
+        "standard_vended_log_gb": "10241",
+        "essentials_vended_log_gb": "10242",
+        "s3_delivery_gb": "6",
+        "firehose_delivery_gb": "6",
+        "archived_log_gb_month": "105",
+        "logs_insights_scanned_gb": "1005",
+        "live_tail_minutes": "1900",
+        "data_protection_gb": "10",
+        "dashboards": "4",
+        "extended_dashboards": "1",
+        "standard_alarm_metrics": "10",
+        "anomaly_detection_alarms": "1",
+        "high_resolution_alarm_metrics": "2",
+        "composite_alarms": "3",
+        "metrics_insights_alarm_metrics": "4",
+        "canary_runs": "1100"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "2998.1",
+          "api_requests_cost": "2",
+          "get_metric_data_cost": "0.02",
+          "get_metric_widget_image_cost": "0.06",
+          "get_insight_rule_report_cost": "0.04",
+          "metric_streams_cost": "3",
+          "custom_log_ingestion_cost": "4",
+          "vended_log_ingestion_cost": "7680.55",
+          "log_delivery_cost": "1.75",
+          "log_storage_cost": "3",
+          "logs_insights_cost": "5",
+          "live_tail_cost": "1",
+          "data_protection_cost": "1.2",
+          "dashboards_cost": "6",
+          "alarms_cost": "2.8",
+          "canary_cost": "1.2",
+          "monthly_cost": "10709.72",
+          "exceeds_free_tier": true
+        }
+      ]
+    },
+    {
+      "id": "large-binding",
+      "description": "An implausibly large stream total is limited at the documented numerical guardrail.",
+      "periods": 1,
+      "inputs": {
+        "metric_stream_updates": "1000000000000000000000000000000"
+      },
+      "expected": [
+        {
+          "custom_metrics_cost": "0",
+          "api_requests_cost": "0",
+          "get_metric_data_cost": "0",
+          "get_metric_widget_image_cost": "0",
+          "get_insight_rule_report_cost": "0",
+          "metric_streams_cost": "3000000000000",
+          "custom_log_ingestion_cost": "0",
+          "vended_log_ingestion_cost": "0",
+          "log_delivery_cost": "0",
+          "log_storage_cost": "0",
+          "logs_insights_cost": "0",
+          "live_tail_cost": "0",
+          "data_protection_cost": "0",
+          "dashboards_cost": "0",
+          "alarms_cost": "0",
+          "canary_cost": "0",
+          "monthly_cost": "3000000000000",
+          "exceeds_free_tier": true
+        }
+      ]
+    }
+  ]
+}

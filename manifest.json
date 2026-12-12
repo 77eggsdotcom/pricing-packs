@@ -56,6 +56,12 @@
       "package_hash": "sha256:082042a088c1cc042e385d57d0e0ee3f7fe526b458be118bfce7ae42ac586f7c"
     },
     {
+      "slug": "aws-cloudwatch",
+      "name": "@77eggs/aws-cloudwatch",
+      "version": "1.0.0",
+      "package_hash": "sha256:e43cfd80e242eaacac00d3f0582adc19e451b8980b463d8ece1a04da289f70bd"
+    },
+    {
       "slug": "aws-dynamodb",
       "name": "@77eggs/aws-dynamodb",
       "version": "1.1.0",
@@ -242,6 +248,12 @@
       "package_hash": "sha256:8d046aec7c89f789f5d81e0eca13581b4303e88efcb4311a28d3135829618cb6"
     },
     {
+      "slug": "confluent-cloud",
+      "name": "@77eggs/confluent-cloud",
+      "version": "1.0.0",
+      "package_hash": "sha256:ebb5d7400be8cf5b471081fa382c94a79da43e35e02f85581e92f0802c5d0826"
+    },
+    {
       "slug": "datadog",
       "name": "@77eggs/datadog",
       "version": "1.0.0",
@@ -378,6 +390,12 @@
       "name": "@77eggs/microsoft-foundry-models",
       "version": "1.0.0",
       "package_hash": "sha256:08bde6c0f1a3ff81c81544843948ec3316094535945cad8a02f9225b27365715"
+    },
+    {
+      "slug": "mistral-api",
+      "name": "@77eggs/mistral-api",
+      "version": "1.0.0",
+      "package_hash": "sha256:d8ce62da0eba1b2b932795a9672f158af1190f5920742003ec1d2abd0cfce2f0"
     },
     {
       "slug": "modal-gpu",
@@ -600,6 +618,12 @@
       "name": "@77eggs/workos-auth",
       "version": "1.0.0",
       "package_hash": "sha256:4fcba2ef29d188a8ad6299e047e8e01728a911dc084c6989fae4f59730c88814"
+    },
+    {
+      "slug": "xai-api",
+      "name": "@77eggs/xai-api",
+      "version": "1.0.0",
+      "package_hash": "sha256:dcfec692062485dfaf3fd5155b635b97a3632c18f5f1c97cb1de63c3ca363d20"
     },
     {
       "slug": "zendesk",

@@ -1,0 +1,3396 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/xai-api",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "All five channels start disabled with zero charges and no alerts.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "enabled-idle",
+      "description": "All channels enabled without use cost zero, including Custom, Batch, Priority and US processing.",
+      "start": "2026-12-01",
+      "periods": 5,
+      "inputs": {
+        "model_tier": [
+          "1",
+          "2",
+          "3",
+          "3",
+          "4"
+        ],
+        "processing_tier": [
+          "0",
+          "1",
+          "2",
+          "0",
+          "1"
+        ],
+        "tools_enabled": "1",
+        "image_tier": "3",
+        "video_tier": "5",
+        "voice_enabled": "1",
+        "us_regional_endpoint": [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "disabled-tokens",
+      "description": "Token demand on a disabled text model warns and has no price.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": true,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "disabled-tools",
+      "description": "Tool counts on a disabled channel raise an alert without a search fee.",
+      "periods": 1,
+      "inputs": {
+        "web_code_attachment_calls": "1000",
+        "x_posts_fetched": "900",
+        "collections_search_calls": "300"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": true,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "disabled-images",
+      "description": "Unused image pricing stays zero when the image channel is off despite a source image count.",
+      "periods": 1,
+      "inputs": {
+        "image_inputs": "8"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": true,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "disabled-video",
+      "description": "A video duration with no model selection raises only the inactive-channel alert.",
+      "periods": 1,
+      "inputs": {
+        "video_output_seconds": "3",
+        "video_input_seconds": "11"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": true,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "disabled-voice",
+      "description": "A disabled voice channel ignores duration and written messages while reporting the unused demand.",
+      "periods": 1,
+      "inputs": {
+        "voice_minutes": "60",
+        "voice_text_messages": "5"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": true,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "short-43",
+      "description": "Grok 4.3 bills a million tokens of each short-context type at $1.25, $0.20 and $2.50.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "1.25",
+          "cached_input_cost": "0.2",
+          "output_cost": "2.5",
+          "long_context_cost": "0",
+          "token_cost": "3.95",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "3.95",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "long-43",
+      "description": "Grok 4.3 doubles every price for requests at or above 200,000 prompt tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "2.5",
+          "cached_input_cost": "0.4",
+          "output_cost": "5",
+          "long_context_cost": "7.9",
+          "token_cost": "7.9",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "7.9",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "reasoning-420",
+      "description": "grok-4.20-0309-reasoning treats 30,000 completion and 20,000 reasoning tokens as 50,000 billed output tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "input_tokens": "80000",
+        "output_tokens": "50000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.1",
+          "cached_input_cost": "0",
+          "output_cost": "0.125",
+          "long_context_cost": "0",
+          "token_cost": "0.225",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.225",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "non-reasoning-420",
+      "description": "grok-4.20-0309-non-reasoning shares the Grok 4.3 cache and completion prices.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "input_tokens": "20000",
+        "cached_input_tokens": "100000",
+        "output_tokens": "8000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.025",
+          "cached_input_cost": "0.02",
+          "output_cost": "0.02",
+          "long_context_cost": "0",
+          "token_cost": "0.065",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.065",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-420",
+      "description": "grok-4.20-multi-agent-0309 uses aggregate billed long-context tokens from every agent.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "long_context_input_tokens": "800000",
+        "long_context_cached_input_tokens": "1200000",
+        "long_context_output_tokens": "100000"
+      },
+      "expected": [
+        {
+          "input_cost": "2",
+          "cached_input_cost": "0.48",
+          "output_cost": "0.5",
+          "long_context_cost": "2.98",
+          "token_cost": "2.98",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "2.98",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "retired-fast-reasoning",
+      "description": "A grok-4-1-fast-reasoning request redirected to grok-4.3 with low reasoning effort costs $0.15 for 100,000 input and 10,000 output tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "input_tokens": "100000",
+        "output_tokens": "10000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.125",
+          "cached_input_cost": "0",
+          "output_cost": "0.025",
+          "long_context_cost": "0",
+          "token_cost": "0.15",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.15",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "short-45",
+      "description": "Grok 4.5 coding uses the $0.30 cached rate alongside $2 input and $6 output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "2",
+          "cached_input_cost": "0.3",
+          "output_cost": "6",
+          "long_context_cost": "0",
+          "token_cost": "8.3",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "8.3",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "long-45",
+      "description": "Long Grok 4.5 coding requests use $4 input, $0.60 cached and $12 output.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "4",
+          "cached_input_cost": "0.6",
+          "output_cost": "12",
+          "long_context_cost": "16.6",
+          "token_cost": "16.6",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "16.6",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "short-46",
+      "description": "Grok 4.6 costs $8.50 for one million tokens of each standard type.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "2",
+          "cached_input_cost": "0.5",
+          "output_cost": "6",
+          "long_context_cost": "0",
+          "token_cost": "8.5",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "8.5",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "long-47",
+      "description": "Grok 4.7 costs $17 for one million tokens of each long-context type.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "4",
+          "cached_input_cost": "1",
+          "output_cost": "12",
+          "long_context_cost": "17",
+          "token_cost": "17",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "17",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "threshold-minus-one",
+      "description": "One 199,999-token Grok 4.7 prompt including 99,999 cache hits stays entirely at standard prices.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "100000",
+        "cached_input_tokens": "99999",
+        "output_tokens": "1000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.2",
+          "cached_input_cost": "0.0499995",
+          "output_cost": "0.006",
+          "long_context_cost": "0",
+          "token_cost": "0.2559995",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.2559995",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "threshold-exact",
+      "description": "Exactly 200,000 prompt tokens including 100,000 cache hits move the entire request and its completion into long pricing.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "long_context_input_tokens": "100000",
+        "long_context_cached_input_tokens": "100000",
+        "long_context_output_tokens": "1000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.4",
+          "cached_input_cost": "0.1",
+          "output_cost": "0.012",
+          "long_context_cost": "0.512",
+          "token_cost": "0.512",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.512",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "threshold-plus-one",
+      "description": "A 200,001-token prompt uses long prices starting with its first token.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "long_context_input_tokens": "100001",
+        "long_context_cached_input_tokens": "100000",
+        "long_context_output_tokens": "1000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.400004",
+          "cached_input_cost": "0.1",
+          "output_cost": "0.012",
+          "long_context_cost": "0.512004",
+          "token_cost": "0.512004",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.512004",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "two-small-prompts",
+      "description": "Two separate 100,000-token prompts stay at standard rates even though their monthly sum is 200,000.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "200000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.4",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0.4",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.4",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "cached-guide",
+      "description": "The caching guide reports 125 input tokens including 98 cached, plus 48 output. Enter 27 uncached tokens on Grok 4.7.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "27",
+        "cached_input_tokens": "98",
+        "output_tokens": "48"
+      },
+      "expected": [
+        {
+          "input_cost": "0.000054",
+          "cached_input_cost": "0.000049",
+          "output_cost": "0.000288",
+          "long_context_cost": "0",
+          "token_cost": "0.000391",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.000391",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "cached-only",
+      "description": "Cache hits have a separate price even when there are no uncached input tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "cached_input_tokens": "12000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0.0036",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0.0036",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.0036",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "blended-month",
+      "description": "Short and long requests share a month. The long subtotal is included exactly once.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "model_tier": [
+          "1",
+          "2",
+          "3"
+        ],
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "3.75",
+          "cached_input_cost": "0.6",
+          "output_cost": "7.5",
+          "long_context_cost": "7.9",
+          "token_cost": "11.85",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "11.85",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "6",
+          "cached_input_cost": "0.9",
+          "output_cost": "18",
+          "long_context_cost": "16.6",
+          "token_cost": "24.9",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "24.9",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "6",
+          "cached_input_cost": "1.5",
+          "output_cost": "18",
+          "long_context_cost": "17",
+          "token_cost": "25.5",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "25.5",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "batch-every-tier",
+      "description": "Batch discounts uncached, cached and output tokens by 20% for every public price group including long traffic.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "model_tier": [
+          "1",
+          "2",
+          "3"
+        ],
+        "processing_tier": "0",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "3",
+          "cached_input_cost": "0.48",
+          "output_cost": "6",
+          "long_context_cost": "6.32",
+          "token_cost": "9.48",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "9.48",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "4.8",
+          "cached_input_cost": "0.72",
+          "output_cost": "14.4",
+          "long_context_cost": "13.28",
+          "token_cost": "19.92",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "19.92",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "4.8",
+          "cached_input_cost": "1.2",
+          "output_cost": "14.4",
+          "long_context_cost": "13.6",
+          "token_cost": "20.4",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "20.4",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "priority-prices",
+      "description": "Confirmed Priority processing doubles the short and long token charges, including cached tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "processing_tier": "2",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "12",
+          "cached_input_cost": "3",
+          "output_cost": "36",
+          "long_context_cost": "34",
+          "token_cost": "51",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "51",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "processing-prices",
+      "description": "The same Grok 4.5 token mix costs $6.64 on Batch, $8.30 on standard and $16.60 on Priority.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "2",
+        "processing_tier": [
+          "0",
+          "1",
+          "2"
+        ],
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "1.6",
+          "cached_input_cost": "0.24",
+          "output_cost": "4.8",
+          "long_context_cost": "0",
+          "token_cost": "6.64",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "6.64",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "2",
+          "cached_input_cost": "0.3",
+          "output_cost": "6",
+          "long_context_cost": "0",
+          "token_cost": "8.3",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "8.3",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "4",
+          "cached_input_cost": "0.6",
+          "output_cost": "12",
+          "long_context_cost": "0",
+          "token_cost": "16.6",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "16.6",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "us-standard-guide",
+      "description": "The US endpoint example prices Grok 4.7 input at $2.20, cache hits at $0.55 and output at $6.60 per million.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "us_regional_endpoint": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "2.2",
+          "cached_input_cost": "0.55",
+          "output_cost": "6.6",
+          "long_context_cost": "0",
+          "token_cost": "9.35",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "9.35",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "us-long-guide",
+      "description": "The US endpoint long-context prices are $4.40, $1.10 and $13.20 per million on Grok 4.6 and 4.7.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "us_regional_endpoint": "1",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "4.4",
+          "cached_input_cost": "1.1",
+          "output_cost": "13.2",
+          "long_context_cost": "18.7",
+          "token_cost": "18.7",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "18.7",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "us-combined-factors",
+      "description": "A US workload with both adjustments confirmed multiplies the regional premium into the selected processing price.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "model_tier": "3",
+        "us_regional_endpoint": "1",
+        "processing_tier": [
+          "0",
+          "2"
+        ],
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "5.28",
+          "cached_input_cost": "1.32",
+          "output_cost": "15.84",
+          "long_context_cost": "14.96",
+          "token_cost": "22.44",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "22.44",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "13.2",
+          "cached_input_cost": "3.3",
+          "output_cost": "39.6",
+          "long_context_cost": "37.4",
+          "token_cost": "56.1",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "56.1",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "us-ineligible",
+      "description": "Grok 4.3, 4.20 and 4.5 cannot use the US endpoint. Active usage falls back to global rates with an alert.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "model_tier": [
+          "1",
+          "2"
+        ],
+        "us_regional_endpoint": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "1.25",
+          "cached_input_cost": "0.2",
+          "output_cost": "2.5",
+          "long_context_cost": "0",
+          "token_cost": "3.95",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "3.95",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": true,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "2",
+          "cached_input_cost": "0.3",
+          "output_cost": "6",
+          "long_context_cost": "0",
+          "token_cost": "8.3",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "8.3",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": true,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "custom-default",
+      "description": "Custom starts with Grok 4.7 nominal global prices until contract prices are entered.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "6",
+          "cached_input_cost": "1.5",
+          "output_cost": "18",
+          "long_context_cost": "17",
+          "token_cost": "25.5",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "25.5",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "custom-six-rates",
+      "description": "Six explicit negotiated prices override the published rates, including independent long rates below the usual doubling.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "4",
+        "custom_input_rate": "0.7",
+        "custom_cached_input_rate": "0.08",
+        "custom_output_rate": "2",
+        "custom_long_context_input_rate": "1.1",
+        "custom_long_context_cached_input_rate": "0.12",
+        "custom_long_context_output_rate": "3",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "1.8",
+          "cached_input_cost": "0.2",
+          "output_cost": "5",
+          "long_context_cost": "4.22",
+          "token_cost": "7",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "7",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "custom-zero",
+      "description": "An explicit zero price on every Custom component is honored for positive usage.",
+      "periods": 1,
+      "inputs": {
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000",
+        "model_tier": "4",
+        "custom_input_rate": "0",
+        "custom_cached_input_rate": "0",
+        "custom_output_rate": "0",
+        "custom_long_context_input_rate": "0",
+        "custom_long_context_cached_input_rate": "0",
+        "custom_long_context_output_rate": "0"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "custom-fixed",
+      "description": "Custom net prices remain unchanged on a redundant Batch, Priority or US selection. Each incompatible choice raises an alert.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "4",
+        "custom_input_rate": "0.7",
+        "custom_cached_input_rate": "0.08",
+        "custom_output_rate": "2",
+        "custom_long_context_input_rate": "1.1",
+        "custom_long_context_cached_input_rate": "0.12",
+        "custom_long_context_output_rate": "3",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000",
+        "processing_tier": [
+          "0",
+          "2",
+          "1"
+        ],
+        "us_regional_endpoint": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "input_cost": "1.8",
+          "cached_input_cost": "0.2",
+          "output_cost": "5",
+          "long_context_cost": "4.22",
+          "token_cost": "7",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "7",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": true,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "1.8",
+          "cached_input_cost": "0.2",
+          "output_cost": "5",
+          "long_context_cost": "4.22",
+          "token_cost": "7",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "7",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": true,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "1.8",
+          "cached_input_cost": "0.2",
+          "output_cost": "5",
+          "long_context_cost": "4.22",
+          "token_cost": "7",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "7",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": true,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "custom-isolated",
+      "description": "Negotiated prices have no effect while the published Grok 4.3 rates are selected.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "custom_input_rate": "0.7",
+        "custom_cached_input_rate": "0.08",
+        "custom_output_rate": "2",
+        "custom_long_context_input_rate": "1.1",
+        "custom_long_context_cached_input_rate": "0.12",
+        "custom_long_context_output_rate": "3",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "input_cost": "3.75",
+          "cached_input_cost": "0.6",
+          "output_cost": "7.5",
+          "long_context_cost": "7.9",
+          "token_cost": "11.85",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "11.85",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "fraction-bounds",
+      "description": "Zero and full discount or premium overrides are valid and affect only the eligible token charges.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "processing_tier": [
+          "0",
+          "0",
+          "1"
+        ],
+        "batch_discount": [
+          "0",
+          "1",
+          "0"
+        ],
+        "us_regional_endpoint": [
+          "0",
+          "0",
+          "1"
+        ],
+        "us_premium": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "2",
+          "cached_input_cost": "0.5",
+          "output_cost": "6",
+          "long_context_cost": "0",
+          "token_cost": "8.5",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "8.5",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "4",
+          "cached_input_cost": "1",
+          "output_cost": "12",
+          "long_context_cost": "0",
+          "token_cost": "17",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "17",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "web-search",
+      "description": "One thousand successful Web Search calls including Image Search cost $5, before token usage.",
+      "periods": 1,
+      "inputs": {
+        "tools_enabled": "1",
+        "web_code_attachment_calls": "1000"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "5",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "5",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "5",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "code-execution",
+      "description": "A successful Code Execution costs $0.005. A failed attempt contributes no billable call.",
+      "periods": 1,
+      "inputs": {
+        "tools_enabled": "1",
+        "web_code_attachment_calls": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0.005",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0.005",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.005",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "document-search",
+      "description": "250 attachment_search calls cost $1.25. They are distinct from collections queries.",
+      "periods": 1,
+      "inputs": {
+        "tools_enabled": "1",
+        "web_code_attachment_calls": "250"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "1.25",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "1.25",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "1.25",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "tool-usage-guide",
+      "description": "The tool usage guide reports two Web Search calls and three X Search calls. Only the two web calls use the per-call meter.",
+      "periods": 1,
+      "inputs": {
+        "tools_enabled": "1",
+        "web_code_attachment_calls": "2"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0.01",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0.01",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.01",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "tools-failed-or-bundled",
+      "description": "Failed tools, image viewing, X video viewing and remote MCP requests carry no extra fee. Image tokens still count as prompt tokens.",
+      "periods": 1,
+      "inputs": {
+        "tools_enabled": "1",
+        "model_tier": "3",
+        "input_tokens": "15000"
+      },
+      "expected": [
+        {
+          "input_cost": "0.03",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0.03",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.03",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "successful-tool-blocks",
+      "description": "Successful web, code and document calls have proportional pricing below, at and above 1,000 calls.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "tools_enabled": "1",
+        "web_code_attachment_calls": [
+          "999",
+          "1000",
+          "1001"
+        ]
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "4.995",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "4.995",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "4.995",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "5",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "5",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "5",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "5.005",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "5.005",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "5.005",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "x-search-guide",
+      "description": "The X Search guide gives two searches with 44 posts and three user profiles. The 47 items cost $0.25.",
+      "periods": 1,
+      "inputs": {
+        "tools_enabled": "1",
+        "x_posts_fetched": "44",
+        "x_profiles_fetched": "3"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0.25",
+          "collections_search_cost": "0",
+          "tools_cost": "0.25",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.25",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "x-posts-guide",
+      "description": "The X Search example with 19 posts and no user profiles costs $0.095.",
+      "periods": 1,
+      "inputs": {
+        "tools_enabled": "1",
+        "x_posts_fetched": "19"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0.095",
+          "collections_search_cost": "0",
+          "tools_cost": "0.095",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.095",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "x-fetch-rates",
+      "description": "A thousand posts and a thousand user profiles cost $5 and $10 respectively, with no additional per-search charge.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "tools_enabled": "1",
+        "x_posts_fetched": [
+          "1000",
+          "0",
+          "1000"
+        ],
+        "x_profiles_fetched": [
+          "0",
+          "1000",
+          "1000"
+        ]
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "5",
+          "collections_search_cost": "0",
+          "tools_cost": "5",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "5",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "10",
+          "collections_search_cost": "0",
+          "tools_cost": "10",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "10",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "15",
+          "collections_search_cost": "0",
+          "tools_cost": "15",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "15",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "description": "One and 1,000 Collections Search queries cost $0.0025 and $2.50 respectively.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "tools_enabled": "1",
+        "collections_search_calls": [
+          "1",
+          "1000"
+        ]
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0.0025",
+          "tools_cost": "0.0025",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.0025",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "2.5",
+          "tools_cost": "2.5",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "2.5",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "batch-tools",
+      "description": "Batch changes only token charges. Successful tool invocations and fetched items keep the published charges.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "processing_tier": "0",
+        "tools_enabled": "1",
+        "web_code_attachment_calls": "2000",
+        "x_posts_fetched": "3000",
+        "x_profiles_fetched": "500",
+        "collections_search_calls": "400"
+      },
+      "expected": [
+        {
+          "input_cost": "1",
+          "cached_input_cost": "0.16",
+          "output_cost": "2",
+          "long_context_cost": "0",
+          "token_cost": "3.16",
+          "web_code_attachment_cost": "10",
+          "x_search_cost": "20",
+          "collections_search_cost": "1",
+          "tools_cost": "31",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "34.16",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "us-tools",
+      "description": "US inference applies its premium to tokens while leaving the same set of tool charges unchanged.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "us_regional_endpoint": "1",
+        "tools_enabled": "1",
+        "web_code_attachment_calls": "2000",
+        "x_posts_fetched": "3000",
+        "x_profiles_fetched": "500",
+        "collections_search_calls": "400"
+      },
+      "expected": [
+        {
+          "input_cost": "2.2",
+          "cached_input_cost": "0.55",
+          "output_cost": "6.6",
+          "long_context_cost": "0",
+          "token_cost": "9.35",
+          "web_code_attachment_cost": "10",
+          "x_search_cost": "20",
+          "collections_search_cost": "1",
+          "tools_cost": "31",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "40.35",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "image-generation",
+      "description": "The base Imagine model generates 100 images for $2 at either 1K or 2K, including free text prompts.",
+      "periods": 1,
+      "inputs": {
+        "image_tier": "1",
+        "image_outputs": "100"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "2",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "2",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "image-edit",
+      "description": "Two original source images add $0.004 to an edited output costing $0.02.",
+      "periods": 1,
+      "inputs": {
+        "image_tier": "1",
+        "image_outputs": "1",
+        "image_inputs": "2"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0.004",
+          "image_cost": "0.024",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.024",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "all-image-options",
+      "description": "Check every image price group. Ten outputs and three inputs include each source image exactly once.",
+      "start": "2026-12-01",
+      "periods": 6,
+      "inputs": {
+        "image_tier": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "image_inputs": "3",
+        "image_outputs": "10"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0.006",
+          "image_cost": "0.206",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.206",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0.03",
+          "image_cost": "0.43",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.43",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0.03",
+          "image_cost": "0.53",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.53",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0.03",
+          "image_cost": "0.63",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.63",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0.03",
+          "image_cost": "0.73",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.73",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0.03",
+          "image_cost": "0.83",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.83",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "image-retirement",
+      "description": "Retired Quality and Pro slugs now use 2.0 Low. One source and one output cost $0.05 at 1K or $0.07 at 2K.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "image_tier": [
+          "2",
+          "4"
+        ],
+        "image_outputs": "1",
+        "image_inputs": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0.01",
+          "image_cost": "0.05",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.05",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0.01",
+          "image_cost": "0.07",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.07",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "auto-quality",
+      "description": "Auto uses 1K Low for generation and 1K Medium for an edit, adding $0.01 per edit input.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "image_tier": [
+          "2",
+          "4"
+        ],
+        "image_inputs": [
+          "0",
+          "1"
+        ],
+        "image_outputs": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0.04",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.04",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0.01",
+          "image_cost": "0.07",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.07",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "medium-image-edit",
+      "description": "Three edited Image 2.0 Medium 1.5K outputs plus two input images cost $0.23.",
+      "periods": 1,
+      "inputs": {
+        "image_tier": "5",
+        "image_outputs": "3",
+        "image_inputs": "2"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0.02",
+          "image_cost": "0.23",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.23",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "image-tool",
+      "description": "The image_generation tool uses grok-imagine-image-2.0 defaults (1k/auto) without caller-selectable size or quality. One 1K Low output costs $0.04 plus $0.002 for text tokens, with no separate tool fee.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "2",
+        "tools_enabled": "1",
+        "input_tokens": "1000",
+        "image_tier": "2",
+        "image_outputs": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0.002",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0.002",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0.04",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.042",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "video-price-groups",
+      "description": "Ten generated seconds and one starting image per clip exercise all video tariffs in ascending output price order.",
+      "start": "2026-12-01",
+      "periods": 7,
+      "inputs": {
+        "video_tier": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "video_output_seconds": "10",
+        "video_input_images": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.01",
+          "video_cost": "0.21",
+          "voice_cost": "0",
+          "monthly_cost": "0.21",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.01",
+          "video_cost": "0.31",
+          "voice_cost": "0",
+          "monthly_cost": "0.31",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.002",
+          "video_cost": "0.502",
+          "voice_cost": "0",
+          "monthly_cost": "0.502",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.002",
+          "video_cost": "0.702",
+          "voice_cost": "0",
+          "monthly_cost": "0.702",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.01",
+          "video_cost": "0.81",
+          "voice_cost": "0",
+          "monthly_cost": "0.81",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.01",
+          "video_cost": "1.41",
+          "voice_cost": "0",
+          "monthly_cost": "1.41",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.01",
+          "video_cost": "2.51",
+          "voice_cost": "0",
+          "monthly_cost": "2.51",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "video-lite-upscale",
+      "description": "Grok Imagine Video 1.5 Lite generates 1080p at $0.14 per second, equal to the 1.5 rate at 720p.",
+      "periods": 1,
+      "inputs": {
+        "video_tier": "6",
+        "video_output_seconds": "5"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0.7",
+          "voice_cost": "0",
+          "monthly_cost": "0.7",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "video-native-1080p",
+      "description": "A native 1080p image-to-video clip on Video 1.5 costs $3.76 for 15 seconds at $0.25 per second and one starting image at $0.01.",
+      "periods": 1,
+      "inputs": {
+        "video_tier": "7",
+        "video_output_seconds": "15",
+        "video_input_images": "1"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.01",
+          "video_cost": "3.76",
+          "voice_cost": "0",
+          "monthly_cost": "3.76",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "video-reference-720p",
+      "description": "Video 1.5 Reference-to-Video is capped at 720p. A 15-second clip costs $2.10 plus $0.14 for 14 reference images, totaling $2.24. Preset voice audio is free.",
+      "periods": 1,
+      "inputs": {
+        "video_tier": "6",
+        "video_output_seconds": "15",
+        "video_input_images": "14"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.14",
+          "video_cost": "2.24",
+          "voice_cost": "0",
+          "monthly_cost": "2.24",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "video-edit",
+      "description": "An original 480p edit charges five seconds of input at $0.01 and five seconds of output at $0.05.",
+      "periods": 1,
+      "inputs": {
+        "video_tier": "3",
+        "video_input_seconds": "5",
+        "video_output_seconds": "5"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.05",
+          "video_cost": "0.3",
+          "voice_cost": "0",
+          "monthly_cost": "0.3",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "video-extension",
+      "description": "For an extension with eight billed input seconds and four new 720p seconds, the two durations cost $0.08 and $0.28.",
+      "periods": 1,
+      "inputs": {
+        "video_tier": "4",
+        "video_input_seconds": "8",
+        "video_output_seconds": "4"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.08",
+          "video_cost": "0.36",
+          "voice_cost": "0",
+          "monthly_cost": "0.36",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "invalid-video-input",
+      "description": "Lite and 1.5 flag unsupported source video. Only requested output and eligible source images are priced.",
+      "start": "2026-12-01",
+      "periods": 2,
+      "inputs": {
+        "video_tier": [
+          "2",
+          "5"
+        ],
+        "video_input_seconds": "3",
+        "video_input_images": "1",
+        "video_output_seconds": "5"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.01",
+          "video_cost": "0.16",
+          "voice_cost": "0",
+          "monthly_cost": "0.16",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": true
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0.01",
+          "video_cost": "0.41",
+          "voice_cost": "0",
+          "monthly_cost": "0.41",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": true
+        }
+      ]
+    },
+    {
+      "id": "fractional-media",
+      "description": "A billed duration of 2.5 seconds on the original 720p model is prorated to $0.175.",
+      "periods": 1,
+      "inputs": {
+        "video_tier": "4",
+        "video_output_seconds": "2.5"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0.175",
+          "voice_cost": "0",
+          "monthly_cost": "0.175",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "voice-hour",
+      "description": "One hour of grok-voice-3.0 server voice detection costs the published $4.80 even when the caller is silent.",
+      "periods": 1,
+      "inputs": {
+        "voice_enabled": "1",
+        "voice_minutes": "60"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "4.8",
+          "monthly_cost": "4.8",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "voice-push-to-talk",
+      "description": "Fifteen seconds sent and 30 received in a push-to-talk session use 0.75 billed minutes.",
+      "periods": 1,
+      "inputs": {
+        "voice_enabled": "1",
+        "voice_minutes": "0.75"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0.06",
+          "monthly_cost": "0.06",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "voice-text",
+      "description": "Ten client text events cost $0.04. Exclude requests for the next turn, returned tool results and audio events.",
+      "periods": 1,
+      "inputs": {
+        "voice_enabled": "1",
+        "voice_text_messages": "10"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0.04",
+          "monthly_cost": "0.04",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "voice-deprecated",
+      "description": "Deprecated grok-voice-2.0 uses the same rate as 3.0 for two minutes and three text messages.",
+      "periods": 1,
+      "inputs": {
+        "voice_enabled": "1",
+        "voice_minutes": "2",
+        "voice_text_messages": "3"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0.172",
+          "monthly_cost": "0.172",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "batch-media-voice",
+      "description": "Batch and US text options cannot discount or inflate image, video or realtime voice charges.",
+      "periods": 1,
+      "inputs": {
+        "processing_tier": "0",
+        "us_regional_endpoint": "1",
+        "image_tier": "6",
+        "image_outputs": "10",
+        "video_tier": "7",
+        "video_output_seconds": "10",
+        "voice_enabled": "1",
+        "voice_minutes": "10"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0.8",
+          "video_input_cost": "0",
+          "video_cost": "2.5",
+          "voice_cost": "0.8",
+          "monthly_cost": "4.1",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "local-overrides",
+      "description": "Negotiated per-unit overrides affect the selected usage only and can include a zero price.",
+      "periods": 1,
+      "inputs": {
+        "tools_enabled": "1",
+        "collections_search_rate": "1",
+        "collections_search_calls": "200",
+        "image_tier": "4",
+        "image_outputs": "1",
+        "image_inputs": "2",
+        "image_v2_input_rate": "0",
+        "video_tier": "7",
+        "video_v15_1080p_rate": "0.2",
+        "video_output_seconds": "10",
+        "voice_enabled": "1",
+        "voice_minutes": "2",
+        "voice_minute_rate": "0.05"
+      },
+      "expected": [
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0.2",
+          "tools_cost": "0.2",
+          "image_input_cost": "0",
+          "image_cost": "0.06",
+          "video_input_cost": "0",
+          "video_cost": "2",
+          "voice_cost": "0.1",
+          "monthly_cost": "2.36",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "production-month",
+      "description": "A mixed Grok 4.7 month combines two prompt lengths, all tool meters, image edits, original video and realtime voice with no alerts.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "processing_tier": "1",
+        "tools_enabled": "1",
+        "image_tier": "6",
+        "video_tier": "4",
+        "voice_enabled": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000",
+        "web_code_attachment_calls": "2000",
+        "x_posts_fetched": "3000",
+        "x_profiles_fetched": "500",
+        "collections_search_calls": "400",
+        "image_outputs": "40",
+        "image_inputs": "10",
+        "video_output_seconds": "120",
+        "video_input_images": "10",
+        "video_input_seconds": "20",
+        "voice_minutes": "120",
+        "voice_text_messages": "100"
+      },
+      "expected": [
+        {
+          "input_cost": "6",
+          "cached_input_cost": "1.5",
+          "output_cost": "18",
+          "long_context_cost": "17",
+          "token_cost": "25.5",
+          "web_code_attachment_cost": "10",
+          "x_search_cost": "20",
+          "collections_search_cost": "1",
+          "tools_cost": "31",
+          "image_input_cost": "0.1",
+          "image_cost": "3.3",
+          "video_input_cost": "0.22",
+          "video_cost": "8.62",
+          "voice_cost": "10",
+          "monthly_cost": "78.42",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "priority-media-tools-isolation",
+      "description": "Priority doubles the production month’s text charges from $25.50 to $51. Tools stay at $31, images at $3.30, video at $8.62 and realtime voice at $10. The total is $103.92.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "processing_tier": "2",
+        "tools_enabled": "1",
+        "image_tier": "6",
+        "video_tier": "4",
+        "voice_enabled": "1",
+        "input_tokens": "1000000",
+        "cached_input_tokens": "1000000",
+        "output_tokens": "1000000",
+        "long_context_input_tokens": "1000000",
+        "long_context_cached_input_tokens": "1000000",
+        "long_context_output_tokens": "1000000",
+        "web_code_attachment_calls": "2000",
+        "x_posts_fetched": "3000",
+        "x_profiles_fetched": "500",
+        "collections_search_calls": "400",
+        "image_outputs": "40",
+        "image_inputs": "10",
+        "video_output_seconds": "120",
+        "video_input_images": "10",
+        "video_input_seconds": "20",
+        "voice_minutes": "120",
+        "voice_text_messages": "100"
+      },
+      "expected": [
+        {
+          "input_cost": "12",
+          "cached_input_cost": "3",
+          "output_cost": "36",
+          "long_context_cost": "34",
+          "token_cost": "51",
+          "web_code_attachment_cost": "10",
+          "x_search_cost": "20",
+          "collections_search_cost": "1",
+          "tools_cost": "31",
+          "image_input_cost": "0.1",
+          "image_cost": "3.3",
+          "video_input_cost": "0.22",
+          "video_cost": "8.62",
+          "voice_cost": "10",
+          "monthly_cost": "103.92",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "monthly-reset",
+      "description": "Changing selected channels does not carry token or image charges into an idle month.",
+      "start": "2026-12-01",
+      "periods": 3,
+      "inputs": {
+        "model_tier": [
+          "1",
+          "0",
+          "0"
+        ],
+        "input_tokens": [
+          "1000000",
+          "0",
+          "0"
+        ],
+        "image_tier": [
+          "0",
+          "1",
+          "0"
+        ],
+        "image_outputs": [
+          "0",
+          "1",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "input_cost": "1.25",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "1.25",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "1.25",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0.02",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0.02",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        },
+        {
+          "input_cost": "0",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "0",
+          "token_cost": "0",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "0",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    },
+    {
+      "id": "premium-overrides",
+      "description": "Overriding the long-context premium to 10 and the Priority premium to 1.5 multiplies the $2 base input price by 11 and 2.5, giving $55 per million long-context tokens.",
+      "periods": 1,
+      "inputs": {
+        "model_tier": "3",
+        "processing_tier": "2",
+        "long_context_input_tokens": "1000000",
+        "long_context_premium": "10",
+        "priority_premium": "1.5"
+      },
+      "expected": [
+        {
+          "input_cost": "55",
+          "cached_input_cost": "0",
+          "output_cost": "0",
+          "long_context_cost": "55",
+          "token_cost": "55",
+          "web_code_attachment_cost": "0",
+          "x_search_cost": "0",
+          "collections_search_cost": "0",
+          "tools_cost": "0",
+          "image_input_cost": "0",
+          "image_cost": "0",
+          "video_input_cost": "0",
+          "video_cost": "0",
+          "voice_cost": "0",
+          "monthly_cost": "55",
+          "inactive_channel_usage": false,
+          "unsupported_text_options": false,
+          "unsupported_video_input": false
+        }
+      ]
+    }
+  ]
+}

@@ -59,7 +59,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (101)
+## Official packs (105)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -72,6 +72,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/aws-api-gateway](packs/aws-api-gateway/README.md) | 1.0.0 | [Pack](packs/aws-api-gateway/pack.json) | [Fixtures](packs/aws-api-gateway/conformance.json) |
 | [@77eggs/aws-bedrock](packs/aws-bedrock/README.md) | 1.0.0 | [Pack](packs/aws-bedrock/pack.json) | [Fixtures](packs/aws-bedrock/conformance.json) |
 | [@77eggs/aws-cloudfront](packs/aws-cloudfront/README.md) | 1.1.1 | [Pack](packs/aws-cloudfront/pack.json) | [Fixtures](packs/aws-cloudfront/conformance.json) |
+| [@77eggs/aws-cloudwatch](packs/aws-cloudwatch/README.md) | 1.0.0 | [Pack](packs/aws-cloudwatch/pack.json) | [Fixtures](packs/aws-cloudwatch/conformance.json) |
 | [@77eggs/aws-dynamodb](packs/aws-dynamodb/README.md) | 1.1.0 | [Pack](packs/aws-dynamodb/pack.json) | [Fixtures](packs/aws-dynamodb/conformance.json) |
 | [@77eggs/aws-ec2](packs/aws-ec2/README.md) | 1.0.0 | [Pack](packs/aws-ec2/pack.json) | [Fixtures](packs/aws-ec2/conformance.json) |
 | [@77eggs/aws-ecs-fargate](packs/aws-ecs-fargate/README.md) | 1.0.0 | [Pack](packs/aws-ecs-fargate/pack.json) | [Fixtures](packs/aws-ecs-fargate/conformance.json) |
@@ -103,6 +104,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/cloudflare-workers-d1-r2](packs/cloudflare-workers-d1-r2/README.md) | 1.2.0 | [Pack](packs/cloudflare-workers-d1-r2/pack.json) | [Fixtures](packs/cloudflare-workers-d1-r2/conformance.json) |
 | [@77eggs/cloudflare-zone-plans](packs/cloudflare-zone-plans/README.md) | 1.0.1 | [Pack](packs/cloudflare-zone-plans/pack.json) | [Fixtures](packs/cloudflare-zone-plans/conformance.json) |
 | [@77eggs/cloudinary](packs/cloudinary/README.md) | 1.0.0 | [Pack](packs/cloudinary/pack.json) | [Fixtures](packs/cloudinary/conformance.json) |
+| [@77eggs/confluent-cloud](packs/confluent-cloud/README.md) | 1.0.0 | [Pack](packs/confluent-cloud/pack.json) | [Fixtures](packs/confluent-cloud/conformance.json) |
 | [@77eggs/datadog](packs/datadog/README.md) | 1.0.0 | [Pack](packs/datadog/pack.json) | [Fixtures](packs/datadog/conformance.json) |
 | [@77eggs/deepgram-speech](packs/deepgram-speech/README.md) | 1.1.1 | [Pack](packs/deepgram-speech/pack.json) | [Fixtures](packs/deepgram-speech/conformance.json) |
 | [@77eggs/deepseek-api](packs/deepseek-api/README.md) | 1.0.0 | [Pack](packs/deepseek-api/pack.json) | [Fixtures](packs/deepseek-api/conformance.json) |
@@ -126,6 +128,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/lago-billing](packs/lago-billing/README.md) | 1.0.1 | [Pack](packs/lago-billing/pack.json) | [Fixtures](packs/lago-billing/conformance.json) |
 | [@77eggs/metronome-billing](packs/metronome-billing/README.md) | 1.0.1 | [Pack](packs/metronome-billing/pack.json) | [Fixtures](packs/metronome-billing/conformance.json) |
 | [@77eggs/microsoft-foundry-models](packs/microsoft-foundry-models/README.md) | 1.0.0 | [Pack](packs/microsoft-foundry-models/pack.json) | [Fixtures](packs/microsoft-foundry-models/conformance.json) |
+| [@77eggs/mistral-api](packs/mistral-api/README.md) | 1.0.0 | [Pack](packs/mistral-api/pack.json) | [Fixtures](packs/mistral-api/conformance.json) |
 | [@77eggs/modal-gpu](packs/modal-gpu/README.md) | 1.1.1 | [Pack](packs/modal-gpu/pack.json) | [Fixtures](packs/modal-gpu/conformance.json) |
 | [@77eggs/mongodb-atlas](packs/mongodb-atlas/README.md) | 1.0.0 | [Pack](packs/mongodb-atlas/pack.json) | [Fixtures](packs/mongodb-atlas/conformance.json) |
 | [@77eggs/mux-video](packs/mux-video/README.md) | 1.0.0 | [Pack](packs/mux-video/pack.json) | [Fixtures](packs/mux-video/conformance.json) |
@@ -163,6 +166,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/upstash-redis](packs/upstash-redis/README.md) | 1.0.1 | [Pack](packs/upstash-redis/pack.json) | [Fixtures](packs/upstash-redis/conformance.json) |
 | [@77eggs/vercel](packs/vercel/README.md) | 1.1.1 | [Pack](packs/vercel/pack.json) | [Fixtures](packs/vercel/conformance.json) |
 | [@77eggs/workos-auth](packs/workos-auth/README.md) | 1.0.0 | [Pack](packs/workos-auth/pack.json) | [Fixtures](packs/workos-auth/conformance.json) |
+| [@77eggs/xai-api](packs/xai-api/README.md) | 1.0.0 | [Pack](packs/xai-api/pack.json) | [Fixtures](packs/xai-api/conformance.json) |
 | [@77eggs/zendesk](packs/zendesk/README.md) | 1.0.0 | [Pack](packs/zendesk/pack.json) | [Fixtures](packs/zendesk/conformance.json) |
 
 ## Stack presets (8)

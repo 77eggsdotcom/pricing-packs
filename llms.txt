@@ -31,6 +31,8 @@
 - [@77eggs/aws-bedrock README](packs/aws-bedrock/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-cloudfront JSON](packs/aws-cloudfront/pack.json) — Canonical package v1.1.1.
 - [@77eggs/aws-cloudfront README](packs/aws-cloudfront/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/aws-cloudwatch JSON](packs/aws-cloudwatch/pack.json) — Canonical package v1.0.0.
+- [@77eggs/aws-cloudwatch README](packs/aws-cloudwatch/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-dynamodb JSON](packs/aws-dynamodb/pack.json) — Canonical package v1.1.0.
 - [@77eggs/aws-dynamodb README](packs/aws-dynamodb/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-ec2 JSON](packs/aws-ec2/pack.json) — Canonical package v1.0.0.
@@ -93,6 +95,8 @@
 - [@77eggs/cloudflare-zone-plans README](packs/cloudflare-zone-plans/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/cloudinary JSON](packs/cloudinary/pack.json) — Canonical package v1.0.0.
 - [@77eggs/cloudinary README](packs/cloudinary/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/confluent-cloud JSON](packs/confluent-cloud/pack.json) — Canonical package v1.0.0.
+- [@77eggs/confluent-cloud README](packs/confluent-cloud/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/datadog JSON](packs/datadog/pack.json) — Canonical package v1.0.0.
 - [@77eggs/datadog README](packs/datadog/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/deepgram-speech JSON](packs/deepgram-speech/pack.json) — Canonical package v1.1.1.
@@ -139,6 +143,8 @@
 - [@77eggs/metronome-billing README](packs/metronome-billing/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/microsoft-foundry-models JSON](packs/microsoft-foundry-models/pack.json) — Canonical package v1.0.0.
 - [@77eggs/microsoft-foundry-models README](packs/microsoft-foundry-models/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/mistral-api JSON](packs/mistral-api/pack.json) — Canonical package v1.0.0.
+- [@77eggs/mistral-api README](packs/mistral-api/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/modal-gpu JSON](packs/modal-gpu/pack.json) — Canonical package v1.1.1.
 - [@77eggs/modal-gpu README](packs/modal-gpu/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/mongodb-atlas JSON](packs/mongodb-atlas/pack.json) — Canonical package v1.0.0.
@@ -213,5 +219,7 @@
 - [@77eggs/vercel README](packs/vercel/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/workos-auth JSON](packs/workos-auth/pack.json) — Canonical package v1.0.0.
 - [@77eggs/workos-auth README](packs/workos-auth/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/xai-api JSON](packs/xai-api/pack.json) — Canonical package v1.0.0.
+- [@77eggs/xai-api README](packs/xai-api/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/zendesk JSON](packs/zendesk/pack.json) — Canonical package v1.0.0.
 - [@77eggs/zendesk README](packs/zendesk/README.md) — Pricing summary, formulas, and provider references.
