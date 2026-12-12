@@ -1,0 +1,4047 @@
+{
+  "pack": "@77eggs/azure-blob-storage",
+  "version": "1.0.0",
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "With no usage, the default monthly cost is zero and no warnings apply.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "hot-1000-gib",
+      "description": "1,000 GiB-months of Hot LRS storage cost USD 20.80 with no warnings.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "1000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "20.8",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "20.8",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "20.8",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zero-usage",
+      "description": "An empty account incurs no capacity, transaction, retrieval, retention or network cost.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "0"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "empty-with-options",
+      "description": "No activity means no Archive warning or charges even with GZRS, High priority and a quoted bandwidth price.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "3",
+        "archive_high_priority": "1",
+        "quoted_egress_rate": "0.01"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "lrs-hot-51200",
+      "description": "LRS Hot capacity at exactly 50 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "51200",
+        "redundancy": "0"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "1064.96",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "1064.96",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "1064.96",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "lrs-hot-51201",
+      "description": "LRS Hot capacity one GiB above 50 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "51201",
+        "redundancy": "0"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "1064.979968",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "1064.979968",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "1064.979968",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "lrs-hot-512000",
+      "description": "LRS Hot capacity at exactly 500 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "512000",
+        "redundancy": "0"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "10266.2144",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "10266.2144",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "10266.2144",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "lrs-hot-512001",
+      "description": "LRS Hot capacity one GiB above 500 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "512001",
+        "redundancy": "0"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "10266.233536",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "10266.233536",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "10266.233536",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "lrs-online",
+      "description": "One thousand GiB-months in each online class under LRS excludes any Archive charges.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "1000",
+        "redundancy": "0",
+        "cool_storage_gib_months": "1000",
+        "cold_storage_gib_months": "1000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "20.8",
+          "cool_storage_cost": "15.2",
+          "cold_storage_cost": "3.6",
+          "archive_storage_cost": "0",
+          "storage_cost": "39.6",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "39.6",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "lrs-archive",
+      "description": "LRS with 1,000 GiB-months of Archive uses the LRS account.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "0",
+        "archive_storage_gib_months": "1000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0.99",
+          "storage_cost": "0.99",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.99",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "lrs-writes",
+      "description": "LRS prices 10,000 writes to each online tier and 10,000 List and Create Container requests.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "0",
+        "hot_writes_and_lists": "20000",
+        "cool_writes": "10000",
+        "cold_writes": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.38",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.38",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.38",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "lrs-archive-writes",
+      "description": "LRS workloads must price 10,000 Archive writes on LRS.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "0",
+        "archive_writes": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.1",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.1",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.1",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "lrs-cold-lists",
+      "description": "Under LRS, 10,000 Cold List and Create Container requests use the account-wide list rate.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "0",
+        "hot_writes_and_lists": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.05",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.05",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.05",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "lrs-reads",
+      "description": "LRS prices 10,000 reads per online tier plus 10,000 billable Other requests at their individual rates.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "0",
+        "hot_reads_and_other": "20000",
+        "cool_reads": "10000",
+        "cold_reads": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.118",
+          "operations_cost": "0.118",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.118",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zrs-hot-51200",
+      "description": "ZRS Hot capacity at exactly 50 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "51200",
+        "redundancy": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "1331.2",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "1331.2",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "1331.2",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zrs-hot-51201",
+      "description": "ZRS Hot capacity one GiB above 50 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "51201",
+        "redundancy": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "1331.22496",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "1331.22496",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "1331.22496",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zrs-hot-512000",
+      "description": "ZRS Hot capacity at exactly 500 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "512000",
+        "redundancy": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "12832.768",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "12832.768",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "12832.768",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zrs-hot-512001",
+      "description": "ZRS Hot capacity one GiB above 500 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "512001",
+        "redundancy": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "12832.79192",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "12832.79192",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "12832.79192",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zrs-online",
+      "description": "One thousand GiB-months in each online class under ZRS excludes any Archive charges.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "1000",
+        "redundancy": "1",
+        "cool_storage_gib_months": "1000",
+        "cold_storage_gib_months": "1000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "26",
+          "cool_storage_cost": "19",
+          "cold_storage_cost": "4",
+          "archive_storage_cost": "0",
+          "storage_cost": "49",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "49",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zrs-archive",
+      "description": "ZRS with 1,000 GiB-months of Archive requires a separate LRS account.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "1",
+        "archive_storage_gib_months": "1000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0.99",
+          "storage_cost": "0.99",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.99",
+          "archive_requires_separate_account": true,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zrs-writes",
+      "description": "ZRS prices 10,000 writes to each online tier and 10,000 List and Create Container requests.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "1",
+        "hot_writes_and_lists": "20000",
+        "cool_writes": "10000",
+        "cold_writes": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.425",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.425",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.425",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zrs-archive-writes",
+      "description": "ZRS workloads must price 10,000 Archive writes on LRS.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "1",
+        "archive_writes": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.1",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.1",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.1",
+          "archive_requires_separate_account": true,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zrs-cold-lists",
+      "description": "Under ZRS, 10,000 Cold List and Create Container requests use the account-wide list rate.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "1",
+        "hot_writes_and_lists": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.0625",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.0625",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0625",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "zrs-reads",
+      "description": "ZRS prices 10,000 reads per online tier plus 10,000 billable Other requests at their individual rates.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "1",
+        "hot_reads_and_other": "20000",
+        "cool_reads": "10000",
+        "cold_reads": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.118",
+          "operations_cost": "0.118",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.118",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "grs-hot-51200",
+      "description": "GRS Hot capacity at exactly 50 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "51200",
+        "redundancy": "2"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "2344.96",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "2344.96",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "2344.96",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "grs-hot-51201",
+      "description": "GRS Hot capacity one GiB above 50 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "51201",
+        "redundancy": "2"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "2345.003968",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "2345.003968",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "2345.003968",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "grs-hot-512000",
+      "description": "GRS Hot capacity at exactly 500 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "512000",
+        "redundancy": "2"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "22605.4144",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "22605.4144",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "22605.4144",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "grs-hot-512001",
+      "description": "GRS Hot capacity one GiB above 500 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "512001",
+        "redundancy": "2"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "22605.456536",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "22605.456536",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "22605.456536",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "grs-online",
+      "description": "One thousand GiB-months in each online class under GRS excludes any Archive charges.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "1000",
+        "redundancy": "2",
+        "cool_storage_gib_months": "1000",
+        "cold_storage_gib_months": "1000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "45.8",
+          "cool_storage_cost": "33.4",
+          "cold_storage_cost": "8.1",
+          "archive_storage_cost": "0",
+          "storage_cost": "87.3",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "87.3",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "grs-archive",
+      "description": "GRS with 1,000 GiB-months of Archive uses the GRS account.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "2",
+        "archive_storage_gib_months": "1000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "2.99",
+          "storage_cost": "2.99",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "2.99",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "grs-writes",
+      "description": "GRS prices 10,000 writes to each online tier and 10,000 List and Create Container requests.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "2",
+        "hot_writes_and_lists": "20000",
+        "cool_writes": "10000",
+        "cold_writes": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.76",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.76",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.76",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "grs-archive-writes",
+      "description": "GRS workloads must price 10,000 Archive writes on GRS.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "2",
+        "archive_writes": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.21",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.21",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.21",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "grs-cold-lists",
+      "description": "Under GRS, 10,000 Cold List and Create Container requests use the account-wide list rate.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "2",
+        "hot_writes_and_lists": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.1",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.1",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.1",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "grs-reads",
+      "description": "GRS prices 10,000 reads per online tier plus 10,000 billable Other requests at their individual rates.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "2",
+        "hot_reads_and_other": "20000",
+        "cool_reads": "10000",
+        "cold_reads": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.118",
+          "operations_cost": "0.118",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.118",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "gzrs-hot-51200",
+      "description": "GZRS Hot capacity at exactly 50 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "51200",
+        "redundancy": "3"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "2396.16",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "2396.16",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "2396.16",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "gzrs-hot-51201",
+      "description": "GZRS Hot capacity one GiB above 50 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "51201",
+        "redundancy": "3"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "2396.204928",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "2396.204928",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "2396.204928",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "gzrs-hot-512000",
+      "description": "GZRS Hot capacity at exactly 500 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "512000",
+        "redundancy": "3"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "23098.9824",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "23098.9824",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "23098.9824",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "gzrs-hot-512001",
+      "description": "GZRS Hot capacity one GiB above 500 TiB uses only the applicable graduated slices.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "512001",
+        "redundancy": "3"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "23099.025456",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "23099.025456",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "23099.025456",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "gzrs-online",
+      "description": "One thousand GiB-months in each online class under GZRS excludes any Archive charges.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "1000",
+        "redundancy": "3",
+        "cool_storage_gib_months": "1000",
+        "cold_storage_gib_months": "1000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "46.8",
+          "cool_storage_cost": "34.2",
+          "cold_storage_cost": "8.5",
+          "archive_storage_cost": "0",
+          "storage_cost": "89.5",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "89.5",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "gzrs-archive",
+      "description": "GZRS with 1,000 GiB-months of Archive requires a separate GRS account.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "3",
+        "archive_storage_gib_months": "1000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "2.99",
+          "storage_cost": "2.99",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "2.99",
+          "archive_requires_separate_account": true,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "gzrs-writes",
+      "description": "GZRS prices 10,000 writes to each online tier and 10,000 List and Create Container requests.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "3",
+        "hot_writes_and_lists": "20000",
+        "cool_writes": "10000",
+        "cold_writes": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.815",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.815",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.815",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "gzrs-archive-writes",
+      "description": "GZRS workloads must price 10,000 Archive writes on GRS.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "3",
+        "archive_writes": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.21",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.21",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.21",
+          "archive_requires_separate_account": true,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "gzrs-cold-lists",
+      "description": "Under GZRS, 10,000 Cold List and Create Container requests use the account-wide list rate.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "3",
+        "hot_writes_and_lists": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.1175",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.1175",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.1175",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "gzrs-reads",
+      "description": "GZRS prices 10,000 reads per online tier plus 10,000 billable Other requests at their individual rates.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "3",
+        "hot_reads_and_other": "20000",
+        "cool_reads": "10000",
+        "cold_reads": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.118",
+          "operations_cost": "0.118",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.118",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "lrs-mixed-operations",
+      "description": "LRS pools 10,000 Hot writes with 40,000 lists across tiers, including 10,000 Cold lists. It bills 10,000 Cold writes separately and excludes free Archive Other calls and deletes.",
+      "periods": 1,
+      "inputs": {
+        "hot_writes_and_lists": "50000",
+        "cold_writes": "10000",
+        "hot_reads_and_other": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.43",
+          "read_and_other_cost": "0.004",
+          "operations_cost": "0.434",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.434",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "grs-archive-lists-other",
+      "description": "GRS Archive bills 10,000 lists and 10,000 Other operations at the shared account prices.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "2",
+        "hot_writes_and_lists": "10000",
+        "hot_reads_and_other": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.1",
+          "read_and_other_cost": "0.004",
+          "operations_cost": "0.104",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.104",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "one-operation",
+      "description": "A single Hot LRS write and a single Hot read each cost one ten-thousandth of the posted price.",
+      "periods": 1,
+      "inputs": {
+        "hot_writes_and_lists": "1",
+        "hot_reads_and_other": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.000005",
+          "read_and_other_cost": "0.0000004",
+          "operations_cost": "0.0000054",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000054",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "fractional-operations-9999",
+      "description": "9999 Cool writes and reads are prorated without rounding to a 10,000-operation block.",
+      "periods": 1,
+      "inputs": {
+        "cool_writes": "9999",
+        "cool_reads": "9999"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.09999",
+          "read_and_other_cost": "0.009999",
+          "operations_cost": "0.109989",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.109989",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "fractional-operations-10000",
+      "description": "10000 Cool writes and reads are prorated without rounding to a 10,000-operation block.",
+      "periods": 1,
+      "inputs": {
+        "cool_writes": "10000",
+        "cool_reads": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.1",
+          "read_and_other_cost": "0.01",
+          "operations_cost": "0.11",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.11",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "fractional-operations-10001",
+      "description": "10001 Cool writes and reads are prorated without rounding to a 10,000-operation block.",
+      "periods": 1,
+      "inputs": {
+        "cool_writes": "10001",
+        "cool_reads": "10001"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.10001",
+          "read_and_other_cost": "0.010001",
+          "operations_cost": "0.110011",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.110011",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "cool-retrieval-first-gib",
+      "description": "The first GiB of Cool retrieval costs USD 0.01 before read transactions.",
+      "periods": 1,
+      "inputs": {
+        "cool_retrieved_gib": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0.01",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0.01",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.01",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "cold-retrieval-first-gib",
+      "description": "The first GiB of Cold retrieval costs USD 0.03 before read transactions.",
+      "periods": 1,
+      "inputs": {
+        "cold_retrieved_gib": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0.03",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0.03",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.03",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "hot-free-retrieval",
+      "description": "Hot data incurs read operations but no per-GiB retrieval charge.",
+      "periods": 1,
+      "inputs": {
+        "hot_reads_and_other": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.004",
+          "operations_cost": "0.004",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.004",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "retrieval-sub-gib",
+      "description": "Half a GiB retrieved in each tier accrues proportional charges, independent of reads.",
+      "periods": 1,
+      "inputs": {
+        "cool_retrieved_gib": "0.5",
+        "cold_retrieved_gib": "0.5",
+        "archive_retrieved_gib": "0.5"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0.005",
+          "cold_retrieval_cost": "0.015",
+          "archive_retrieval_cost": "0.01",
+          "retrieval_cost": "0.03",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.03",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-standard-first-gib",
+      "description": "Standard priority bills the first GiB of Archive retrieval at USD 0.02.",
+      "periods": 1,
+      "inputs": {
+        "archive_high_priority": "0",
+        "archive_retrieved_gib": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0.02",
+          "retrieval_cost": "0.02",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.02",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-standard-first-read",
+      "description": "Standard priority prorates a single Archive read operation without inferring the blob size.",
+      "periods": 1,
+      "inputs": {
+        "archive_high_priority": "0",
+        "archive_reads": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.0005",
+          "operations_cost": "0.0005",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0005",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-standard-rehydrate",
+      "description": "Standard priority rehydration on GRS charges 10,000 Archive reads plus 100 GiB retrieved.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "2",
+        "archive_high_priority": "0",
+        "archive_reads": "10000",
+        "archive_retrieved_gib": "100"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "5",
+          "operations_cost": "5",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "2",
+          "retrieval_cost": "2",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "7",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-high-first-gib",
+      "description": "High priority bills the first GiB of Archive retrieval at USD 0.10.",
+      "periods": 1,
+      "inputs": {
+        "archive_high_priority": "1",
+        "archive_retrieved_gib": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0.1",
+          "retrieval_cost": "0.1",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.1",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-high-first-read",
+      "description": "High priority prorates a single Archive read operation without inferring the blob size.",
+      "periods": 1,
+      "inputs": {
+        "archive_high_priority": "1",
+        "archive_reads": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.005",
+          "operations_cost": "0.005",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.005",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-high-rehydrate",
+      "description": "High priority rehydration on GRS charges 10,000 Archive reads plus 100 GiB retrieved.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "2",
+        "archive_high_priority": "1",
+        "archive_reads": "10000",
+        "archive_retrieved_gib": "100"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "50",
+          "operations_cost": "50",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "10",
+          "retrieval_cost": "10",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "60",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-copy",
+      "description": "Copying a 5 GiB archived blob into Hot preserves the source. Add one Archive read, retrieval and one destination write.",
+      "periods": 1,
+      "inputs": {
+        "archive_reads": "1",
+        "archive_retrieved_gib": "5",
+        "hot_writes_and_lists": "1",
+        "archive_days_held": "45"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.000005",
+          "read_and_other_cost": "0.0005",
+          "operations_cost": "0.000505",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0.1",
+          "retrieval_cost": "0.1",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.100505",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-set-tier",
+      "description": "Changing a 31 GiB Archive blob to Hot after 45 days combines a standard read, retrieval and 135 days of remaining retention.",
+      "periods": 1,
+      "inputs": {
+        "archive_reads": "1",
+        "archive_retrieved_gib": "31",
+        "archive_removed_gib": "31",
+        "archive_days_held": "45"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.13365",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.0005",
+          "operations_cost": "0.0005",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0.62",
+          "retrieval_cost": "0.62",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.75415",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-zrs-read",
+      "description": "A ZRS plan requires separate LRS even if the only Archive meter is a rehydration read.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "1",
+        "archive_reads": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.0005",
+          "operations_cost": "0.0005",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0005",
+          "archive_requires_separate_account": true,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-gzrs-retrieval",
+      "description": "A GZRS plan requires separate GRS even if the only Archive meter is high-priority retrieval.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "3",
+        "archive_retrieved_gib": "1",
+        "archive_high_priority": "1"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0.1",
+          "retrieval_cost": "0.1",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.1",
+          "archive_requires_separate_account": true,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "cool-day-29",
+      "description": "Cool removal on day 29 for 31 GiB leaves one day of retention.",
+      "periods": 1,
+      "inputs": {
+        "cool_removed_gib": "31",
+        "cool_days_held": "29"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.0152",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0152",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "cool-day-30",
+      "description": "Cool removal on day 30 for 31 GiB exactly meets minimum retention.",
+      "periods": 1,
+      "inputs": {
+        "cool_removed_gib": "31",
+        "cool_days_held": "30"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "cool-day-31",
+      "description": "Cool removal on day 31 for 31 GiB has passed minimum retention.",
+      "periods": 1,
+      "inputs": {
+        "cool_removed_gib": "31",
+        "cool_days_held": "31"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "cold-day-89",
+      "description": "Cold removal on day 89 for 31 GiB leaves one day of retention.",
+      "periods": 1,
+      "inputs": {
+        "cold_removed_gib": "31",
+        "cold_days_held": "89"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.0036",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0036",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "cold-day-90",
+      "description": "Cold removal on day 90 for 31 GiB exactly meets minimum retention.",
+      "periods": 1,
+      "inputs": {
+        "cold_removed_gib": "31",
+        "cold_days_held": "90"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "cold-day-91",
+      "description": "Cold removal on day 91 for 31 GiB has passed minimum retention.",
+      "periods": 1,
+      "inputs": {
+        "cold_removed_gib": "31",
+        "cold_days_held": "91"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-day-179",
+      "description": "Archive removal on day 179 for 31 GiB leaves one day of retention.",
+      "periods": 1,
+      "inputs": {
+        "archive_removed_gib": "31",
+        "archive_days_held": "179"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.00099",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00099",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-day-180",
+      "description": "Archive removal on day 180 for 31 GiB exactly meets minimum retention.",
+      "periods": 1,
+      "inputs": {
+        "archive_removed_gib": "31",
+        "archive_days_held": "180"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-day-181",
+      "description": "Archive removal on day 181 for 31 GiB has passed minimum retention.",
+      "periods": 1,
+      "inputs": {
+        "archive_removed_gib": "31",
+        "archive_days_held": "181"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-cool-21-days",
+      "description": "Microsoft Learn’s Cool example leaves nine days after removal on day 21. For 31 GiB in December this costs USD 0.1368.",
+      "periods": 1,
+      "inputs": {
+        "cool_removed_gib": "31",
+        "cool_days_held": "21"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.1368",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.1368",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-archive-120-days",
+      "description": "Azure’s pricing example removes Archive data on day 120. Sixty more days for 31 GiB cost USD 0.0594.",
+      "periods": 1,
+      "inputs": {
+        "archive_removed_gib": "31",
+        "archive_days_held": "120"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.0594",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0594",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "archive-gzrs-early-delete",
+      "description": "An Archive removal under GZRS incurs the remaining 60 days at separate GRS prices.",
+      "periods": 1,
+      "inputs": {
+        "redundancy": "3",
+        "archive_removed_gib": "31",
+        "archive_days_held": "120"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.1794",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.1794",
+          "archive_requires_separate_account": true,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "elapsed-zero",
+      "description": "Immediate removal of 31 GiB per cooler tier incurs each full minimum storage period.",
+      "periods": 1,
+      "inputs": {
+        "cool_removed_gib": "31",
+        "cold_removed_gib": "31",
+        "archive_removed_gib": "31"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.9582",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.9582",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "fractional-day",
+      "description": "A half day remains when Cool data leaves after 29.5 days.",
+      "periods": 1,
+      "inputs": {
+        "cool_removed_gib": "31",
+        "cool_days_held": "29.5"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.0076",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0076",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "december-one-day",
+      "description": "A single remaining Cool GiB-day uses the full precision of a 31-day month.",
+      "periods": 1,
+      "inputs": {
+        "cool_removed_gib": "1",
+        "cool_days_held": "29"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.0004903225806451612903225806451612903225806",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0004903225806451612903225806451612903225806",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "thirty-day-month",
+      "description": "In a 30-day month, a 30 GiB Cold removal on day 45 owes 45 more days.",
+      "periods": 1,
+      "inputs": {
+        "month_days": "30",
+        "cold_removed_gib": "30",
+        "cold_days_held": "45"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.162",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.162",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "mixed-age-weights",
+      "description": "Two 31 GiB Cool removals after 15 and 45 days have a capped mean of 22.5 days. Older data cannot offset early deletion.",
+      "periods": 1,
+      "inputs": {
+        "cool_removed_gib": "62",
+        "cool_days_held": "22.5"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.228",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.228",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "usage-and-retention",
+      "description": "Thirty-one GiB of Cool data held for 21 days in December costs 21 GiB-months of storage plus nine days of remaining retention.",
+      "periods": 1,
+      "inputs": {
+        "cool_storage_gib_months": "21",
+        "cool_removed_gib": "31",
+        "cool_days_held": "21"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0.3192",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0.3192",
+          "early_deletion_cost": "0.1368",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.456",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "retention-calendar",
+      "description": "A remaining day for 31, 31 and 28 GiB respectively costs one monthly GiB price in December, January and February.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "cool_removed_gib": [
+          "31",
+          "31",
+          "28"
+        ],
+        "cool_days_held": "29",
+        "month_days": [
+          "31",
+          "31",
+          "28"
+        ]
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.0152",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0152",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        },
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.0152",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0152",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        },
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0.0152",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0152",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-ten-tib-cool",
+      "description": "Microsoft Learn’s 10 TiB Cool storage example uses 10,240 GiB. At East US rates it costs USD 155.648.",
+      "periods": 1,
+      "inputs": {
+        "cool_storage_gib_months": "10240"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "155.648",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "155.648",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "155.648",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-sample-cool-storage",
+      "description": "Override the Cool price only for Microsoft Learn’s fictional 10 TiB storage example to reproduce USD 117.76.",
+      "periods": 1,
+      "inputs": {
+        "cool_storage_gib_months": "10240",
+        "lrs_cool_rate": "0.0115"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "117.76",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "117.76",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "117.76",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-hot-upload",
+      "description": "Microsoft Learn’s 1,000 uploads of 5 GiB each require 640 block writes and one commit per blob, or 641,000 Hot writes at East US rates.",
+      "periods": 1,
+      "inputs": {
+        "hot_writes_and_lists": "641000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "3.205",
+          "read_and_other_cost": "0",
+          "operations_cost": "3.205",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "3.205",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-sample-hot-upload",
+      "description": "Microsoft Learn’s fictional Hot price reproduces the published USD 3.5255 for 641,000 write operations.",
+      "periods": 1,
+      "inputs": {
+        "hot_writes_and_lists": "641000",
+        "lrs_hot_write_list_rate": "0.055"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "3.5255",
+          "read_and_other_cost": "0",
+          "operations_cost": "3.5255",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "3.5255",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-cool-download",
+      "description": "Microsoft Learn’s 1,000 downloads of 5 GiB from Cool incur USD 50 in retrieval and USD 0.001 in reads.",
+      "periods": 1,
+      "inputs": {
+        "cool_reads": "1000",
+        "cool_retrieved_gib": "5000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.001",
+          "operations_cost": "0.001",
+          "cool_retrieval_cost": "50",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "50",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "50.001",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-flat-rename",
+      "description": "Microsoft Learn’s flat namespace rename of 1,000 Cold blobs uses one write per blob with no delete transaction charge.",
+      "periods": 1,
+      "inputs": {
+        "cold_writes": "1000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.018",
+          "read_and_other_cost": "0",
+          "operations_cost": "0.018",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.018",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-archive-move",
+      "description": "Microsoft Learn moves 400 blobs totaling 4,000 GiB out of Archive at day 90. East US rates with the example’s 30-day proration total USD 92.08.",
+      "periods": 1,
+      "inputs": {
+        "archive_reads": "400",
+        "archive_retrieved_gib": "4000",
+        "archive_removed_gib": "4000",
+        "archive_days_held": "90",
+        "month_days": "30"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "11.88",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.2",
+          "operations_cost": "0.2",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "80",
+          "retrieval_cost": "80",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "92.08",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-sample-archive-move",
+      "description": "Using Microsoft Learn’s example prices for this case only reproduces the USD 112.22 Archive move.",
+      "periods": 1,
+      "inputs": {
+        "archive_reads": "400",
+        "archive_retrieved_gib": "4000",
+        "archive_removed_gib": "4000",
+        "archive_days_held": "90",
+        "month_days": "30",
+        "archive_standard_read_rate": "5.5",
+        "archive_standard_retrieval_rate": "0.022",
+        "lrs_archive_rate": "0.002"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "24",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0.22",
+          "operations_cost": "0.22",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "88",
+          "retrieval_cost": "88",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "112.22",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-archive-copy",
+      "description": "Microsoft Learn’s 400 Archive copies move 4,000 GiB into Hot for analysis. Price East US reads, destination writes and downloads without early deletion.",
+      "periods": 1,
+      "inputs": {
+        "archive_reads": "400",
+        "archive_retrieved_gib": "4000",
+        "hot_writes_and_lists": "400",
+        "hot_reads_and_other": "400"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.002",
+          "read_and_other_cost": "0.20016",
+          "operations_cost": "0.20216",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "80",
+          "retrieval_cost": "80",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "80.20216",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "learn-sample-archive-copy",
+      "description": "Microsoft Learn’s example rates yield USD 88.222376 for Archive copy and analysis, displayed as USD 88.22.",
+      "periods": 1,
+      "inputs": {
+        "archive_reads": "400",
+        "archive_retrieved_gib": "4000",
+        "hot_writes_and_lists": "400",
+        "hot_reads_and_other": "400",
+        "archive_standard_read_rate": "5.5",
+        "archive_standard_retrieval_rate": "0.022",
+        "lrs_hot_write_list_rate": "0.055",
+        "hot_other_read_rate": "0.0044"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0.0022",
+          "read_and_other_cost": "0.220176",
+          "operations_cost": "0.222376",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "88",
+          "retrieval_cost": "88",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "88.222376",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-100",
+      "description": "Internet egress of 100 GB reaches the full free allowance.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "100"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-101",
+      "description": "Internet egress of 101 GB reaches the first paid GB.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "101"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "1",
+          "egress_cost": "0.087",
+          "monthly_cost": "0.087",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-10100",
+      "description": "Internet egress of 10100 GB reaches exactly 10 paid TB.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "10100"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "10000",
+          "egress_cost": "870",
+          "monthly_cost": "870",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-10101",
+      "description": "Internet egress of 10101 GB reaches the first GB of the second paid band.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "10101"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "10001",
+          "egress_cost": "870.083",
+          "monthly_cost": "870.083",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-50100",
+      "description": "Internet egress of 50100 GB reaches exactly 50 paid TB.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "50100"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "50000",
+          "egress_cost": "4190",
+          "monthly_cost": "4190",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-50101",
+      "description": "Internet egress of 50101 GB reaches the first GB of the third paid band.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "50101"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "50001",
+          "egress_cost": "4190.07",
+          "monthly_cost": "4190.07",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-150100",
+      "description": "Internet egress of 150100 GB reaches exactly 150 paid TB.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "150100"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "150000",
+          "egress_cost": "11190",
+          "monthly_cost": "11190",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-150101",
+      "description": "Internet egress of 150101 GB reaches the first GB of the fourth paid band.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "150101"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "150001",
+          "egress_cost": "11190.05",
+          "monthly_cost": "11190.05",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-500000",
+      "description": "At 500,000 GB total, 499,900 GB are billable and the fourth band has 100 GB left.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "500000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "499900",
+          "egress_cost": "28685",
+          "monthly_cost": "28685",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-500001",
+      "description": "At 500,001 GB total the fourth band still has 99 GB left, so no quote is needed.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "500001"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "499901",
+          "egress_cost": "28685.05",
+          "monthly_cost": "28685.05",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-500100",
+      "description": "At 500,100 GB total, the 100 GB grant leaves exactly 500,000 billable GB and no quote is needed.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "500100"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "500000",
+          "egress_cost": "28690",
+          "monthly_cost": "28690",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-500101",
+      "description": "The first GB above 500,000 billable GB triggers a quote warning and uses the final published rate for planning.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "500101"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "500001",
+          "egress_cost": "28690.05",
+          "monthly_cost": "28690.05",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": true
+        }
+      ]
+    },
+    {
+      "id": "egress-partial-gb",
+      "description": "A quarter GB past the grant is prorated at the first bandwidth price.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "100.25"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0.25",
+          "egress_cost": "0.02175",
+          "monthly_cost": "0.02175",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-allowance-consumed",
+      "description": "If other Azure services consume the grant, the first GB is billable.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "1",
+        "free_egress_gb": "0"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "1",
+          "egress_cost": "0.087",
+          "monthly_cost": "0.087",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-no-grant-10000",
+      "description": "With the grant consumed elsewhere, 10,000 GB exactly fills the first paid band.",
+      "periods": 1,
+      "inputs": {
+        "free_egress_gb": "0",
+        "internet_egress_gb": "10000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "10000",
+          "egress_cost": "870",
+          "monthly_cost": "870",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-no-grant-10001",
+      "description": "With no grant left, the 10,001st GB is billed at the second rate.",
+      "periods": 1,
+      "inputs": {
+        "free_egress_gb": "0",
+        "internet_egress_gb": "10001"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "10001",
+          "egress_cost": "870.083",
+          "monthly_cost": "870.083",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-no-grant-10100",
+      "description": "Without a grant, 10,100 GB places 10,000 GB in the first band and 100 GB in the second.",
+      "periods": 1,
+      "inputs": {
+        "free_egress_gb": "0",
+        "internet_egress_gb": "10100"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "10100",
+          "egress_cost": "878.3",
+          "monthly_cost": "878.3",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-larger-grant",
+      "description": "After a 60,000 GB grant the next GB is billed at the first paid rate.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "60001",
+        "free_egress_gb": "60000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "1",
+          "egress_cost": "0.087",
+          "monthly_cost": "0.087",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-allowance-past-quote",
+      "description": "A custom grant covering all traffic above 500 TB does not create a charge or quote warning.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "600000",
+        "free_egress_gb": "600000"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": false,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-quote-excess",
+      "description": "The first GB above a 600 TB grant uses the first paid rate even when a quote is supplied.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "600001",
+        "free_egress_gb": "600000",
+        "quoted_egress_rate": "0.012"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "1",
+          "egress_cost": "0.087",
+          "monthly_cost": "0.087",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-extended-grant-quote",
+      "description": "After a 600 TB allowance and 500 TB of paid usage, only the final GB uses the negotiated price.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "1100001",
+        "free_egress_gb": "600000",
+        "quoted_egress_rate": "0.012"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "500001",
+          "egress_cost": "28690.012",
+          "monthly_cost": "28690.012",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-quoted-discount",
+      "description": "At 501,000 GB total, a USD 0.03 quote applies to 900 GB above 500 TB of paid usage.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "501000",
+        "quoted_egress_rate": "0.03"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "500900",
+          "egress_cost": "28717",
+          "monthly_cost": "28717",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-quoted-premium",
+      "description": "A higher marginal quote applies only to 900 GB above the fourth paid band.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "501000",
+        "quoted_egress_rate": "0.08"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "500900",
+          "egress_cost": "28762",
+          "monthly_cost": "28762",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-quote-inactive",
+      "description": "A quote for usage above 500 billable TB has no effect on the first billable GB.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "101",
+        "quoted_egress_rate": "0.08"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "1",
+          "egress_cost": "0.087",
+          "monthly_cost": "0.087",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "egress-editable-bands",
+      "description": "With custom band limits of 10,235 and 51,195 billable GB, 51,296 GB of traffic reaches one GB into the third band after the grant.",
+      "periods": 1,
+      "inputs": {
+        "internet_egress_gb": "51296",
+        "egress_band_1_end_gb": "10235",
+        "egress_band_2_end_gb": "51195"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "0",
+          "cool_storage_cost": "0",
+          "cold_storage_cost": "0",
+          "archive_storage_cost": "0",
+          "storage_cost": "0",
+          "early_deletion_cost": "0",
+          "write_and_list_cost": "0",
+          "read_and_other_cost": "0",
+          "operations_cost": "0",
+          "cool_retrieval_cost": "0",
+          "cold_retrieval_cost": "0",
+          "archive_retrieval_cost": "0",
+          "retrieval_cost": "0",
+          "billable_egress_gb": "51196",
+          "egress_cost": "4290.195",
+          "monthly_cost": "4290.195",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": false,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    },
+    {
+      "id": "combined-invoice",
+      "description": "GRS includes both storage and operations, high-priority recovery, independent early removal ages and internet egress. Replication bandwidth is excluded.",
+      "periods": 1,
+      "inputs": {
+        "hot_storage_gib_months": "51201",
+        "redundancy": "2",
+        "cool_storage_gib_months": "500",
+        "cold_storage_gib_months": "1000",
+        "archive_storage_gib_months": "4000",
+        "cool_removed_gib": "31",
+        "cool_days_held": "29",
+        "cold_removed_gib": "31",
+        "cold_days_held": "88",
+        "archive_removed_gib": "31",
+        "archive_days_held": "177",
+        "hot_writes_and_lists": "10000",
+        "cool_writes": "20000",
+        "cold_writes": "30000",
+        "archive_writes": "40000",
+        "hot_reads_and_other": "10000",
+        "cool_reads": "20000",
+        "cold_reads": "30000",
+        "archive_reads": "40000",
+        "cool_retrieved_gib": "1",
+        "cold_retrieved_gib": "2",
+        "archive_retrieved_gib": "3",
+        "archive_high_priority": "1",
+        "internet_egress_gb": "50101"
+      },
+      "expected": [
+        {
+          "hot_storage_cost": "2345.003968",
+          "cool_storage_cost": "16.7",
+          "cold_storage_cost": "8.1",
+          "archive_storage_cost": "11.96",
+          "storage_cost": "2381.763968",
+          "early_deletion_cost": "0.05857",
+          "write_and_list_cost": "2.42",
+          "read_and_other_cost": "200.324",
+          "operations_cost": "202.744",
+          "cool_retrieval_cost": "0.01",
+          "cold_retrieval_cost": "0.06",
+          "archive_retrieval_cost": "0.3",
+          "retrieval_cost": "0.37",
+          "billable_egress_gb": "50001",
+          "egress_cost": "4190.07",
+          "monthly_cost": "6775.006538",
+          "archive_requires_separate_account": false,
+          "incurs_early_deletion_fee": true,
+          "exceeds_free_egress": true,
+          "requires_egress_quote": false
+        }
+      ]
+    }
+  ]
+}

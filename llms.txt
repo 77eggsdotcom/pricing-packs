@@ -25,6 +25,8 @@
 - [@77eggs/appstore-google-play README](packs/appstore-google-play/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/auth0 JSON](packs/auth0/pack.json) — Canonical package v1.0.0.
 - [@77eggs/auth0 README](packs/auth0/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/aws-api-gateway JSON](packs/aws-api-gateway/pack.json) — Canonical package v1.0.0.
+- [@77eggs/aws-api-gateway README](packs/aws-api-gateway/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-bedrock JSON](packs/aws-bedrock/pack.json) — Canonical package v1.0.0.
 - [@77eggs/aws-bedrock README](packs/aws-bedrock/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-cloudfront JSON](packs/aws-cloudfront/pack.json) — Canonical package v1.1.1.
@@ -45,6 +47,10 @@
 - [@77eggs/aws-s3 README](packs/aws-s3/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-ses JSON](packs/aws-ses/pack.json) — Canonical package v1.0.1.
 - [@77eggs/aws-ses README](packs/aws-ses/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/aws-sqs JSON](packs/aws-sqs/pack.json) — Canonical package v1.0.0.
+- [@77eggs/aws-sqs README](packs/aws-sqs/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/azure-blob-storage JSON](packs/azure-blob-storage/pack.json) — Canonical package v1.0.0.
+- [@77eggs/azure-blob-storage README](packs/azure-blob-storage/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-container-apps JSON](packs/azure-container-apps/pack.json) — Canonical package v1.1.1.
 - [@77eggs/azure-container-apps README](packs/azure-container-apps/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-database-postgresql JSON](packs/azure-database-postgresql/pack.json) — Canonical package v1.0.0.
@@ -113,6 +119,8 @@
 - [@77eggs/gcp-cloud-run README](packs/gcp-cloud-run/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/gcp-cloud-sql JSON](packs/gcp-cloud-sql/pack.json) — Canonical package v1.0.0.
 - [@77eggs/gcp-cloud-sql README](packs/gcp-cloud-sql/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/gcp-cloud-storage JSON](packs/gcp-cloud-storage/pack.json) — Canonical package v1.0.0.
+- [@77eggs/gcp-cloud-storage README](packs/gcp-cloud-storage/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/gcp-compute-engine JSON](packs/gcp-compute-engine/pack.json) — Canonical package v1.0.0.
 - [@77eggs/gcp-compute-engine README](packs/gcp-compute-engine/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/github-actions JSON](packs/github-actions/pack.json) — Canonical package v1.0.0.

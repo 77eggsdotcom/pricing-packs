@@ -38,6 +38,12 @@
       "package_hash": "sha256:228587c36697b1051f70e82688dd039210760793aa7f969be63aab69fa766130"
     },
     {
+      "slug": "aws-api-gateway",
+      "name": "@77eggs/aws-api-gateway",
+      "version": "1.0.0",
+      "package_hash": "sha256:2073673377553bf5fd32caee0038f166998c137da948158f2dff1260bf2dadb2"
+    },
+    {
       "slug": "aws-bedrock",
       "name": "@77eggs/aws-bedrock",
       "version": "1.0.0",
@@ -96,6 +102,18 @@
       "name": "@77eggs/aws-ses",
       "version": "1.0.1",
       "package_hash": "sha256:79d8e066301b7e58ffd44939f52e3905b6901a0d006560788e09012e143f4dff"
+    },
+    {
+      "slug": "aws-sqs",
+      "name": "@77eggs/aws-sqs",
+      "version": "1.0.0",
+      "package_hash": "sha256:055f0d28a6a8d412e6aa56485b2eb50e65b8643ed81aafc3d27c4261daf06488"
+    },
+    {
+      "slug": "azure-blob-storage",
+      "name": "@77eggs/azure-blob-storage",
+      "version": "1.0.0",
+      "package_hash": "sha256:10b6a80b5c4103944a0f1e7b1d994f113243e9492eb3837853e4f4326728af76"
     },
     {
       "slug": "azure-container-apps",
@@ -300,6 +318,12 @@
       "name": "@77eggs/gcp-cloud-sql",
       "version": "1.0.0",
       "package_hash": "sha256:1462b404264b2efcfb5d0b36de390988ea3e0c8fa0272d738eec652eca6b4a67"
+    },
+    {
+      "slug": "gcp-cloud-storage",
+      "name": "@77eggs/gcp-cloud-storage",
+      "version": "1.0.0",
+      "package_hash": "sha256:9fb5253ae69e19cd451844a8fa2b28a4e9c61b54a05aa9856cf9d4bd04ac7c06"
     },
     {
       "slug": "gcp-compute-engine",

@@ -1,0 +1,4003 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/aws-sqs",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "An idle SQS account incurs no minimum charge and raises no warnings.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "zero-usage",
+      "description": "Unused batch targets, FIFO priority and other services’ traffic do not incur SQS charges or raise alerts.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "0",
+        "standard_received_messages": "0",
+        "fifo_sent_messages": "0",
+        "fifo_received_messages": "0",
+        "fair_sent_messages": "0",
+        "fair_received_messages": "0",
+        "standard_requests": "0",
+        "fifo_requests": "0",
+        "fair_requests": "0",
+        "standard_payload_kb": "1024",
+        "standard_send_batch_size": "10",
+        "fifo_payload_kb": "880",
+        "fifo_receive_batch_size": "7",
+        "fair_payload_kb": "1024",
+        "fair_send_batch_size": "10",
+        "fair_receive_batch_size": "10",
+        "fifo_free_priority": "1000000",
+        "prior_egress_gb": "600000",
+        "egress_gb": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-free",
+      "description": "Exactly one million Standard units use the full monthly grant.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1000000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "1000000",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-free-plus-one",
+      "description": "The first paid Standard unit costs USD 0.0000004.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "1000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000004",
+          "request_cost": "0.0000004",
+          "standard_cost": "0.0000004",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "1000001",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-free",
+      "description": "FIFO alone may use the entire million free requests.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "1000000",
+          "fair_request_units": "0",
+          "total_requests": "1000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-free-plus-one",
+      "description": "One FIFO request beyond the allowance incurs the initial FIFO rate.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "1000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000005",
+          "request_cost": "0.0000005",
+          "standard_cost": "0",
+          "fifo_cost": "0.0000005",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "1000001",
+          "fair_request_units": "0",
+          "total_requests": "1000001",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "1",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "shared-free",
+      "description": "A mix of 600,000 Standard and 400,000 FIFO units fills one shared allowance.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "600000",
+        "fifo_requests": "400000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "600000",
+          "fifo_request_units": "400000",
+          "fair_request_units": "0",
+          "total_requests": "1000000",
+          "free_standard_requests": "600000",
+          "free_fifo_requests": "400000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "shared-free-plus-one",
+      "description": "One more FIFO unit after the shared million is paid under Standard-first allocation.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "600000",
+        "fifo_requests": "400001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000005",
+          "request_cost": "0.0000005",
+          "standard_cost": "0",
+          "fifo_cost": "0.0000005",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "600000",
+          "fifo_request_units": "400001",
+          "fair_request_units": "0",
+          "total_requests": "1000001",
+          "free_standard_requests": "600000",
+          "free_fifo_requests": "400000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "1",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "shared-no-double-grant",
+      "description": "One million units of each class receive a single million free, applied to Standard by default.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "1000000",
+        "fifo_requests": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.5",
+          "request_cost": "0.5",
+          "standard_cost": "0",
+          "fifo_cost": "0.5",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1000000",
+          "fifo_request_units": "1000000",
+          "fair_request_units": "0",
+          "total_requests": "2000000",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "1000000",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "known-fifo-allocation",
+      "description": "A known 300,000-unit FIFO allocation leaves 700,000 free Standard units.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "1000000",
+        "fifo_requests": "1000000",
+        "fifo_free_priority": "300000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.47",
+          "request_cost": "0.47",
+          "standard_cost": "0.12",
+          "fifo_cost": "0.35",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1000000",
+          "fifo_request_units": "1000000",
+          "fair_request_units": "0",
+          "total_requests": "2000000",
+          "free_standard_requests": "700000",
+          "free_fifo_requests": "300000",
+          "billable_standard_requests": "300000",
+          "billable_fifo_requests": "700000",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-priority-cap",
+      "description": "FIFO priority greater than the grant cannot create a second allowance.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "1000000",
+        "fifo_requests": "1000000",
+        "fifo_free_priority": "2000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.4",
+          "request_cost": "0.4",
+          "standard_cost": "0.4",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1000000",
+          "fifo_request_units": "1000000",
+          "fair_request_units": "0",
+          "total_requests": "2000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "1000000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-priority-spill",
+      "description": "Unused FIFO priority returns to Standard before calculating overage.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "1000000",
+        "fifo_requests": "125000",
+        "fifo_free_priority": "800000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.05",
+          "request_cost": "0.05",
+          "standard_cost": "0.05",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1000000",
+          "fifo_request_units": "125000",
+          "fair_request_units": "0",
+          "total_requests": "1125000",
+          "free_standard_requests": "875000",
+          "free_fifo_requests": "125000",
+          "billable_standard_requests": "125000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "regional-remainder",
+      "description": "Only the final 20 global units remain for this Region, split between both queues.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "25",
+        "fifo_requests": "15",
+        "free_requests": "20",
+        "fifo_free_priority": "10"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000085",
+          "request_cost": "0.0000085",
+          "standard_cost": "0.000006",
+          "fifo_cost": "0.0000025",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "25",
+          "fifo_request_units": "15",
+          "fair_request_units": "0",
+          "total_requests": "40",
+          "free_standard_requests": "10",
+          "free_fifo_requests": "10",
+          "billable_standard_requests": "15",
+          "billable_fifo_requests": "5",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "monthly-reset",
+      "description": "Unused grants expire each month. A busy January does not reduce the February allowance.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "standard_requests": [
+          "400000",
+          "1000001",
+          "0"
+        ],
+        "fifo_requests": [
+          "0",
+          "0",
+          "1000000"
+        ],
+        "egress_gb": [
+          "10",
+          "101",
+          "100"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "400000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "400000",
+          "free_standard_requests": "400000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        },
+        {
+          "monthly_cost": "0.0900004",
+          "request_cost": "0.0000004",
+          "standard_cost": "0.0000004",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0.09",
+          "standard_request_units": "1000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "1000001",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "1",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        },
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "1000000",
+          "fair_request_units": "0",
+          "total_requests": "1000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "aws-security-response-million",
+      "description": "AWS Automated Security Response prices one million paid Standard requests at USD 0.40 before any free usage credit.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "1000000",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.4",
+          "request_cost": "0.4",
+          "standard_cost": "0.4",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1000000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "1000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1000000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "aws-security-response-large",
+      "description": "AWS Automated Security Response prices 5,060,000 paid Standard requests at USD 2.024 with no grant remaining.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "5060000",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.024",
+          "request_cost": "2.024",
+          "standard_cost": "2.024",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "5060000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "5060000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "5060000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "security-response-with-grant",
+      "description": "Applying a fresh monthly allowance to the same 5,060,000 Standard units reduces the charge to USD 1.624.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "5060000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.624",
+          "request_cost": "1.624",
+          "standard_cost": "1.624",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "5060000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "5060000",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "4060000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "payload-one-byte",
+      "description": "The minimum one-byte Standard payload uses one request.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "1",
+        "standard_payload_kb": "0.0009765625",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000004",
+          "request_cost": "0.0000004",
+          "standard_cost": "0.0000004",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "1",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "payload-64",
+      "description": "Exactly 64 KB fits in one Standard unit.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "1",
+        "standard_payload_kb": "64",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000004",
+          "request_cost": "0.0000004",
+          "standard_cost": "0.0000004",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "1",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "payload-64-one-byte",
+      "description": "One byte past 64 KB starts a second Standard unit.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "1",
+        "standard_payload_kb": "64.0009765625",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000008",
+          "request_cost": "0.0000008",
+          "standard_cost": "0.0000008",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "2",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "2",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "2",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "payload-64-point-01",
+      "description": "A 64.01 KB payload rounds up to two units for each send.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "1",
+        "standard_payload_kb": "64.01",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000008",
+          "request_cost": "0.0000008",
+          "standard_cost": "0.0000008",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "2",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "2",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "2",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "payload-128",
+      "description": "A 128 KB payload ends exactly on the second chunk.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "1",
+        "standard_payload_kb": "128",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000008",
+          "request_cost": "0.0000008",
+          "standard_cost": "0.0000008",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "2",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "2",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "2",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "payload-128-one-byte",
+      "description": "One byte past 128 KB triggers a third chunk.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "1",
+        "standard_payload_kb": "128.0009765625",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000012",
+          "request_cost": "0.0000012",
+          "standard_cost": "0.0000012",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "3",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "3",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "3",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "payload-256",
+      "description": "A 256 KB message consumes four requests and fits inline.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "1",
+        "standard_payload_kb": "256",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000016",
+          "request_cost": "0.0000016",
+          "standard_cost": "0.0000016",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "4",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "4",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "4",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "payload-256-one-byte",
+      "description": "A message one byte beyond 256 KB remains valid inline and consumes five requests.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "1",
+        "standard_payload_kb": "256.0009765625",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.000002",
+          "request_cost": "0.000002",
+          "standard_cost": "0.000002",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "5",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "5",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "5",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "aws-pricing-one-mib",
+      "description": "The SQS pricing example bills a single 1 MiB action as 16 requests.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "1",
+        "standard_payload_kb": "1024",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000064",
+          "request_cost": "0.0000064",
+          "standard_cost": "0.0000064",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "16",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "16",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "16",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "aws-fifo-batching",
+      "description": "The SQS quota example packs 3,000 small FIFO messages into 300 sends of ten messages each.",
+      "periods": 1,
+      "inputs": {
+        "fifo_sent_messages": "3000",
+        "fifo_send_batch_size": "10",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00015",
+          "request_cost": "0.00015",
+          "standard_cost": "0",
+          "fifo_cost": "0.00015",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "300",
+          "fair_request_units": "0",
+          "total_requests": "300",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "300",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "batch-ten",
+      "description": "Ten small messages fit into a single Standard batch.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "10",
+        "standard_send_batch_size": "10"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "1",
+          "free_standard_requests": "1",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "batch-eleven",
+      "description": "An eleventh message starts a second Standard action.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "11",
+        "standard_send_batch_size": "10"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "2",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "2",
+          "free_standard_requests": "2",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "batch-64",
+      "description": "Eight 8 KB sends share a single 64 KB request.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "8",
+        "standard_send_batch_size": "8",
+        "standard_payload_kb": "8"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "1",
+          "free_standard_requests": "1",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "batch-64-plus",
+      "description": "Nine 8 KB messages in the same batch use two units.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "9",
+        "standard_send_batch_size": "9",
+        "standard_payload_kb": "8"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "2",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "2",
+          "free_standard_requests": "2",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "batch-partial-tail",
+      "description": "Thirteen 8 KB messages in batches of ten consume two units for the first action and one for the tail.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "13",
+        "standard_send_batch_size": "10",
+        "standard_payload_kb": "8"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "3",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "3",
+          "free_standard_requests": "3",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "per-action-rounding",
+      "description": "Two separate 64.01 KB receives consume four units even though their combined size would fit in three.",
+      "periods": 1,
+      "inputs": {
+        "fifo_received_messages": "2",
+        "fifo_payload_kb": "64.01"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "4",
+          "fair_request_units": "0",
+          "total_requests": "4",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "4",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "batch-exact-mib",
+      "description": "Two 512 KB messages fit in one FIFO receive with no warning.",
+      "periods": 1,
+      "inputs": {
+        "fifo_received_messages": "2",
+        "fifo_receive_batch_size": "2",
+        "fifo_payload_kb": "512"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "16",
+          "fair_request_units": "0",
+          "total_requests": "16",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "16",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "batch-beyond-mib",
+      "description": "Two messages just over 512 KB each require separate FIFO receives of nine units each.",
+      "periods": 1,
+      "inputs": {
+        "fifo_received_messages": "2",
+        "fifo_receive_batch_size": "2",
+        "fifo_payload_kb": "512.0009765625"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "18",
+          "fair_request_units": "0",
+          "total_requests": "18",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "18",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": true
+        }
+      ]
+    },
+    {
+      "id": "oversize-batch-tail",
+      "description": "Five 350 KB sends fit two at a time. Two 11-unit actions and a 6-unit tail consume 28 units.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "5",
+        "standard_payload_kb": "350",
+        "standard_send_batch_size": "10"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "28",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "28",
+          "free_standard_requests": "28",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": true
+        }
+      ]
+    },
+    {
+      "id": "batch-no-false-limit",
+      "description": "A ten-message target with just one 1 MiB send does not trigger a split.",
+      "periods": 1,
+      "inputs": {
+        "fifo_sent_messages": "1",
+        "fifo_payload_kb": "1024",
+        "fifo_send_batch_size": "10"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "16",
+          "fair_request_units": "0",
+          "total_requests": "16",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "16",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fractional-workload",
+      "description": "Round each forecast count up and its target batch fill down to whole messages before charging.",
+      "periods": 1,
+      "inputs": {
+        "fifo_sent_messages": "8.1",
+        "fifo_send_batch_size": "4.9",
+        "fifo_requests": "1.1",
+        "fifo_payload_kb": "15"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "5",
+          "fair_request_units": "0",
+          "total_requests": "5",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "5",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "independent-actions",
+      "description": "Two sends and three receives for ten messages stay separate from a batched delete, an empty poll and FIFO queue management at Standard rates.",
+      "periods": 1,
+      "inputs": {
+        "fifo_sent_messages": "10",
+        "fifo_received_messages": "10",
+        "fifo_send_batch_size": "5",
+        "fifo_receive_batch_size": "4",
+        "fifo_requests": "2",
+        "standard_requests": "1",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000039",
+          "request_cost": "0.0000039",
+          "standard_cost": "0.0000004",
+          "fifo_cost": "0.0000035",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1",
+          "fifo_request_units": "7",
+          "fair_request_units": "0",
+          "total_requests": "8",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1",
+          "billable_fifo_requests": "7",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-lifecycle",
+      "description": "A million messages sent individually, received ten at a time and deleted in batches of ten produce 1.2 million requests.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "1000000",
+        "standard_received_messages": "1000000",
+        "standard_receive_batch_size": "10",
+        "standard_requests": "100000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.08",
+          "request_cost": "0.08",
+          "standard_cost": "0.08",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1200000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "1200000",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "200000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "separate-partial-actions",
+      "description": "A partial send and a partial receive cannot share a 64 KB unit.",
+      "periods": 1,
+      "inputs": {
+        "standard_sent_messages": "2",
+        "standard_received_messages": "3",
+        "standard_payload_kb": "8",
+        "standard_send_batch_size": "10",
+        "standard_receive_batch_size": "10"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "2",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "2",
+          "free_standard_requests": "2",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "empty-standard-poll",
+      "description": "An empty Standard poll with the allowance exhausted costs one Standard request and incurs no fair surcharge.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "1",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000004",
+          "request_cost": "0.0000004",
+          "standard_cost": "0.0000004",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "1",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "empty-poll-and-fair-receive",
+      "description": "An empty Standard poll and a qualifying fair receive incur two Standard charges and only one fair surcharge.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "1",
+        "fair_received_messages": "1",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000009",
+          "request_cost": "0.0000009",
+          "standard_cost": "0.0000008",
+          "fifo_cost": "0",
+          "fair_surcharge": "0.0000001",
+          "egress_cost": "0",
+          "standard_request_units": "2",
+          "fifo_request_units": "0",
+          "fair_request_units": "1",
+          "total_requests": "2",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "2",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "first-fair-request",
+      "description": "One fair action incurs the surcharge even when its Standard base is free.",
+      "periods": 1,
+      "inputs": {
+        "fair_requests": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000001",
+          "request_cost": "0.0000001",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0.0000001",
+          "egress_cost": "0",
+          "standard_request_units": "1",
+          "fifo_request_units": "0",
+          "fair_request_units": "1",
+          "total_requests": "1",
+          "free_standard_requests": "1",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fair-at-grant",
+      "description": "One million fair units use the entire Standard grant and still incur USD 0.10.",
+      "periods": 1,
+      "inputs": {
+        "fair_requests": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.1",
+          "request_cost": "0.1",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0.1",
+          "egress_cost": "0",
+          "standard_request_units": "1000000",
+          "fifo_request_units": "0",
+          "fair_request_units": "1000000",
+          "total_requests": "1000000",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fair-grant-plus-one",
+      "description": "The first fair unit over one million adds both the Standard rate and the fair fee.",
+      "periods": 1,
+      "inputs": {
+        "fair_requests": "1000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.1000005",
+          "request_cost": "0.1000005",
+          "standard_cost": "0.0000004",
+          "fifo_cost": "0",
+          "fair_surcharge": "0.1000001",
+          "egress_cost": "0",
+          "standard_request_units": "1000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "1000001",
+          "total_requests": "1000001",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fair-no-grant",
+      "description": "One million fair units with no allowance incur both base and surcharge in full.",
+      "periods": 1,
+      "inputs": {
+        "fair_requests": "1000000",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.5",
+          "request_cost": "0.5",
+          "standard_cost": "0.4",
+          "fifo_cost": "0",
+          "fair_surcharge": "0.1",
+          "egress_cost": "0",
+          "standard_request_units": "1000000",
+          "fifo_request_units": "0",
+          "fair_request_units": "1000000",
+          "total_requests": "1000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1000000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fair-grouped-batch",
+      "description": "All ten messages in a qualifying 80 KB Standard batch incur two base units and two fair units in total.",
+      "periods": 1,
+      "inputs": {
+        "fair_sent_messages": "10",
+        "fair_send_batch_size": "10",
+        "fair_payload_kb": "8",
+        "free_requests": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000006",
+          "request_cost": "0.0000006",
+          "standard_cost": "0.0000004",
+          "fifo_cost": "0",
+          "fair_surcharge": "0.0000002",
+          "egress_cost": "0",
+          "standard_request_units": "2",
+          "fifo_request_units": "0",
+          "fair_request_units": "2",
+          "total_requests": "2",
+          "free_standard_requests": "1",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fair-actions-separate",
+      "description": "Fair sends, receives and metered deletes share one surcharge count, independent of plain Standard and FIFO work.",
+      "periods": 1,
+      "inputs": {
+        "fair_sent_messages": "11",
+        "fair_received_messages": "11",
+        "fair_send_batch_size": "10",
+        "fair_receive_batch_size": "6",
+        "fair_payload_kb": "16",
+        "fair_requests": "2",
+        "standard_requests": "1000000",
+        "fifo_requests": "100000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.050005",
+          "request_cost": "0.050005",
+          "standard_cost": "0.000004",
+          "fifo_cost": "0.05",
+          "fair_surcharge": "0.000001",
+          "egress_cost": "0",
+          "standard_request_units": "1000010",
+          "fifo_request_units": "100000",
+          "fair_request_units": "10",
+          "total_requests": "1100010",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "10",
+          "billable_fifo_requests": "100000",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fair-split",
+      "description": "Two 1 MiB messages in a requested fair batch are split before charging both components.",
+      "periods": 1,
+      "inputs": {
+        "fair_received_messages": "2",
+        "fair_receive_batch_size": "10",
+        "fair_payload_kb": "1024",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.000016",
+          "request_cost": "0.000016",
+          "standard_cost": "0.0000128",
+          "fifo_cost": "0",
+          "fair_surcharge": "0.0000032",
+          "egress_cost": "0",
+          "standard_request_units": "32",
+          "fifo_request_units": "0",
+          "fair_request_units": "32",
+          "total_requests": "32",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "32",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": true
+        }
+      ]
+    },
+    {
+      "id": "fair-does-not-use-fifo-pool",
+      "description": "A fair surcharge does not consume a second free unit or displace FIFO traffic.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "300000",
+        "fair_requests": "300000",
+        "fifo_requests": "400000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.03",
+          "request_cost": "0.03",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0.03",
+          "egress_cost": "0",
+          "standard_request_units": "600000",
+          "fifo_request_units": "400000",
+          "fair_request_units": "300000",
+          "total_requests": "1000000",
+          "free_standard_requests": "600000",
+          "free_fifo_requests": "400000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fair-uses-standard-bands",
+      "description": "Fair traffic shares the Standard 100 billion boundary and the surcharge keeps its flat rate.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "99999999999",
+        "fair_requests": "2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "39999.6000005",
+          "request_cost": "39999.6000005",
+          "standard_cost": "39999.6000003",
+          "fifo_cost": "0",
+          "fair_surcharge": "0.0000002",
+          "egress_cost": "0",
+          "standard_request_units": "100000000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "2",
+          "total_requests": "100000000001",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "99999000001",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fair-at-high-volume",
+      "description": "The fair fee stays at USD 0.10 per million above 200 billion Standard units.",
+      "periods": 1,
+      "inputs": {
+        "fair_requests": "201000000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "90339.6",
+          "request_cost": "90339.6",
+          "standard_cost": "70239.6",
+          "fifo_cost": "0",
+          "fair_surcharge": "20100",
+          "egress_cost": "0",
+          "standard_request_units": "201000000000",
+          "fifo_request_units": "0",
+          "fair_request_units": "201000000000",
+          "total_requests": "201000000000",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "200999000000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "full-mix",
+      "description": "Mixed actions, a known free split and incremental internet transfer sum to a single monthly estimate.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "1500000",
+        "fifo_requests": "2000000",
+        "fair_requests": "500000",
+        "fifo_free_priority": "400000",
+        "prior_egress_gb": "75",
+        "egress_gb": "125"
+      },
+      "expected": [
+        {
+          "monthly_cost": "10.41",
+          "request_cost": "1.41",
+          "standard_cost": "0.56",
+          "fifo_cost": "0.8",
+          "fair_surcharge": "0.05",
+          "egress_cost": "9",
+          "standard_request_units": "2000000",
+          "fifo_request_units": "2000000",
+          "fair_request_units": "500000",
+          "total_requests": "4000000",
+          "free_standard_requests": "600000",
+          "free_fifo_requests": "400000",
+          "billable_standard_requests": "1400000",
+          "billable_fifo_requests": "1600000",
+          "billable_egress_gb": "100",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-100b-gross-minus-one",
+      "description": "Standard one request below 100 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "99999999999"
+      },
+      "expected": [
+        {
+          "monthly_cost": "39999.5999996",
+          "request_cost": "39999.5999996",
+          "standard_cost": "39999.5999996",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "99999999999",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "99999999999",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "99998999999",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-100b-paid-minus-one",
+      "description": "Standard one request below 100 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "99999999999",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "39999.9999996",
+          "request_cost": "39999.9999996",
+          "standard_cost": "39999.9999996",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "99999999999",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "99999999999",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "99999999999",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-100b-gross-exact",
+      "description": "Standard exactly at 100 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "100000000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "39999.6",
+          "request_cost": "39999.6",
+          "standard_cost": "39999.6",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "100000000000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "100000000000",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "99999000000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-100b-paid-exact",
+      "description": "Standard exactly at 100 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "100000000000",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "40000",
+          "request_cost": "40000",
+          "standard_cost": "40000",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "100000000000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "100000000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "100000000000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-100b-gross-plus-one",
+      "description": "Standard one request above 100 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "100000000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "39999.6000003",
+          "request_cost": "39999.6000003",
+          "standard_cost": "39999.6000003",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "100000000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "100000000001",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "99999000001",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-100b-paid-plus-one",
+      "description": "Standard one request above 100 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "100000000001",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "40000.0000003",
+          "request_cost": "40000.0000003",
+          "standard_cost": "40000.0000003",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "100000000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "100000000001",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "100000000001",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-100b-with-free-paid-exact",
+      "description": "Standard with 100 billion paid units after the free million has already entered the next gross band.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "100001000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "39999.9",
+          "request_cost": "39999.9",
+          "standard_cost": "39999.9",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "100001000000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "100001000000",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "100000000000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-100b-with-free-paid-plus-one",
+      "description": "Standard with 100 billion paid units plus one after the free million has already entered the next gross band.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "100001000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "39999.9000003",
+          "request_cost": "39999.9000003",
+          "standard_cost": "39999.9000003",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "100001000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "100001000001",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "100000000001",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-200b-gross-minus-one",
+      "description": "Standard one request below 200 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "199999999999"
+      },
+      "expected": [
+        {
+          "monthly_cost": "69999.5999997",
+          "request_cost": "69999.5999997",
+          "standard_cost": "69999.5999997",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "199999999999",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "199999999999",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "199998999999",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-200b-paid-minus-one",
+      "description": "Standard one request below 200 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "199999999999",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "69999.9999997",
+          "request_cost": "69999.9999997",
+          "standard_cost": "69999.9999997",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "199999999999",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "199999999999",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "199999999999",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-200b-gross-exact",
+      "description": "Standard exactly at 200 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "200000000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "69999.6",
+          "request_cost": "69999.6",
+          "standard_cost": "69999.6",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "200000000000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "200000000000",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "199999000000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-200b-paid-exact",
+      "description": "Standard exactly at 200 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "200000000000",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "70000",
+          "request_cost": "70000",
+          "standard_cost": "70000",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "200000000000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "200000000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "200000000000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-200b-gross-plus-one",
+      "description": "Standard one request above 200 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "200000000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "69999.60000024",
+          "request_cost": "69999.60000024",
+          "standard_cost": "69999.60000024",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "200000000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "200000000001",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "199999000001",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-200b-paid-plus-one",
+      "description": "Standard one request above 200 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "200000000001",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "70000.00000024",
+          "request_cost": "70000.00000024",
+          "standard_cost": "70000.00000024",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "200000000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "200000000001",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "200000000001",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-200b-with-free-paid-exact",
+      "description": "Standard with 200 billion paid units after the free million has already entered the next gross band.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "200001000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "69999.84",
+          "request_cost": "69999.84",
+          "standard_cost": "69999.84",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "200001000000",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "200001000000",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "200000000000",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "standard-200b-with-free-paid-plus-one",
+      "description": "Standard with 200 billion paid units plus one after the free million has already entered the next gross band.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "200001000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "69999.84000024",
+          "request_cost": "69999.84000024",
+          "standard_cost": "69999.84000024",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "200001000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "200001000001",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "200000000001",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-100b-gross-minus-one",
+      "description": "FIFO one request below 100 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "99999999999"
+      },
+      "expected": [
+        {
+          "monthly_cost": "49999.4999995",
+          "request_cost": "49999.4999995",
+          "standard_cost": "0",
+          "fifo_cost": "49999.4999995",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "99999999999",
+          "fair_request_units": "0",
+          "total_requests": "99999999999",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "99998999999",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-100b-paid-minus-one",
+      "description": "FIFO one request below 100 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "99999999999",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "49999.9999995",
+          "request_cost": "49999.9999995",
+          "standard_cost": "0",
+          "fifo_cost": "49999.9999995",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "99999999999",
+          "fair_request_units": "0",
+          "total_requests": "99999999999",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "99999999999",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-100b-gross-exact",
+      "description": "FIFO exactly at 100 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "100000000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "49999.5",
+          "request_cost": "49999.5",
+          "standard_cost": "0",
+          "fifo_cost": "49999.5",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "100000000000",
+          "fair_request_units": "0",
+          "total_requests": "100000000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "99999000000",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-100b-paid-exact",
+      "description": "FIFO exactly at 100 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "100000000000",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "50000",
+          "request_cost": "50000",
+          "standard_cost": "0",
+          "fifo_cost": "50000",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "100000000000",
+          "fair_request_units": "0",
+          "total_requests": "100000000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "100000000000",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-100b-gross-plus-one",
+      "description": "FIFO one request above 100 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "100000000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "49999.5000004",
+          "request_cost": "49999.5000004",
+          "standard_cost": "0",
+          "fifo_cost": "49999.5000004",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "100000000001",
+          "fair_request_units": "0",
+          "total_requests": "100000000001",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "99999000001",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-100b-paid-plus-one",
+      "description": "FIFO one request above 100 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "100000000001",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "50000.0000004",
+          "request_cost": "50000.0000004",
+          "standard_cost": "0",
+          "fifo_cost": "50000.0000004",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "100000000001",
+          "fair_request_units": "0",
+          "total_requests": "100000000001",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "100000000001",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-100b-with-free-paid-exact",
+      "description": "FIFO with 100 billion paid units after the free million has already entered the next gross band.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "100001000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "49999.9",
+          "request_cost": "49999.9",
+          "standard_cost": "0",
+          "fifo_cost": "49999.9",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "100001000000",
+          "fair_request_units": "0",
+          "total_requests": "100001000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "100000000000",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-100b-with-free-paid-plus-one",
+      "description": "FIFO with 100 billion paid units plus one after the free million has already entered the next gross band.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "100001000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "49999.9000004",
+          "request_cost": "49999.9000004",
+          "standard_cost": "0",
+          "fifo_cost": "49999.9000004",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "100001000001",
+          "fair_request_units": "0",
+          "total_requests": "100001000001",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "100000000001",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-200b-gross-minus-one",
+      "description": "FIFO one request below 200 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "199999999999"
+      },
+      "expected": [
+        {
+          "monthly_cost": "89999.4999996",
+          "request_cost": "89999.4999996",
+          "standard_cost": "0",
+          "fifo_cost": "89999.4999996",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "199999999999",
+          "fair_request_units": "0",
+          "total_requests": "199999999999",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "199998999999",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-200b-paid-minus-one",
+      "description": "FIFO one request below 200 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "199999999999",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "89999.9999996",
+          "request_cost": "89999.9999996",
+          "standard_cost": "0",
+          "fifo_cost": "89999.9999996",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "199999999999",
+          "fair_request_units": "0",
+          "total_requests": "199999999999",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "199999999999",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-200b-gross-exact",
+      "description": "FIFO exactly at 200 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "200000000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "89999.5",
+          "request_cost": "89999.5",
+          "standard_cost": "0",
+          "fifo_cost": "89999.5",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "200000000000",
+          "fair_request_units": "0",
+          "total_requests": "200000000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "199999000000",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-200b-paid-exact",
+      "description": "FIFO exactly at 200 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "200000000000",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "90000",
+          "request_cost": "90000",
+          "standard_cost": "0",
+          "fifo_cost": "90000",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "200000000000",
+          "fair_request_units": "0",
+          "total_requests": "200000000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "200000000000",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-200b-gross-plus-one",
+      "description": "FIFO one request above 200 billion gross units with the free million inside the first band.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "200000000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "89999.50000035",
+          "request_cost": "89999.50000035",
+          "standard_cost": "0",
+          "fifo_cost": "89999.50000035",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "200000000001",
+          "fair_request_units": "0",
+          "total_requests": "200000000001",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "199999000001",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-200b-paid-plus-one",
+      "description": "FIFO one request above 200 billion billable units with the shared grant set to zero.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "200000000001",
+        "free_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "90000.00000035",
+          "request_cost": "90000.00000035",
+          "standard_cost": "0",
+          "fifo_cost": "90000.00000035",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "200000000001",
+          "fair_request_units": "0",
+          "total_requests": "200000000001",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "200000000001",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-200b-with-free-paid-exact",
+      "description": "FIFO with 200 billion paid units after the free million has already entered the next gross band.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "200001000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "89999.85",
+          "request_cost": "89999.85",
+          "standard_cost": "0",
+          "fifo_cost": "89999.85",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "200001000000",
+          "fair_request_units": "0",
+          "total_requests": "200001000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "200000000000",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fifo-200b-with-free-paid-plus-one",
+      "description": "FIFO with 200 billion paid units plus one after the free million has already entered the next gross band.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "200001000001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "89999.85000035",
+          "request_cost": "89999.85000035",
+          "standard_cost": "0",
+          "fifo_cost": "89999.85000035",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "200001000001",
+          "fair_request_units": "0",
+          "total_requests": "200001000001",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "1000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "200000000001",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "independent-class-bands",
+      "description": "Each class stays in its initial band even when the combined volume exceeds 100 billion.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "60000000000",
+        "fifo_requests": "60000000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "53999.6",
+          "request_cost": "53999.6",
+          "standard_cost": "23999.6",
+          "fifo_cost": "30000",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "60000000000",
+          "fifo_request_units": "60000000000",
+          "fair_request_units": "0",
+          "total_requests": "120000000000",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "59999000000",
+          "billable_fifo_requests": "60000000000",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "both-classes-at-scale",
+      "description": "Both queue types reach the highest band separately and share only one free million.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "200000000001",
+        "fifo_requests": "200000000001",
+        "fifo_free_priority": "500000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "159999.55000059",
+          "request_cost": "159999.55000059",
+          "standard_cost": "69999.80000024",
+          "fifo_cost": "89999.75000035",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "200000000001",
+          "fifo_request_units": "200000000001",
+          "fair_request_units": "0",
+          "total_requests": "400000000002",
+          "free_standard_requests": "500000",
+          "free_fifo_requests": "500000",
+          "billable_standard_requests": "199999500001",
+          "billable_fifo_requests": "199999500001",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "chunk-crosses-band",
+      "description": "A two-unit send straddling 100 billion is split across the Standard rates.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "99999999999",
+        "standard_sent_messages": "1",
+        "standard_payload_kb": "128"
+      },
+      "expected": [
+        {
+          "monthly_cost": "39999.6000003",
+          "request_cost": "39999.6000003",
+          "standard_cost": "39999.6000003",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "100000000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "100000000001",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "99999000001",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "allowance-in-second-band",
+      "description": "An override ending inside the second band leaves only one paid Standard request at that band’s rate.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "150000000001",
+        "free_requests": "150000000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000003",
+          "request_cost": "0.0000003",
+          "standard_cost": "0.0000003",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "150000000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "150000000001",
+          "free_standard_requests": "150000000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "allowance-in-third-band",
+      "description": "An override inside the highest band cannot charge FIFO units below the allowance.",
+      "periods": 1,
+      "inputs": {
+        "fifo_requests": "250000000001",
+        "free_requests": "250000000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00000035",
+          "request_cost": "0.00000035",
+          "standard_cost": "0",
+          "fifo_cost": "0.00000035",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "250000000001",
+          "fair_request_units": "0",
+          "total_requests": "250000000001",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "250000000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "1",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "grant-above-all-bands",
+      "description": "An oversized grant fully covers both classes without creating negative cost or higher-band leakage.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "210000000000",
+        "fifo_requests": "220000000000",
+        "free_requests": "500000000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "210000000000",
+          "fifo_request_units": "220000000000",
+          "fair_request_units": "0",
+          "total_requests": "430000000000",
+          "free_standard_requests": "210000000000",
+          "free_fifo_requests": "220000000000",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "custom-marginals",
+      "description": "Overriding only the second Standard and third FIFO rates changes just their respective slices.",
+      "periods": 1,
+      "inputs": {
+        "standard_requests": "100001000000",
+        "fifo_requests": "200001000000",
+        "free_requests": "0",
+        "standard_rate_2": "0.28",
+        "fifo_rate_3": "0.32"
+      },
+      "expected": [
+        {
+          "monthly_cost": "130000.6",
+          "request_cost": "130000.6",
+          "standard_cost": "40000.28",
+          "fifo_cost": "90000.32",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "100001000000",
+          "fifo_request_units": "200001000000",
+          "fair_request_units": "0",
+          "total_requests": "300002000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "100001000000",
+          "billable_fifo_requests": "200001000000",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-free",
+      "description": "The first 100 binary GB of public internet egress fit in the shared AWS allowance.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "100"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-free-plus-one",
+      "description": "At 101 GB, one paid GB costs USD 0.09.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "101"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.09",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0.09",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "1",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-fractional",
+      "description": "Internet egress prorates a quarter of a GB without rounding to a whole block.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "100.25"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0225",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0.0225",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0.25",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-allowance-exhausted",
+      "description": "One GB is fully paid if the global allowance was already consumed elsewhere.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "1",
+        "free_egress_gb": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.09",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0.09",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "1",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-shared-at-free",
+      "description": "Earlier usage of 95 GB leaves exactly 5 GB free for SQS.",
+      "periods": 1,
+      "inputs": {
+        "prior_egress_gb": "95",
+        "egress_gb": "5"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-shared-plus-one",
+      "description": "Earlier usage of 95 GB leaves one of six SQS GB billable.",
+      "periods": 1,
+      "inputs": {
+        "prior_egress_gb": "95",
+        "egress_gb": "6"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.09",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0.09",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "1",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-10tb-minus-one",
+      "description": "Paid internet transfer one GB below 10 TB after 100 free GB.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "10339"
+      },
+      "expected": [
+        {
+          "monthly_cost": "921.51",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "921.51",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "10239",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-10tb-exact",
+      "description": "Paid internet transfer exactly at 10 TB after 100 free GB.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "10340"
+      },
+      "expected": [
+        {
+          "monthly_cost": "921.6",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "921.6",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "10240",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-10tb-plus-one",
+      "description": "Paid internet transfer one GB above 10 TB after 100 free GB.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "10341"
+      },
+      "expected": [
+        {
+          "monthly_cost": "921.685",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "921.685",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "10241",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-50tb-minus-one",
+      "description": "Paid internet transfer one GB below 50 TB after 100 free GB.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "51299"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4403.115",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "4403.115",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "51199",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-50tb-exact",
+      "description": "Paid internet transfer exactly at 50 TB after 100 free GB.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "51300"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4403.2",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "4403.2",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "51200",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-50tb-plus-one",
+      "description": "Paid internet transfer one GB above 50 TB after 100 free GB.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "51301"
+      },
+      "expected": [
+        {
+          "monthly_cost": "4403.27",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "4403.27",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "51201",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-150tb-minus-one",
+      "description": "Paid internet transfer one GB below 150 TB after 100 free GB.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "153699"
+      },
+      "expected": [
+        {
+          "monthly_cost": "11571.13",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "11571.13",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "153599",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-150tb-exact",
+      "description": "Paid internet transfer exactly at 150 TB after 100 free GB.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "153700"
+      },
+      "expected": [
+        {
+          "monthly_cost": "11571.2",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "11571.2",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "153600",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-150tb-plus-one",
+      "description": "Paid internet transfer one GB above 150 TB after 100 free GB.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "153701"
+      },
+      "expected": [
+        {
+          "monthly_cost": "11571.25",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "11571.25",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "153601",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-prior-bands",
+      "description": "Two incremental GB straddle 10 paid TB after earlier eligible traffic. Other workloads are excluded from cost.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "2",
+        "prior_egress_gb": "10339"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.175",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0.175",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "2",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-prior-third",
+      "description": "Earlier transfer consumes 50 paid TB. Only the next two GB at USD 0.07 enter SQS cost.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "2",
+        "prior_egress_gb": "51300"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.14",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0.14",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "2",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-prior-fourth",
+      "description": "Two SQS GB across 150 paid TB pick up one charge in each of the last two bands.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "2",
+        "prior_egress_gb": "153699"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.12",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0.12",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "2",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-adjusted-grant",
+      "description": "A smaller remaining free pool moves the start of paid transfer without shrinking the first 10 paid TB.",
+      "periods": 1,
+      "inputs": {
+        "free_egress_gb": "12",
+        "egress_gb": "10253"
+      },
+      "expected": [
+        {
+          "monthly_cost": "921.685",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "921.685",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "10241",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-sales-threshold",
+      "description": "Exactly 500 TB of gross monthly transfer does not trigger the AWS contact advisory.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "512000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "29486.2",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "29486.2",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "511900",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-sales-threshold-plus-one",
+      "description": "One GB beyond 500 TB raises the advisory and continues at the public USD 0.05 marginal rate.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "512001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "29486.25",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "29486.25",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "511901",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": true,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-sales-combined",
+      "description": "The 500 TB advisory counts earlier eligible usage, but only the incremental SQS charge is included.",
+      "periods": 1,
+      "inputs": {
+        "egress_gb": "1",
+        "prior_egress_gb": "512000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.05",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0.05",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "1",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": true,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "egress-grant-above-first-band",
+      "description": "A 20,000 GiB grant leaves 5,000 GiB of a 25,000 GiB transfer in the first paid band.",
+      "periods": 1,
+      "inputs": {
+        "free_egress_gb": "20000",
+        "egress_gb": "25000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "450",
+          "request_cost": "0",
+          "standard_cost": "0",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "450",
+          "standard_request_units": "0",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "0",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "5000",
+          "exceeds_free_tier": false,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "fractional-free-allocation",
+      "description": "Round the shared allowance and FIFO priority down separately. A grant of 1,000,000.9 covers one million units, with two reserved for FIFO in the second month.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "free_requests": "1000000.9",
+        "standard_requests": "1000001",
+        "fifo_requests": [
+          "0",
+          "3"
+        ],
+        "fifo_free_priority": [
+          "0",
+          "2.9"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000004",
+          "request_cost": "0.0000004",
+          "standard_cost": "0.0000004",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1000001",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "1000001",
+          "free_standard_requests": "1000000",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "1",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        },
+        {
+          "monthly_cost": "0.0000017",
+          "request_cost": "0.0000017",
+          "standard_cost": "0.0000012",
+          "fifo_cost": "0.0000005",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "1000001",
+          "fifo_request_units": "3",
+          "fair_request_units": "0",
+          "total_requests": "1000004",
+          "free_standard_requests": "999998",
+          "free_fifo_requests": "2",
+          "billable_standard_requests": "3",
+          "billable_fifo_requests": "1",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    },
+    {
+      "id": "split-standard-receive-fifo-send-fair-send",
+      "description": "Two 513 KiB messages split into two nine-unit actions. Test Standard receives, FIFO sends and fair sends in separate months so each triggers the warning on its own.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "free_requests": "0",
+        "standard_received_messages": [
+          "2",
+          "0",
+          "0"
+        ],
+        "standard_receive_batch_size": "2",
+        "standard_payload_kb": "513",
+        "fifo_sent_messages": [
+          "0",
+          "2",
+          "0"
+        ],
+        "fifo_send_batch_size": "2",
+        "fifo_payload_kb": "513",
+        "fair_sent_messages": [
+          "0",
+          "0",
+          "2"
+        ],
+        "fair_send_batch_size": "2",
+        "fair_payload_kb": "513"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000072",
+          "request_cost": "0.0000072",
+          "standard_cost": "0.0000072",
+          "fifo_cost": "0",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "18",
+          "fifo_request_units": "0",
+          "fair_request_units": "0",
+          "total_requests": "18",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "18",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": true
+        },
+        {
+          "monthly_cost": "0.000009",
+          "request_cost": "0.000009",
+          "standard_cost": "0",
+          "fifo_cost": "0.000009",
+          "fair_surcharge": "0",
+          "egress_cost": "0",
+          "standard_request_units": "0",
+          "fifo_request_units": "18",
+          "fair_request_units": "0",
+          "total_requests": "18",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "0",
+          "billable_fifo_requests": "18",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": true
+        },
+        {
+          "monthly_cost": "0.000009",
+          "request_cost": "0.000009",
+          "standard_cost": "0.0000072",
+          "fifo_cost": "0",
+          "fair_surcharge": "0.0000018",
+          "egress_cost": "0",
+          "standard_request_units": "18",
+          "fifo_request_units": "0",
+          "fair_request_units": "18",
+          "total_requests": "18",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "18",
+          "billable_fifo_requests": "0",
+          "billable_egress_gb": "0",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": false,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": true
+        }
+      ]
+    },
+    {
+      "id": "custom-request-and-transfer-rates",
+      "description": "Custom rates apply to the first and third Standard bands, the first two FIFO bands, the fair surcharge and all four paid transfer bands.",
+      "periods": 1,
+      "inputs": {
+        "free_requests": "0",
+        "standard_requests": "209999000000",
+        "fifo_requests": "150000000000",
+        "fair_requests": "1000000",
+        "egress_gb": "154700",
+        "standard_rate_1": "0.36",
+        "standard_rate_3": "0.22",
+        "fifo_rate_1": "0.47",
+        "fifo_rate_2": "0.37",
+        "fair_rate": "0.08",
+        "egress_rate_1": "0.08",
+        "egress_rate_2": "0.075",
+        "egress_rate_3": "0.06",
+        "egress_rate_4": "0.04"
+      },
+      "expected": [
+        {
+          "monthly_cost": "143775.28",
+          "request_cost": "133700.08",
+          "standard_cost": "68200",
+          "fifo_cost": "65500",
+          "fair_surcharge": "0.08",
+          "egress_cost": "10075.2",
+          "standard_request_units": "210000000000",
+          "fifo_request_units": "150000000000",
+          "fair_request_units": "1000000",
+          "total_requests": "360000000000",
+          "free_standard_requests": "0",
+          "free_fifo_requests": "0",
+          "billable_standard_requests": "210000000000",
+          "billable_fifo_requests": "150000000000",
+          "billable_egress_gb": "154600",
+          "exceeds_free_tier": true,
+          "exceeds_free_egress": true,
+          "contact_aws_for_egress": false,
+          "exceeds_batch_payload_limit": false
+        }
+      ]
+    }
+  ]
+}
