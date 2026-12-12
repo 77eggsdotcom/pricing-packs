@@ -50,6 +50,12 @@
       "package_hash": "sha256:9a71e807bf87986f36acf8b95a5ded82d8b81a457206b3275ad06183c31b9a1f"
     },
     {
+      "slug": "aws-ecs-fargate",
+      "name": "@77eggs/aws-ecs-fargate",
+      "version": "1.0.0",
+      "package_hash": "sha256:35395881c6eb38352dab3882b625cecdb4b01a579058351507c5f5eede4faf3d"
+    },
+    {
       "slug": "aws-lambda",
       "name": "@77eggs/aws-lambda",
       "version": "1.0.1",
@@ -84,6 +90,12 @@
       "name": "@77eggs/azure-container-apps",
       "version": "1.1.1",
       "package_hash": "sha256:539ac66aaa3b438f1b0237858d4e4d64c193150447e68c5c807542eabaf977a8"
+    },
+    {
+      "slug": "azure-database-postgresql",
+      "name": "@77eggs/azure-database-postgresql",
+      "version": "1.0.0",
+      "package_hash": "sha256:2bd5beadf8311d1bbf1852e2e36824344460444b1c9fd812abe50b8c31c445cd"
     },
     {
       "slug": "azure-vm",
@@ -252,6 +264,12 @@
       "name": "@77eggs/gcp-cloud-run",
       "version": "1.0.0",
       "package_hash": "sha256:2722e29acea50e5809a75b92a24279a3270e166b17f5e09f1b5d031987a08603"
+    },
+    {
+      "slug": "gcp-cloud-sql",
+      "name": "@77eggs/gcp-cloud-sql",
+      "version": "1.0.0",
+      "package_hash": "sha256:1462b404264b2efcfb5d0b36de390988ea3e0c8fa0272d738eec652eca6b4a67"
     },
     {
       "slug": "github-actions",
@@ -426,6 +444,12 @@
       "name": "@77eggs/twilio-sms",
       "version": "1.0.1",
       "package_hash": "sha256:8b6adf85cc596894f514857cbfc3a708e1592a372ea0790defe1bb7a2c978bc6"
+    },
+    {
+      "slug": "twilio-voice",
+      "name": "@77eggs/twilio-voice",
+      "version": "1.0.0",
+      "package_hash": "sha256:fe4739a29659665cdd27d25516cb343e294a8cbc77b384bb81423b586c885ec4"
     },
     {
       "slug": "twilio-whatsapp",

@@ -59,7 +59,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (77)
+## Official packs (81)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -71,12 +71,14 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/aws-cloudfront](packs/aws-cloudfront/README.md) | 1.1.1 | [Pack](packs/aws-cloudfront/pack.json) | [Fixtures](packs/aws-cloudfront/conformance.json) |
 | [@77eggs/aws-dynamodb](packs/aws-dynamodb/README.md) | 1.1.0 | [Pack](packs/aws-dynamodb/pack.json) | [Fixtures](packs/aws-dynamodb/conformance.json) |
 | [@77eggs/aws-ec2](packs/aws-ec2/README.md) | 1.0.0 | [Pack](packs/aws-ec2/pack.json) | [Fixtures](packs/aws-ec2/conformance.json) |
+| [@77eggs/aws-ecs-fargate](packs/aws-ecs-fargate/README.md) | 1.0.0 | [Pack](packs/aws-ecs-fargate/pack.json) | [Fixtures](packs/aws-ecs-fargate/conformance.json) |
 | [@77eggs/aws-lambda](packs/aws-lambda/README.md) | 1.0.1 | [Pack](packs/aws-lambda/pack.json) | [Fixtures](packs/aws-lambda/conformance.json) |
 | [@77eggs/aws-lambda-s3](packs/aws-lambda-s3/README.md) | 1.0.0 | [Pack](packs/aws-lambda-s3/pack.json) | [Fixtures](packs/aws-lambda-s3/conformance.json) |
 | [@77eggs/aws-rds](packs/aws-rds/README.md) | 1.1.1 | [Pack](packs/aws-rds/pack.json) | [Fixtures](packs/aws-rds/conformance.json) |
 | [@77eggs/aws-s3](packs/aws-s3/README.md) | 1.0.0 | [Pack](packs/aws-s3/pack.json) | [Fixtures](packs/aws-s3/conformance.json) |
 | [@77eggs/aws-ses](packs/aws-ses/README.md) | 1.0.1 | [Pack](packs/aws-ses/pack.json) | [Fixtures](packs/aws-ses/conformance.json) |
 | [@77eggs/azure-container-apps](packs/azure-container-apps/README.md) | 1.1.1 | [Pack](packs/azure-container-apps/pack.json) | [Fixtures](packs/azure-container-apps/conformance.json) |
+| [@77eggs/azure-database-postgresql](packs/azure-database-postgresql/README.md) | 1.0.0 | [Pack](packs/azure-database-postgresql/pack.json) | [Fixtures](packs/azure-database-postgresql/conformance.json) |
 | [@77eggs/azure-vm](packs/azure-vm/README.md) | 1.0.2 | [Pack](packs/azure-vm/pack.json) | [Fixtures](packs/azure-vm/conformance.json) |
 | [@77eggs/clerk-auth](packs/clerk-auth/README.md) | 1.1.1 | [Pack](packs/clerk-auth/pack.json) | [Fixtures](packs/clerk-auth/conformance.json) |
 | [@77eggs/clickhouse-cloud](packs/clickhouse-cloud/README.md) | 1.0.0 | [Pack](packs/clickhouse-cloud/pack.json) | [Fixtures](packs/clickhouse-cloud/conformance.json) |
@@ -105,6 +107,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/fly-io](packs/fly-io/README.md) | 1.0.1 | [Pack](packs/fly-io/pack.json) | [Fixtures](packs/fly-io/conformance.json) |
 | [@77eggs/gcp-bigquery](packs/gcp-bigquery/README.md) | 1.0.0 | [Pack](packs/gcp-bigquery/pack.json) | [Fixtures](packs/gcp-bigquery/conformance.json) |
 | [@77eggs/gcp-cloud-run](packs/gcp-cloud-run/README.md) | 1.0.0 | [Pack](packs/gcp-cloud-run/pack.json) | [Fixtures](packs/gcp-cloud-run/conformance.json) |
+| [@77eggs/gcp-cloud-sql](packs/gcp-cloud-sql/README.md) | 1.0.0 | [Pack](packs/gcp-cloud-sql/pack.json) | [Fixtures](packs/gcp-cloud-sql/conformance.json) |
 | [@77eggs/github-actions](packs/github-actions/README.md) | 1.0.0 | [Pack](packs/github-actions/pack.json) | [Fixtures](packs/github-actions/conformance.json) |
 | [@77eggs/google-gemini](packs/google-gemini/README.md) | 1.2.0 | [Pack](packs/google-gemini/pack.json) | [Fixtures](packs/google-gemini/conformance.json) |
 | [@77eggs/google-maps-platform](packs/google-maps-platform/README.md) | 1.0.0 | [Pack](packs/google-maps-platform/pack.json) | [Fixtures](packs/google-maps-platform/conformance.json) |
@@ -134,6 +137,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/superwall](packs/superwall/README.md) | 1.0.0 | [Pack](packs/superwall/pack.json) | [Fixtures](packs/superwall/conformance.json) |
 | [@77eggs/turso-sqlite](packs/turso-sqlite/README.md) | 1.1.1 | [Pack](packs/turso-sqlite/pack.json) | [Fixtures](packs/turso-sqlite/conformance.json) |
 | [@77eggs/twilio-sms](packs/twilio-sms/README.md) | 1.0.1 | [Pack](packs/twilio-sms/pack.json) | [Fixtures](packs/twilio-sms/conformance.json) |
+| [@77eggs/twilio-voice](packs/twilio-voice/README.md) | 1.0.0 | [Pack](packs/twilio-voice/pack.json) | [Fixtures](packs/twilio-voice/conformance.json) |
 | [@77eggs/twilio-whatsapp](packs/twilio-whatsapp/README.md) | 1.0.0 | [Pack](packs/twilio-whatsapp/pack.json) | [Fixtures](packs/twilio-whatsapp/conformance.json) |
 | [@77eggs/typesafe-moderation](packs/typesafe-moderation/README.md) | 1.0.1 | [Pack](packs/typesafe-moderation/pack.json) | [Fixtures](packs/typesafe-moderation/conformance.json) |
 | [@77eggs/upstash-redis](packs/upstash-redis/README.md) | 1.0.1 | [Pack](packs/upstash-redis/pack.json) | [Fixtures](packs/upstash-redis/conformance.json) |

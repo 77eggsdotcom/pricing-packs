@@ -1,0 +1,1441 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/twilio-voice",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "An empty account has no charges or alerts.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "idle-after-traffic",
+      "description": "Call usage, recordings and live add-ons fall to zero in the second month.",
+      "periods": 2,
+      "inputs": {
+        "inbound_local_minutes": [
+          "20",
+          "0"
+        ],
+        "recording_minutes": [
+          "10",
+          "0"
+        ],
+        "media_streams_minutes": [
+          "5",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0.17",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "20",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0.025",
+          "media_streams_cost": "0.022",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.217"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "first-minute",
+      "description": "A partial local minute costs the same as a whole minute. The first fraction above one minute triggers a second minute.",
+      "periods": 5,
+      "inputs": {
+        "inbound_local_minutes": [
+          "0",
+          "0.01",
+          "1",
+          "1.01",
+          "2"
+        ]
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0"
+        },
+        {
+          "inbound_local_cost": "0.0085",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "1",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.0085"
+        },
+        {
+          "inbound_local_cost": "0.0085",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "1",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.0085"
+        },
+        {
+          "inbound_local_cost": "0.017",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "2",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.017"
+        },
+        {
+          "inbound_local_cost": "0.017",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "2",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.017"
+        }
+      ]
+    },
+    {
+      "id": "twilio-toll-free-ivr",
+      "description": "Twilio’s 61-second US toll-free IVR interaction bills two minutes for $0.044.",
+      "periods": 1,
+      "inputs": {
+        "inbound_toll_free_minutes": "1.016666667"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0.044",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "2",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.044"
+        }
+      ]
+    },
+    {
+      "id": "twilio-two-sids",
+      "description": "Twilio’s 80-second call with two call SIDs bills two minutes on each leg. Here the second leg goes to a US phone.",
+      "periods": 1,
+      "inputs": {
+        "inbound_local_minutes": "1.333333333",
+        "outbound_us_canada_minutes": "1.333333333"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0.017",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0.028",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "4",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.045"
+        }
+      ]
+    },
+    {
+      "id": "twilio-forward-to-app",
+      "description": "Twilio’s ten-minute local call forwarded to a Voice SDK client totals $0.125.",
+      "periods": 1,
+      "inputs": {
+        "inbound_local_minutes": "10",
+        "voice_sdk_minutes": "10"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0.085",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0.04",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "20",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.125"
+        }
+      ]
+    },
+    {
+      "id": "twilio-forward-to-sip",
+      "description": "Twilio’s ten-minute local call to a registered SIP endpoint also totals $0.125.",
+      "periods": 1,
+      "inputs": {
+        "inbound_local_minutes": "10",
+        "sip_interface_minutes": "10"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0.085",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0.04",
+          "billed_leg_minutes": "20",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.125"
+        }
+      ]
+    },
+    {
+      "id": "sip-transfer",
+      "description": "Each REFER initiated by Twilio adds $0.10 to SIP minutes. A completed outbound SIP leg can use AMD.",
+      "periods": 1,
+      "inputs": {
+        "sip_interface_minutes": "2.1",
+        "sip_refer_transfers": "2",
+        "amd_calls": "1"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0.012",
+          "billed_leg_minutes": "3",
+          "number_cost": "0",
+          "sip_refer_cost": "0.2",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0.0075",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.2195"
+        }
+      ]
+    },
+    {
+      "id": "us-canada-and-alaska",
+      "description": "Eight standard US and Canadian minutes and two Alaska minutes carry different rates. AMD adds a charge for each of three completed calls.",
+      "periods": 1,
+      "inputs": {
+        "outbound_us_canada_minutes": "8",
+        "outbound_alaska_minutes": "2",
+        "amd_calls": "3"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0.112",
+          "outbound_alaska_cost": "0.189",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "10",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0.0225",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.3235"
+        }
+      ]
+    },
+    {
+      "id": "number-rentals",
+      "description": "Two local and three toll-free monthly rentals remain billable with no calls.",
+      "periods": 1,
+      "inputs": {
+        "local_numbers": "2",
+        "toll_free_numbers": "3"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "8.75",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "8.75"
+        }
+      ]
+    },
+    {
+      "id": "rounded-counts",
+      "description": "Fractional forecasts of rentals, transfers and completed AMD calls round up to whole units.",
+      "periods": 1,
+      "inputs": {
+        "sip_interface_minutes": "10",
+        "sip_refer_transfers": "0.3",
+        "amd_calls": "2.01",
+        "local_numbers": "0.5",
+        "toll_free_numbers": "1.1"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0.04",
+          "billed_leg_minutes": "10",
+          "number_cost": "5.45",
+          "sip_refer_cost": "0.1",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0.0225",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "5.6125"
+        }
+      ]
+    },
+    {
+      "id": "conference-recording",
+      "description": "Three participants connected for ten minutes add 30 US conference participant minutes and one ten-minute mixed recording.",
+      "periods": 1,
+      "inputs": {
+        "voice_sdk_minutes": "30",
+        "conference_participant_minutes": "30",
+        "recording_minutes": "10"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0.12",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "30",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0.025",
+          "media_streams_cost": "0",
+          "conference_cost": "0.054",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.199"
+        }
+      ]
+    },
+    {
+      "id": "record-and-transcribe",
+      "description": "A short eligible voicemail incurs recording and standard transcription charges in addition to the call.",
+      "periods": 1,
+      "inputs": {
+        "inbound_local_minutes": "0.5",
+        "recording_minutes": "0.4",
+        "transcription_minutes": "0.4"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0.0085",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "1",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0.0025",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0.05",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.061"
+        }
+      ]
+    },
+    {
+      "id": "twilio-short-recordings",
+      "description": "Twilio’s three five-second recordings count as three stored minutes if kept all month. Each call and file is rounded individually before summing.",
+      "periods": 1,
+      "inputs": {
+        "inbound_local_minutes": "3",
+        "recording_minutes": "3",
+        "recording_storage_minutes": "3"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0.0255",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "3",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0.0075",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0.0015",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.0345"
+        }
+      ]
+    },
+    {
+      "id": "twilio-storage-average",
+      "description": "Twilio’s 1,000 minutes added daily for 30 days average 15,500 minutes at $7.75. Two such subaccounts pool to $15.50.",
+      "periods": 2,
+      "inputs": {
+        "recording_storage_minutes": [
+          "15500",
+          "31000"
+        ]
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "7.75",
+          "ignored_add_ons": false,
+          "monthly_cost": "7.75"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "15.5",
+          "ignored_add_ons": false,
+          "monthly_cost": "15.5"
+        }
+      ]
+    },
+    {
+      "id": "storage-first-minute",
+      "description": "Zero stored minutes are free under the July 2026 change. A fractional monthly average remains fractional.",
+      "periods": 3,
+      "inputs": {
+        "recording_storage_minutes": [
+          "0",
+          "0.5",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0.00025",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.00025"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0.0005",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.0005"
+        }
+      ]
+    },
+    {
+      "id": "retired-storage-credit",
+      "description": "The former 10,000-minute allowance no longer applies at or on either side of the old boundary.",
+      "periods": 3,
+      "inputs": {
+        "recording_storage_minutes": [
+          "9999",
+          "10000",
+          "10001"
+        ]
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "4.9995",
+          "ignored_add_ons": false,
+          "monthly_cost": "4.9995"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "5",
+          "ignored_add_ons": false,
+          "monthly_cost": "5"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "5.0005",
+          "ignored_add_ons": false,
+          "monthly_cost": "5.0005"
+        }
+      ]
+    },
+    {
+      "id": "storage-bands",
+      "description": "Only minutes above 5 million and above 15 million use the respective lower marginal rates. The bands reset each month.",
+      "periods": 6,
+      "inputs": {
+        "recording_storage_minutes": [
+          "5000000",
+          "5000001",
+          "15000000",
+          "15000001",
+          "25000000",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "2500",
+          "ignored_add_ons": false,
+          "monthly_cost": "2500"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "2500.00025",
+          "ignored_add_ons": false,
+          "monthly_cost": "2500.00025"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "5000",
+          "ignored_add_ons": false,
+          "monthly_cost": "5000"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "5000.00015",
+          "ignored_add_ons": false,
+          "monthly_cost": "5000.00015"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "6500",
+          "ignored_add_ons": false,
+          "monthly_cost": "6500"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0.0005",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.0005"
+        }
+      ]
+    },
+    {
+      "id": "archived-batch",
+      "description": "A batch can process prior recordings during an idle month. Existing storage still incurs its own charge.",
+      "periods": 1,
+      "inputs": {
+        "recording_storage_minutes": "100",
+        "batch_transcription_minutes": "50"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "1.2",
+          "recording_storage_cost": "0.05",
+          "ignored_add_ons": false,
+          "monthly_cost": "1.25"
+        }
+      ]
+    },
+    {
+      "id": "intelligence-transcriptions",
+      "description": "Batch transcription on a new recording and real-time transcription on a separate call use their own Voice rates.",
+      "periods": 1,
+      "inputs": {
+        "outbound_us_canada_minutes": "50",
+        "recording_minutes": "20",
+        "batch_transcription_minutes": "20",
+        "streaming_transcription_minutes": "30"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0.7",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "50",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0.05",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0.81",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0.48",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "2.04"
+        }
+      ]
+    },
+    {
+      "id": "voice-ai",
+      "description": "Separate calls use ConversationRelay and Media Streams. A partial stream minute rounds up while the voice legs are charged separately.",
+      "periods": 1,
+      "inputs": {
+        "inbound_toll_free_minutes": "20",
+        "media_streams_minutes": "7.01",
+        "conversation_relay_minutes": "12"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0.44",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "20",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0.0352",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0.84",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "1.3152"
+        }
+      ]
+    },
+    {
+      "id": "missing-base",
+      "description": "Without calls, live add-ons and standard transcription are ignored and flagged. Four minutes of batch transcription still cost $0.096.",
+      "periods": 1,
+      "inputs": {
+        "sip_refer_transfers": "1",
+        "recording_minutes": "8",
+        "media_streams_minutes": "8",
+        "conference_participant_minutes": "16",
+        "amd_calls": "1",
+        "conversation_relay_minutes": "5",
+        "streaming_transcription_minutes": "2",
+        "transcription_minutes": "1",
+        "batch_transcription_minutes": "4"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0.096",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": true,
+          "monthly_cost": "0.096"
+        }
+      ]
+    },
+    {
+      "id": "ineligible-route",
+      "description": "An inbound local call alone cannot support SIP transfers or outbound AMD. Supplying these counts raises the usage alert.",
+      "periods": 1,
+      "inputs": {
+        "inbound_local_minutes": "1",
+        "sip_refer_transfers": "1",
+        "amd_calls": "1"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0.0085",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "1",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": true,
+          "monthly_cost": "0.0085"
+        }
+      ]
+    },
+    {
+      "id": "missing-recording",
+      "description": "A Voice SDK call can incur streaming charges without a recording. Only standard transcription is ignored and flagged. Batch minutes are billed separately.",
+      "periods": 1,
+      "inputs": {
+        "voice_sdk_minutes": "10",
+        "streaming_transcription_minutes": "5",
+        "transcription_minutes": "3",
+        "batch_transcription_minutes": "1"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0.04",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "10",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0.135",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0.024",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": true,
+          "monthly_cost": "0.199"
+        }
+      ]
+    },
+    {
+      "id": "zero-price-override",
+      "description": "A zero negotiated call rate leaves the underlying minutes eligible for separately billed media.",
+      "periods": 1,
+      "inputs": {
+        "voice_sdk_minutes": "8",
+        "voice_sdk_rate": "0",
+        "media_streams_minutes": "8"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "8",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0.0352",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.0352"
+        }
+      ]
+    },
+    {
+      "id": "external-batch",
+      "description": "Transcribing 1,000 minutes from an external archive in an idle month costs $24 without Twilio Cloud storage.",
+      "periods": 1,
+      "inputs": {
+        "recording_minutes": "0",
+        "recording_storage_minutes": "0",
+        "batch_transcription_minutes": "1000"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "24",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "24"
+        }
+      ]
+    },
+    {
+      "id": "s3-record-then-transcribe",
+      "description": "Record 500 minutes to AWS S3 in month one and transcribe them in month two. Neither month incurs Twilio Cloud storage charges.",
+      "periods": 2,
+      "inputs": {
+        "inbound_local_minutes": [
+          "500",
+          "0"
+        ],
+        "recording_minutes": [
+          "500",
+          "0"
+        ],
+        "recording_storage_minutes": [
+          "0",
+          "0"
+        ],
+        "batch_transcription_minutes": [
+          "0",
+          "500"
+        ]
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "4.25",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "500",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "1.25",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "5.5"
+        },
+        {
+          "inbound_local_cost": "0",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "0",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "12",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "12"
+        }
+      ]
+    },
+    {
+      "id": "fractional-ai-minutes",
+      "description": "Half a minute rounds up for the call and recording. ConversationRelay and both Conversation Intelligence meters preserve the billed half minute.",
+      "periods": 1,
+      "inputs": {
+        "inbound_local_minutes": "0.5",
+        "recording_minutes": "0.5",
+        "conversation_relay_minutes": "0.5",
+        "batch_transcription_minutes": "0.5",
+        "streaming_transcription_minutes": "0.5"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0.0085",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "1",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0.0025",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0.035",
+          "streaming_transcription_cost": "0.0135",
+          "transcription_cost": "0",
+          "batch_transcription_cost": "0.012",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.0715"
+        }
+      ]
+    },
+    {
+      "id": "standard-transcription-cap",
+      "description": "One recorded minute limits 100 requested minutes of standard transcription to $0.05. The remaining 99 minutes trigger the alert.",
+      "periods": 1,
+      "inputs": {
+        "inbound_local_minutes": "1",
+        "recording_minutes": "1",
+        "transcription_minutes": "100"
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0.0085",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "1",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0.0025",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0.05",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": true,
+          "monthly_cost": "0.061"
+        }
+      ]
+    },
+    {
+      "id": "standard-transcription-rounding",
+      "description": "The cap compares whole billed minutes. A 0.4-minute recording covers 0.5 minutes of transcription after rounding, but a request for 1.01 minutes triggers the alert.",
+      "periods": 2,
+      "inputs": {
+        "inbound_local_minutes": "1",
+        "recording_minutes": "0.4",
+        "transcription_minutes": [
+          "0.5",
+          "1.01"
+        ]
+      },
+      "expected": [
+        {
+          "inbound_local_cost": "0.0085",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "1",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0.0025",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0.05",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": false,
+          "monthly_cost": "0.061"
+        },
+        {
+          "inbound_local_cost": "0.0085",
+          "inbound_toll_free_cost": "0",
+          "outbound_us_canada_cost": "0",
+          "outbound_alaska_cost": "0",
+          "voice_sdk_cost": "0",
+          "sip_interface_cost": "0",
+          "billed_leg_minutes": "1",
+          "number_cost": "0",
+          "sip_refer_cost": "0",
+          "recording_cost": "0.0025",
+          "media_streams_cost": "0",
+          "conference_cost": "0",
+          "amd_cost": "0",
+          "conversation_relay_cost": "0",
+          "streaming_transcription_cost": "0",
+          "transcription_cost": "0.05",
+          "batch_transcription_cost": "0",
+          "recording_storage_cost": "0",
+          "ignored_add_ons": true,
+          "monthly_cost": "0.061"
+        }
+      ]
+    }
+  ]
+}

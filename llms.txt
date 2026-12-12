@@ -29,6 +29,8 @@
 - [@77eggs/aws-dynamodb README](packs/aws-dynamodb/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-ec2 JSON](packs/aws-ec2/pack.json) — Canonical package v1.0.0.
 - [@77eggs/aws-ec2 README](packs/aws-ec2/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/aws-ecs-fargate JSON](packs/aws-ecs-fargate/pack.json) — Canonical package v1.0.0.
+- [@77eggs/aws-ecs-fargate README](packs/aws-ecs-fargate/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-lambda JSON](packs/aws-lambda/pack.json) — Canonical package v1.0.1.
 - [@77eggs/aws-lambda README](packs/aws-lambda/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-lambda-s3 JSON](packs/aws-lambda-s3/pack.json) — Canonical package v1.0.0.
@@ -41,6 +43,8 @@
 - [@77eggs/aws-ses README](packs/aws-ses/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-container-apps JSON](packs/azure-container-apps/pack.json) — Canonical package v1.1.1.
 - [@77eggs/azure-container-apps README](packs/azure-container-apps/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/azure-database-postgresql JSON](packs/azure-database-postgresql/pack.json) — Canonical package v1.0.0.
+- [@77eggs/azure-database-postgresql README](packs/azure-database-postgresql/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-vm JSON](packs/azure-vm/pack.json) — Canonical package v1.0.2.
 - [@77eggs/azure-vm README](packs/azure-vm/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/clerk-auth JSON](packs/clerk-auth/pack.json) — Canonical package v1.1.1.
@@ -97,6 +101,8 @@
 - [@77eggs/gcp-bigquery README](packs/gcp-bigquery/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/gcp-cloud-run JSON](packs/gcp-cloud-run/pack.json) — Canonical package v1.0.0.
 - [@77eggs/gcp-cloud-run README](packs/gcp-cloud-run/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/gcp-cloud-sql JSON](packs/gcp-cloud-sql/pack.json) — Canonical package v1.0.0.
+- [@77eggs/gcp-cloud-sql README](packs/gcp-cloud-sql/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/github-actions JSON](packs/github-actions/pack.json) — Canonical package v1.0.0.
 - [@77eggs/github-actions README](packs/github-actions/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-gemini JSON](packs/google-gemini/pack.json) — Canonical package v1.2.0.
@@ -155,6 +161,8 @@
 - [@77eggs/turso-sqlite README](packs/turso-sqlite/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/twilio-sms JSON](packs/twilio-sms/pack.json) — Canonical package v1.0.1.
 - [@77eggs/twilio-sms README](packs/twilio-sms/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/twilio-voice JSON](packs/twilio-voice/pack.json) — Canonical package v1.0.0.
+- [@77eggs/twilio-voice README](packs/twilio-voice/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/twilio-whatsapp JSON](packs/twilio-whatsapp/pack.json) — Canonical package v1.0.0.
 - [@77eggs/twilio-whatsapp README](packs/twilio-whatsapp/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/typesafe-moderation JSON](packs/typesafe-moderation/pack.json) — Canonical package v1.0.1.
