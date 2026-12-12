@@ -1,0 +1,3833 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/onesignal",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "An idle organization on Free has no charges or warnings.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-exact",
+      "description": "All Free quotas at their limits allow a list of 25,000 browsers split across smaller sends.",
+      "periods": 1,
+      "inputs": {
+        "peak_30_day_mobile_mau": "1000",
+        "web_push_subscribers": "25000",
+        "peak_web_push_recipients": "10000",
+        "email_sends": "10000",
+        "active_journeys": "3",
+        "active_segments": "6",
+        "peak_tags_per_user": "6",
+        "peak_active_event_streams": "1",
+        "peak_delivered_events": "1000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-active-devices",
+      "description": "Billing FAQ example counts one person on two mobile devices and two subscribed browsers as two of each.",
+      "periods": 1,
+      "inputs": {
+        "mobile_mau": "2",
+        "web_push_subscribers": "2",
+        "peak_web_push_recipients": "2"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-mobile-exact",
+      "description": "Exactly 1,000 trailing active mobile subscriptions remain within the Free allowance.",
+      "periods": 1,
+      "inputs": {
+        "peak_30_day_mobile_mau": "1000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-mobile-over",
+      "description": "A trailing peak of 1,001 exceeds the Free cap even after recent activity falls.",
+      "periods": 1,
+      "inputs": {
+        "peak_30_day_mobile_mau": "1001",
+        "mobile_mau": "930"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": true,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-mobile-fallback",
+      "description": "Without a measured peak, 1,001 cycle MAU signal a possible Free breach before any billing rounding.",
+      "periods": 1,
+      "inputs": {
+        "mobile_mau": "1001"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": true,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-mobile-window",
+      "description": "A lower trailing peak cannot hide 1,031 billing-cycle MAU above the Free limit.",
+      "periods": 1,
+      "inputs": {
+        "mobile_mau": "1031",
+        "peak_30_day_mobile_mau": "1000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": true,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-web-list",
+      "description": "A large subscribed audience alone does not exceed the Free per-send limit.",
+      "periods": 1,
+      "inputs": {
+        "web_push_subscribers": "1000000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-web-exact",
+      "description": "A web push reaching exactly 10,000 of 90,000 subscribers is within the Free limit.",
+      "periods": 1,
+      "inputs": {
+        "web_push_subscribers": "90000",
+        "peak_web_push_recipients": "10000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-web-over",
+      "description": "One web push to 10,001 recipients exceeds the Free limit without charging for the audience.",
+      "periods": 1,
+      "inputs": {
+        "web_push_subscribers": "90000",
+        "peak_web_push_recipients": "10001"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": true,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-email-exact",
+      "description": "The Free monthly UTC email allowance includes send 10,000.",
+      "periods": 1,
+      "inputs": {
+        "email_sends": "10000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-email-over",
+      "description": "Free send 10,001 requires a plan change or rescheduling without an automatic charge.",
+      "periods": 1,
+      "inputs": {
+        "email_sends": "10001"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": true,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-journeys-over",
+      "description": "A fourth active Journey exceeds the Free limit of three.",
+      "periods": 1,
+      "inputs": {
+        "active_journeys": "4"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": true,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-webhook",
+      "description": "A single webhook action requires an annual Journey contract.",
+      "periods": 1,
+      "inputs": {
+        "active_journeys": "1",
+        "journey_webhook_steps": "1"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": true,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-in-app",
+      "description": "Free includes in-app messaging and Live Activities for an organization with 500 mobile MAU.",
+      "periods": 1,
+      "inputs": {
+        "mobile_mau": "500"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-segments-over",
+      "description": "The seventh active audience segment exceeds the Free allowance.",
+      "periods": 1,
+      "inputs": {
+        "active_segments": "7"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": true,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-tags-over",
+      "description": "A seventh concurrent tag on one user exceeds the Free allowance.",
+      "periods": 1,
+      "inputs": {
+        "peak_tags_per_user": "7"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": true,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-streams-over",
+      "description": "Two active streams in one app exceed Free capacity.",
+      "periods": 1,
+      "inputs": {
+        "peak_active_event_streams": "2"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-deliveries-over",
+      "description": "The 1,001st delivered event in one app exceeds Free capacity.",
+      "periods": 1,
+      "inputs": {
+        "peak_delivered_events": "1001"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-storage",
+      "description": "The first stored Custom Event requires a paid plan.",
+      "periods": 1,
+      "inputs": {
+        "stored_custom_events": "1"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-managed-sms",
+      "description": "OneSignal-managed SMS requires a paid plan even when a price was supplied.",
+      "periods": 1,
+      "inputs": {
+        "managed_sms_segments": "2",
+        "growth_sms_segment_rate": "0.008"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "free-combined",
+      "description": "Simultaneous Free breaches stay at zero even with paid tariffs and annual quotes present.",
+      "periods": 1,
+      "inputs": {
+        "mobile_mau": "1001",
+        "web_push_subscribers": "10001",
+        "peak_web_push_recipients": "10001",
+        "email_sends": "500001",
+        "active_journeys": "4",
+        "active_segments": "7",
+        "stored_custom_events": "1500000",
+        "managed_sms_segments": "5000",
+        "growth_storage_rate": "0.001",
+        "growth_sms_segment_rate": "0.01",
+        "professional_monthly_quote": "300",
+        "enterprise_monthly_quote": "400"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": true,
+          "exceeds_web_push_limit": true,
+          "exceeds_email_limit": true,
+          "exceeds_journey_limits": true,
+          "exceeds_personalization_limits": true,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-idle",
+      "description": "The published Growth calculator starts at $19 with every channel at zero.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-before-ten",
+      "description": "Nine active subscriptions in each audience produce zero billable tens independently.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "9",
+        "web_push_subscribers": "9"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-mobile-ten",
+      "description": "The tenth mobile subscription creates the first $0.12 of mobile charges.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "10",
+        "web_push_subscribers": "9"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0.12",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19.12",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-web-ten",
+      "description": "The tenth subscribed browser creates the first $0.04 of web charges.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "9",
+        "web_push_subscribers": "10"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0.04",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19.04",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-mobile-eleven",
+      "description": "Eleven mobile MAU still bill as ten and Free peak data has no effect on Growth.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "11",
+        "peak_30_day_mobile_mau": "20000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0.12",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19.12",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-web-eleven",
+      "description": "Eleven subscribed browsers still bill as ten, even in a month with no web sends.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "web_push_subscribers": "11"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0.04",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19.04",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-rounding",
+      "description": "Nineteen mobile subscriptions plus 29 subscribed browsers bill as ten and twenty.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "19",
+        "web_push_subscribers": "29"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0.12",
+          "web_push_cost": "0.08",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19.2",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-next-tens",
+      "description": "At twenty and thirty, each audience adds its next full ten.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "20",
+        "web_push_subscribers": "30"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0.24",
+          "web_push_cost": "0.12",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19.36",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-fraction",
+      "description": "The calculator rounds a fractional forecast up to whole subscriptions before grouping tens.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "9.1",
+        "web_push_subscribers": "19.2"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0.12",
+          "web_push_cost": "0.08",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19.2",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-in-app",
+      "description": "Growth includes in-app messaging and Live Activities sessions with mobile push.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "1000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "12",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "31",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-web-audience",
+      "description": "Growth charges all subscribed browsers even if a campaign targets only a subset.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "web_push_subscribers": "25000",
+        "peak_web_push_recipients": "10001"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "100",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "119",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-email-exact",
+      "description": "The first 20,000 emails are included in Growth.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": "20000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-email-first",
+      "description": "Send 20,001 buys the first full overage block.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": "20001"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "1",
+          "email_cost": "1.5",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "20.5",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-email-block",
+      "description": "Send 21,000 completes the first block without buying a second.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": "21000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "1",
+          "email_cost": "1.5",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "20.5",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-email-next",
+      "description": "Send 21,001 starts the second overage block.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": "21001"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "2",
+          "email_cost": "3",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "22",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-calculator-mix",
+      "description": "Growth calculator example with 10,000 mobile MAU, 25,000 web subscribers and three email campaigns to 10,000 recipients.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "10000",
+        "web_push_subscribers": "25000",
+        "email_sends": "30000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "120",
+          "web_push_cost": "100",
+          "email_overage_blocks": "10",
+          "email_cost": "15",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "254",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-mau-guidance",
+      "description": "At 50,000 mobile MAU the $619 subtotal already warrants a sales review.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "50000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "600",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "619",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "growth-mau-guidance-over",
+      "description": "At 50,001 mobile MAU the FAQ guidance and calculator both suggest a sales review.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "50001"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "600",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "619",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "growth-email-guidance",
+      "description": "At 250,000 emails the sales guidance threshold is met exactly.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": "250000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "230",
+          "email_cost": "345",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "364",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-email-guidance-over",
+      "description": "At 250,001 emails a sales review is suggested and block 231 begins.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": "250001"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "231",
+          "email_cost": "346.5",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "365.5",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "growth-email-cap",
+      "description": "The last of 500,000 self-service email sends completes block 480.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": "500000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "480",
+          "email_cost": "720",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "739",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "growth-email-cap-over",
+      "description": "The blocked 500,001st email flags demand without charging an extra block.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": "500001"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "480",
+          "email_cost": "720",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "739",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": true,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "growth-approved-cap",
+      "description": "An approved higher limit permits billing block 481 for send 500,001.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": "500001",
+        "growth_email_limit": "600000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "481",
+          "email_cost": "721.5",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "740.5",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "growth-calculator-before-custom",
+      "description": "The last web audience below the calculator’s Custom threshold costs $1,999.96.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "web_push_subscribers": "495249"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "1980.96",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "1999.96",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "growth-calculator-custom",
+      "description": "At exactly $2,000 the public calculator shows Custom and the list-price estimate remains visible.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "web_push_subscribers": "495250"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "1981",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "2000",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "growth-calculator-over-custom",
+      "description": "One browser above the threshold still shows Custom before the next billing increment.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "web_push_subscribers": "495251"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "1981",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "2000",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "growth-all-quotas",
+      "description": "Growth allows five Journeys, ten active segments, ten tags, three streams, 10,000 deliveries and a million stored events.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "active_journeys": "5",
+        "active_segments": "10",
+        "peak_tags_per_user": "10",
+        "peak_active_event_streams": "3",
+        "peak_delivered_events": "10000",
+        "stored_custom_events": "1000000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-journeys-over",
+      "description": "The sixth active Journey exceeds Growth capacity without a per-step charge.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "active_journeys": "6"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": true,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-webhook",
+      "description": "A Growth Journey cannot include a webhook without annual terms.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "active_journeys": "2",
+        "journey_webhook_steps": "1"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": true,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-segments-over",
+      "description": "The eleventh active segment exceeds Growth capacity.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "active_segments": "11"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": true,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-tags-over",
+      "description": "Eleven tags on one user exceed Growth capacity.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "peak_tags_per_user": "11"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": true,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-streams-over",
+      "description": "Four active streams on one app exceed Growth capacity.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "peak_active_event_streams": "4"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-deliveries-over",
+      "description": "Delivering 10,001 events on one app exceeds Growth capacity.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "peak_delivered_events": "10001"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-stream-example",
+      "description": "The Event Streams example of a send to 100,000 users generates 100,000 sent events if all are exported.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "peak_delivered_events": "100000",
+        "peak_active_event_streams": "1"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-storage-exact",
+      "description": "One million stored events leave no charge even with an account price.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "stored_custom_events": "1000000",
+        "growth_storage_rate": "0.0005"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-storage-rate-missing",
+      "description": "Event 1,000,001 requires the unpublished account rate for storage.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "stored_custom_events": "1000001"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": true,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-storage-over",
+      "description": "A supplied account price applies to only the first excess stored event.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "stored_custom_events": "1000001",
+        "growth_storage_rate": "0.0005"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0.0005",
+          "contract_cost": "0",
+          "monthly_cost": "19.0005",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-sms-quote-missing",
+      "description": "The SMS billing example for 200 GSM-7 characters produces two segments needing a quote.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "managed_sms_segments": "2"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": true,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-sms-example",
+      "description": "The SMS guide counts four segments for 500 GSM-7 characters. A sample quoted price of $0.008 yields $0.032.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "managed_sms_segments": "4",
+        "growth_sms_segment_rate": "0.008"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0.032",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19.032",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-ucs-example",
+      "description": "The SMS guide counts two segments for a 100-character message containing an emoji. The sample quote is per segment.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "managed_sms_segments": "2",
+        "growth_sms_segment_rate": "0.008"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0.016",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19.016",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-unused-rates",
+      "description": "Zero usage with SMS, storage and annual quotes still costs only the Growth subscription.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "growth_sms_segment_rate": "0.01",
+        "growth_storage_rate": "0.001",
+        "professional_monthly_quote": "500",
+        "enterprise_monthly_quote": "700"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-all-channels",
+      "description": "Growth combines the rounded audiences, ten email blocks, quoted SMS segments and four excess stored events.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "10009",
+        "web_push_subscribers": "25009",
+        "email_sends": "30000",
+        "managed_sms_segments": "200",
+        "growth_sms_segment_rate": "0.006",
+        "stored_custom_events": "1000004",
+        "growth_storage_rate": "0.005"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "120",
+          "web_push_cost": "100",
+          "email_overage_blocks": "10",
+          "email_cost": "15",
+          "sms_cost": "1.2",
+          "event_storage_cost": "0.02",
+          "contract_cost": "0",
+          "monthly_cost": "255.22",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-idle",
+      "description": "Unquoted Professional uses an idle Growth comparison and signals the missing annual quote.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "19",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-idle",
+      "description": "Unquoted Enterprise retains the Growth fee at zero usage pending a quote.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "19",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-unquoted",
+      "description": "Professional without a quote includes 1,000,004 stored events and prices managed SMS at the supplied rate.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "mobile_mau": "10009",
+        "web_push_subscribers": "25009",
+        "email_sends": "30000",
+        "managed_sms_segments": "200",
+        "growth_sms_segment_rate": "0.006",
+        "stored_custom_events": "1000004",
+        "growth_storage_rate": "0.005"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "255.2",
+          "monthly_cost": "255.2",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-unquoted",
+      "description": "Enterprise without a quote includes 1,000,004 stored events and prices managed SMS at the supplied rate.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "mobile_mau": "10009",
+        "web_push_subscribers": "25009",
+        "email_sends": "30000",
+        "managed_sms_segments": "200",
+        "growth_sms_segment_rate": "0.006",
+        "stored_custom_events": "1000004",
+        "growth_storage_rate": "0.005"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "255.2",
+          "monthly_cost": "255.2",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-discount",
+      "description": "A discounted Professional quote replaces even a higher Growth estimate, with no repeated usage charges.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "mobile_mau": "10009",
+        "web_push_subscribers": "25009",
+        "email_sends": "30000",
+        "managed_sms_segments": "200",
+        "growth_sms_segment_rate": "0.006",
+        "stored_custom_events": "1000004",
+        "growth_storage_rate": "0.005",
+        "professional_monthly_quote": "90",
+        "enterprise_monthly_quote": "1000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "90",
+          "monthly_cost": "90",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-discount",
+      "description": "A positive Enterprise price overrides both the Growth estimate and a larger Professional quote.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "mobile_mau": "10009",
+        "web_push_subscribers": "25009",
+        "email_sends": "30000",
+        "managed_sms_segments": "200",
+        "growth_sms_segment_rate": "0.006",
+        "stored_custom_events": "1000004",
+        "growth_storage_rate": "0.005",
+        "professional_monthly_quote": "900",
+        "enterprise_monthly_quote": "7.5"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "7.5",
+          "monthly_cost": "7.5",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-zero-usage-quote",
+      "description": "A positive Professional monthly equivalent bills even at zero usage.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "professional_monthly_quote": "12.25"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "12.25",
+          "monthly_cost": "12.25",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-zero-usage-quote",
+      "description": "Enterprise bills a quoted monthly equivalent with no active channels.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "enterprise_monthly_quote": "500"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "500",
+          "monthly_cost": "500",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-floor-professional",
+      "description": "Without an Enterprise price, a higher Professional quote sets the planning comparison.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "mobile_mau": "10009",
+        "web_push_subscribers": "25009",
+        "email_sends": "30000",
+        "managed_sms_segments": "200",
+        "growth_sms_segment_rate": "0.006",
+        "stored_custom_events": "1000004",
+        "growth_storage_rate": "0.005",
+        "professional_monthly_quote": "400"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "400",
+          "monthly_cost": "400",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-floor-growth",
+      "description": "A lower Professional quote leaves the higher unquoted Enterprise estimate in place.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "mobile_mau": "10009",
+        "web_push_subscribers": "25009",
+        "email_sends": "30000",
+        "managed_sms_segments": "200",
+        "growth_sms_segment_rate": "0.006",
+        "stored_custom_events": "1000004",
+        "growth_storage_rate": "0.005",
+        "professional_monthly_quote": "20"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "255.2",
+          "monthly_cost": "255.2",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-missing-sms",
+      "description": "Without SMS pricing or a Professional quote the annual benchmark flags both unknowns.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "managed_sms_segments": "2"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "19",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": true,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-allowances",
+      "description": "Professional permits 20 Journeys, 20 active segments, 100 tags per user, five million stored events and contracted webhooks.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "professional_monthly_quote": "500",
+        "active_journeys": "20",
+        "journey_webhook_steps": "1",
+        "active_segments": "20",
+        "peak_tags_per_user": "100",
+        "stored_custom_events": "5000000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "500",
+          "monthly_cost": "500",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-journeys-over",
+      "description": "The 21st active Journey triggers a Professional eligibility review.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "professional_monthly_quote": "500",
+        "active_journeys": "21"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "500",
+          "monthly_cost": "500",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": true,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-segments-over",
+      "description": "The 21st active segment exceeds Professional capacity.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "professional_monthly_quote": "500",
+        "active_segments": "21"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "500",
+          "monthly_cost": "500",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": true,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-tags-over",
+      "description": "The 101st tag on one user exceeds Professional capacity.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "professional_monthly_quote": "500",
+        "peak_tags_per_user": "101"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "500",
+          "monthly_cost": "500",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": true,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-storage-over",
+      "description": "The first event above five million flags storage beyond Professional allowances within the quoted total.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "professional_monthly_quote": "500",
+        "stored_custom_events": "5000001"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "500",
+          "monthly_cost": "500",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-allowances",
+      "description": "Enterprise includes ten million stored events and permits higher Journey, segment and tag counts under annual terms.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "enterprise_monthly_quote": "800",
+        "active_journeys": "100",
+        "journey_webhook_steps": "25",
+        "active_segments": "100",
+        "peak_tags_per_user": "1000",
+        "stored_custom_events": "10000000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "800",
+          "monthly_cost": "800",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-storage-over",
+      "description": "Event 10,000,001 exceeds Enterprise storage inclusion, with the complete quote still billed once.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "enterprise_monthly_quote": "800",
+        "stored_custom_events": "10000001",
+        "managed_sms_segments": "8000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "800",
+          "monthly_cost": "800",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "annual-email-volume",
+      "description": "The Growth sending cap and public calculator ceiling do not apply to an all-in annual quote.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "professional_monthly_quote": "1800",
+        "mobile_mau": "200000",
+        "web_push_subscribers": "700000",
+        "peak_web_push_recipients": "100000",
+        "email_sends": "900000",
+        "managed_sms_segments": "10000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "1800",
+          "monthly_cost": "1800",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-allowance-reset",
+      "description": "Growth email allowances reset between billing cycles with no rollover and no charge for unused blocks.",
+      "periods": 4,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": [
+          "19999",
+          "20001",
+          "0",
+          "21000"
+        ]
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "1",
+          "email_cost": "1.5",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "20.5",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "1",
+          "email_cost": "1.5",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "20.5",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ],
+      "start": "2026-12-01"
+    },
+    {
+      "id": "plan-comparison",
+      "description": "The same active audience on each plan leaves Free capped and both unquoted annual estimates at the Growth benchmark.",
+      "periods": 4,
+      "inputs": {
+        "plan_tier": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "mobile_mau": "1011",
+        "peak_30_day_mobile_mau": "1001",
+        "web_push_subscribers": "2500",
+        "email_sends": "21001"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_mobile_limit": true,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": true,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": true,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "12.12",
+          "web_push_cost": "10",
+          "email_overage_blocks": "2",
+          "email_cost": "3",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "44.12",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "44.12",
+          "monthly_cost": "44.12",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "44.12",
+          "monthly_cost": "44.12",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ],
+      "start": "2026-12-01"
+    },
+    {
+      "id": "growth-email-high-volume",
+      "description": "Growth bills only 500,000 of two million requested emails until a higher limit is approved.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": "2000000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "480",
+          "email_cost": "720",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "739",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": true,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "professional-uncapped-email",
+      "description": "Unquoted Professional prices all two million emails at list rates for 1,980 excess blocks.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "email_sends": "2000000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "2989",
+          "monthly_cost": "2989",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-email-range",
+      "description": "Unquoted Professional varies by $1,200 between 1.6 million and 2.4 million emails.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "2",
+        "email_sends": [
+          "1600000",
+          "2000000",
+          "2400000"
+        ]
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "2389",
+          "monthly_cost": "2389",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "2989",
+          "monthly_cost": "2989",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "3589",
+          "monthly_cost": "3589",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ],
+      "start": "2026-12-01"
+    },
+    {
+      "id": "professional-storage-included",
+      "description": "Unquoted Professional includes all 5 million stored events even with an account rate.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "stored_custom_events": "5000000",
+        "growth_storage_rate": "0.0001"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "19",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-storage-missing-rate",
+      "description": "Unquoted Professional flags the missing rate for storage above its own included allowance.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "stored_custom_events": "6000000",
+        "growth_storage_rate": "0"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "19",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": true,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "professional-storage-priced",
+      "description": "Unquoted Professional charges the supplied rate only on stored events beyond its allowance.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "stored_custom_events": "6000000",
+        "growth_storage_rate": "0.0001"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "119",
+          "monthly_cost": "119",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-uncapped-email",
+      "description": "Unquoted Enterprise prices all two million emails at list rates for 1,980 excess blocks.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "email_sends": "2000000"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "2989",
+          "monthly_cost": "2989",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-email-range",
+      "description": "Unquoted Enterprise varies by $1,200 between 1.6 million and 2.4 million emails.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "3",
+        "email_sends": [
+          "1600000",
+          "2000000",
+          "2400000"
+        ]
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "2389",
+          "monthly_cost": "2389",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "2989",
+          "monthly_cost": "2989",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "3589",
+          "monthly_cost": "3589",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ],
+      "start": "2026-12-01"
+    },
+    {
+      "id": "enterprise-storage-included",
+      "description": "Unquoted Enterprise includes all 10 million stored events even with an account rate.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "stored_custom_events": "10000000",
+        "growth_storage_rate": "0.0001"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "19",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-storage-missing-rate",
+      "description": "Unquoted Enterprise flags the missing rate for storage above its own included allowance.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "stored_custom_events": "12000000",
+        "growth_storage_rate": "0"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "19",
+          "monthly_cost": "19",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": true,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-storage-priced",
+      "description": "Unquoted Enterprise charges the supplied rate only on stored events beyond its allowance.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "stored_custom_events": "12000000",
+        "growth_storage_rate": "0.0001"
+      },
+      "expected": [
+        {
+          "base_cost": "0",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "219",
+          "monthly_cost": "219",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": true,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-email-fraction",
+      "description": "A forecast of 20,000.1 emails starts the first Growth overage block.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "email_sends": "20000.1"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "1",
+          "email_cost": "1.5",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "20.5",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-sms-fraction",
+      "description": "A forecast of 1.1 managed SMS segments rounds up to two billable segments.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "managed_sms_segments": "1.1",
+        "growth_sms_segment_rate": "0.008"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0.016",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "19.016",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-storage-fraction",
+      "description": "A forecast of 1,000,000.1 stored events rounds up to one event above the Growth allowance.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "stored_custom_events": "1000000.1",
+        "growth_storage_rate": "0.0001"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0.0001",
+          "contract_cost": "0",
+          "monthly_cost": "19.0001",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": true,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-sales-before",
+      "description": "Growth web push rounds down to the last increment below the $500 sales prompt.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "web_push_subscribers": "120249"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "480.96",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "499.96",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ]
+    },
+    {
+      "id": "growth-sales-exact",
+      "description": "At exactly $500 for the platform and web push the calculator suggests a sales review.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "web_push_subscribers": "120250"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "481",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "growth-sales-mixed",
+      "description": "Combined Growth spend prompts a review below both the mobile and email volume guidelines.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": "30000",
+        "web_push_subscribers": "100000",
+        "email_sends": "200000"
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "360",
+          "web_push_cost": "400",
+          "email_overage_blocks": "180",
+          "email_cost": "270",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "1049",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        }
+      ]
+    },
+    {
+      "id": "growth-changing-audiences",
+      "description": "Growth recalculates mobile MAU and web subscribers independently as both audiences rise and fall across billing cycles.",
+      "periods": 4,
+      "inputs": {
+        "plan_tier": "1",
+        "mobile_mau": [
+          "10009",
+          "30000",
+          "9",
+          "1011"
+        ],
+        "web_push_subscribers": [
+          "25009",
+          "9",
+          "120250",
+          "2511"
+        ]
+      },
+      "expected": [
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "120",
+          "web_push_cost": "100",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "239",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "360",
+          "web_push_cost": "0",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "379",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        },
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "0",
+          "web_push_cost": "481",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "500",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": true
+        },
+        {
+          "base_cost": "19",
+          "mobile_push_cost": "12.12",
+          "web_push_cost": "10.04",
+          "email_overage_blocks": "0",
+          "email_cost": "0",
+          "sms_cost": "0",
+          "event_storage_cost": "0",
+          "contract_cost": "0",
+          "monthly_cost": "41.16",
+          "exceeds_mobile_limit": false,
+          "exceeds_web_push_limit": false,
+          "exceeds_email_limit": false,
+          "exceeds_journey_limits": false,
+          "exceeds_personalization_limits": false,
+          "exceeds_event_limits": false,
+          "exceeds_free_tier": false,
+          "requires_custom_quote": false,
+          "requires_sms_quote": false,
+          "requires_storage_rate": false,
+          "review_volume_discounts": false
+        }
+      ],
+      "start": "2026-12-01"
+    }
+  ]
+}

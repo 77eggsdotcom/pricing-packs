@@ -137,6 +137,10 @@
 - [@77eggs/namecheap-domains README](packs/namecheap-domains/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/neon-postgres JSON](packs/neon-postgres/pack.json) — Canonical package v1.1.1.
 - [@77eggs/neon-postgres README](packs/neon-postgres/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/netlify JSON](packs/netlify/pack.json) — Canonical package v1.0.0.
+- [@77eggs/netlify README](packs/netlify/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/onesignal JSON](packs/onesignal/pack.json) — Canonical package v1.0.0.
+- [@77eggs/onesignal README](packs/onesignal/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/openai-api JSON](packs/openai-api/pack.json) — Canonical package v1.1.1.
 - [@77eggs/openai-api README](packs/openai-api/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/openrouter JSON](packs/openrouter/pack.json) — Canonical package v1.0.1.
@@ -153,6 +157,10 @@
 - [@77eggs/polar-payments README](packs/polar-payments/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/posthog JSON](packs/posthog/pack.json) — Canonical package v1.0.0.
 - [@77eggs/posthog README](packs/posthog/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/railway JSON](packs/railway/pack.json) — Canonical package v1.0.0.
+- [@77eggs/railway README](packs/railway/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/render JSON](packs/render/pack.json) — Canonical package v1.0.0.
+- [@77eggs/render README](packs/render/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/resend-email JSON](packs/resend-email/pack.json) — Canonical package v1.1.2.
 - [@77eggs/resend-email README](packs/resend-email/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/revenuecat JSON](packs/revenuecat/pack.json) — Canonical package v1.0.1.

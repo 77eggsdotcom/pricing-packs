@@ -374,6 +374,18 @@
       "package_hash": "sha256:a278d1ee046c14b08202ebc47dd40b49daa140060b790ecc3729300e818161b5"
     },
     {
+      "slug": "netlify",
+      "name": "@77eggs/netlify",
+      "version": "1.0.0",
+      "package_hash": "sha256:ad73904b93fd8e846ede313d3763ca5472f67313d0cb6bdf08767f4ea8301bc4"
+    },
+    {
+      "slug": "onesignal",
+      "name": "@77eggs/onesignal",
+      "version": "1.0.0",
+      "package_hash": "sha256:7363e95364efba153bb51278724ba1f5a4a9e487eaefc5a18d9d16ce47d34679"
+    },
+    {
       "slug": "openai-api",
       "name": "@77eggs/openai-api",
       "version": "1.1.1",
@@ -420,6 +432,18 @@
       "name": "@77eggs/posthog",
       "version": "1.0.0",
       "package_hash": "sha256:971dabc307729a18b87473d1e44e378228dbe4b2214ff945d0abe85dd537ca9a"
+    },
+    {
+      "slug": "railway",
+      "name": "@77eggs/railway",
+      "version": "1.0.0",
+      "package_hash": "sha256:8967d8c5e5910e2b9bda3f2704671aa0fa5afeed1b3462e8d808ffa8bb674c61"
+    },
+    {
+      "slug": "render",
+      "name": "@77eggs/render",
+      "version": "1.0.0",
+      "package_hash": "sha256:437a7a2e508372529224bc50ec577ac2465c0d1e4411aa060e1db3d99a1b1a1d"
     },
     {
       "slug": "resend-email",

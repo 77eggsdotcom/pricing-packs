@@ -59,7 +59,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (89)
+## Official packs (93)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -125,6 +125,8 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/mux-video](packs/mux-video/README.md) | 1.0.0 | [Pack](packs/mux-video/pack.json) | [Fixtures](packs/mux-video/conformance.json) |
 | [@77eggs/namecheap-domains](packs/namecheap-domains/README.md) | 1.0.1 | [Pack](packs/namecheap-domains/pack.json) | [Fixtures](packs/namecheap-domains/conformance.json) |
 | [@77eggs/neon-postgres](packs/neon-postgres/README.md) | 1.1.1 | [Pack](packs/neon-postgres/pack.json) | [Fixtures](packs/neon-postgres/conformance.json) |
+| [@77eggs/netlify](packs/netlify/README.md) | 1.0.0 | [Pack](packs/netlify/pack.json) | [Fixtures](packs/netlify/conformance.json) |
+| [@77eggs/onesignal](packs/onesignal/README.md) | 1.0.0 | [Pack](packs/onesignal/pack.json) | [Fixtures](packs/onesignal/conformance.json) |
 | [@77eggs/openai-api](packs/openai-api/README.md) | 1.1.1 | [Pack](packs/openai-api/pack.json) | [Fixtures](packs/openai-api/conformance.json) |
 | [@77eggs/openrouter](packs/openrouter/README.md) | 1.0.1 | [Pack](packs/openrouter/pack.json) | [Fixtures](packs/openrouter/conformance.json) |
 | [@77eggs/orb-billing](packs/orb-billing/README.md) | 1.0.1 | [Pack](packs/orb-billing/pack.json) | [Fixtures](packs/orb-billing/conformance.json) |
@@ -133,6 +135,8 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/pinecone](packs/pinecone/README.md) | 1.0.0 | [Pack](packs/pinecone/pack.json) | [Fixtures](packs/pinecone/conformance.json) |
 | [@77eggs/polar-payments](packs/polar-payments/README.md) | 1.1.1 | [Pack](packs/polar-payments/pack.json) | [Fixtures](packs/polar-payments/conformance.json) |
 | [@77eggs/posthog](packs/posthog/README.md) | 1.0.0 | [Pack](packs/posthog/pack.json) | [Fixtures](packs/posthog/conformance.json) |
+| [@77eggs/railway](packs/railway/README.md) | 1.0.0 | [Pack](packs/railway/pack.json) | [Fixtures](packs/railway/conformance.json) |
+| [@77eggs/render](packs/render/README.md) | 1.0.0 | [Pack](packs/render/pack.json) | [Fixtures](packs/render/conformance.json) |
 | [@77eggs/resend-email](packs/resend-email/README.md) | 1.1.2 | [Pack](packs/resend-email/pack.json) | [Fixtures](packs/resend-email/conformance.json) |
 | [@77eggs/revenuecat](packs/revenuecat/README.md) | 1.0.1 | [Pack](packs/revenuecat/pack.json) | [Fixtures](packs/revenuecat/conformance.json) |
 | [@77eggs/sendgrid-email](packs/sendgrid-email/README.md) | 1.0.0 | [Pack](packs/sendgrid-email/pack.json) | [Fixtures](packs/sendgrid-email/conformance.json) |
