@@ -1,0 +1,3502 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/gcp-firestore",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "An empty eligible Standard database in Iowa has no charges or alerts.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "empty-enterprise",
+      "description": "An empty eligible Enterprise database in nam5 has no charges even with nonzero document sizes.",
+      "periods": 1,
+      "inputs": {
+        "edition": "1",
+        "location": "1",
+        "read_kib": "5",
+        "write_kib": "9",
+        "delete_kib": "7",
+        "realtime_kib": "6",
+        "reads": "0",
+        "writes": "0",
+        "deletes": "0",
+        "event_units": "0",
+        "ttl_deletes": "0",
+        "realtime_updates": "0",
+        "stored_gib_month": "0",
+        "pitr_gib_month": "0",
+        "backup_gib_month": "0",
+        "restore_gib": "0",
+        "clone_gib": "0",
+        "egress_gib": "0"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "no-use-selector-sweep",
+      "description": "Changing location, edition and Internet destination alone leaves all usage costs at zero.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "location": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "egress_destination": [
+          "0",
+          "1",
+          "2",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "daily-standard",
+      "description": "At each Standard daily limit, the next document incurs exactly one prorated operation charge.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_days": "1",
+        "reads": [
+          "50000",
+          "50001",
+          "50000",
+          "50000"
+        ],
+        "writes": [
+          "20000",
+          "20000",
+          "20001",
+          "20000"
+        ],
+        "deletes": [
+          "20000",
+          "20000",
+          "20000",
+          "20001"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.0000003",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.0000003",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000003",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0.0000009",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.0000009",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000009",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0.0000001",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.0000001",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000001",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "monthly-standard",
+      "description": "Thirty days of Standard quotas include initial reads, indexes and listener updates together. One excess unit on each meter is charged.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "reads": [
+          "1200000",
+          "1200001"
+        ],
+        "index_reads": "200000",
+        "realtime_updates": "100000",
+        "writes": [
+          "600000",
+          "600001"
+        ],
+        "deletes": [
+          "600000",
+          "600001"
+        ],
+        "stored_gib_month": [
+          "1",
+          "2"
+        ],
+        "egress_gib": [
+          "10",
+          "11"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.0000003",
+          "write_cost": "0.0000009",
+          "delete_cost": "0.0000001",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.0000013",
+          "storage_cost": "0.15",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0.12",
+          "monthly_cost": "0.2700013",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "daily-enterprise",
+      "description": "Each Enterprise daily pool incurs its first charge independently. Ordinary deletes and index mutations share write units.",
+      "periods": 5,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": "1",
+        "billing_days": "1",
+        "reads": [
+          "50000",
+          "50001",
+          "50000",
+          "50000",
+          "50000"
+        ],
+        "writes": "20000",
+        "deletes": "10000",
+        "index_write_units": [
+          "10000",
+          "10000",
+          "10001",
+          "10000",
+          "10000"
+        ],
+        "event_units": [
+          "10000",
+          "10000",
+          "10000",
+          "10001",
+          "10000"
+        ],
+        "realtime_updates": [
+          "50000",
+          "50000",
+          "50000",
+          "50000",
+          "50001"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.00000005",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.00000005",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00000005",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0.00000026",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.00000026",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00000026",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0.0000001",
+          "operations_cost": "0.0000001",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000001",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0.0000003",
+          "event_cost": "0",
+          "operations_cost": "0.0000003",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000003",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "monthly-enterprise",
+      "description": "Enterprise in nam5 receives 30 daily grants, one GiB-month of storage and 10 GiB of outbound traffic. All six meters cross by one.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": "1",
+        "location": "1",
+        "reads": [
+          "1500000",
+          "1500001"
+        ],
+        "writes": [
+          "1200000",
+          "1200001"
+        ],
+        "event_units": [
+          "300000",
+          "300001"
+        ],
+        "realtime_updates": [
+          "1500000",
+          "1500001"
+        ],
+        "stored_gib_month": [
+          "1",
+          "2"
+        ],
+        "egress_gib": [
+          "10",
+          "11"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.0000001",
+          "write_cost": "0.00000052",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0.0000006",
+          "event_cost": "0.0000002",
+          "operations_cost": "0.00000142",
+          "storage_cost": "0.32",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0.12",
+          "monthly_cost": "0.44000142",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "burst-vs-steady",
+      "description": "The same 1,550,000 reads over one active day or a 28 to 31 day month show why unused daily quota cannot carry forward.",
+      "periods": 5,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_days": [
+          "1",
+          "28",
+          "29",
+          "30",
+          "31"
+        ],
+        "reads": "1550000"
+      },
+      "expected": [
+        {
+          "read_cost": "0.45",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.45",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.45",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.045",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.045",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.045",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.03",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.03",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.03",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.015",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.015",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.015",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "net-operations",
+      "description": "Entering a previously calculated daily excess with zero quota days leaves monthly storage and egress allowances intact.",
+      "periods": 1,
+      "inputs": {
+        "billing_days": "0",
+        "reads": "100000",
+        "writes": "100000",
+        "deletes": "100000",
+        "stored_gib_month": "1",
+        "egress_gib": "10"
+      },
+      "expected": [
+        {
+          "read_cost": "0.03",
+          "write_cost": "0.09",
+          "delete_cost": "0.01",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.13",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.13",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "additional-database-empty",
+      "description": "A second database needs billing even before it records any usage.",
+      "periods": 1,
+      "inputs": {
+        "additional_database": "1"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "additional-standard",
+      "description": "A second Standard database is billed on all document operations, storage and transfer without reusing project allowances.",
+      "periods": 1,
+      "inputs": {
+        "additional_database": "1",
+        "reads": "100000",
+        "writes": "100000",
+        "deletes": "100000",
+        "stored_gib_month": "1",
+        "egress_gib": "1"
+      },
+      "expected": [
+        {
+          "read_cost": "0.03",
+          "write_cost": "0.09",
+          "delete_cost": "0.01",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.13",
+          "storage_cost": "0.15",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0.12",
+          "monthly_cost": "0.4",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "additional-enterprise",
+      "description": "An ineligible Enterprise database in nam5 pays from the first read, write, listener update, event and GiB.",
+      "periods": 1,
+      "inputs": {
+        "additional_database": "1",
+        "edition": "1",
+        "location": "1",
+        "reads": "1",
+        "writes": "1",
+        "deletes": "1",
+        "realtime_updates": "1",
+        "event_units": "1",
+        "stored_gib_month": "1",
+        "egress_gib": "1"
+      },
+      "expected": [
+        {
+          "read_cost": "0.0000001",
+          "write_cost": "0.00000104",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0.0000006",
+          "event_cost": "0.0000002",
+          "operations_cost": "0.00000194",
+          "storage_cost": "0.32",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0.12",
+          "monthly_cost": "0.44000194",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "standard-ignores-enterprise-sizes",
+      "description": "Standard counts documents regardless of size, ignores index writes and warns about Enterprise-only events.",
+      "periods": 1,
+      "inputs": {
+        "billing_days": "1",
+        "reads": "49999",
+        "realtime_updates": "1",
+        "writes": "20000",
+        "deletes": "20000",
+        "index_write_units": "2000000",
+        "read_kib": "1024",
+        "write_kib": "1024",
+        "delete_kib": "1024",
+        "realtime_kib": "1024",
+        "event_units": "1"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": true
+        }
+      ]
+    },
+    {
+      "id": "standard-listener",
+      "description": "A Standard listener delivery beyond the read allowance uses the ordinary document rate.",
+      "periods": 1,
+      "inputs": {
+        "billing_days": "1",
+        "reads": "50000",
+        "realtime_updates": "1"
+      },
+      "expected": [
+        {
+          "read_cost": "0.0000003",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.0000003",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000003",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-read-boundary",
+      "description": "Each of 100 point reads costs at least one unit. One byte beyond 4 KiB adds a unit per read.",
+      "periods": 5,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": "1",
+        "billing_days": "0",
+        "reads": "100",
+        "read_kib": [
+          "0",
+          "3",
+          "4",
+          "4.0009765625",
+          "8"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0.000005",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.000005",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.000005",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.000005",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.000005",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.000005",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.000005",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.000005",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.000005",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.00001",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.00001",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00001",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.00001",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.00001",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00001",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-write-boundary",
+      "description": "Two writes and one ordinary delete round individually at 1 KiB, with index units billed separately.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": "1",
+        "billing_days": "0",
+        "writes": "2",
+        "deletes": "1",
+        "index_write_units": "4",
+        "write_kib": [
+          "1",
+          "1.0009765625",
+          "1"
+        ],
+        "delete_kib": [
+          "1",
+          "1",
+          "1.0009765625"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0.00000182",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.00000182",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00000182",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0.00000234",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.00000234",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00000234",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0.00000208",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.00000208",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00000208",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-update-boundary",
+      "description": "One byte over the 4 KiB listener threshold doubles units before the daily allowance is applied.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": "1",
+        "billing_days": "1",
+        "realtime_updates": "50000",
+        "realtime_kib": [
+          "4",
+          "4.0009765625"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0.015",
+          "event_cost": "0",
+          "operations_cost": "0.015",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.015",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-delete-pool",
+      "description": "At 40,000 Enterprise writes, a single ordinary delete consumes one additional write unit. No independent delete grant applies.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": "1",
+        "billing_days": "1",
+        "writes": "40000",
+        "deletes": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0.00000026",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.00000026",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00000026",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-read-and-update-pools",
+      "description": "Enterprise reads and real-time deliveries have separate 50,000-unit daily allowances.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": "1",
+        "billing_days": "1",
+        "reads": "50000",
+        "realtime_updates": [
+          "50000",
+          "50001"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0.0000003",
+          "event_cost": "0",
+          "operations_cost": "0.0000003",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000003",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "managed-delete-rates",
+      "description": "TTL documents and Enterprise managed delete units cost money even when all ordinary quotas remain unused.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "location": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "ttl_deletes": [
+          "100000",
+          "100000",
+          "1000000",
+          "1000000"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0.01",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.01",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.01",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0.02",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.02",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.02",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0.26",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.26",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.26",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0.52",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.52",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.52",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "ttl-first-unit",
+      "description": "The first TTL delete has no free quota in either edition.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": [
+          "0",
+          "1"
+        ],
+        "ttl_deletes": "1"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0.0000001",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.0000001",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000001",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0.00000026",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.00000026",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00000026",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "stored-data",
+      "description": "A full GiB-month of extra database storage uses the edition and location price.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "location": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "stored_gib_month": "2"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0.15",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.15",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0.18",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.18",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0.24",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.24",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0.32",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.32",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "fractional-storage",
+      "description": "Time-weighted storage receives only one included GiB-month. Backup data has no free allowance.",
+      "periods": 1,
+      "inputs": {
+        "stored_gib_month": "1.5",
+        "backup_gib_month": "0.5"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0.075",
+          "pitr_cost": "0",
+          "backup_cost": "0.015",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.09",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "pitr-example",
+      "description": "Google’s example of 1 GiB protected for the full month incurs a separate PITR charge even when the database fits in free storage.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "location": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "stored_gib_month": "1",
+        "pitr_gib_month": "1"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0.15",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.15",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0.18",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.18",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0.15",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.15",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0.2",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.2",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "backup-restore-and-clone",
+      "description": "A 10 GiB backup retained for half a month, a full restore and a 3 GiB clone incur separate costs in both locations and editions.",
+      "periods": 4,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "location": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "backup_gib_month": "5",
+        "restore_gib": "10",
+        "clone_gib": "3"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0.15",
+          "restore_cost": "2",
+          "clone_cost": "0.6",
+          "egress_cost": "0",
+          "monthly_cost": "2.75",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0.15",
+          "restore_cost": "4",
+          "clone_cost": "1.2",
+          "egress_cost": "0",
+          "monthly_cost": "5.35",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0.15",
+          "restore_cost": "2",
+          "clone_cost": "0.6",
+          "egress_cost": "0",
+          "monthly_cost": "2.75",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0.15",
+          "restore_cost": "4",
+          "clone_cost": "1.2",
+          "egress_cost": "0",
+          "monthly_cost": "5.35",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "standalone-recovery",
+      "description": "Backup data, restores and clones each trigger a billing requirement without active database usage.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "backup_gib_month": [
+          "1",
+          "0",
+          "0"
+        ],
+        "restore_gib": [
+          "0",
+          "1",
+          "0"
+        ],
+        "clone_gib": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0.03",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.03",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0.2",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.2",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0.2",
+          "egress_cost": "0",
+          "monthly_cost": "0.2",
+          "exceeds_free_tier": false,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "egress-worldwide",
+      "description": "Worldwide Internet prices change at 10, 1,024 and 10,240 GiB of total traffic. Each next GiB uses only the new marginal rate.",
+      "periods": 6,
+      "start": "2026-12-01",
+      "inputs": {
+        "egress_gib": [
+          "10",
+          "11",
+          "1024",
+          "1025",
+          "10240",
+          "10241"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0.12",
+          "monthly_cost": "0.12",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "121.68",
+          "monthly_cost": "121.68",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "121.79",
+          "monthly_cost": "121.79",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "1135.44",
+          "monthly_cost": "1135.44",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "1135.52",
+          "monthly_cost": "1135.52",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "egress-australia",
+      "description": "Enterprise exports to Australia use the same gross thresholds with Australia’s three marginal prices.",
+      "periods": 6,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": "1",
+        "egress_destination": "1",
+        "egress_gib": [
+          "10",
+          "11",
+          "1024",
+          "1025",
+          "10240",
+          "10241"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0.19",
+          "monthly_cost": "0.19",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "192.66",
+          "monthly_cost": "192.66",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "192.84",
+          "monthly_cost": "192.84",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "1851.54",
+          "monthly_cost": "1851.54",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "1851.69",
+          "monthly_cost": "1851.69",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "egress-china",
+      "description": "From nam5, mainland China pricing excludes Hong Kong and charges only incremental GiB in each band.",
+      "periods": 6,
+      "start": "2026-12-01",
+      "inputs": {
+        "location": "1",
+        "egress_destination": "2",
+        "egress_gib": [
+          "10",
+          "11",
+          "1024",
+          "1025",
+          "10240",
+          "10241"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0.23",
+          "monthly_cost": "0.23",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "233.22",
+          "monthly_cost": "233.22",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "233.44",
+          "monthly_cost": "233.44",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "2260.74",
+          "monthly_cost": "2260.74",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "2260.94",
+          "monthly_cost": "2260.94",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "egress-uncovered",
+      "description": "Removing a consumed free allowance preserves the gross 1,024 GiB boundary.",
+      "periods": 1,
+      "inputs": {
+        "additional_database": "1",
+        "egress_gib": "1025"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "122.99",
+          "monthly_cost": "122.99",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "egress-remaining",
+      "description": "A partial transfer allowance affects only the included GiB. Fractional GiB remain prorated.",
+      "periods": 1,
+      "inputs": {
+        "egress_gib": "1024.5",
+        "free_egress": "5"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "122.335",
+          "monthly_cost": "122.335",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "firebase-chat-small",
+      "description": "Firebase’s 5,000 daily users in nam5 cost $12.135 before rounding to the published $12.14.",
+      "periods": 1,
+      "inputs": {
+        "location": "1",
+        "reads": "12000000",
+        "writes": "3000000",
+        "deletes": "3000000",
+        "stored_gib_month": "6.75",
+        "egress_gib": "3"
+      },
+      "expected": [
+        {
+          "read_cost": "6.3",
+          "write_cost": "4.32",
+          "delete_cost": "0.48",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "11.1",
+          "storage_cost": "1.035",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "12.135",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "firebase-chat-medium",
+      "description": "Firebase’s 100,000 daily users in nam5 cost $292.02 over 30 days, using exact operation charges.",
+      "periods": 1,
+      "inputs": {
+        "location": "1",
+        "reads": "240000000",
+        "writes": "60000000",
+        "deletes": "60000000",
+        "stored_gib_month": "135",
+        "egress_gib": "60"
+      },
+      "expected": [
+        {
+          "read_cost": "143.1",
+          "write_cost": "106.92",
+          "delete_cost": "11.88",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "261.9",
+          "storage_cost": "24.12",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "6",
+          "monthly_cost": "292.02",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "firebase-chat-large",
+      "description": "Firebase’s million daily users in nam5 cost $2,951.52 over 30 days, including storage and egress.",
+      "periods": 1,
+      "inputs": {
+        "location": "1",
+        "reads": "2400000000",
+        "writes": "600000000",
+        "deletes": "600000000",
+        "stored_gib_month": "1350",
+        "egress_gib": "600"
+      },
+      "expected": [
+        {
+          "read_cost": "1439.1",
+          "write_cost": "1078.92",
+          "delete_cost": "119.88",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "2637.9",
+          "storage_cost": "242.82",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "70.8",
+          "monthly_cost": "2951.52",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "firebase-count-aggregation",
+      "description": "Firebase’s small, medium and large administrator reports add one read per batch of 1,000 index matches after free usage.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "location": "1",
+        "reads": "1500000",
+        "index_reads": [
+          "1500",
+          "30000",
+          "300000"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0.0009",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.0009",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0009",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.018",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.018",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.018",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.18",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.18",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.18",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "google-vector-query",
+      "description": "Google’s nearest-neighbor example bills five document reads and 16 precomputed batches for 1,550 vector index entries.",
+      "periods": 1,
+      "inputs": {
+        "billing_days": "0",
+        "reads": "5",
+        "index_reads": "16"
+      },
+      "expected": [
+        {
+          "read_cost": "0.0000063",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.0000063",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000063",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "firebase-username-query",
+      "description": "One million Firebase username queries cost $0.30 on Standard, $0.10 with an Enterprise index and $2.50 scanning 200 KiB per query, before allowances.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_days": "0",
+        "edition": [
+          "0",
+          "1",
+          "1"
+        ],
+        "reads": "1000000",
+        "index_reads": [
+          "0",
+          "1000000",
+          "0"
+        ],
+        "read_kib": [
+          "2",
+          "2",
+          "200"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0.3",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.3",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.3",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.1",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.1",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.1",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "2.5",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "2.5",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "2.5",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "firebase-real-time-feed",
+      "description": "Firebase’s million listener example with ten 6 KiB posts and two updates each costs $3.60 on Standard and $2.25 on Enterprise before allowances.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_days": "0",
+        "edition": [
+          "0",
+          "1"
+        ],
+        "reads": "10000000",
+        "read_kib": "6",
+        "index_reads": [
+          "0",
+          "1000000"
+        ],
+        "realtime_updates": "2000000",
+        "realtime_kib": "6"
+      },
+      "expected": [
+        {
+          "read_cost": "3.6",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "3.6",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "3.6",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "1.05",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "1.2",
+          "event_cost": "0",
+          "operations_cost": "2.25",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "2.25",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "firebase-indexed-writes",
+      "description": "A 5 KiB document with five small index changes costs one Standard write or ten Enterprise write units in Firebase’s comparison.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_days": "0",
+        "edition": [
+          "0",
+          "1"
+        ],
+        "writes": "1",
+        "write_kib": "5",
+        "index_write_units": "5"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0.0000009",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.0000009",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000009",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0.0000026",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.0000026",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000026",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "firebase-scan-example",
+      "description": "Scanning twenty contiguous 1 KiB documents in Enterprise consumes five units. Indexed point lookups plus the index scan consume 21.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": "1",
+        "billing_days": "0",
+        "reads": [
+          "1",
+          "20"
+        ],
+        "read_kib": [
+          "20",
+          "1"
+        ],
+        "index_reads": [
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0.00000025",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.00000025",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00000025",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.00000105",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.00000105",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.00000105",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "google-commitment-example",
+      "description": "Google’s Iowa example of two million reads and writes hourly over 730 hours costs $1,752 on demand and $1,401.60 under one-year coverage.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_days": "0",
+        "commitment_term": [
+          "0",
+          "1",
+          "2"
+        ],
+        "reads": "1460000000",
+        "writes": "1460000000"
+      },
+      "expected": [
+        {
+          "read_cost": "438",
+          "write_cost": "1314",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "1752",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "1752",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "350.4",
+          "write_cost": "1051.2",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "1401.6",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "1401.6",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "262.8",
+          "write_cost": "788.4",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "1051.2",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "1051.2",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "standard-covered-meters",
+      "description": "The nam5 Standard operations table discounts document and TTL deletes alongside reads and writes, leaving storage at list price.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_days": "0",
+        "location": "1",
+        "commitment_term": [
+          "0",
+          "1",
+          "2"
+        ],
+        "reads": "100000",
+        "writes": "100000",
+        "deletes": "100000",
+        "ttl_deletes": "100000",
+        "stored_gib_month": "2"
+      },
+      "expected": [
+        {
+          "read_cost": "0.06",
+          "write_cost": "0.18",
+          "delete_cost": "0.02",
+          "ttl_delete_cost": "0.02",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.28",
+          "storage_cost": "0.18",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.46",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.048",
+          "write_cost": "0.144",
+          "delete_cost": "0.016",
+          "ttl_delete_cost": "0.016",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.224",
+          "storage_cost": "0.18",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.404",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.036",
+          "write_cost": "0.108",
+          "delete_cost": "0.012",
+          "ttl_delete_cost": "0.012",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.168",
+          "storage_cost": "0.18",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.348",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-covered-meters",
+      "description": "Enterprise in Iowa discounts read, write, managed delete and listener units. Event and Internet charges stay at list prices.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": "1",
+        "billing_days": "0",
+        "commitment_term": [
+          "0",
+          "1",
+          "2"
+        ],
+        "reads": "1000000",
+        "writes": "1000000",
+        "ttl_deletes": "1000000",
+        "realtime_updates": "1000000",
+        "event_units": "1000000",
+        "egress_gib": "11"
+      },
+      "expected": [
+        {
+          "read_cost": "0.05",
+          "write_cost": "0.26",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0.26",
+          "realtime_cost": "0.3",
+          "event_cost": "0.1",
+          "operations_cost": "0.97",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0.12",
+          "monthly_cost": "1.09",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.04",
+          "write_cost": "0.208",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0.208",
+          "realtime_cost": "0.24",
+          "event_cost": "0.1",
+          "operations_cost": "0.796",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0.12",
+          "monthly_cost": "0.916",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.03",
+          "write_cost": "0.156",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0.156",
+          "realtime_cost": "0.18",
+          "event_cost": "0.1",
+          "operations_cost": "0.622",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0.12",
+          "monthly_cost": "0.742",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-nam5-list",
+      "description": "North America 5 Enterprise applies separate per-million rates to all five operation meters after one day’s quotas.",
+      "periods": 1,
+      "inputs": {
+        "edition": "1",
+        "billing_days": "1",
+        "location": "1",
+        "reads": "1050000",
+        "writes": "1000000",
+        "deletes": "40000",
+        "ttl_deletes": "1000000",
+        "realtime_updates": "1050000",
+        "event_units": "1010000"
+      },
+      "expected": [
+        {
+          "read_cost": "0.1",
+          "write_cost": "0.52",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0.52",
+          "realtime_cost": "0.6",
+          "event_cost": "0.2",
+          "operations_cost": "1.94",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "1.94",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-nam5-commitment",
+      "description": "Three-year coverage in nam5 applies to Enterprise operations except events and leaves recovery charges unchanged.",
+      "periods": 1,
+      "inputs": {
+        "edition": "1",
+        "billing_days": "0",
+        "location": "1",
+        "commitment_term": "2",
+        "reads": "1000000",
+        "writes": "1000000",
+        "ttl_deletes": "1000000",
+        "realtime_updates": "1000000",
+        "event_units": "1000000",
+        "pitr_gib_month": "1",
+        "backup_gib_month": "1",
+        "restore_gib": "1",
+        "clone_gib": "1"
+      },
+      "expected": [
+        {
+          "read_cost": "0.06",
+          "write_cost": "0.312",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0.312",
+          "realtime_cost": "0.36",
+          "event_cost": "0.2",
+          "operations_cost": "1.244",
+          "storage_cost": "0",
+          "pitr_cost": "0.2",
+          "backup_cost": "0.03",
+          "restore_cost": "0.4",
+          "clone_cost": "0.4",
+          "egress_cost": "0",
+          "monthly_cost": "2.274",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "usage-despite-zero-price",
+      "description": "A zero negotiated price preserves daily quota alerts. A price override only changes the selected tariff.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_days": "1",
+        "reads": "50001",
+        "standard_read_rate_iowa": [
+          "0",
+          "0.05"
+        ],
+        "enterprise_read_rate_iowa": "1",
+        "standard_read_rate_nam5": "1"
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.0000005",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.0000005",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.0000005",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "quota-overrides",
+      "description": "Lowering the daily free read amount to reflect another workload changes the remaining allowance before pricing.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_days": "10",
+        "reads": "10000",
+        "free_daily_reads": [
+          "1000",
+          "999"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": false,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.000003",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.000003",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.000003",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "discount-overrides",
+      "description": "An edited fully covered discount is bounded between no discount and the full operation amount.",
+      "periods": 3,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_days": "0",
+        "reads": "100000",
+        "commitment_term": "1",
+        "one_year_discount": [
+          "0",
+          "0.5",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0.03",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.03",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.03",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0.015",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0.015",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0.015",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "standard-quantity-ceiling",
+      "description": "At or beyond 10^24 reads and 10^12 USD per 100,000, Standard totals remain capped.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "billing_days": "0",
+        "reads": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "standard_read_rate_iowa": [
+          "1000000000000",
+          "1000000000001"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "10000000000000000000000000000000",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "10000000000000000000000000000000",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "10000000000000000000000000000000",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "10000000000000000000000000000000",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "10000000000000000000000000000000",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "10000000000000000000000000000000",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "enterprise-volume-ceiling",
+      "description": "Enterprise unit conversion caps individual size-derived quantities at 10^24 even for extreme scan and document sizes.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "edition": "1",
+        "billing_days": "0",
+        "reads": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "read_kib": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "writes": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "write_kib": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "deletes": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "delete_kib": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "realtime_updates": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "realtime_kib": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "enterprise_read_rate_iowa": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "enterprise_write_rate_iowa": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "enterprise_realtime_rate_iowa": [
+          "1000000000000",
+          "1000000000001"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "1000000000000000000000000000000",
+          "write_cost": "2000000000000000000000000000000",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "1000000000000000000000000000000",
+          "event_cost": "0",
+          "operations_cost": "4000000000000000000000000000000",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "4000000000000000000000000000000",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "1000000000000000000000000000000",
+          "write_cost": "2000000000000000000000000000000",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "1000000000000000000000000000000",
+          "event_cost": "0",
+          "operations_cost": "4000000000000000000000000000000",
+          "storage_cost": "0",
+          "pitr_cost": "0",
+          "backup_cost": "0",
+          "restore_cost": "0",
+          "clone_cost": "0",
+          "egress_cost": "0",
+          "monthly_cost": "4000000000000000000000000000000",
+          "exceeds_free_tier": true,
+          "uses_paid_features": false,
+          "enterprise_events_ignored": false
+        }
+      ]
+    },
+    {
+      "id": "storage-price-ceilings",
+      "description": "All GiB and GiB-month charges remain finite with usage and prices at and above the calculation limits.",
+      "periods": 2,
+      "start": "2026-12-01",
+      "inputs": {
+        "additional_database": "1",
+        "stored_gib_month": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "pitr_gib_month": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "backup_gib_month": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "restore_gib": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "clone_gib": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "egress_gib": [
+          "1000000000000000000000000",
+          "1000000000000000000000001"
+        ],
+        "standard_storage_rate_iowa": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "standard_pitr_rate_iowa": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "backup_rate": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "restore_rate_iowa": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "clone_rate_iowa": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "egress_worldwide_rate_1": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "egress_worldwide_rate_2": [
+          "1000000000000",
+          "1000000000001"
+        ],
+        "egress_worldwide_rate_3": [
+          "1000000000000",
+          "1000000000001"
+        ]
+      },
+      "expected": [
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "1000000000000000000000000000000000000",
+          "pitr_cost": "1000000000000000000000000000000000000",
+          "backup_cost": "1000000000000000000000000000000000000",
+          "restore_cost": "1000000000000000000000000000000000000",
+          "clone_cost": "1000000000000000000000000000000000000",
+          "egress_cost": "1000000000000000000000000000000000000",
+          "monthly_cost": "6000000000000000000000000000000000000",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        },
+        {
+          "read_cost": "0",
+          "write_cost": "0",
+          "delete_cost": "0",
+          "ttl_delete_cost": "0",
+          "realtime_cost": "0",
+          "event_cost": "0",
+          "operations_cost": "0",
+          "storage_cost": "1000000000000000000000000000000000000",
+          "pitr_cost": "1000000000000000000000000000000000000",
+          "backup_cost": "1000000000000000000000000000000000000",
+          "restore_cost": "1000000000000000000000000000000000000",
+          "clone_cost": "1000000000000000000000000000000000000",
+          "egress_cost": "1000000000000000000000000000000000000",
+          "monthly_cost": "6000000000000000000000000000000000000",
+          "exceeds_free_tier": true,
+          "uses_paid_features": true,
+          "enterprise_events_ignored": false
+        }
+      ]
+    }
+  ]
+}

@@ -59,7 +59,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (109)
+## Official packs (113)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -77,6 +77,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/aws-dynamodb](packs/aws-dynamodb/README.md) | 1.1.0 | [Pack](packs/aws-dynamodb/pack.json) | [Fixtures](packs/aws-dynamodb/conformance.json) |
 | [@77eggs/aws-ec2](packs/aws-ec2/README.md) | 1.0.0 | [Pack](packs/aws-ec2/pack.json) | [Fixtures](packs/aws-ec2/conformance.json) |
 | [@77eggs/aws-ecs-fargate](packs/aws-ecs-fargate/README.md) | 1.0.0 | [Pack](packs/aws-ecs-fargate/pack.json) | [Fixtures](packs/aws-ecs-fargate/conformance.json) |
+| [@77eggs/aws-elasticache](packs/aws-elasticache/README.md) | 1.0.0 | [Pack](packs/aws-elasticache/pack.json) | [Fixtures](packs/aws-elasticache/conformance.json) |
 | [@77eggs/aws-lambda](packs/aws-lambda/README.md) | 1.0.1 | [Pack](packs/aws-lambda/pack.json) | [Fixtures](packs/aws-lambda/conformance.json) |
 | [@77eggs/aws-lambda-s3](packs/aws-lambda-s3/README.md) | 1.0.0 | [Pack](packs/aws-lambda-s3/pack.json) | [Fixtures](packs/aws-lambda-s3/conformance.json) |
 | [@77eggs/aws-rds](packs/aws-rds/README.md) | 1.1.1 | [Pack](packs/aws-rds/pack.json) | [Fixtures](packs/aws-rds/conformance.json) |
@@ -85,8 +86,10 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/aws-sqs](packs/aws-sqs/README.md) | 1.0.0 | [Pack](packs/aws-sqs/pack.json) | [Fixtures](packs/aws-sqs/conformance.json) |
 | [@77eggs/azure-blob-storage](packs/azure-blob-storage/README.md) | 1.0.0 | [Pack](packs/azure-blob-storage/pack.json) | [Fixtures](packs/azure-blob-storage/conformance.json) |
 | [@77eggs/azure-container-apps](packs/azure-container-apps/README.md) | 1.1.1 | [Pack](packs/azure-container-apps/pack.json) | [Fixtures](packs/azure-container-apps/conformance.json) |
+| [@77eggs/azure-cosmos-db](packs/azure-cosmos-db/README.md) | 1.0.0 | [Pack](packs/azure-cosmos-db/pack.json) | [Fixtures](packs/azure-cosmos-db/conformance.json) |
 | [@77eggs/azure-database-postgresql](packs/azure-database-postgresql/README.md) | 1.0.0 | [Pack](packs/azure-database-postgresql/pack.json) | [Fixtures](packs/azure-database-postgresql/conformance.json) |
 | [@77eggs/azure-functions](packs/azure-functions/README.md) | 1.0.0 | [Pack](packs/azure-functions/pack.json) | [Fixtures](packs/azure-functions/conformance.json) |
+| [@77eggs/azure-sql-database](packs/azure-sql-database/README.md) | 1.0.0 | [Pack](packs/azure-sql-database/pack.json) | [Fixtures](packs/azure-sql-database/conformance.json) |
 | [@77eggs/azure-vm](packs/azure-vm/README.md) | 1.0.2 | [Pack](packs/azure-vm/pack.json) | [Fixtures](packs/azure-vm/conformance.json) |
 | [@77eggs/clerk-auth](packs/clerk-auth/README.md) | 1.1.1 | [Pack](packs/clerk-auth/pack.json) | [Fixtures](packs/clerk-auth/conformance.json) |
 | [@77eggs/clickhouse-cloud](packs/clickhouse-cloud/README.md) | 1.0.0 | [Pack](packs/clickhouse-cloud/pack.json) | [Fixtures](packs/clickhouse-cloud/conformance.json) |
@@ -122,6 +125,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/gcp-cloud-sql](packs/gcp-cloud-sql/README.md) | 1.0.0 | [Pack](packs/gcp-cloud-sql/pack.json) | [Fixtures](packs/gcp-cloud-sql/conformance.json) |
 | [@77eggs/gcp-cloud-storage](packs/gcp-cloud-storage/README.md) | 1.0.0 | [Pack](packs/gcp-cloud-storage/pack.json) | [Fixtures](packs/gcp-cloud-storage/conformance.json) |
 | [@77eggs/gcp-compute-engine](packs/gcp-compute-engine/README.md) | 1.0.0 | [Pack](packs/gcp-compute-engine/pack.json) | [Fixtures](packs/gcp-compute-engine/conformance.json) |
+| [@77eggs/gcp-firestore](packs/gcp-firestore/README.md) | 1.0.0 | [Pack](packs/gcp-firestore/pack.json) | [Fixtures](packs/gcp-firestore/conformance.json) |
 | [@77eggs/github-actions](packs/github-actions/README.md) | 1.0.0 | [Pack](packs/github-actions/pack.json) | [Fixtures](packs/github-actions/conformance.json) |
 | [@77eggs/google-gemini](packs/google-gemini/README.md) | 1.2.0 | [Pack](packs/google-gemini/pack.json) | [Fixtures](packs/google-gemini/conformance.json) |
 | [@77eggs/google-maps-platform](packs/google-maps-platform/README.md) | 1.0.0 | [Pack](packs/google-maps-platform/pack.json) | [Fixtures](packs/google-maps-platform/conformance.json) |

@@ -86,6 +86,12 @@
       "package_hash": "sha256:35395881c6eb38352dab3882b625cecdb4b01a579058351507c5f5eede4faf3d"
     },
     {
+      "slug": "aws-elasticache",
+      "name": "@77eggs/aws-elasticache",
+      "version": "1.0.0",
+      "package_hash": "sha256:6ff3d86da3490fb52be0ea26fd4b76df03bd554bf04cc7c621b93eea83a7efb9"
+    },
+    {
       "slug": "aws-lambda",
       "name": "@77eggs/aws-lambda",
       "version": "1.0.1",
@@ -134,6 +140,12 @@
       "package_hash": "sha256:539ac66aaa3b438f1b0237858d4e4d64c193150447e68c5c807542eabaf977a8"
     },
     {
+      "slug": "azure-cosmos-db",
+      "name": "@77eggs/azure-cosmos-db",
+      "version": "1.0.0",
+      "package_hash": "sha256:5463f8cf432bf6114038f2be53fa4f0b0c5bf7c212e261e8538fc716a6d94694"
+    },
+    {
       "slug": "azure-database-postgresql",
       "name": "@77eggs/azure-database-postgresql",
       "version": "1.0.0",
@@ -144,6 +156,12 @@
       "name": "@77eggs/azure-functions",
       "version": "1.0.0",
       "package_hash": "sha256:ab2454c85a9aa1ebe07cbb76f8f541e948237c06ecb67ca5aae32a07b37c1f74"
+    },
+    {
+      "slug": "azure-sql-database",
+      "name": "@77eggs/azure-sql-database",
+      "version": "1.0.0",
+      "package_hash": "sha256:514347ee61a15fc06fbddb8b70310c9c3a1e09193889993967cf23d9c24c8984"
     },
     {
       "slug": "azure-vm",
@@ -354,6 +372,12 @@
       "name": "@77eggs/gcp-compute-engine",
       "version": "1.0.0",
       "package_hash": "sha256:80a7e56350ab071f66ce3bedd6f4bf32b60a0201e6cb70de5a7b3e4b56c29e05"
+    },
+    {
+      "slug": "gcp-firestore",
+      "name": "@77eggs/gcp-firestore",
+      "version": "1.0.0",
+      "package_hash": "sha256:b437d722ce203f0fa55da5293641570b7237673827037249cba4f4e847869077"
     },
     {
       "slug": "github-actions",

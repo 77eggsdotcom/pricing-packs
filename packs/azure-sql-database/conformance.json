@@ -1,0 +1,3260 @@
+{
+  "pack": "@77eggs/azure-sql-database",
+  "version": "1.0.0",
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "No database exists by default. All charges are zero and every warning is off.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "zero-usage",
+      "description": "A full month with no compute or storage meters costs zero and flags the missing vCore data size.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "absent-committed",
+      "description": "No database hours suppress reservations, replicas, storage and all add-ons for this deployment.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "0",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "ha_replicas": "4",
+        "zone_redundancy": "1",
+        "reservation_term": "1",
+        "data_gib": "200",
+        "pitr_gib": "500",
+        "ltr_gib": "100"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "absent-serverless",
+      "description": "Unattached serverless usage and backup meters generate no charges without a database.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "0",
+        "serverless_vcore_seconds": "1000000",
+        "ha_vcore_seconds": "30000",
+        "pitr_gib": "40",
+        "ltr_gib": "20",
+        "free_offer": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "free-boundaries",
+      "description": "The three monthly free limits are inclusive at 100,000 vCore-seconds, 32 GB data and 32 GB PITR.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "free_offer": "1",
+        "serverless_vcore_seconds": "100000",
+        "data_gib": "32",
+        "pitr_gib": "32"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "free-second-over",
+      "description": "One extra vCore-second costs exactly the East US hourly price divided by 3,600.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "free_offer": "1",
+        "serverless_vcore_seconds": "100001",
+        "data_gib": "32",
+        "pitr_gib": "32"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.0001449327777777777777777777777777777777778",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0.0001449327777777777777777777777777777777778",
+          "exceeds_free_offer": true,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "free-data-over",
+      "description": "One extra GB of data adds 1.3 billable GB including log overhead.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "free_offer": "1",
+        "serverless_vcore_seconds": "100000",
+        "data_gib": "33",
+        "pitr_gib": "32"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "1.3",
+          "storage_cost": "0.1495",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0.1495",
+          "exceeds_free_offer": true,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "free-partial-month",
+      "description": "A half-month database with 64 GiB pays for 32 GiB plus logs over half the month after the free capacity allowance.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "365",
+        "month_hours": "730",
+        "free_offer": "1",
+        "data_gib": "64"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "20.8",
+          "storage_cost": "2.392",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "2.392",
+          "exceeds_free_offer": true,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "free-pitr-over",
+      "description": "One extra GB of geo-redundant PITR backups exceeds the free backup allowance.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "free_offer": "1",
+        "serverless_vcore_seconds": "100000",
+        "data_gib": "32",
+        "pitr_gib": "33"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "1",
+          "pitr_cost": "0.2",
+          "ltr_cost": "0",
+          "monthly_cost": "0.2",
+          "exceeds_free_offer": true,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "free-small-database",
+      "description": "The 32 GB backup allowance protects a smaller enrolled database.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "free_offer": "1",
+        "serverless_vcore_seconds": "100000",
+        "data_gib": "10",
+        "pitr_gib": "32"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "free-no-stacking",
+      "description": "A 64 GB data size includes 64 GB of PITR. Adding 32 more GB of free backup credit would double count.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "free_offer": "1",
+        "serverless_vcore_seconds": "100000",
+        "data_gib": "64",
+        "pitr_gib": "65"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "41.6",
+          "storage_cost": "4.784",
+          "billable_pitr_gib_months": "1",
+          "pitr_cost": "0.2",
+          "ltr_cost": "0",
+          "monthly_cost": "4.984",
+          "exceeds_free_offer": true,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "free-ltr",
+      "description": "Long-term retention is separately billed under the paid-overage option.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "free_offer": "1",
+        "serverless_vcore_seconds": "100000",
+        "data_gib": "32",
+        "pitr_gib": "32",
+        "ltr_gib": "10",
+        "backup_redundancy": "0"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0.25",
+          "monthly_cost": "0.25",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "free-reset",
+      "description": "Free compute resets each month. Unused seconds cannot offset the next month’s excess.",
+      "periods": 3,
+      "inputs": {
+        "database_hours": "730",
+        "free_offer": "1",
+        "serverless_vcore_seconds": [
+          "0",
+          "103600",
+          "100000"
+        ],
+        "data_gib": "32",
+        "pitr_gib": "32"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        },
+        {
+          "compute_cost": "0.521758",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0.521758",
+          "exceeds_free_offer": true,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        },
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "free-unsupported-zone",
+      "description": "This estimate excludes the free offer on zone-redundant databases and prices both paid components.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "free_offer": "1",
+        "serverless_vcore_seconds": "3600",
+        "data_gib": "32",
+        "pitr_gib": "32",
+        "zone_redundancy": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.521758",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0.313055",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "41.6",
+          "storage_cost": "9.568",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "10.402813",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": true,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "pricing-page-serverless",
+      "description": "Microsoft’s twelve-hour pricing example sums to 22,350 vCore-seconds after accounting for CPU, memory, idle time and pausing.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "12",
+        "serverless_vcore_seconds": "22350"
+      },
+      "expected": [
+        {
+          "compute_cost": "3.239247583333333333333333333333333333333",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "3.239247583333333333333333333333333333333",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "learn-serverless",
+      "description": "Microsoft Learn’s one-day General Purpose example bills 50,400 vCore-seconds, USD 7.304612 at the exact East US rate.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "24",
+        "serverless_vcore_seconds": "50400"
+      },
+      "expected": [
+        {
+          "compute_cost": "7.304612",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "7.304612",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "learn-rounded-rate",
+      "description": "Microsoft Learn rounds its illustrative rate to USD 0.000145 per second. The equivalent USD 0.522 per hour reproduces its USD 7.31 result.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "24",
+        "serverless_vcore_seconds": "50400",
+        "gp_serverless_rate": "0.522"
+      },
+      "expected": [
+        {
+          "compute_cost": "7.308",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "7.308",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "serverless-paused",
+      "description": "A paused General Purpose database still accrues 10 GB of data and 3 GB of log storage.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "data_gib": "10"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "13",
+          "storage_cost": "1.495",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "1.495",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "serverless-zone",
+      "description": "One serverless vCore-hour with General Purpose zone redundancy costs USD 0.834813 plus zone-redundant storage.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "zone_redundancy": "1",
+        "serverless_vcore_seconds": "3600",
+        "data_gib": "10"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.521758",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0.313055",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "13",
+          "storage_cost": "2.99",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "3.824813",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "serverless-discounts",
+      "description": "Serverless rejects both reservations and Azure Hybrid Benefit.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "reservation_term": "2",
+        "hybrid_benefit": "1",
+        "serverless_vcore_seconds": "3600"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.521758",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0.521758",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": true,
+          "unsupported_reservation": true,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "learn-hyperscale",
+      "description": "Microsoft Learn’s serverless example bills 180,000 primary, 150,000 named and 136,800 HA vCore-seconds for about USD 49.01.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "24",
+        "serverless_tier": "0",
+        "serverless_vcore_seconds": "330000",
+        "ha_vcore_seconds": "136800"
+      },
+      "expected": [
+        {
+          "compute_cost": "34.65",
+          "ha_replica_cost": "14.364",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "49.014",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "hyperscale-serverless-zone",
+      "description": "Zone-redundant Hyperscale allows independently scaled serverless HA compute with ZRS and one shared storage allocation.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "serverless_tier": "0",
+        "data_gib": "10",
+        "serverless_vcore_seconds": "7200",
+        "ha_vcore_seconds": "3600",
+        "zone_redundancy": "1",
+        "backup_redundancy": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.756",
+          "ha_replica_cost": "0.378",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "10",
+          "storage_cost": "2.5",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "3.634",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hyperscale-serverless-paused",
+      "description": "A paused zone-redundant Hyperscale database with ZRS pays only for storage when both primary and HA compute are idle.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "0",
+        "compute_mode": "0",
+        "serverless_tier": "0",
+        "zone_redundancy": "1",
+        "backup_redundancy": "1",
+        "serverless_vcore_seconds": "0",
+        "ha_vcore_seconds": "0",
+        "data_gib": "100"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "100",
+          "storage_cost": "25",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "25",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hyperscale-missing-usage",
+      "description": "Active zone-redundant Hyperscale serverless compute requires an explicit HA usage meter.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "serverless_tier": "0",
+        "data_gib": "10",
+        "serverless_vcore_seconds": "3600",
+        "zone_redundancy": "1",
+        "backup_redundancy": "3"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.378",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "10",
+          "storage_cost": "2.5",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "2.878",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": true,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hyperscale-no-free",
+      "description": "Hyperscale serverless cannot use the General Purpose free offer.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "serverless_tier": "0",
+        "free_offer": "1",
+        "data_gib": "10",
+        "serverless_vcore_seconds": "3600"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.378",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "10",
+          "storage_cost": "2.5",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "2.878",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": true,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "gp-hour",
+      "description": "Two General Purpose provisioned vCores reproduce the published East US license-included hourly total.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "1",
+        "compute_mode": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.304434",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0.199932",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0.504366",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "gp-month",
+      "description": "Two General Purpose vCores at 730 hours cost USD 368.18718 before storage, using the exact hourly rate.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "222.23682",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "145.95036",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "368.18718",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "gp-partial-hour",
+      "description": "A fraction of the next active hour adds a full provisioned hour and prorates storage over the same billed time.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "1.01",
+        "compute_mode": "1",
+        "month_hours": "720",
+        "data_gib": "360"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.608868",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0.399864",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "1.3",
+          "storage_cost": "0.1495",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "1.158232",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "gp-ahb",
+      "description": "Eligible General Purpose licenses remove only the SQL software portion.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "hybrid_benefit": "1",
+        "data_gib": "100"
+      },
+      "expected": [
+        {
+          "compute_cost": "222.23682",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "14.95",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "237.18682",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "gp-reserved-year",
+      "description": "A one-year commitment amortizes USD 867 per vCore across 12 months without removing license charges.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "reservation_term": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "144.5",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "145.95036",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "290.45036",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "gp-reserved-three-years",
+      "description": "A three-year reservation and Hybrid Benefit reduce General Purpose to base committed compute plus storage.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "reservation_term": "2",
+        "hybrid_benefit": "1",
+        "data_gib": "100"
+      },
+      "expected": [
+        {
+          "compute_cost": "100",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "14.95",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "114.95",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "gp-reserved-partial",
+      "description": "A short-lived deployment still consumes the monthly commitment while software follows billed hours.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "0.1",
+        "compute_mode": "1",
+        "reservation_term": "2"
+      },
+      "expected": [
+        {
+          "compute_cost": "100",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0.199932",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "100.199932",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "gp-zone-hour",
+      "description": "The General Purpose zone add-on raises the two-vCore price to USD 0.687026 per hour.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "1",
+        "compute_mode": "1",
+        "zone_redundancy": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.304434",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0.199932",
+          "zone_redundancy_cost": "0.18266",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0.687026",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "gp-zone-base-reserved",
+      "description": "A base reservation leaves zone compute and zonal storage at retail rates.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "zone_redundancy": "1",
+        "reservation_term": "1",
+        "data_gib": "100"
+      },
+      "expected": [
+        {
+          "compute_cost": "144.5",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "145.95036",
+          "zone_redundancy_cost": "133.3418",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "29.9",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "453.69216",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "gp-zone-addon-reserved",
+      "description": "A stand-alone one-year vCore ZR commitment leaves the base compute rate intact.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "zone_redundancy": "1",
+        "zone_reservation_term": "1",
+        "provisioned_vcores": "6"
+      },
+      "expected": [
+        {
+          "compute_cost": "666.71046",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "437.85108",
+          "zone_redundancy_cost": "260",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "1364.56154",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "gp-zone-both-reserved",
+      "description": "Three-year base and zone reservations plus Hybrid Benefit cover both compute components only.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "zone_redundancy": "1",
+        "zone_reservation_term": "2",
+        "reservation_term": "2",
+        "hybrid_benefit": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "100",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "60",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "160",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "gp-zone-reservation-ineligible",
+      "description": "A zone reservation without the zone feature produces no credit or add-on.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "zone_reservation_term": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "222.23682",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "145.95036",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "368.18718",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": true,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "gp-capacity-step",
+      "description": "A 21-vCore request rounds up to the supported 24-vCore size.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "1",
+        "compute_mode": "1",
+        "provisioned_vcores": "21"
+      },
+      "expected": [
+        {
+          "compute_cost": "3.653208",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "2.399184",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "6.052392",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "gp-vcore-boundary",
+      "description": "General Purpose accepts all 128 provisioned vCores without a capacity warning.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "1",
+        "provisioned_vcores": "128",
+        "data_gib": "100"
+      },
+      "expected": [
+        {
+          "compute_cost": "14223.15648",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "9340.82304",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "14.95",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "23578.92952",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "gp-storage-limit",
+      "description": "A two-vCore General Purpose database accepts its full 1,024 GB data limit.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "data_gib": "1024"
+      },
+      "expected": [
+        {
+          "compute_cost": "222.23682",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "145.95036",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "1331.2",
+          "storage_cost": "153.088",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "521.27518",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "gp-storage-limit-plus-one",
+      "description": "The next GB requires a larger compute size. Storage is capped and flagged.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "data_gib": "1025"
+      },
+      "expected": [
+        {
+          "compute_cost": "222.23682",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "145.95036",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "1331.2",
+          "storage_cost": "153.088",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "521.27518",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": true,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "bc-hour",
+      "description": "Business Critical includes zone redundancy at the same published two-vCore hourly rate.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "1",
+        "compute_mode": "1",
+        "provisioned_tier": "2",
+        "zone_redundancy": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.60887",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0.75",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "1.35887",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "bc-ahb",
+      "description": "Business Critical Hybrid Benefit removes licensing and retains local SSD data and log charges.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "2",
+        "data_gib": "100",
+        "hybrid_benefit": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "444.4751",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "32.5",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "476.9751",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "bc-year",
+      "description": "Twelve committed Business Critical vCores amortize a one-year term at USD 1,733 per month before the license.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "2",
+        "reservation_term": "1",
+        "provisioned_vcores": "12"
+      },
+      "expected": [
+        {
+          "compute_cost": "1733",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "3285",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "5018",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "bc-three-years",
+      "description": "Business Critical with a three-year term, zone redundancy and Hybrid Benefit pays only the committed compute and storage.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "2",
+        "reservation_term": "2",
+        "zone_redundancy": "1",
+        "hybrid_benefit": "1",
+        "data_gib": "100"
+      },
+      "expected": [
+        {
+          "compute_cost": "200",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "32.5",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "232.5",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hs-hour",
+      "description": "The current simplified Hyperscale price includes no separate SQL license or zone fee.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "1",
+        "compute_mode": "1",
+        "provisioned_tier": "0"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.36532",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0.36532",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "hs-legacy-disallowed",
+      "description": "New Hyperscale databases have no Azure Hybrid Benefit reduction.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "1",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "hybrid_benefit": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "0.36532",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0.36532",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": true,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "hs-minimum",
+      "description": "One GB requested on Hyperscale allocates the first 10 GB without separate log charges.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "data_gib": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "266.6836",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "10",
+          "storage_cost": "2.5",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "269.1836",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hs-increment",
+      "description": "A fraction above 10 GB advances Hyperscale to the next 10 GB allocation.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "data_gib": "10.01"
+      },
+      "expected": [
+        {
+          "compute_cost": "266.6836",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "20",
+          "storage_cost": "5",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "271.6836",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hs-ha-single",
+      "description": "One zone-redundant Hyperscale standby doubles compute with a single shared 100 GB data allocation.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "data_gib": "100",
+        "ha_replicas": "1",
+        "zone_redundancy": "1",
+        "backup_redundancy": "3"
+      },
+      "expected": [
+        {
+          "compute_cost": "266.6836",
+          "ha_replica_cost": "266.6836",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "100",
+          "storage_cost": "25",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "558.3672",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hs-ha-two",
+      "description": "Two provisioned HA replicas receive the same one-year reservation as the Hyperscale primary.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "provisioned_vcores": "6",
+        "reservation_term": "1",
+        "ha_replicas": "2"
+      },
+      "expected": [
+        {
+          "compute_cost": "520",
+          "ha_replica_cost": "1040",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "1560",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "hs-ha-three",
+      "description": "A three-year reservation covers all four provisioned Hyperscale copies.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "reservation_term": "2",
+        "ha_replicas": "3"
+      },
+      "expected": [
+        {
+          "compute_cost": "120",
+          "ha_replica_cost": "360",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "480",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "hs-ha-four",
+      "description": "Four additional HA replicas receive the current per-replica price with a single storage bill.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "data_gib": "100",
+        "ha_replicas": "4"
+      },
+      "expected": [
+        {
+          "compute_cost": "266.6836",
+          "ha_replica_cost": "1066.7344",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "100",
+          "storage_cost": "25",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "1358.418",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hs-zone-backups",
+      "description": "Hyperscale zone redundancy requires zone-capable backup storage even with an HA replica.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "zone_redundancy": "1",
+        "backup_redundancy": "2",
+        "ha_replicas": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "266.6836",
+          "ha_replica_cost": "266.6836",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "533.3672",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": true,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "hs-zone-missing-ha",
+      "description": "Hyperscale flags missing HA capacity even with zone-redundant backups.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "zone_redundancy": "1",
+        "backup_redundancy": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "266.6836",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "266.6836",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": true,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "hs-vcore-ceiling",
+      "description": "The Hyperscale Gen5 cap prevents charging for 128 vCores on this series.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "1",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "provisioned_vcores": "128"
+      },
+      "expected": [
+        {
+          "compute_cost": "14.6128",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "14.6128",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": true,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "hs-vcore-boundary",
+      "description": "Hyperscale bills 80 vCores in both months and flags only the 81-vCore request.",
+      "periods": 2,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "provisioned_vcores": [
+          "80",
+          "81"
+        ],
+        "data_gib": "100"
+      },
+      "expected": [
+        {
+          "compute_cost": "10667.344",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "100",
+          "storage_cost": "25",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "10692.344",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        },
+        {
+          "compute_cost": "10667.344",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "100",
+          "storage_cost": "25",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "10692.344",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": true,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "wrong-replicas",
+      "description": "General Purpose ignores incompatible HA meters and gives an explicit warning.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "ha_replicas": "2",
+        "ha_vcore_seconds": "3600"
+      },
+      "expected": [
+        {
+          "compute_cost": "222.23682",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "145.95036",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "368.18718",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": true,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "dtu-basic",
+      "description": "Basic includes 2 GB and PITR for USD 0.161 per 24 billed hours.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "24",
+        "billing_mode": "1",
+        "dtu_sku": "0",
+        "data_gib": "2",
+        "pitr_gib": "3000"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0.161",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0.161",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-s0",
+      "description": "Standard S0 includes 250 GB and PITR for USD 0.4839 per 24 billed hours.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "24",
+        "billing_mode": "1",
+        "dtu_sku": "1",
+        "data_gib": "250",
+        "pitr_gib": "3000"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0.4839",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0.4839",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-s1",
+      "description": "Standard S1 includes 250 GB and PITR for USD 0.9677 per 24 billed hours.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "24",
+        "billing_mode": "1",
+        "dtu_sku": "2",
+        "data_gib": "250",
+        "pitr_gib": "3000"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0.9677",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "0.9677",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-s2",
+      "description": "Standard S2 includes 250 GB and PITR for USD 2.42 per 24 billed hours.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "24",
+        "billing_mode": "1",
+        "dtu_sku": "3",
+        "data_gib": "250",
+        "pitr_gib": "3000"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "2.42",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "2.42",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-s3",
+      "description": "Standard S3 includes 250 GB and PITR for USD 4.8387 per 24 billed hours.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "24",
+        "billing_mode": "1",
+        "dtu_sku": "4",
+        "data_gib": "250",
+        "pitr_gib": "3000"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "4.8387",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "4.8387",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-p1",
+      "description": "Premium P1 includes 500 GB and PITR for USD 15 per 24 billed hours.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "24",
+        "billing_mode": "1",
+        "dtu_sku": "5",
+        "data_gib": "500",
+        "pitr_gib": "3000"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "15",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "15",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-p2",
+      "description": "Premium P2 includes 500 GB and PITR for USD 30 per 24 billed hours.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "24",
+        "billing_mode": "1",
+        "dtu_sku": "6",
+        "data_gib": "500",
+        "pitr_gib": "3000"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "30",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "30",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-ignores-vcores",
+      "description": "DTU mode has the same cost even with provisioned Business Critical selected in the vCore controls.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "1",
+        "dtu_sku": "5",
+        "compute_mode": "1",
+        "provisioned_tier": "2",
+        "provisioned_vcores": "128",
+        "serverless_vcore_seconds": "9999999"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "456.25",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "456.25",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-basic-ceiling",
+      "description": "Basic caps at 2 GB and warns on 3 GB.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "1",
+        "data_gib": "3"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "4.897083333333333333333333333333333333333",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "4.897083333333333333333333333333333333333",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": true,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-s2-ceiling",
+      "description": "S2 cannot purchase a 251st GB or enable zone redundancy.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "1",
+        "dtu_sku": "3",
+        "data_gib": "251",
+        "zone_redundancy": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "73.60833333333333333333333333333333333333",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "73.60833333333333333333333333333333333333",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": true,
+          "exceeds_capacity": true,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-s3-included-override",
+      "description": "An S3 bundle with 100 GiB included charges USD 8.50 for the extra 50 GiB of a 150 GiB request.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "1",
+        "dtu_sku": "4",
+        "standard_included_gib": "100",
+        "data_gib": "150"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "147.177125",
+          "billable_storage_gib_months": "50",
+          "storage_cost": "8.5",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "155.677125",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-s3-next",
+      "description": "A 251 GB request advances S3 to the next supported 300 GB maximum.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "1",
+        "dtu_sku": "4",
+        "data_gib": "251"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "147.177125",
+          "billable_storage_gib_months": "50",
+          "storage_cost": "8.5",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "155.677125",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-s3-400",
+      "description": "The S3 maximum after 300 GB is 400 GB.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "1",
+        "dtu_sku": "4",
+        "data_gib": "301"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "147.177125",
+          "billable_storage_gib_months": "150",
+          "storage_cost": "25.5",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "172.677125",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "learn-p1-s3",
+      "description": "Microsoft’s P1 to S3 downgrade example retains a 500 GB maximum and bills 250 extra GB on S3.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "1",
+        "dtu_sku": "4",
+        "data_gib": "500"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "147.177125",
+          "billable_storage_gib_months": "250",
+          "storage_cost": "42.5",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "189.677125",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-s3-ceiling",
+      "description": "An S3 request over 750 GB rounds to 1,024 GB, of which 774 GB are charged separately.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "1",
+        "dtu_sku": "4",
+        "data_gib": "751"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "147.177125",
+          "billable_storage_gib_months": "774",
+          "storage_cost": "131.58",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "278.757125",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-premium-next",
+      "description": "P1 steps from 500 GB to 750 GB with no zone surcharge.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "1",
+        "dtu_sku": "5",
+        "data_gib": "501",
+        "zone_redundancy": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "456.25",
+          "billable_storage_gib_months": "250",
+          "storage_cost": "85",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "541.25",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-premium-excess",
+      "description": "P2 caps at 1,024 GB, includes PITR and separately charges for extra data and LTR.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "1",
+        "dtu_sku": "6",
+        "data_gib": "1025",
+        "pitr_gib": "2000",
+        "ltr_gib": "100"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "912.5",
+          "billable_storage_gib_months": "524",
+          "storage_cost": "178.16",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "5",
+          "monthly_cost": "1095.66",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": true,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-partial-hour",
+      "description": "A fraction of the next P1 hour is charged at USD 0.625 for a whole hour.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "1.1",
+        "billing_mode": "1",
+        "dtu_sku": "5"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "1.25",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "1.25",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "dtu-ineligible",
+      "description": "DTU pricing rejects reservations, Hybrid Benefit and the serverless free offer.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "billing_mode": "1",
+        "dtu_sku": "1",
+        "reservation_term": "2",
+        "zone_reservation_term": "1",
+        "hybrid_benefit": "1",
+        "free_offer": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "14.718625",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "14.718625",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": true,
+          "unsupported_hybrid_benefit": true,
+          "unsupported_reservation": true,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "pitr-included",
+      "description": "100 GB of configured data includes 100 GB of backups before log overhead.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "data_gib": "100",
+        "pitr_gib": "100"
+      },
+      "expected": [
+        {
+          "compute_cost": "222.23682",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "145.95036",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "14.95",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "383.13718",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "pitr-next",
+      "description": "One GB beyond configured size is charged even though the data and log together consume 130 GB.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "data_gib": "100",
+        "pitr_gib": "101"
+      },
+      "expected": [
+        {
+          "compute_cost": "222.23682",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "145.95036",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "14.95",
+          "billable_pitr_gib_months": "1",
+          "pitr_cost": "0.2",
+          "ltr_cost": "0",
+          "monthly_cost": "383.33718",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "pricing-page-pitr",
+      "description": "Microsoft’s FAQ bills the 10 GB difference between 110 GB retained and 100 GB maximum data size.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "data_gib": "100",
+        "pitr_gib": "110"
+      },
+      "expected": [
+        {
+          "compute_cost": "222.23682",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "145.95036",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "14.95",
+          "billable_pitr_gib_months": "10",
+          "pitr_cost": "2",
+          "ltr_cost": "0",
+          "monthly_cost": "385.13718",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "backup-lrs",
+      "description": "LRS PITR and LTR rates apply independently to 10 extra GB and 100 GB respectively.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "2",
+        "data_gib": "100",
+        "pitr_gib": "110",
+        "ltr_gib": "100",
+        "backup_redundancy": "0"
+      },
+      "expected": [
+        {
+          "compute_cost": "444.4751",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "547.5",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "32.5",
+          "billable_pitr_gib_months": "10",
+          "pitr_cost": "1",
+          "ltr_cost": "2.5",
+          "monthly_cost": "1027.9751",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hs-backup-lrs",
+      "description": "Hyperscale LRS charges 10 GB above the single 20 GB allocation and one LTR copy of 100 GB.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "data_gib": "20",
+        "pitr_gib": "30",
+        "ltr_gib": "100",
+        "backup_redundancy": "0"
+      },
+      "expected": [
+        {
+          "compute_cost": "266.6836",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "20",
+          "storage_cost": "5",
+          "billable_pitr_gib_months": "10",
+          "pitr_cost": "0.8",
+          "ltr_cost": "2.5",
+          "monthly_cost": "274.9836",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "backup-zrs",
+      "description": "ZRS PITR and LTR rates apply independently to 10 extra GB and 100 GB respectively.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "2",
+        "data_gib": "100",
+        "pitr_gib": "110",
+        "ltr_gib": "100",
+        "backup_redundancy": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "444.4751",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "547.5",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "32.5",
+          "billable_pitr_gib_months": "10",
+          "pitr_cost": "1",
+          "ltr_cost": "2.5",
+          "monthly_cost": "1027.9751",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hs-backup-zrs",
+      "description": "Hyperscale ZRS charges 10 GB above the single 20 GB allocation and one LTR copy of 100 GB.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "data_gib": "20",
+        "pitr_gib": "30",
+        "ltr_gib": "100",
+        "backup_redundancy": "1"
+      },
+      "expected": [
+        {
+          "compute_cost": "266.6836",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "20",
+          "storage_cost": "5",
+          "billable_pitr_gib_months": "10",
+          "pitr_cost": "1",
+          "ltr_cost": "2.5",
+          "monthly_cost": "275.1836",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "backup-ra-grs",
+      "description": "RA-GRS PITR and LTR rates apply independently to 10 extra GB and 100 GB respectively.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "2",
+        "data_gib": "100",
+        "pitr_gib": "110",
+        "ltr_gib": "100",
+        "backup_redundancy": "2"
+      },
+      "expected": [
+        {
+          "compute_cost": "444.4751",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "547.5",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "32.5",
+          "billable_pitr_gib_months": "10",
+          "pitr_cost": "2",
+          "ltr_cost": "5",
+          "monthly_cost": "1031.4751",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hs-backup-ra-grs",
+      "description": "Hyperscale RA-GRS charges 10 GB above the single 20 GB allocation and one LTR copy of 100 GB.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "data_gib": "20",
+        "pitr_gib": "30",
+        "ltr_gib": "100",
+        "backup_redundancy": "2"
+      },
+      "expected": [
+        {
+          "compute_cost": "266.6836",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "20",
+          "storage_cost": "5",
+          "billable_pitr_gib_months": "10",
+          "pitr_cost": "2",
+          "ltr_cost": "5",
+          "monthly_cost": "278.6836",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "backup-ra-gzrs",
+      "description": "RA-GZRS PITR and LTR rates apply independently to 10 extra GB and 100 GB respectively.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "2",
+        "data_gib": "100",
+        "pitr_gib": "110",
+        "ltr_gib": "100",
+        "backup_redundancy": "3"
+      },
+      "expected": [
+        {
+          "compute_cost": "444.4751",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "547.5",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "130",
+          "storage_cost": "32.5",
+          "billable_pitr_gib_months": "10",
+          "pitr_cost": "2",
+          "ltr_cost": "5",
+          "monthly_cost": "1031.4751",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "hs-backup-ra-gzrs",
+      "description": "Hyperscale RA-GZRS charges 10 GB above the single 20 GB allocation and one LTR copy of 100 GB.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_tier": "0",
+        "data_gib": "20",
+        "pitr_gib": "30",
+        "ltr_gib": "100",
+        "backup_redundancy": "3"
+      },
+      "expected": [
+        {
+          "compute_cost": "266.6836",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "20",
+          "storage_cost": "5",
+          "billable_pitr_gib_months": "10",
+          "pitr_cost": "2",
+          "ltr_cost": "5",
+          "monthly_cost": "278.6836",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "backup-partial",
+      "description": "A 372-hour database in a 744-hour month bills half of the retained storage and the paid PITR excess.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "372",
+        "month_hours": "744",
+        "data_gib": "100",
+        "pitr_gib": "120",
+        "ltr_gib": "100"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "65",
+          "storage_cost": "7.475",
+          "billable_pitr_gib_months": "10",
+          "pitr_cost": "2",
+          "ltr_cost": "2.5",
+          "monthly_cost": "11.975",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "month-ceiling",
+      "description": "Lifetime beyond the specified billing month stops at one month of billing.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "744",
+        "billing_mode": "1",
+        "month_hours": "720",
+        "dtu_sku": "6"
+      },
+      "expected": [
+        {
+          "compute_cost": "0",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "900",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "900",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "upper-quantity",
+      "description": "The quantity ceiling accepts 10^24 input units while capping General Purpose data size.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "serverless_vcore_seconds": "1000000000000000000000000",
+        "data_gib": "1000000000000000000000000",
+        "pitr_gib": "1000000000000000000000000",
+        "ltr_gib": "1000000000000000000000000"
+      },
+      "expected": [
+        {
+          "compute_cost": "144932777777777777777.7777777777777777778",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "5324.8",
+          "storage_cost": "612.352",
+          "billable_pitr_gib_months": "999999999999999999995904",
+          "pitr_cost": "199999999999999999999180.8",
+          "ltr_cost": "50000000000000000000000",
+          "monthly_cost": "250144932777777777777570.9297777777777778",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": true,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "upper-rate",
+      "description": "The USD rate ceiling accepts 10^12 per vCore-hour with paid usage.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "serverless_vcore_seconds": "3600",
+        "gp_serverless_rate": "1000000000000"
+      },
+      "expected": [
+        {
+          "compute_cost": "1000000000000",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "0",
+          "storage_cost": "0",
+          "billable_pitr_gib_months": "0",
+          "pitr_cost": "0",
+          "ltr_cost": "0",
+          "monthly_cost": "1000000000000",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": true
+        }
+      ]
+    },
+    {
+      "id": "above-both-limits",
+      "description": "High external values for billable usage and unit prices clamp before multiplication.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "serverless_tier": "0",
+        "serverless_vcore_seconds": "10000000000000000000000000",
+        "ha_vcore_seconds": "10000000000000000000000000",
+        "hs_serverless_rate": "10000000000000",
+        "data_gib": "10000000000000000000000000",
+        "pitr_gib": "10000000000000000000000000",
+        "ltr_gib": "10000000000000000000000000",
+        "geo_pitr_rate": "10000000000000",
+        "geo_ltr_rate": "10000000000000",
+        "hs_data_rate": "10000000000000"
+      },
+      "expected": [
+        {
+          "compute_cost": "277777777777777777777777777777777.7777778",
+          "ha_replica_cost": "277777777777777777777777777777777.7777778",
+          "sql_license_cost": "0",
+          "zone_redundancy_cost": "0",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "131072",
+          "storage_cost": "131072000000000000",
+          "billable_pitr_gib_months": "999999999999999999868928",
+          "pitr_cost": "999999999999999999868928000000000000",
+          "ltr_cost": "1000000000000000000000000000000000000",
+          "monthly_cost": "2000555555555555555555555555555555555.556",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": true,
+          "missing_data_size": false
+        }
+      ]
+    },
+    {
+      "id": "upper-provisioned",
+      "description": "Very large rate overrides stay bounded across maximum provisioned reservations, licenses, zone, data and backup meters.",
+      "periods": 1,
+      "inputs": {
+        "database_hours": "730",
+        "compute_mode": "1",
+        "provisioned_vcores": "128",
+        "reservation_term": "2",
+        "zone_redundancy": "1",
+        "zone_reservation_term": "1",
+        "data_gib": "4096",
+        "pitr_gib": "1000000000000000000000000",
+        "ltr_gib": "1000000000000000000000000",
+        "gp_zone_data_rate": "1000000000000",
+        "gp_three_year_price": "1000000000000",
+        "gp_zone_one_year_price": "1000000000000",
+        "gp_license_rate": "1000000000000",
+        "geo_pitr_rate": "1000000000000",
+        "geo_ltr_rate": "1000000000000"
+      },
+      "expected": [
+        {
+          "compute_cost": "3555555555555.555555555555555555555555556",
+          "ha_replica_cost": "0",
+          "sql_license_cost": "93440000000000000",
+          "zone_redundancy_cost": "10666666666666.66666666666666666666666667",
+          "dtu_cost": "0",
+          "billable_storage_gib_months": "5324.8",
+          "storage_cost": "5324800000000000",
+          "billable_pitr_gib_months": "999999999999999999995904",
+          "pitr_cost": "999999999999999999995904000000000000",
+          "ltr_cost": "1000000000000000000000000000000000000",
+          "monthly_cost": "2000000000000000000094683022222222222.222",
+          "exceeds_free_offer": false,
+          "unsupported_free_offer": false,
+          "unsupported_hybrid_benefit": false,
+          "unsupported_reservation": false,
+          "invalid_redundancy": false,
+          "exceeds_capacity": false,
+          "missing_data_size": false
+        }
+      ]
+    }
+  ]
+}
