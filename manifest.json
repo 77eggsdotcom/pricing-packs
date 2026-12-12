@@ -32,6 +32,12 @@
       "package_hash": "sha256:ea50960289e6c426d29ae4e4ef8b2271a975f258b994fdb2edb63c04c8e37074"
     },
     {
+      "slug": "auth0",
+      "name": "@77eggs/auth0",
+      "version": "1.0.0",
+      "package_hash": "sha256:228587c36697b1051f70e82688dd039210760793aa7f969be63aab69fa766130"
+    },
+    {
       "slug": "aws-cloudfront",
       "name": "@77eggs/aws-cloudfront",
       "version": "1.1.1",
@@ -218,6 +224,12 @@
       "package_hash": "sha256:33b04f53cfb52fb54b1eb8caf449f2708935f70bb969471e706476a9f1137e70"
     },
     {
+      "slug": "deepseek-api",
+      "name": "@77eggs/deepseek-api",
+      "version": "1.0.0",
+      "package_hash": "sha256:c201701d917a41bb325017e3ef85a2f603e0e23e623774381c9001942da4b5fa"
+    },
+    {
       "slug": "digitalocean",
       "name": "@77eggs/digitalocean",
       "version": "1.0.0",
@@ -398,6 +410,12 @@
       "package_hash": "sha256:0bdaa2e5e74307252e768b385954d92b6aeb306f1221cd0fa4afd06a975a136e"
     },
     {
+      "slug": "sendgrid-email",
+      "name": "@77eggs/sendgrid-email",
+      "version": "1.0.0",
+      "package_hash": "sha256:33ad1e0d6ce15ca44766dd76d04c4dcf9899bd364d635ec74123d599e95c262c"
+    },
+    {
       "slug": "sentry",
       "name": "@77eggs/sentry",
       "version": "1.0.0",
@@ -408,6 +426,12 @@
       "name": "@77eggs/shopify-commerce-payments",
       "version": "1.0.0",
       "package_hash": "sha256:27f61be9c12db618c95d00999e808d501ffb17bc6a3f74abf5218fd1a0e983f0"
+    },
+    {
+      "slug": "snowflake",
+      "name": "@77eggs/snowflake",
+      "version": "1.0.0",
+      "package_hash": "sha256:37088f5a0e8b964ae21e73457f9cf225bd88b57b5b2c223a8a485b199cf684d4"
     },
     {
       "slug": "stripe-connect",

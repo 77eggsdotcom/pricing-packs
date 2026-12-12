@@ -1,0 +1,1074 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/deepseek-api",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "An unused account has no monthly minimum or tool fees.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "token_cost": "0",
+          "tools_cost": "0",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "zero-usage",
+      "description": "With zero traffic, moving both discounts to list price leaves all charges at zero.",
+      "periods": 1,
+      "inputs": {
+        "off_peak_multiplier": "1",
+        "speech_multiplier": "1",
+        "asr_seconds_each": "120",
+        "asr_recordings": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "token_cost": "0",
+          "tools_cost": "0",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "flash-peak",
+      "description": "One million peak Flash tokens in each category cost $0.006 for hits, $0.30 for misses and $1.20 for output.",
+      "periods": 1,
+      "inputs": {
+        "flash_peak_cache_hit_tokens": "1000000",
+        "flash_peak_cache_miss_tokens": "1000000",
+        "flash_peak_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.506",
+          "token_cost": "1.506",
+          "tools_cost": "0",
+          "flash_cost": "1.506",
+          "pro_cost": "0",
+          "peak_cost": "1.506",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0.006",
+          "cache_miss_cost": "0.3",
+          "output_cost": "1.2",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "flash-off-peak",
+      "description": "One million off-peak Flash tokens per category use the $0.003, $0.15 and $0.60 prices.",
+      "periods": 1,
+      "inputs": {
+        "flash_off_peak_cache_hit_tokens": "1000000",
+        "flash_off_peak_cache_miss_tokens": "1000000",
+        "flash_off_peak_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.753",
+          "token_cost": "0.753",
+          "tools_cost": "0",
+          "flash_cost": "0.753",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0.753",
+          "off_peak_savings": "0.753",
+          "cache_hit_cost": "0.003",
+          "cache_miss_cost": "0.15",
+          "output_cost": "0.6",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "pro-peak",
+      "description": "One million peak V4 Pro tokens per category cost $0.044 for hits, $1.32 for misses and $3.96 for output.",
+      "periods": 1,
+      "inputs": {
+        "pro_peak_cache_hit_tokens": "1000000",
+        "pro_peak_cache_miss_tokens": "1000000",
+        "pro_peak_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.324",
+          "token_cost": "5.324",
+          "tools_cost": "0",
+          "flash_cost": "0",
+          "pro_cost": "5.324",
+          "peak_cost": "5.324",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0.044",
+          "cache_miss_cost": "1.32",
+          "output_cost": "3.96",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "pro-off-peak",
+      "description": "One million off-peak V4 Pro tokens per category use the $0.022, $0.66 and $1.98 prices.",
+      "periods": 1,
+      "inputs": {
+        "pro_off_peak_cache_hit_tokens": "1000000",
+        "pro_off_peak_cache_miss_tokens": "1000000",
+        "pro_off_peak_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.662",
+          "token_cost": "2.662",
+          "tools_cost": "0",
+          "flash_cost": "0",
+          "pro_cost": "2.662",
+          "peak_cost": "0",
+          "off_peak_cost": "2.662",
+          "off_peak_savings": "2.662",
+          "cache_hit_cost": "0.022",
+          "cache_miss_cost": "0.66",
+          "output_cost": "1.98",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "chat-completion",
+      "description": "The Flash Chat Completions example reports 7 cache misses and 11 completion tokens. The same usage costs half as much off-peak.",
+      "periods": 2,
+      "inputs": {
+        "flash_peak_cache_miss_tokens": [
+          "7",
+          "0"
+        ],
+        "flash_peak_output_tokens": [
+          "11",
+          "0"
+        ],
+        "flash_off_peak_cache_miss_tokens": [
+          "0",
+          "7"
+        ],
+        "flash_off_peak_output_tokens": [
+          "0",
+          "11"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0000153",
+          "token_cost": "0.0000153",
+          "tools_cost": "0",
+          "flash_cost": "0.0000153",
+          "pro_cost": "0",
+          "peak_cost": "0.0000153",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0.0000021",
+          "output_cost": "0.0000132",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        },
+        {
+          "monthly_cost": "0.00000765",
+          "token_cost": "0.00000765",
+          "tools_cost": "0",
+          "flash_cost": "0.00000765",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0.00000765",
+          "off_peak_savings": "0.00000765",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0.00000105",
+          "output_cost": "0.0000066",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "smallest-units",
+      "description": "A single off-peak Flash cache hit, cache miss or reasoning token is charged without rounding to a larger unit.",
+      "periods": 3,
+      "inputs": {
+        "flash_off_peak_cache_hit_tokens": [
+          "1",
+          "0",
+          "0"
+        ],
+        "flash_off_peak_cache_miss_tokens": [
+          "0",
+          "1",
+          "0"
+        ],
+        "flash_off_peak_output_tokens": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.000000003",
+          "token_cost": "0.000000003",
+          "tools_cost": "0",
+          "flash_cost": "0.000000003",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0.000000003",
+          "off_peak_savings": "0.000000003",
+          "cache_hit_cost": "0.000000003",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        },
+        {
+          "monthly_cost": "0.00000015",
+          "token_cost": "0.00000015",
+          "tools_cost": "0",
+          "flash_cost": "0.00000015",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0.00000015",
+          "off_peak_savings": "0.00000015",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0.00000015",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        },
+        {
+          "monthly_cost": "0.0000006",
+          "token_cost": "0.0000006",
+          "tools_cost": "0",
+          "flash_cost": "0.0000006",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0.0000006",
+          "off_peak_savings": "0.0000006",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0.0000006",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "mixed-models",
+      "description": "Different time splits for each model and token category preserve their individual prices, including reasoning in output.",
+      "periods": 1,
+      "inputs": {
+        "flash_peak_cache_hit_tokens": "1800000",
+        "flash_peak_cache_miss_tokens": "500000",
+        "flash_peak_output_tokens": "200000",
+        "flash_off_peak_cache_hit_tokens": "200000",
+        "flash_off_peak_cache_miss_tokens": "300000",
+        "flash_off_peak_output_tokens": "100000",
+        "pro_peak_cache_hit_tokens": "750000",
+        "pro_peak_cache_miss_tokens": "200000",
+        "pro_peak_output_tokens": "50000",
+        "pro_off_peak_cache_hit_tokens": "250000",
+        "pro_off_peak_cache_miss_tokens": "300000",
+        "pro_off_peak_output_tokens": "150000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.5019",
+          "token_cost": "1.5019",
+          "tools_cost": "0",
+          "flash_cost": "0.5064",
+          "pro_cost": "0.9955",
+          "peak_cost": "0.8958",
+          "off_peak_cost": "0.6061",
+          "off_peak_savings": "0.6061",
+          "cache_hit_cost": "0.0499",
+          "cache_miss_cost": "0.657",
+          "output_cost": "0.795",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "long-prompts",
+      "description": "Aggregated long-context requests cross one million input tokens without changing the per-token price.",
+      "periods": 2,
+      "inputs": {
+        "pro_peak_cache_miss_tokens": [
+          "1000000",
+          "1000001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1.32",
+          "token_cost": "1.32",
+          "tools_cost": "0",
+          "flash_cost": "0",
+          "pro_cost": "1.32",
+          "peak_cost": "1.32",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "1.32",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        },
+        {
+          "monthly_cost": "1.32000132",
+          "token_cost": "1.32000132",
+          "tools_cost": "0",
+          "flash_cost": "0",
+          "pro_cost": "1.32000132",
+          "peak_cost": "1.32000132",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "1.32000132",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "token-override",
+      "description": "An edited peak V4 Pro output price flows through to the off-peak window while the time discount leaves standalone searches unchanged.",
+      "periods": 2,
+      "inputs": {
+        "pro_peak_output_tokens": "1000000",
+        "pro_off_peak_output_tokens": "500000",
+        "pro_output_per_m": "4",
+        "off_peak_multiplier": [
+          "0.75",
+          "1"
+        ],
+        "search_requests": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "5.50075",
+          "token_cost": "5.5",
+          "tools_cost": "0.00075",
+          "flash_cost": "0",
+          "pro_cost": "5.5",
+          "peak_cost": "4",
+          "off_peak_cost": "1.5",
+          "off_peak_savings": "0.5",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "5.5",
+          "search_cost": "0.00075",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        },
+        {
+          "monthly_cost": "6.00075",
+          "token_cost": "6",
+          "tools_cost": "0.00075",
+          "flash_cost": "0",
+          "pro_cost": "6",
+          "peak_cost": "4",
+          "off_peak_cost": "2",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "6",
+          "search_cost": "0.00075",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "off-peak-tool-charges",
+      "description": "A zero off-peak multiplier makes one million Flash output tokens free while all six standalone tools still cost $2.233 in total.",
+      "periods": 1,
+      "inputs": {
+        "off_peak_multiplier": "0",
+        "flash_off_peak_output_tokens": "1000000",
+        "search_requests": "1000",
+        "fetch_requests": "1000",
+        "parsed_pages": "1000",
+        "ocr_pages": "1000",
+        "tts_chinese_characters": "5000",
+        "asr_other_billed_seconds": "3600"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2.233",
+          "token_cost": "0",
+          "tools_cost": "2.233",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "1.2",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0.75",
+          "fetch_cost": "0.75",
+          "file_parsing_cost": "0.225",
+          "ocr_cost": "0.225",
+          "tts_cost": "0.225",
+          "asr_cost": "0.058"
+        }
+      ]
+    },
+    {
+      "id": "standalone-requests",
+      "description": "Each nonempty standalone search or fetch costs $0.00075, including the first request above 1,000.",
+      "periods": 4,
+      "inputs": {
+        "search_requests": [
+          "1",
+          "0",
+          "1000",
+          "1001"
+        ],
+        "fetch_requests": [
+          "0",
+          "1",
+          "1001",
+          "1000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00075",
+          "token_cost": "0",
+          "tools_cost": "0.00075",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0.00075",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        },
+        {
+          "monthly_cost": "0.00075",
+          "token_cost": "0",
+          "tools_cost": "0.00075",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0.00075",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        },
+        {
+          "monthly_cost": "1.50075",
+          "token_cost": "0",
+          "tools_cost": "1.50075",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0.75",
+          "fetch_cost": "0.75075",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        },
+        {
+          "monthly_cost": "1.50075",
+          "token_cost": "0",
+          "tools_cost": "1.50075",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0.75075",
+          "fetch_cost": "0.75",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "web-tools",
+      "description": "A model-triggered search adds context to off-peak Flash input without a standalone search fee.",
+      "periods": 1,
+      "inputs": {
+        "flash_off_peak_cache_miss_tokens": "10000",
+        "flash_off_peak_output_tokens": "1000",
+        "search_requests": "0",
+        "fetch_requests": "0"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.0021",
+          "token_cost": "0.0021",
+          "tools_cost": "0",
+          "flash_cost": "0.0021",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0.0021",
+          "off_peak_savings": "0.0021",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0.0015",
+          "output_cost": "0.0006",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "safety-rejection",
+      "description": "When Flash safety review rejects a 1,000-token prompt, its input costs $0.000006 at peak and $0.000003 off-peak.",
+      "periods": 2,
+      "inputs": {
+        "flash_peak_cache_hit_tokens": [
+          "1000",
+          "0"
+        ],
+        "flash_off_peak_cache_hit_tokens": [
+          "0",
+          "1000"
+        ]
+      },
+      "expected": [
+        {
+          "asr_cost": "0",
+          "cache_hit_cost": "0.000006",
+          "cache_miss_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "flash_cost": "0.000006",
+          "monthly_cost": "0.000006",
+          "ocr_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "output_cost": "0",
+          "peak_cost": "0.000006",
+          "pro_cost": "0",
+          "search_cost": "0",
+          "token_cost": "0.000006",
+          "tools_cost": "0",
+          "tts_cost": "0"
+        },
+        {
+          "asr_cost": "0",
+          "cache_hit_cost": "0.000003",
+          "cache_miss_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "flash_cost": "0.000003",
+          "monthly_cost": "0.000003",
+          "ocr_cost": "0",
+          "off_peak_cost": "0.000003",
+          "off_peak_savings": "0.000003",
+          "output_cost": "0",
+          "peak_cost": "0",
+          "pro_cost": "0",
+          "search_cost": "0",
+          "token_cost": "0.000003",
+          "tools_cost": "0",
+          "tts_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "file-parsing",
+      "description": "Parse a document once. Later chat references incur only the reported token charges.",
+      "periods": 2,
+      "inputs": {
+        "parsed_pages": [
+          "1000",
+          "0"
+        ],
+        "flash_peak_cache_miss_tokens": [
+          "10000",
+          "0"
+        ],
+        "flash_peak_cache_hit_tokens": [
+          "0",
+          "10000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.228",
+          "token_cost": "0.003",
+          "tools_cost": "0.225",
+          "flash_cost": "0.003",
+          "pro_cost": "0",
+          "peak_cost": "0.003",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0.003",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0.225",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        },
+        {
+          "monthly_cost": "0.00006",
+          "token_cost": "0.00006",
+          "tools_cost": "0",
+          "flash_cost": "0.00006",
+          "pro_cost": "0",
+          "peak_cost": "0.00006",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0.00006",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "ocr-example",
+      "description": "The OCR documentation example returns two pages. Its diagnostic token counts add no inference charge.",
+      "periods": 1,
+      "inputs": {
+        "ocr_pages": "2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00045",
+          "token_cost": "0",
+          "tools_cost": "0.00045",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0.00045",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "pages-and-tools",
+      "description": "Successful pages, text searches and fetches remain separately priced with no inference traffic.",
+      "periods": 1,
+      "inputs": {
+        "parsed_pages": "1",
+        "ocr_pages": "1001",
+        "search_requests": "100",
+        "fetch_requests": "10"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.30795",
+          "token_cost": "0",
+          "tools_cost": "0.30795",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0.075",
+          "fetch_cost": "0.0075",
+          "file_parsing_cost": "0.000225",
+          "ocr_cost": "0.225225",
+          "tts_cost": "0",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "tts-weights",
+      "description": "One Chinese character costs as much as two other characters. The promotional rate is $0.225 for 10,000 billed characters.",
+      "periods": 3,
+      "inputs": {
+        "tts_chinese_characters": [
+          "1",
+          "0",
+          "4000"
+        ],
+        "tts_other_characters": [
+          "0",
+          "2",
+          "2000"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.000045",
+          "token_cost": "0",
+          "tools_cost": "0.000045",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0.000045",
+          "asr_cost": "0"
+        },
+        {
+          "monthly_cost": "0.000045",
+          "token_cost": "0",
+          "tools_cost": "0.000045",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0.000045",
+          "asr_cost": "0"
+        },
+        {
+          "monthly_cost": "0.225",
+          "token_cost": "0",
+          "tools_cost": "0.225",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0.225",
+          "asr_cost": "0"
+        }
+      ]
+    },
+    {
+      "id": "transcription-example",
+      "description": "The speech-to-text documentation example lasts 3,200 milliseconds and is billed for four seconds.",
+      "periods": 1,
+      "inputs": {
+        "asr_recordings": "1",
+        "asr_seconds_each": "3.2"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.00006444444444444444444444444444444444444444",
+          "token_cost": "0",
+          "tools_cost": "0.00006444444444444444444444444444444444444444",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0.00006444444444444444444444444444444444444444"
+        }
+      ]
+    },
+    {
+      "id": "transcription-rounding",
+      "description": "Each of nine recordings rounds up separately, including a fraction of a second above an exact second.",
+      "periods": 4,
+      "inputs": {
+        "asr_recordings": "9",
+        "asr_seconds_each": [
+          "0.001",
+          "1",
+          "1.001",
+          "120"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.000145",
+          "token_cost": "0",
+          "tools_cost": "0.000145",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0.000145"
+        },
+        {
+          "monthly_cost": "0.000145",
+          "token_cost": "0",
+          "tools_cost": "0.000145",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0.000145"
+        },
+        {
+          "monthly_cost": "0.00029",
+          "token_cost": "0",
+          "tools_cost": "0.00029",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0.00029"
+        },
+        {
+          "monthly_cost": "0.0174",
+          "token_cost": "0",
+          "tools_cost": "0.0174",
+          "flash_cost": "0",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0",
+          "off_peak_savings": "0",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0",
+          "asr_cost": "0.0174"
+        }
+      ]
+    },
+    {
+      "id": "speech-prices",
+      "description": "One billed hour and 10,000 weighted characters use the advertised speech discount, then the published list prices. Token prices stay unchanged.",
+      "periods": 2,
+      "inputs": {
+        "asr_other_billed_seconds": "2400",
+        "asr_recordings": "10",
+        "asr_seconds_each": "119.1",
+        "tts_other_characters": "10000",
+        "speech_multiplier": [
+          "0.5",
+          "1"
+        ],
+        "flash_off_peak_output_tokens": "1000000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0.883",
+          "token_cost": "0.6",
+          "tools_cost": "0.283",
+          "flash_cost": "0.6",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0.6",
+          "off_peak_savings": "0.6",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0.6",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0.225",
+          "asr_cost": "0.058"
+        },
+        {
+          "monthly_cost": "1.166",
+          "token_cost": "0.6",
+          "tools_cost": "0.566",
+          "flash_cost": "0.6",
+          "pro_cost": "0",
+          "peak_cost": "0",
+          "off_peak_cost": "0.6",
+          "off_peak_savings": "0.6",
+          "cache_hit_cost": "0",
+          "cache_miss_cost": "0",
+          "output_cost": "0.6",
+          "search_cost": "0",
+          "fetch_cost": "0",
+          "file_parsing_cost": "0",
+          "ocr_cost": "0",
+          "tts_cost": "0.45",
+          "asr_cost": "0.116"
+        }
+      ]
+    }
+  ]
+}

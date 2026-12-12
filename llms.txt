@@ -23,6 +23,8 @@
 - [@77eggs/apple-app-store README](packs/apple-app-store/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/appstore-google-play JSON](packs/appstore-google-play/pack.json) — Canonical package v1.0.2.
 - [@77eggs/appstore-google-play README](packs/appstore-google-play/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/auth0 JSON](packs/auth0/pack.json) — Canonical package v1.0.0.
+- [@77eggs/auth0 README](packs/auth0/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-cloudfront JSON](packs/aws-cloudfront/pack.json) — Canonical package v1.1.1.
 - [@77eggs/aws-cloudfront README](packs/aws-cloudfront/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/aws-dynamodb JSON](packs/aws-dynamodb/pack.json) — Canonical package v1.1.0.
@@ -85,6 +87,8 @@
 - [@77eggs/datadog README](packs/datadog/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/deepgram-speech JSON](packs/deepgram-speech/pack.json) — Canonical package v1.1.1.
 - [@77eggs/deepgram-speech README](packs/deepgram-speech/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/deepseek-api JSON](packs/deepseek-api/pack.json) — Canonical package v1.0.0.
+- [@77eggs/deepseek-api README](packs/deepseek-api/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/digitalocean JSON](packs/digitalocean/pack.json) — Canonical package v1.0.0.
 - [@77eggs/digitalocean README](packs/digitalocean/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/ebay-seller-fees JSON](packs/ebay-seller-fees/pack.json) — Canonical package v1.0.0.
@@ -145,10 +149,14 @@
 - [@77eggs/resend-email README](packs/resend-email/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/revenuecat JSON](packs/revenuecat/pack.json) — Canonical package v1.0.1.
 - [@77eggs/revenuecat README](packs/revenuecat/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/sendgrid-email JSON](packs/sendgrid-email/pack.json) — Canonical package v1.0.0.
+- [@77eggs/sendgrid-email README](packs/sendgrid-email/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/sentry JSON](packs/sentry/pack.json) — Canonical package v1.0.0.
 - [@77eggs/sentry README](packs/sentry/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/shopify-commerce-payments JSON](packs/shopify-commerce-payments/pack.json) — Canonical package v1.0.0.
 - [@77eggs/shopify-commerce-payments README](packs/shopify-commerce-payments/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/snowflake JSON](packs/snowflake/pack.json) — Canonical package v1.0.0.
+- [@77eggs/snowflake README](packs/snowflake/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/stripe-connect JSON](packs/stripe-connect/pack.json) — Canonical package v1.0.0.
 - [@77eggs/stripe-connect README](packs/stripe-connect/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/stripe-payments JSON](packs/stripe-payments/pack.json) — Canonical package v1.1.1.

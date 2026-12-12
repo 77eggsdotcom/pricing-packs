@@ -1,0 +1,2155 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "@77eggs/sendgrid-email",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "defaults",
+      "description": "Essentials 50k covers the default 50,000 sends for 19.95 USD.",
+      "periods": 1,
+      "inputs": {},
+      "expected": [
+        {
+          "monthly_cost": "19.95",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "trial-zero-sends",
+      "description": "With no sends and a daily peak of at most 100, the trial shows its remaining allowance and three days of history until expiry. No charges or warnings apply.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "0",
+        "monthly_emails": "0",
+        "peak_daily_emails": [
+          "0",
+          "100",
+          "100"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3000",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3000",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "0",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "0",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "paid-zero-sends",
+      "description": "With no sends, Essentials bills its subscription, Pro charges for the extra IP and 30-day history, and Premier bills the quoted fee and keeps the quote warning.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": [
+          "1",
+          "3",
+          "8"
+        ],
+        "monthly_emails": "0",
+        "dedicated_ip_count": [
+          "0",
+          "2",
+          "0"
+        ],
+        "history_30_days": [
+          "0",
+          "1",
+          "0"
+        ],
+        "activity_history_fee": "12",
+        "premier_monthly_quote": "1750"
+      },
+      "expected": [
+        {
+          "monthly_cost": "19.95",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "131.95",
+          "base_cost": "89.95",
+          "included_emails": "100000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.0011",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "1",
+          "dedicated_ip_cost": "30",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "30",
+          "activity_history_cost": "12",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1750",
+          "base_cost": "1750",
+          "included_emails": "2500000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "idle-ineligible-addons",
+      "description": "With no sends, the trial flags unavailable 30-day history and a peak of 101 separately. Essentials flags ineligible IPs and validations and asks for a price for enabled history.",
+      "periods": 5,
+      "inputs": {
+        "plan_tier": [
+          "0",
+          "0",
+          "1",
+          "1",
+          "1"
+        ],
+        "monthly_emails": "0",
+        "history_30_days": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "peak_daily_emails": [
+          "0",
+          "101",
+          "0",
+          "0",
+          "0"
+        ],
+        "dedicated_ip_count": [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        "monthly_validations": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3000",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": true,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3000",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "19.95",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": true,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "19.95",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": true,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "19.95",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "30",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": true,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "trial-daily",
+      "description": "A trial allows 100 sends in one day and blocks a peak of 101 even if total demand fits in the month.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "0",
+        "monthly_emails": "1200",
+        "peak_daily_emails": [
+          "100",
+          "101"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3000",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3000",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "trial-month",
+      "description": "A 30-day period permits 3,000 evenly paced trial emails. One more is outside the hard limit and generates no paid overage.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "0",
+        "monthly_emails": [
+          "3000",
+          "3001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3000",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3000",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "trial-day-60",
+      "description": "A trial starting December 1 has 31 eligible days in December and 29 in January. It cannot send again in February.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "0",
+        "period_days": [
+          "31",
+          "31",
+          "28"
+        ],
+        "monthly_emails": [
+          "3100",
+          "2900",
+          "1"
+        ],
+        "peak_daily_emails": [
+          "100",
+          "100",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3100",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "2900",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "0",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "0",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "trial-partial-last-day",
+      "description": "A trial with 59 elapsed days has 100 sends left on day 60 and none on day 61.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "0",
+        "period_days": [
+          "1",
+          "30"
+        ],
+        "initial_trial_days_used": "59",
+        "monthly_emails": [
+          "100",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "100",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "0",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "0",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "trial-idle",
+      "description": "Trial days pass even with zero sends. Two idle 30-day periods exhaust the trial.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "0",
+        "monthly_emails": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3000",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3000",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "0",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "0",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "trial-prior-upgrade",
+      "description": "Returning to the trial selector after a paid upgrade cannot restart the one-time trial.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": [
+          "0",
+          "1",
+          "0"
+        ],
+        "period_days": [
+          "3",
+          "10",
+          "5"
+        ],
+        "monthly_emails": "250"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "300",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "19.95",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "0",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "0",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": true,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "trial-no-extras",
+      "description": "A free trial keeps three days of history and cannot buy extended history, dedicated addresses or validations.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "0",
+        "monthly_emails": "100",
+        "dedicated_ip_count": "1",
+        "history_30_days": "1",
+        "monthly_validations": "1",
+        "activity_history_fee": "12",
+        "excess_validation_rate": "0.01"
+      },
+      "expected": [
+        {
+          "monthly_cost": "0",
+          "base_cost": "0",
+          "included_emails": "3000",
+          "overage_emails": "0",
+          "email_overage_rate": "0",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": true,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "essentials-50k-allowance",
+      "description": "Essentials 50k bills its monthly fee at the allowance and 0.00133 USD for the next email.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "1",
+        "monthly_emails": [
+          "50000",
+          "50001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "19.95",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "19.95133",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0.00133",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "essentials-100k-allowance",
+      "description": "Essentials 100k bills its monthly fee at the allowance and 0.00088 USD for the next email.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "2",
+        "monthly_emails": [
+          "100000",
+          "100001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "34.95",
+          "base_cost": "34.95",
+          "included_emails": "100000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00088",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "34.95088",
+          "base_cost": "34.95",
+          "included_emails": "100000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.00088",
+          "overage_cost": "0.00088",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "pro-100k-allowance",
+      "description": "Pro 100k bills its monthly fee at the allowance and 0.0011 USD for the next email.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "3",
+        "monthly_emails": [
+          "100000",
+          "100001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "89.95",
+          "base_cost": "89.95",
+          "included_emails": "100000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.0011",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "89.9511",
+          "base_cost": "89.95",
+          "included_emails": "100000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.0011",
+          "overage_cost": "0.0011",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "pro-300k-allowance",
+      "description": "Pro 300k bills its monthly fee at the allowance and 0.00091 USD for the next email.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "4",
+        "monthly_emails": [
+          "300000",
+          "300001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "249",
+          "base_cost": "249",
+          "included_emails": "300000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00091",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "249.00091",
+          "base_cost": "249",
+          "included_emails": "300000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.00091",
+          "overage_cost": "0.00091",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "pro-700k-allowance",
+      "description": "Pro 700k bills its monthly fee at the allowance and 0.00078 USD for the next email.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "5",
+        "monthly_emails": [
+          "700000",
+          "700001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "499",
+          "base_cost": "499",
+          "included_emails": "700000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00078",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "499.00078",
+          "base_cost": "499",
+          "included_emails": "700000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.00078",
+          "overage_cost": "0.00078",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "pro-1-5m-allowance",
+      "description": "Pro 1.5M bills its monthly fee at the allowance and 0.00059 USD for the next email.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "6",
+        "monthly_emails": [
+          "1500000",
+          "1500001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "799",
+          "base_cost": "799",
+          "included_emails": "1500000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00059",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "799.00059",
+          "base_cost": "799",
+          "included_emails": "1500000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.00059",
+          "overage_cost": "0.00059",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "pro-2-5m-allowance",
+      "description": "Pro 2.5M bills its monthly fee at the allowance and 0.00047 USD for the next email. The first excess send also triggers a Premier quote review.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "7",
+        "monthly_emails": [
+          "2500000",
+          "2500001"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "1099",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "1099.00047",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "0.00047",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "round-whole-emails",
+      "description": "A fractional send above the allowance is budgeted as one extra recipient, with no cent rounding of the rate.",
+      "periods": 1,
+      "inputs": {
+        "monthly_emails": "50000.01"
+      },
+      "expected": [
+        {
+          "monthly_cost": "19.95133",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0.00133",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "invoice-example",
+      "description": "The SendGrid invoice guide uses 160,000 sends on Pro 100k and an illustrative 0.001 USD rate. Overriding that rate reproduces its 60 USD overage.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "monthly_emails": "160000",
+        "pro_100k_overage_rate": "0.001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "149.95",
+          "base_cost": "89.95",
+          "included_emails": "100000",
+          "overage_emails": "60000",
+          "email_overage_rate": "0.001",
+          "overage_cost": "60",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "invoice-current-list",
+      "description": "The same 160,000-send workload at the published Pro 100k price incurs 66 USD in overages.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "3",
+        "monthly_emails": "160000"
+      },
+      "expected": [
+        {
+          "monthly_cost": "155.95",
+          "base_cost": "89.95",
+          "included_emails": "100000",
+          "overage_emails": "60000",
+          "email_overage_rate": "0.0011",
+          "overage_cost": "66",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "essentials-no-ip",
+      "description": "Essentials uses shared IPs. A dedicated address is ineligible even when the requested count is only one.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "2",
+        "dedicated_ip_count": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "34.95",
+          "base_cost": "34.95",
+          "included_emails": "100000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00088",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": true,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "essentials-no-validation",
+      "description": "Validation requests on Essentials require an upgrade and do not incur a validation charge.",
+      "periods": 1,
+      "inputs": {
+        "monthly_validations": "1",
+        "excess_validation_rate": "0.01"
+      },
+      "expected": [
+        {
+          "monthly_cost": "19.95",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": true,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "pro-extra-addresses",
+      "description": "Pro includes the first dedicated IP and bills each additional IP at 30 USD per month. Fractional demand rounds up.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "3",
+        "dedicated_ip_count": [
+          "1",
+          "2",
+          "2.1"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "89.95",
+          "base_cost": "89.95",
+          "included_emails": "100000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.0011",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "119.95",
+          "base_cost": "89.95",
+          "included_emails": "100000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.0011",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "1",
+          "dedicated_ip_cost": "30",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "149.95",
+          "base_cost": "89.95",
+          "included_emails": "100000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.0011",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "2",
+          "dedicated_ip_cost": "60",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "pro-validations",
+      "description": "Pro includes 2,500 validations. One additional validation requires an account price, and an illustrative rate prices a rounded extra request.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "3",
+        "monthly_validations": [
+          "2500",
+          "2501",
+          "2500.1"
+        ],
+        "excess_validation_rate": [
+          "0",
+          "0",
+          "0.01"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "89.95",
+          "base_cost": "89.95",
+          "included_emails": "100000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.0011",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "89.95",
+          "base_cost": "89.95",
+          "included_emails": "100000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.0011",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "1",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "89.96",
+          "base_cost": "89.95",
+          "included_emails": "100000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.0011",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "1",
+          "validation_cost": "0.01",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "validation-only",
+      "description": "A validation-only Pro workload still requires a paid account. The illustrative rate applies only above the allowance.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "5",
+        "monthly_emails": "0",
+        "monthly_validations": "3500",
+        "excess_validation_rate": "0.01"
+      },
+      "expected": [
+        {
+          "monthly_cost": "509",
+          "base_cost": "499",
+          "included_emails": "700000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00078",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "1000",
+          "validation_cost": "10",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "essentials-history",
+      "description": "Essentials retains three days by default. Extended history requires an account fee. A test quote of 12 USD buys 30 days, without charging when disabled.",
+      "periods": 3,
+      "inputs": {
+        "history_30_days": [
+          "0",
+          "1",
+          "1"
+        ],
+        "activity_history_fee": [
+          "12",
+          "0",
+          "12"
+        ]
+      },
+      "expected": [
+        {
+          "monthly_cost": "19.95",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "3",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "19.95",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "30",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": true,
+          "requires_enterprise_quote": false
+        },
+        {
+          "monthly_cost": "31.95",
+          "base_cost": "19.95",
+          "included_emails": "50000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00133",
+          "overage_cost": "0",
+          "included_dedicated_ips": "0",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "0",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "30",
+          "activity_history_cost": "12",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "combined-pro",
+      "description": "Pro 300k combines 10,000 extra sends, two additional IPs, 30-day history and 1,000 extra validations using illustrative account prices.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "4",
+        "monthly_emails": "310000",
+        "dedicated_ip_count": "3",
+        "monthly_validations": "3500",
+        "excess_validation_rate": "0.01",
+        "history_30_days": "1",
+        "activity_history_fee": "12"
+      },
+      "expected": [
+        {
+          "monthly_cost": "340.1",
+          "base_cost": "249",
+          "included_emails": "300000",
+          "overage_emails": "10000",
+          "email_overage_rate": "0.00091",
+          "overage_cost": "9.1",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "2",
+          "dedicated_ip_cost": "60",
+          "included_validations": "2500",
+          "excess_validations": "1000",
+          "validation_cost": "10",
+          "activity_history_days": "30",
+          "activity_history_cost": "12",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": false
+        }
+      ]
+    },
+    {
+      "id": "premier-unquoted",
+      "description": "Premier without a quote uses the Pro 2.5M fee and overage even if a larger commitment or a different marginal price was entered alone.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "8",
+        "monthly_emails": [
+          "2500000",
+          "2500001",
+          "3000000"
+        ],
+        "premier_included_emails": "3000000",
+        "premier_overage_rate": "0.0004"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1099",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "1099.00047",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "0.00047",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "1334",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "500000",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "235",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "premier-floor",
+      "description": "A Premier subscription quote below the comparison floor retains the Pro 2.5M base and prices excess sends when the quoted rate is omitted.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "8",
+        "monthly_emails": "2500001",
+        "premier_monthly_quote": "800"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1099.00047",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "0.00047",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "premier-below-floor",
+      "description": "At 5M and 10M sends, Premier quotes of 800 USD and 1 USD keep the same Pro 2.5M allowance, rate and total as a missing quote.",
+      "periods": 4,
+      "inputs": {
+        "plan_tier": "8",
+        "monthly_emails": [
+          "5000000",
+          "5000000",
+          "10000000",
+          "10000000"
+        ],
+        "premier_monthly_quote": [
+          "0",
+          "800",
+          "0",
+          "1"
+        ],
+        "premier_included_emails": "10000000",
+        "premier_overage_rate": "0.0003"
+      },
+      "expected": [
+        {
+          "monthly_cost": "2274",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "2500000",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "1175",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "2274",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "2500000",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "1175",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "4624",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "7500000",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "3525",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "4624",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "7500000",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "3525",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "premier-at-floor",
+      "description": "A Premier quote equal to the configured Pro 2.5M fee activates the custom allowance and overage rate. A quote one cent lower keeps Pro pricing.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "8",
+        "monthly_emails": "3000001",
+        "pro_2_5m_fee": "1200",
+        "premier_monthly_quote": [
+          "1199.99",
+          "1200"
+        ],
+        "premier_included_emails": "3000000",
+        "premier_overage_rate": "0.0003"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1435.00047",
+          "base_cost": "1200",
+          "included_emails": "2500000",
+          "overage_emails": "500001",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "235.00047",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "1200.0003",
+          "base_cost": "1200",
+          "included_emails": "3000000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.0003",
+          "overage_cost": "0.0003",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "premier-quote",
+      "description": "An illustrative Premier quote includes 3 million sends. Its marginal price takes effect at the next send, with the quote flag still shown.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "8",
+        "monthly_emails": [
+          "3000000",
+          "3000001"
+        ],
+        "premier_monthly_quote": "1450",
+        "premier_included_emails": "3000000",
+        "premier_overage_rate": "0.0004"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1450",
+          "base_cost": "1450",
+          "included_emails": "3000000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.0004",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "1450.0004",
+          "base_cost": "1450",
+          "included_emails": "3000000",
+          "overage_emails": "1",
+          "email_overage_rate": "0.0004",
+          "overage_cost": "0.0004",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "premier-extras",
+      "description": "Premier includes one IP and 5,000 validations. The second IP and first extra validation are charged separately at the IP tariff and a test validation price.",
+      "periods": 2,
+      "inputs": {
+        "plan_tier": "8",
+        "monthly_validations": [
+          "5000",
+          "5001"
+        ],
+        "dedicated_ip_count": [
+          "1",
+          "2"
+        ],
+        "excess_validation_rate": "0.01"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1099",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "1129.01",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "1",
+          "dedicated_ip_cost": "30",
+          "included_validations": "5000",
+          "excess_validations": "1",
+          "validation_cost": "0.01",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "premier-history-cutoff",
+      "description": "Premier supports 30-day activity history below 100M. At 100M, both the included history and the optional extension are unavailable even for smaller workloads.",
+      "periods": 3,
+      "inputs": {
+        "plan_tier": "8",
+        "premier_monthly_quote": "48000",
+        "premier_included_emails": [
+          "99999999",
+          "100000000",
+          "100000000"
+        ],
+        "history_30_days": [
+          "1",
+          "1",
+          "0"
+        ],
+        "activity_history_fee": "12"
+      },
+      "expected": [
+        {
+          "monthly_cost": "48012",
+          "base_cost": "48000",
+          "included_emails": "99999999",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "30",
+          "activity_history_cost": "12",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "48000",
+          "base_cost": "48000",
+          "included_emails": "100000000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "0",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": true,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        },
+        {
+          "monthly_cost": "48000",
+          "base_cost": "48000",
+          "included_emails": "100000000",
+          "overage_emails": "0",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "0",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "0",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "premier-unquoted-100m",
+      "description": "Without a known Premier commitment, 100 million sends trigger the history exclusion and carry forward the published overage rate.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "8",
+        "monthly_emails": "100000000",
+        "history_30_days": "1"
+      },
+      "expected": [
+        {
+          "monthly_cost": "46924",
+          "base_cost": "1099",
+          "included_emails": "2500000",
+          "overage_emails": "97500000",
+          "email_overage_rate": "0.00047",
+          "overage_cost": "45825",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "5000",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "0",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": true,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    },
+    {
+      "id": "fixed-paid-tier",
+      "description": "Above 2.5 million sends, a selected lower paid plan keeps its own overage charge while prompting a quote review.",
+      "periods": 1,
+      "inputs": {
+        "plan_tier": "6",
+        "monthly_emails": "2500001"
+      },
+      "expected": [
+        {
+          "monthly_cost": "1389.00059",
+          "base_cost": "799",
+          "included_emails": "1500000",
+          "overage_emails": "1000001",
+          "email_overage_rate": "0.00059",
+          "overage_cost": "590.00059",
+          "included_dedicated_ips": "1",
+          "additional_dedicated_ips": "0",
+          "dedicated_ip_cost": "0",
+          "included_validations": "2500",
+          "excess_validations": "0",
+          "validation_cost": "0",
+          "activity_history_days": "7",
+          "activity_history_cost": "0",
+          "exceeds_free_tier": false,
+          "exceeds_addon_eligibility": false,
+          "requires_addon_pricing": false,
+          "requires_enterprise_quote": true
+        }
+      ]
+    }
+  ]
+}
