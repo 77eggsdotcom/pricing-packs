@@ -59,7 +59,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (121)
+## Official packs (123)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -92,6 +92,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/azure-managed-redis](packs/azure-managed-redis/README.md) | 1.0.0 | [Pack](packs/azure-managed-redis/pack.json) | [Fixtures](packs/azure-managed-redis/conformance.json) |
 | [@77eggs/azure-sql-database](packs/azure-sql-database/README.md) | 1.0.0 | [Pack](packs/azure-sql-database/pack.json) | [Fixtures](packs/azure-sql-database/conformance.json) |
 | [@77eggs/azure-vm](packs/azure-vm/README.md) | 1.0.2 | [Pack](packs/azure-vm/pack.json) | [Fixtures](packs/azure-vm/conformance.json) |
+| [@77eggs/braintrust](packs/braintrust/README.md) | 1.0.0 | [Pack](packs/braintrust/pack.json) | [Fixtures](packs/braintrust/conformance.json) |
 | [@77eggs/clerk-auth](packs/clerk-auth/README.md) | 1.1.1 | [Pack](packs/clerk-auth/pack.json) | [Fixtures](packs/clerk-auth/conformance.json) |
 | [@77eggs/clickhouse-cloud](packs/clickhouse-cloud/README.md) | 1.0.0 | [Pack](packs/clickhouse-cloud/pack.json) | [Fixtures](packs/clickhouse-cloud/conformance.json) |
 | [@77eggs/cloudflare-analytics-engine](packs/cloudflare-analytics-engine/README.md) | 1.0.1 | [Pack](packs/cloudflare-analytics-engine/pack.json) | [Fixtures](packs/cloudflare-analytics-engine/conformance.json) |
@@ -181,6 +182,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/typesafe-moderation](packs/typesafe-moderation/README.md) | 1.0.1 | [Pack](packs/typesafe-moderation/pack.json) | [Fixtures](packs/typesafe-moderation/conformance.json) |
 | [@77eggs/upstash-redis](packs/upstash-redis/README.md) | 1.0.1 | [Pack](packs/upstash-redis/pack.json) | [Fixtures](packs/upstash-redis/conformance.json) |
 | [@77eggs/vercel](packs/vercel/README.md) | 1.1.1 | [Pack](packs/vercel/pack.json) | [Fixtures](packs/vercel/conformance.json) |
+| [@77eggs/weights-and-biases](packs/weights-and-biases/README.md) | 1.0.0 | [Pack](packs/weights-and-biases/pack.json) | [Fixtures](packs/weights-and-biases/conformance.json) |
 | [@77eggs/workos-auth](packs/workos-auth/README.md) | 1.0.0 | [Pack](packs/workos-auth/pack.json) | [Fixtures](packs/workos-auth/conformance.json) |
 | [@77eggs/xai-api](packs/xai-api/README.md) | 1.0.0 | [Pack](packs/xai-api/pack.json) | [Fixtures](packs/xai-api/conformance.json) |
 | [@77eggs/zendesk](packs/zendesk/README.md) | 1.0.0 | [Pack](packs/zendesk/pack.json) | [Fixtures](packs/zendesk/conformance.json) |

@@ -71,6 +71,8 @@
 - [@77eggs/azure-sql-database README](packs/azure-sql-database/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/azure-vm JSON](packs/azure-vm/pack.json) — Canonical package v1.0.2.
 - [@77eggs/azure-vm README](packs/azure-vm/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/braintrust JSON](packs/braintrust/pack.json) — Canonical package v1.0.0.
+- [@77eggs/braintrust README](packs/braintrust/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/clerk-auth JSON](packs/clerk-auth/pack.json) — Canonical package v1.1.1.
 - [@77eggs/clerk-auth README](packs/clerk-auth/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/clickhouse-cloud JSON](packs/clickhouse-cloud/pack.json) — Canonical package v1.0.0.
@@ -249,6 +251,8 @@
 - [@77eggs/upstash-redis README](packs/upstash-redis/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/vercel JSON](packs/vercel/pack.json) — Canonical package v1.1.1.
 - [@77eggs/vercel README](packs/vercel/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/weights-and-biases JSON](packs/weights-and-biases/pack.json) — Canonical package v1.0.0.
+- [@77eggs/weights-and-biases README](packs/weights-and-biases/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/workos-auth JSON](packs/workos-auth/pack.json) — Canonical package v1.0.0.
 - [@77eggs/workos-auth README](packs/workos-auth/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/xai-api JSON](packs/xai-api/pack.json) — Canonical package v1.0.0.

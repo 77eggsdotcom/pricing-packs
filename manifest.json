@@ -176,6 +176,12 @@
       "package_hash": "sha256:ba5e928575c33f89ecc7a758f66a757eae9f6d2e700b374394a08d6946e5d4b0"
     },
     {
+      "slug": "braintrust",
+      "name": "@77eggs/braintrust",
+      "version": "1.0.0",
+      "package_hash": "sha256:538c8f48aa4db1d2fc603f7ef5020fb1928267931e050401615bf678b829b2fc"
+    },
+    {
       "slug": "clerk-auth",
       "name": "@77eggs/clerk-auth",
       "version": "1.1.1",
@@ -708,6 +714,12 @@
       "name": "@77eggs/vercel",
       "version": "1.1.1",
       "package_hash": "sha256:98d2c4c99258e0ea8d02bc70748a5bc80fd5d7f78b3416653e8c5233d122ebfb"
+    },
+    {
+      "slug": "weights-and-biases",
+      "name": "@77eggs/weights-and-biases",
+      "version": "1.0.0",
+      "package_hash": "sha256:56fb783e8f6a97e113549683edf5d2a2ece846f3fa4c6c6a7baddd4c9db9cfa9"
     },
     {
       "slug": "workos-auth",
