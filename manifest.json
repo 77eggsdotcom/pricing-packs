@@ -398,6 +398,12 @@
       "package_hash": "sha256:19b638e887a5e2074ac126261209c82445e04f83ce672337649144b9e7d55ee1"
     },
     {
+      "slug": "google-agent-platform",
+      "name": "@77eggs/google-agent-platform",
+      "version": "1.0.0",
+      "package_hash": "sha256:70817f07cc663d8316bcf1a3ebea16c8711c86aa457626b29106870013efa39b"
+    },
+    {
       "slug": "google-gemini",
       "name": "@77eggs/google-gemini",
       "version": "1.2.0",
@@ -438,6 +444,18 @@
       "name": "@77eggs/lago-billing",
       "version": "1.0.1",
       "package_hash": "sha256:750214697b143885ff67895005120952cf09adf4ce92e5087de4bcbe0690a9f2"
+    },
+    {
+      "slug": "langfuse",
+      "name": "@77eggs/langfuse",
+      "version": "1.0.0",
+      "package_hash": "sha256:4e123599505e2166cce16100616f8934e03972f58306130594e4a9f14a74c45a"
+    },
+    {
+      "slug": "langsmith",
+      "name": "@77eggs/langsmith",
+      "version": "1.0.0",
+      "package_hash": "sha256:22f77baba7835afe3b8e070876d41bab677fef1a2018f85ae54f3c7757c839cc"
     },
     {
       "slug": "metronome-billing",
@@ -564,6 +582,12 @@
       "name": "@77eggs/render",
       "version": "1.0.0",
       "package_hash": "sha256:437a7a2e508372529224bc50ec577ac2465c0d1e4411aa060e1db3d99a1b1a1d"
+    },
+    {
+      "slug": "replicate",
+      "name": "@77eggs/replicate",
+      "version": "1.0.0",
+      "package_hash": "sha256:572d706b05cfad7d592dbae5841b67ef0ed375b5d96c28df51ae71fd70b3b3dc"
     },
     {
       "slug": "resend-email",

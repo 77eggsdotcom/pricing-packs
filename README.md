@@ -59,7 +59,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.
 - [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.
 
-## Official packs (117)
+## Official packs (121)
 
 | Pack | Version | JSON | Conformance |
 | --- | --- | --- | --- |
@@ -129,6 +129,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/gcp-firestore](packs/gcp-firestore/README.md) | 1.0.0 | [Pack](packs/gcp-firestore/pack.json) | [Fixtures](packs/gcp-firestore/conformance.json) |
 | [@77eggs/gcp-memorystore](packs/gcp-memorystore/README.md) | 1.0.0 | [Pack](packs/gcp-memorystore/pack.json) | [Fixtures](packs/gcp-memorystore/conformance.json) |
 | [@77eggs/github-actions](packs/github-actions/README.md) | 1.0.0 | [Pack](packs/github-actions/pack.json) | [Fixtures](packs/github-actions/conformance.json) |
+| [@77eggs/google-agent-platform](packs/google-agent-platform/README.md) | 1.0.0 | [Pack](packs/google-agent-platform/pack.json) | [Fixtures](packs/google-agent-platform/conformance.json) |
 | [@77eggs/google-gemini](packs/google-gemini/README.md) | 1.2.0 | [Pack](packs/google-gemini/pack.json) | [Fixtures](packs/google-gemini/conformance.json) |
 | [@77eggs/google-maps-platform](packs/google-maps-platform/README.md) | 1.0.0 | [Pack](packs/google-maps-platform/pack.json) | [Fixtures](packs/google-maps-platform/conformance.json) |
 | [@77eggs/google-play](packs/google-play/README.md) | 1.1.1 | [Pack](packs/google-play/pack.json) | [Fixtures](packs/google-play/conformance.json) |
@@ -136,6 +137,8 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/hetzner-cloud](packs/hetzner-cloud/README.md) | 1.0.0 | [Pack](packs/hetzner-cloud/pack.json) | [Fixtures](packs/hetzner-cloud/conformance.json) |
 | [@77eggs/intercom](packs/intercom/README.md) | 1.0.0 | [Pack](packs/intercom/pack.json) | [Fixtures](packs/intercom/conformance.json) |
 | [@77eggs/lago-billing](packs/lago-billing/README.md) | 1.0.1 | [Pack](packs/lago-billing/pack.json) | [Fixtures](packs/lago-billing/conformance.json) |
+| [@77eggs/langfuse](packs/langfuse/README.md) | 1.0.0 | [Pack](packs/langfuse/pack.json) | [Fixtures](packs/langfuse/conformance.json) |
+| [@77eggs/langsmith](packs/langsmith/README.md) | 1.0.0 | [Pack](packs/langsmith/pack.json) | [Fixtures](packs/langsmith/conformance.json) |
 | [@77eggs/metronome-billing](packs/metronome-billing/README.md) | 1.0.1 | [Pack](packs/metronome-billing/pack.json) | [Fixtures](packs/metronome-billing/conformance.json) |
 | [@77eggs/microsoft-foundry-models](packs/microsoft-foundry-models/README.md) | 1.0.0 | [Pack](packs/microsoft-foundry-models/pack.json) | [Fixtures](packs/microsoft-foundry-models/conformance.json) |
 | [@77eggs/mistral-api](packs/mistral-api/README.md) | 1.0.0 | [Pack](packs/mistral-api/pack.json) | [Fixtures](packs/mistral-api/conformance.json) |
@@ -157,6 +160,7 @@ Follow the [Agent Skills install guide](skills/README.md) to connect your coding
 | [@77eggs/postmark-email](packs/postmark-email/README.md) | 1.0.0 | [Pack](packs/postmark-email/pack.json) | [Fixtures](packs/postmark-email/conformance.json) |
 | [@77eggs/railway](packs/railway/README.md) | 1.0.0 | [Pack](packs/railway/pack.json) | [Fixtures](packs/railway/conformance.json) |
 | [@77eggs/render](packs/render/README.md) | 1.0.0 | [Pack](packs/render/pack.json) | [Fixtures](packs/render/conformance.json) |
+| [@77eggs/replicate](packs/replicate/README.md) | 1.0.0 | [Pack](packs/replicate/pack.json) | [Fixtures](packs/replicate/conformance.json) |
 | [@77eggs/resend-email](packs/resend-email/README.md) | 1.1.2 | [Pack](packs/resend-email/pack.json) | [Fixtures](packs/resend-email/conformance.json) |
 | [@77eggs/revenuecat](packs/revenuecat/README.md) | 1.0.1 | [Pack](packs/revenuecat/pack.json) | [Fixtures](packs/revenuecat/conformance.json) |
 | [@77eggs/sendgrid-email](packs/sendgrid-email/README.md) | 1.0.0 | [Pack](packs/sendgrid-email/pack.json) | [Fixtures](packs/sendgrid-email/conformance.json) |

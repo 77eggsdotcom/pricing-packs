@@ -145,6 +145,8 @@
 - [@77eggs/gcp-memorystore README](packs/gcp-memorystore/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/github-actions JSON](packs/github-actions/pack.json) — Canonical package v1.0.0.
 - [@77eggs/github-actions README](packs/github-actions/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/google-agent-platform JSON](packs/google-agent-platform/pack.json) — Canonical package v1.0.0.
+- [@77eggs/google-agent-platform README](packs/google-agent-platform/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-gemini JSON](packs/google-gemini/pack.json) — Canonical package v1.2.0.
 - [@77eggs/google-gemini README](packs/google-gemini/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/google-maps-platform JSON](packs/google-maps-platform/pack.json) — Canonical package v1.0.0.
@@ -159,6 +161,10 @@
 - [@77eggs/intercom README](packs/intercom/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/lago-billing JSON](packs/lago-billing/pack.json) — Canonical package v1.0.1.
 - [@77eggs/lago-billing README](packs/lago-billing/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/langfuse JSON](packs/langfuse/pack.json) — Canonical package v1.0.0.
+- [@77eggs/langfuse README](packs/langfuse/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/langsmith JSON](packs/langsmith/pack.json) — Canonical package v1.0.0.
+- [@77eggs/langsmith README](packs/langsmith/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/metronome-billing JSON](packs/metronome-billing/pack.json) — Canonical package v1.0.1.
 - [@77eggs/metronome-billing README](packs/metronome-billing/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/microsoft-foundry-models JSON](packs/microsoft-foundry-models/pack.json) — Canonical package v1.0.0.
@@ -201,6 +207,8 @@
 - [@77eggs/railway README](packs/railway/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/render JSON](packs/render/pack.json) — Canonical package v1.0.0.
 - [@77eggs/render README](packs/render/README.md) — Pricing summary, formulas, and provider references.
+- [@77eggs/replicate JSON](packs/replicate/pack.json) — Canonical package v1.0.0.
+- [@77eggs/replicate README](packs/replicate/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/resend-email JSON](packs/resend-email/pack.json) — Canonical package v1.1.2.
 - [@77eggs/resend-email README](packs/resend-email/README.md) — Pricing summary, formulas, and provider references.
 - [@77eggs/revenuecat JSON](packs/revenuecat/pack.json) — Canonical package v1.0.1.
