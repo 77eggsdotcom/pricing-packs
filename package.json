@@ -1,6 +1,6 @@
 {
   "name": "@77eggs/pricing-packs",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Versioned declarative SaaS, AI, and cloud pricing models with exact decimal conformance fixtures, CLI, and TypeScript SDK.",
   "keywords": [
     "pricing",
@@ -40,6 +40,7 @@
   "files": [
     "bin/",
     "src/",
+    "skills/",
     "packs/",
     "stacks/",
     "manifest.json",

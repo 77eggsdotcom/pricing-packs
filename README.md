@@ -53,7 +53,7 @@ Run `npm test` in a checkout to verify pack hashes, schemas, fixtures, and the C
 
 ## Agent Skills
 
-Follow the [Agent Skills install guide](skills/README.md) to connect your coding agent to 77eggs.
+Connect to [77eggs MCP](https://77eggs.com/agents#mcp-setup) and ask for repo-to-economics. All three [Agent Skills](skills/README.md) are also included in this npm package for optional local installation.
 
 - [repo-to-economics](skills/repo-to-economics/SKILL.md) — Turn local repository evidence and usage totals into a cost and margin model.
 - [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.

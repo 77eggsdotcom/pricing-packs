@@ -207,7 +207,7 @@ function rootReadme(packs, presets) {
     '- [Repository manifest](manifest.json) — Pack versions and canonical content hashes.', '',
     'Run `npm test` in a checkout to verify pack hashes, schemas, fixtures, and the CLI and SDK. Run `npm run build:docs` after editing a pack, fixture, or preset.', '',
     '## Agent Skills', '',
-    'Follow the [Agent Skills install guide](skills/README.md) to connect your coding agent to 77eggs.', '',
+    'Connect to [77eggs MCP](https://77eggs.com/agents#mcp-setup) and ask for repo-to-economics. All three [Agent Skills](skills/README.md) are also included in this npm package for optional local installation.', '',
     '- [repo-to-economics](skills/repo-to-economics/SKILL.md) — Turn local repository evidence and usage totals into a cost and margin model.',
     '- [author-pricing-pack](skills/author-pricing-pack/SKILL.md) — Author a declarative pack from vendor rates and verify its conformance cases.',
     '- [77eggs-plus-vantage-finops](skills/77eggs-plus-vantage-finops/SKILL.md) — Export an approved budget to Vantage and reforecast from monthly actuals.', '',

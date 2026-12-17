@@ -8,7 +8,17 @@ These skills connect a coding agent to the 77eggs economics engine over Streamab
 | [Author a Pricing Pack](author-pricing-pack/SKILL.md) | Turn public vendor pricing into a declarative pack with exact conformance cases and a reviewable diff. |
 | [77eggs + Vantage FinOps](77eggs-plus-vantage-finops/SKILL.md) | Deliver an approved budget to Vantage and reforecast from monthly actuals. |
 
-## Install in your agent
+## Assess a codebase with the 77eggs connector
+
+Connect to [77eggs MCP](https://77eggs.com/agents#mcp-setup), open the relevant projects in your coding agent and try this request.
+
+> Use 77eggs’ repo-to-economics workflow to assess the cost of launching this app. Inspect authorized, nonsecret files locally. Explain what drives cost, what you can verify, and what is missing. Ask before saving anything.
+
+The read-only `repo_to_economics` tool returns the workflow. It accepts an empty object and uses no model slot. Your agent needs local access or approved usage totals. Keep source files, secrets and raw logs out of 77eggs. Reconnect if your client has cached an older tool list.
+
+## Optional local installation
+
+The same files ship in `@77eggs/pricing-packs` starting with version 1.5.0. After installing the package, copy the desired folder from `node_modules/@77eggs/pricing-packs/skills/` or use an opt-in `npx skills sync` in a project with that dependency. Alternatively, install just this skill from GitHub with `npx skills add 77eggsdotcom/pricing-packs --skill repo-to-economics`. Installing the files does not sign you in or change your 77eggs account.
 
 Copy the entire folder for each skill you want. The FinOps skill uses its sibling workflow guide. Add `https://77eggs.com/mcp` as a Streamable HTTP server, then sign in through the client's OAuth 2.1 flow and select the intended organization. [77eggs MCP setup](https://77eggs.com/agents#mcp-setup)
 
